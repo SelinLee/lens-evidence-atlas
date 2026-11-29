@@ -29,3 +29,31 @@ SiNₓ 的 Fig. 4g、Fig. S17 为作者以实测 PSF 的傅里叶变换幅值求
 ## 数据检索边界
 
 正文的 Data Availability 指向向通讯作者合理请求。同一期刊的 HTML、可索引正式 PDF 与图注用于本次数值核验。补件目录列 `adfm75854-sup-0001-SuppMat.pdf`（1.4 MB）。本机独立无头 Chrome 对 Wiley 主页与子刊入口、补件、图像代理和 ResearchGate 原图文件均未取到正文或图件字节。Crossref 登记正式日期与主文链接，未列关联数据。OpenAlex 仅 DOI 入口，DataCite 按 DOI 精确关联为零项，Figshare 接口返回 403。已登记曲线与出处，图中未印入正文的数值留空。[主文与数据声明](https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.75854) · [Crossref](https://api.crossref.org/works/10.1002/adfm.75854) · [DataCite](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1002%2Fadfm.75854%22)
+
+## 2026-11-30 · 逐谱点焦斑对照与接收链
+
+按正式正文 §2.3 Fig. 4e 和 §2.4 Fig. 5g 逐谱点配对两套作者序列。实测列为各波长自身最佳焦面的横向 FWHM；本库计算的宽度差为实测减模拟。模拟横向剖面和 z 评价面仍待补件，因此将差值作为同谱点的观察量。两镜的固定设计面未取得可定量重算的 PSF，制造、采集和焦移的各自贡献仍待证。作者在 SiNₓ 段引 Fig. S14，说明关键结构尺寸变化约 ±10 nm 时，模型相位误差可达约 0.1–0.4π。该数值随模型说明保存，实物的尺寸分布及对应宽度损失未知。[正式 PDF pp.6–8](https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adfm.75854#page=7) · [Fig. 4 原刊图注](https://www.researchgate.net/figure/Optical-characterization-of-the-SiNx-metalens-a-Experimental-intensity-I_fig4_404964439) · [Fig. 5 原刊图注](https://www.researchgate.net/figure/Optical-characterization-of-the-achromatic-ZrO2-nanoparticle-embedded-resin-PER_fig5_404964439)
+
+| 器件 | 波长 (nm) | 实测 FWHM (μm) | 模拟 FWHM (μm) | 实测减模拟 (μm) |
+| --- | ---: | ---: | ---: | ---: |
+| SiNₓ | 320 | 4.0297 | 2.7269 | 1.3028 |
+| SiNₓ | 375 | 3.7392 | 3.3295 | 0.4097 |
+| SiNₓ | 405 | 3.6911 | 3.5653 | 0.1258 |
+| SiNₓ | 430 | 4.9220 | 3.7483 | 1.1737 |
+| SiNₓ | 450 | 4.9556 | 3.8913 | 1.0643 |
+| ZrO₂ PER | 375 | 9.2 | 6.5 | 2.7 |
+| ZrO₂ PER | 405 | 10.3 | 7.1 | 3.2 |
+| ZrO₂ PER | 435 | 10.1 | 7.5 | 2.6 |
+| ZrO₂ PER | 465 | 10.3 | 8.1 | 2.2 |
+| ZrO₂ PER | 495 | 12.4 | 8.6 | 3.8 |
+| ZrO₂ PER | 525 | 11.8 | 9.1 | 2.7 |
+| ZrO₂ PER | 555 | 11.3 | 9.8 | 1.5 |
+| ZrO₂ PER | 585 | 12.6 | 10.3 | 2.3 |
+| ZrO₂ PER | 615 | 12.6 | 10.8 | 1.8 |
+| ZrO₂ PER | 645 | 14.4 | 11.4 | 3.0 |
+
+SiNₓ 在 320 和 405 nm 的残余轴移同为 +30 μm，宽度差分别为 1.3028 和 0.1258 μm。ZrO₂ PER 的最大宽度差 3.8 μm 出现在 495 nm，该点轴移为 +40 μm。以上对照保留实验各自重新定位至最佳焦面的条件。共同像面、固定焦面复算、归一化及误差仍待原始焦场。[正式结果](https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adfm.75854#page=8)
+
+§4.8 记录 SiNₓ 的 320 nm 接收镜为 Thorlabs LMU-15X-UVB，工程图的标称 NA 是 0.31。375、405、430、450 nm 使用 N PLAN 20×/0.4。pco.panda 4.2 bi UV 原厂数据表给 6.5 μm 标称像元与 2048×2048 阵列。实际管镜、中继倍数及图像裁剪未知，焦面 μm/px 保持空值。ZrO₂ PER 归另一段 Fig. S10。主文给颗粒直径约 20 nm、玻璃基底和 PMMA 黏附层，工艺展示最小特征为 50 nm。[测量方法](https://advanced.onlinelibrary.wiley.com/doi/pdf/10.1002/adfm.75854#page=10) · [Excelitas 数据表](https://www.excelitas.com/sites/default/files/assets/product/document/247147.pdf#page=2) · [Thorlabs 工程图复载](https://lenlasers.ru/upload/iblock/31d/uvkxixgalc9t30a400y7cn4yx9n8048b/LMU_15X_UVB_AutoCADPDF.pdf)
+
+Kang 正式全文可从索引读取，Wiley ePDF、ResearchGate 全文下载及 Fig. 4 图像两域均为 403。课题组论文目录第 461 条链接回正式 DOI。Europe PMC 精确 DOI 返回零项。Excelitas 和 Thorlabs 两份规格原件实际取到，补件 `adfm75854-sup-0001-SuppMat.pdf` 仍 403。SiNₓ 的 Fig. 4d 五个实测效率点保留出处与空值。焦圈、原始 PSF、MTF 坐标轴与逐频数表仍待核。[课题组论文目录](https://photonics.postech.ac.kr/publications) · [原刊补件](https://advanced.onlinelibrary.wiley.com/doi/suppl/10.1002/adfm.75854/supinfo/adfm75854-sup-0001-SuppMat.pdf)
