@@ -61,7 +61,8 @@ export function writeWorkspaceBundles(directory, catalog, devices) {
     const headers = sources.map(({id,publication_source,title,doi,url,bibliography,paperLabel,source_year,checked_on,evidence_scope})=>
       ({id,publication_source,title,doi,url,bibliography,paperLabel,source_year,checked_on,evidence_scope,detailsUrl:detailUrls.get(id)}));
     const url = writeJson('domains/'+domain.id+'.json',{domain,sources:headers,evidence,values,applicationEvidence:applicationData.get(domain.id)});
-    domains.push({id:domain.id,name:domain.name,category:domain.category,url});
+    const requirements = catalog.applicationRequirements.applications.some(a=>a.id===domain.id) ? 'requirements-'+domain.id+'.html' : undefined;
+    domains.push({id:domain.id,name:domain.name,category:domain.category,url,requirements});
   }
   for (const subdirectory of ['domains','references']) {
     for (const name of fs.readdirSync(path.join(directory,subdirectory))) {

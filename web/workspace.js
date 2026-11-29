@@ -844,6 +844,7 @@ function applicationChart() {
   const svg = `<div class="application-scroll" tabindex="0" role="region" aria-label="按文献数量降序排列的应用柱状图"><svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="width:${width}px;height:${height}px" font-family="sans-serif" font-size="12" fill="#203d36" aria-label="应用需求与文献数量"><text x="10" y="15">文献数量（篇）</text>${ticks.join('')}<g text-anchor="middle">${columns}</g><text x="${Math.min(viewport,width)/2}" y="${height-5}" text-anchor="middle">应用需求</text></svg></div>`;
   $('chart').innerHTML = (bars.length ? svg : '<div class="empty-plot"><strong>当前筛选下没有已归类的应用</strong></div>') +
     `<div class="application-picker"><label>查看应用 <select id="application-choice"><option value="">全部应用</option>${choices.map(g=>`<option value="${esc(g.id)}"${state.application===g.id?' selected':''}>${esc(g.label)}（${g.count} 篇）</option>`).join('')}</select></label>
+      <a href="requirements.html">查看应用指标与性能数据 →</a>
       ${unknown ? `<a href="${esc(detail(unknown.id))}" data-application="unspecified">终端用途未明确（${unknown.count} 篇）</a>` : ''}</div>`;
   const scroll = $('chart').querySelector('.application-scroll');
   if (scroll) scroll.scrollLeft = oldScroll;
@@ -872,12 +873,17 @@ function renderApplicationPapers() {
       <details ${index===0?'open':''}><summary>论文指标 · ${esc(p.model)}</summary><dl>${readings}</dl><a href="?domain=metalens#row-metalens-${esc(p.record)}">完整测量条件与逐项出处 →</a>${categoryLinks.length?'<p>同篇应用记录　'+categoryLinks.join(' · ')+'</p>':''}</details></article>`;
   }).join('');
   const chartLink = selected ? '<a href="#workspace">返回柱状图 ↑</a>' : '<a href="?domain=metalens&amp;mode=applications">查看全部应用分布 →</a>';
+  const pilotLinks = (selected ? data.categories[selected].domains : [d.id]).flatMap(id => {
+    const peer = atlas.domains.find(entry => entry.id === id);
+    return peer?.requirements ? [`<a href="${esc(peer.requirements)}">查看${esc(peer.name)}的指标需求与性能数据 →</a>`] : [];
+  });
   const related = links.length ? '<p>对应应用类别　'+links.join(' · ')+'</p>' :
     (selected && selected !== 'unspecified' ? '<p>已有应用类别中暂无直接对应项。</p>' : '');
-  panel.innerHTML = `<div class="section-heading"><div><h2 id="application-title">${esc(title)} · 消色差文献</h2><p>${papers.length} 篇文献</p>${related}</div>${chartLink}</div>${records || '<p>当前筛选范围内没有相关文献。</p>'}`;
+  panel.innerHTML = `<div class="section-heading"><div><h2 id="application-title">${esc(title)} · 消色差文献</h2><p>${papers.length} 篇文献</p>${related}${pilotLinks.length ? '<p>'+pilotLinks.join(' · ')+'</p>' : ''}</div>${chartLink}</div>${records || '<p>当前筛选范围内没有相关文献。</p>'}`;
 }
 
 function render(updateControls = true) {
+  $('requirements-link').href = atlas.domains.find(d => d.id===state.domain)?.requirements || 'requirements.html';
   const d=domain(), rows=filteredRows(d,state);
   const bars = showingApplications();
   applicationGroups = bars ? applicationCounts(d.applicationEvidence,rows,state.stage) : [];

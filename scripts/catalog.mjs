@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {validateRequirements, writeRequirementPages} from './requirements.mjs';
 import {applicationEvidence} from './application-needs.mjs';
 import {createWorkspace} from '../web/workspace-data.js';
 import {writeWorkspaceBundles} from './workspace-bundles.mjs';
@@ -9,7 +10,7 @@ import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
 export const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=(p)=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
-export function load(){const d={meta:read('data/catalog.json'),bibliography:read('data/bibliography.json'),achromaticApplications:read('data/achromatic_applications.json'),bests:read('data/scoped_bests.json'),standards:read('data/standards.json'),comparisons:read('data/comparisons.json')};for(const folder of ['applications','metrics','sources','benchmarks'])d[folder]=fs.readdirSync(path.join(root,'data',folder)).filter(f=>f.endsWith('.json')).sort().map(f=>read(`data/${folder}/${f}`));return d}
+export function load(){const d={meta:read('data/catalog.json'),bibliography:read('data/bibliography.json'),achromaticApplications:read('data/achromatic_applications.json'),applicationRequirements:read('data/application_requirements.json'),bests:read('data/scoped_bests.json'),standards:read('data/standards.json'),comparisons:read('data/comparisons.json')};for(const folder of ['applications','metrics','sources','benchmarks'])d[folder]=fs.readdirSync(path.join(root,'data',folder)).filter(f=>f.endsWith('.json')).sort().map(f=>read(`data/${folder}/${f}`));return d}
 export function validate(d){
  const errors=[];const expect=(ok,msg)=>{if(!ok)errors.push(msg)};const ids={};
  for(const type of ['applications','metrics','sources','benchmarks']){ids[type]=new Set();for(const x of d[type]){expect(typeof x.id==='string'&&/^[a-z0-9_]+$/.test(x.id),`${type}: invalid id`);expect(!ids[type].has(x.id),`${type}: duplicate ${x.id}`);ids[type].add(x.id)}}
@@ -73,6 +74,7 @@ export function validate(d){
    }
   }
  }
+ validateRequirements(d.applicationRequirements, ids.applications, ids.sources);
  if(errors.length)throw new Error(errors.join('\n'));return {applications:d.applications.length,metrics:d.metrics.length,sources:d.sources.length,benchmarks:d.benchmarks.length,ranked_applications:d.applications.filter(a=>a.priorities.length).length,bests:d.bests.length};
 }
 // Missing comparison conditions are not wildcards; uncertainty must block automatic ordering.
@@ -91,11 +93,13 @@ export function versionAssets(directory){
  const modulePath=path.join(directory,'workspace.js');
  const module=fs.readFileSync(modulePath,'utf8').replace(/(['"])\.\/workspace-data\.js\1/g,(_,quote)=>quote+'./workspace-data.js?v='+digest('workspace-data.js')+quote);
  fs.writeFileSync(modulePath,module);
- const indexPath=path.join(directory,'index.html');
+ for(const file of fs.readdirSync(directory).filter(name=>name==='index.html'||/^requirements(?:-app_\d+)?\.html$/.test(name))){
+ const indexPath=path.join(directory,file);
  const index=fs.readFileSync(indexPath,'utf8').replace(/\b(src|href)="([a-zA-Z0-9_-]+\.(?:js|css))"/g,(_,attribute,name)=>`${attribute}="${name}?v=${digest(name)}"`);
  fs.writeFileSync(indexPath,index);
+ }
 }
-export function build(){const d=load();validateDevices(read('data/devices.json'),d);const stats=validate(d);fs.mkdirSync(path.join(root,'dist'),{recursive:true});for(const f of ['index.html','app.js','style.css','devices.html','devices.js','workspace.js','workspace-data.js','workspace.css'])fs.copyFileSync(path.join(root,'web',f),path.join(root,'dist',f));fs.writeFileSync(path.join(root,'dist/devices-data.js'),'window.DEVICE_DATA='+JSON.stringify(read('data/devices.json')).replaceAll('<','\\u003c')+';\n');const data=JSON.stringify(d);fs.writeFileSync(path.join(root,'dist/data.js'),'window.LENS_DATA='+data.replaceAll('<','\\u003c')+';\n');fs.writeFileSync(path.join(root,'dist/catalog.json'),JSON.stringify(d,null,2)+'\n');fs.writeFileSync(path.join(root,'dist/build.json'),JSON.stringify({version:d.meta.version,data_sha256:crypto.createHash('sha256').update(data).digest('hex'),...stats},null,2)+'\n');writeWorkspaceBundles(path.join(root,'dist'),d,read('data/devices.json'));versionAssets(path.join(root,'dist'));return stats}
+export function build(){const d=load();validateDevices(read('data/devices.json'),d);const stats=validate(d);fs.mkdirSync(path.join(root,'dist'),{recursive:true});for(const f of ['index.html','app.js','style.css','devices.html','devices.js','workspace.js','workspace-data.js','workspace.css','requirements.css'])fs.copyFileSync(path.join(root,'web',f),path.join(root,'dist',f));fs.writeFileSync(path.join(root,'dist/devices-data.js'),'window.DEVICE_DATA='+JSON.stringify(read('data/devices.json')).replaceAll('<','\\u003c')+';\n');const data=JSON.stringify(d);fs.writeFileSync(path.join(root,'dist/data.js'),'window.LENS_DATA='+data.replaceAll('<','\\u003c')+';\n');fs.writeFileSync(path.join(root,'dist/catalog.json'),JSON.stringify(d,null,2)+'\n');fs.writeFileSync(path.join(root,'dist/build.json'),JSON.stringify({version:d.meta.version,data_sha256:crypto.createHash('sha256').update(data).digest('hex'),...stats},null,2)+'\n');writeWorkspaceBundles(path.join(root,'dist'),d,read('data/devices.json'));writeRequirementPages(path.join(root,'dist'),d.applicationRequirements,d.sources);versionAssets(path.join(root,'dist'));return stats}
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  let stats;
  if(process.argv[2]==='build')stats=build();
