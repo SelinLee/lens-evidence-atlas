@@ -10,11 +10,12 @@ export function validateDevices(d,catalog){
 
  for(const s of d.sources)if(s.publication_source&&!d.sources.some(p=>p.id===s.publication_source&&p.id!==s.id&&!p.publication_source))errors.push('invalid publication source');
  for(const s of d.sources)if(!s.scope||!/^https:\/\//.test(s.url)||!/^\d{4}-\d{2}-\d{2}$/.test(s.checked_on))errors.push('source metadata');
- for(const c of Object.values(d.domains)){
+ for(const [domain,c] of Object.entries(d.domains)){
  const mids=new Set(c.metrics.map(m=>m.id));if(mids.size!==c.metrics.length)errors.push('duplicate metric');
  for(const m of c.metrics){for(const ref of m.definition_refs||[])if(!ids.has(ref.source)||!ref.location)errors.push('metric definition provenance');}
  const rids=new Set();for(const r of c.rows){if(rids.has(r.id))errors.push('duplicate row');rids.add(r.id);
  if(r.evidence_type==='study'&&(!r.study_id||!r.measurement_scope))errors.push('study scope');
+ if(r.comparison_exclusion!==undefined&&(domain!=='metalens'||typeof r.comparison_exclusion!=='string'||!r.comparison_exclusion.trim()))errors.push('invalid achromatic comparison exclusion');
  if(r.configuration_role==='unassigned_measurement_set'){
   const candidates=r.candidate_specimen_ids;
   if(!Array.isArray(candidates)||candidates.length<2||new Set(candidates).size!==candidates.length||

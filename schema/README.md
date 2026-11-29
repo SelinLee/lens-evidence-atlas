@@ -10,7 +10,7 @@
 
 ## 设备与文献器件矩阵
 
-`data/devices.json`的domains可扩展，并可声明name/category/row_unit；新文献器件沿用统一散点/表格/引用模板。研究行用evidence_type=study、study_id、measurement_scope，同一器件不同谱点用specimen_id关联，不计为独立研究。
+`data/devices.json`的domains可扩展，并可声明name/category/row_unit；新文献器件沿用统一散点/表格/引用模板。研究行用evidence_type=study、study_id、measurement_scope，同一器件不同谱点用specimen_id关联，不计为独立研究。 超透镜证据底稿可用 `comparison_exclusion` 记录具体排除理由。带该字段的行保留逐值出处，从比较的样本选择、散点、数据表和 CSV 中排除。
 
 数值指标的可选 `axis_bounds` 指定散点图自动留白的下限 `min` 和上限 `max`。例如器件口径的下限为 0，百分比聚焦效率的范围为 0–100。上下限仅约束留白，原始数值始终计入坐标范围。带符号畸变、位移与 dB 信噪比按实际范围展示。
 

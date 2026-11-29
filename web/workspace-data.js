@@ -181,7 +181,8 @@ export function hasVisibleLight(domain, row) {
 export function valueSources(value) { return value?.sourceIds || (value?.source ? [value.source] : []); }
 
 export function filteredRows(domain, state) {
-  const available = domain.rows.filter(r => (!state.visible || hasVisibleLight(domain,r)) && (domain.id !== 'phone' || r.module === state.module) &&
+  const available = domain.rows.filter(r => !r.comparison_exclusion &&
+    (!state.visible || hasVisibleLight(domain,r)) && (domain.id !== 'phone' || r.module === state.module) &&
     (!state.query || [r.model, r.paperLabel, r.variant, r.evidence].join(' ').toLowerCase().includes(state.query.toLowerCase())) &&
     (!state.evidence || (state.evidence === 'manufacturer' ? /厂商|商业|manufacturer/.test(r.evidence || r.variant) : !/厂商|商业|manufacturer/.test(r.evidence || r.variant))));
   return available.filter(r => state.models === null || state.models.includes(r.id));

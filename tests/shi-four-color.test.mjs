@@ -20,7 +20,7 @@ test('Shi plots four published axial foci and their 9 µm span for one specimen'
   assert.equal(atlas.sources.get('device-shi_multicolor_si_2018').publication_source, group.paper);
   assert.equal(rows.length, 15);
   assert.equal(new Set(rows.map(row => row.specimen_id)).size, 3);
-  assert.equal(filteredRows(lens, {query:'Shi 2018',visible:true,models:null}).filter(row => row.study_id === study).length, 15);
+  assert.equal(filteredRows(lens, {query:'Shi 2018',visible:true,models:null}).filter(row => row.study_id === study).length, 13);
   assert.deepEqual(xy(axisPoints(rows.filter(row => !row.id.endsWith('_off_design')),'wavelength_nm','measured_focal_um')), [[460,979],[540,985],[567,976],[700,982]]);
   assert.deepEqual(xy(axisPoints(rows,'diameter_um','focus_variation_um')), [[400,9]]);
   const mam = byId('mam_summary');

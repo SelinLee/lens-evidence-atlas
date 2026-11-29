@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { load } from '../scripts/catalog.mjs';
-import { axisPoints, createWorkspace, groupRows, hasVisibleLight } from '../web/workspace-data.js';
+import { axisPoints, createWorkspace, filteredRows, groupRows, hasVisibleLight } from '../web/workspace-data.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/devices.json', import.meta.url)));
 const workspace = createWorkspace(load(),data);
@@ -49,4 +49,26 @@ test('Hsu keeps the control-lens chromatic shift and measured efficiency on the 
  assert.ok(points.every(p => p.row.values.efficiency_protocol.denominator === 'total_input_power_to_substrate'));
  assert.equal(byId('compensated_detection_780').psf_protocol.reference_wavelength_nm,852);
  assert.equal(axisPoints(hsu,'wavelength_nm','fwhm_um').length,0);
+});
+
+test('the published comparison excludes the 4 mm control at both wavelengths and retains Hsu’s multiplexed device', () => {
+ for (const visible of [true,false]) {
+  const rows=filteredRows(lens,{visible,models:null});
+  assert.ok(rows.some(row => row.id === 'hsu2022polar_multiplexed_780_x'));
+  assert.ok(rows.filter(row => row.study_id === 'hsu2022polar').every(row => row.specimen_id === 'multiplexed'));
+  const efficiencies=axisPoints(rows,'diameter_um','efficiency_at_lambda_pct');
+  assert.ok(efficiencies.every(point => point.x !== 4000 || ![56,58].includes(point.y)));
+ }
+ assert.deepEqual(filteredRows(lens,{models:['hsu2022polar_singlet_control_780']}),[]);
+});
+
+test('comparison eligibility follows the corrected optical configuration and operating channel', () => {
+ const rows = new Set(filteredRows(lens,{models:null}).map(row => row.id));
+ for (const id of ['du2025_summary','arbabi2016dichroic_f100_780_opposite','shi2018multiwavelength_mam_510_off_design','hu2023_linear_700']) {
+  assert.ok(lens.rows.some(row => row.id === id && row.comparison_exclusion),id);
+  assert.ok(!rows.has(id),id);
+ }
+ for (const id of ['arbabi2016dichroic_f100_780_matched','shi2018multiwavelength_mam_460','hu2023_linear_750','li2024aplanatic_nonaplanatic_focus_490','javed2026_rcp_633']) {
+  assert.ok(rows.has(id),id);
+ }
 });
