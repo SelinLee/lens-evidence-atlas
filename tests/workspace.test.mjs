@@ -109,7 +109,7 @@ test('asset versions match the final bytes including transitive module imports a
 
 test('each paper owns its configurations and its supplementary source IDs resolve to the same publication',()=>{
  const lenses=atlas.domains.find(d=>d.id==='metalens'), groups=groupRows(lenses.rows);
- assert.equal(groups.length,82);
+ assert.equal(groups.length,83);
  const balli=groups.find(g=>g.key==='balli2020');
  assert.equal(balli.rows.length,60);
  assert.equal(new Set(balli.rows.map(r=>r.specimen_id)).size,6);
@@ -171,7 +171,7 @@ test('journal labels use the parent publication and disambiguate same-year paper
  assert.ok(filteredRows(lenses,{models:null,query:'Light Sci. Appl.'}).length>0);
  const mla=atlas.domains.find(d=>d.id==='app_14');
  const supplement=mla.rows.find(r=>r.id==='liu_mla_process_radius');
- assert.match(supplement.chartLabel,/^Light Sci\. Appl\. 2023 · 制备尺寸/);
+ assert.match(supplement.chartLabel,/^Light Sci\. Appl\. 2023, 143 · 制备尺寸/);
  const phone=atlas.domains.find(d=>d.id==='phone').rows[0];
  assert.equal(axisPoints([phone],'$model','mp')[0].label,phone.model);
 });
