@@ -30,6 +30,30 @@ test('Hasegawa axial findings keep two conjugates and the unprinted peaks distin
  assert.ok([...laser, ...halogen, ...camera].every(v => v.diameter_um.value === 1000 && v.na.value === 0.1 && !v.lambda_min_nm && !v.lambda_max_nm));
  assert.equal(camera.length, 5);
  assert.ok(camera.every(v => !v.wavelength_nm && !v.psf_protocol && !v.mtf_curve));
+ assert.ok(halogen.every(v => v.illumination.lamp_model === 'Ocean Optics HL-2000-LL' &&
+   v.illumination.pinhole_diameter_um === 1000));
+});
+
+test('Hasegawa pseudo-white target criterion stays tied to the camera and nominal object-side line width', () => {
+ const camera = configuration('camera');
+ assert.ok(camera.every(v => v.illumination.camera_family_nominal_pixel_pitch_um === 2 &&
+   v.illumination.effective_sensor_sampling_um === null && v.illumination.camera_suffix === null));
+ const [white, blue, green, red, cube] = camera;
+ assert.ok([white, blue, green, red].every(v => v.illumination.magnification === 0.38));
+ assert.equal(cube.illumination.magnification, null);
+ const width = white.resolved_test_line_width_um;
+ assert.equal(width.author_frequency_lpmm, 10);
+ assert.equal(width.author_frequency_reference_plane, null);
+ assert.equal(width.contrast_threshold, 0.15);
+ assert.equal(width.contrast_threshold_operator, 'gt');
+ assert.equal(width.value, Number((500 / 2 ** (3 + 2 / 6)).toFixed(3)));
+ assert.equal(width.measurement_plane, 'object_target_nominal');
+ assert.equal(width.calculation_origin, 'atlas');
+ assert.equal(width.basis, 'derived_from_measurement');
+ assert.ok([blue, green, red, cube].every(v => !v.resolved_test_line_width_um));
+ for (const id of width.sourceIds) {
+   assert.equal(data.sources.find(source => source.id === id).publication_source, 'hasegawa_tsf_2026');
+ }
 });
 
 test('Hasegawa spans bind the reported input positions to the same conjugate', () => {
@@ -89,6 +113,7 @@ test('Hasegawa records optimization and PSF metrics only on their original model
  assert.equal(small.simulated_focal_um.value, null);
  assert.deepEqual([small.simulated_focal_um.reported_center_um, small.simulated_focal_um.reported_spread_um], [150, 6]);
  assert.equal(small.simulated_focal_um.spread_definition, null);
+ assert.equal(small.psf_protocol.transverse_model_geometry, 'x_row_with_periodic_y');
  assert.equal(small.wavelength_nm, undefined);
  assert.equal(small.simulated_focusing_efficiency_pct, undefined);
  const [polarizationModel] = configuration('model30_polarization');
