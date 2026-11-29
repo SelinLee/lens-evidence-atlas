@@ -20,3 +20,7 @@ Fig. 1a–d 给出部分强度共振（partial intensity resonance, PIR）设计
 作者摘要汇总报告实测焦距相对期望值的偏差小于 0.15%，当前读到的材料缺各器件对应范围、百分数的计算式与聚合定义，作为论文层级原述保留。逐谱点焦位、残余焦移、FWHM、Strehl、MTF、聚焦效率、口径与 NA 尚无可核的一手数值。图注只说明了横向和轴向剖面的强度归一化，横轴标定、轴扫步长、求峰规则、归一化基准、偏振和原始像素矩阵均待核。字符 E 的三色合成按处理条件记录。[作者原摘要](https://api.crossref.org/works/10.1002/lpor.202401542)
 
 无头 Chrome 的 Wiley 全文、PDF/ePDF、`lpor202401542-sup-0001-SuppMat.docx` 直接入口及下载替代入口返回 403。出版方预览及原刊图注可通过公开索引核读，本机打开 ResearchGate 图像页及直连资产返回 403，原图数轴和图内印字尚待核。期刊 Data Availability Statement 说明可向通讯作者合理请求数据。DataCite 精确关联零项，OpenAlex 匹配到期刊位置。器件轮廓可在 Innofocus 所载工作原理图与综述所引的显微图中看到，两处未提供本批待核的原始数表。[期刊补件清单和数据说明](https://onlinelibrary.wiley.com/doi/abs/10.1002/lpor.202401542) · [DataCite](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1002%2Flpor.202401542%22) · [Innofocus](https://innofocus.com.au/multi-wavelength-achromatic-graphene-metalenses-for-visible-nir-and-beyond/)
+
+## 2026-11-29 作者专利归属核验
+
+本机独立无头 Chrome 取得第一作者曹桂源的 CN114967127B，SHA-256 `cae306698f56e2cd80ea2213a2a8578b10dbc4251e4e87a8276047feb4c18b71`。说明书 [0067]–[0068] 的设计计算例为 450／1300／2300 nm、直径 360 μm、焦距 300 μm。期刊的实际样片分别使用 450／550／650 nm 和 850／1310／1550 nm。专利 Fig. 5–6 的算例参数留在本笔记。期刊口径和逐谱点峰位未由该专利补证，本机取原刊 Fig. 2 与 Fig. 4 的出版图仍为 403。[专利原件](https://patentimages.storage.googleapis.com/dd/bf/dd/5069092032ee55/CN114967127B.pdf) · [期刊](https://doi.org/10.1002/lpor.202401542)

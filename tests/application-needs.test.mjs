@@ -20,7 +20,7 @@ test('each eligible publication is reviewed once and each application counts dis
   assert.deepEqual(groups.map(g=>g.count),groups.map(g=>g.count).sort((a,b)=>b-a));
   assert.equal(groups.find(g=>g.id==='xr').count,15);
   assert.ok(groups.find(g=>g.id==='unspecified').count>0);
-  assert.equal(new Set(groups.flatMap(g=>[...g.papers])).size,69);
+  assert.equal(new Set(groups.flatMap(g=>[...g.papers])).size,70);
   const hu = rows.filter(r=>r.study_id==='hu2023');
   for (const subset of [hu,hu.filter(r=>r.achromatic_type==='continuous'),hu.filter(r=>r.achromatic_type==='discrete')]) {
     assert.equal(applicationCounts(evidence,subset).find(g=>g.id==='camera').count,1);

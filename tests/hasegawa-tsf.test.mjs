@@ -23,6 +23,10 @@ test('Hasegawa axial findings keep two conjugates and the unprinted peaks distin
  assert.deepEqual(laser.map(v => v.axial_focus_offset_um.value), [20, -20, -70]);
  assert.deepEqual(halogen.map(v => v.axial_focus_offset_um?.value ?? null), [null, 30, null, 50, null, 60, null]);
  assert.ok(halogen.every(v => v.psf_protocol.object_distance_m === 0.5 && !v.mtf_curve));
+ assert.ok([...laser, ...halogen].every(v => v.psf_protocol.detector_pixel_pitch_um === 3.45 &&
+   v.psf_protocol.collection_objective_nominal_na === 0.42 &&
+   v.psf_protocol.calibrated_object_space_pixel_um === null && v.psf_protocol.axial_step_um === null));
+ assert.ok(halogen.every(v => v.illumination.filter_fwhm_nm === null));
  assert.ok([...laser, ...halogen, ...camera].every(v => v.diameter_um.value === 1000 && v.na.value === 0.1 && !v.lambda_min_nm && !v.lambda_max_nm));
  assert.equal(camera.length, 5);
  assert.ok(camera.every(v => !v.wavelength_nm && !v.psf_protocol && !v.mtf_curve));
