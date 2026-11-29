@@ -4,7 +4,7 @@ import {createWorkspace,groupRows,axisPoints,hasVisibleLight,valueSources} from 
 const data=JSON.parse(fs.readFileSync(new URL('../data/devices.json',import.meta.url))),catalog=load(),atlas=createWorkspace(catalog,data),lens=atlas.domains.find(d=>d.id==='metalens'),rows=lens.rows.filter(r=>r.study_id==='jeon2026'),get=id=>rows.find(r=>r.id==='jeon2026_'+id).values;
 
 test('Jeon 2026 keeps one publication and unresolved specimen links across measurement, fabrication and system configurations',()=>{
- assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,12);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,7);assert.equal(groupRows(rows).length,1);assert.ok(rows.every(r=>r.paper==='device-jeon_rgb_2026'&&hasVisibleLight(lens,r)));
+ assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,16);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,8);assert.equal(groupRows(rows).length,1);assert.ok(rows.every(r=>r.paper==='device-jeon_rgb_2026'&&hasVisibleLight(lens,r)));
  const measured=rows.filter(r=>r.specimen_id==='characterization');assert.equal(measured.length,4);assert.ok(measured.every(r=>r.configuration_role==='unassigned_measurement_set'&&r.candidate_specimen_ids.join(',')==='tpl_master,nil_replica'));
  for(const id of ['jeon_rgb_si_2026','jeon_rgb_review_2026'])assert.equal(atlas.sources.get('device-'+id).publication_source,'device-jeon_rgb_2026');assert.equal(atlas.sources.get('device-jeon_rgb_2026').bibliography.locator,'6310');
  for(const r of rows)for(const v of Object.values(r.values))for(const id of valueSources(v))assert.ok(atlas.sources.has(id));
@@ -23,6 +23,32 @@ test('RGB widths and Strehl retain their direction and measurement plane without
  for(const [w,width,sr]of [[450,1.147,.90],[532,1.376,.89],[635,1.646,.93]]){const v=get('characterization_'+w);assert.equal(v.wavelength_nm.value,w);assert.equal(v.fwhm_x_um.value,width);assert.equal(v.fwhm_y_um.value,null);assert.equal(v.strehl.value,sr);assert.equal(v.measured_focal_um.value,null);assert.equal(v.design_focal_um.value,4500);assert.equal(v.na.value,.21);assert.equal(v.height_nm.value,null);assert.equal(v.lambda_min_nm,undefined);assert.equal(v.lambda_max_nm,undefined);assert.equal(v.axial_focus_offset_um,undefined);assert.match(v.psf_protocol.note,/未逐λ明确固定4500μm或各自寻峰/);}
  assert.equal(axisPoints(rows,'wavelength_nm','measured_focal_um').length,0);assert.equal(axisPoints(lens.rows,'wavelength_nm','measured_focal_um').length,57);assert.equal(axisPoints(rows,'wavelength_nm','fwhm_x_um').length,3);assert.equal(axisPoints(rows,'wavelength_nm','strehl').length,3);
  assert.match(get('characterization_summary').chromatic.note,/S8是模拟/);assert.match(get('characterization_450').na.note,/0.20/);
+});
+
+test('the author optical references and USAF chart conversions retain their separate evidence',()=>{
+ const imaging=rows.filter(r=>r.specimen_id==='usaf_imaging');
+ assert.equal(imaging.length,4);
+ assert.ok(imaging.every(r=>r.configuration_role==='unassigned_measurement_set'&&r.candidate_specimen_ids.join(',')==='tpl_master,nil_replica'));
+ assert.deepEqual(axisPoints(imaging,'wavelength_nm','resolved_test_line_width_um').map(({x,y})=>[x,y]),[[450,4.385],[532,4.385],[635,4.385]]);
+ for(const [wave,ideal] of [[450,1.125],[532,1.330],[635,1.588]]){
+  const reference=get('characterization_'+wave).diffraction_limited_reference_fwhm_um;
+  assert.equal(reference.value,ideal);
+  assert.equal(reference.basis,'model');
+  assert.equal(reference.calculation_origin,'authors');
+  const v=get('usaf_'+wave),width=v.resolved_test_line_width_um;
+  assert.equal(width.calculation_origin,'atlas');
+  assert.equal(width.target_group,6);
+  assert.equal(width.target_element,6);
+  assert.equal(width.field_point,null);
+  assert.equal(width.contrast_threshold,null);
+  assert.equal(v.illumination.figure_scale_bar_um,25);
+  assert.equal(v.illumination.illumination_objective_na,.5);
+  assert.equal(v.na.value,.21);
+  assert.equal(v.mtf_curve.value,null);
+  assert.equal(v.measured_focal_um,undefined);
+ }
+ assert.equal(get('usaf_white').wavelength_nm.value,null);
+ assert.equal(get('usaf_white').resolved_test_line_width_um.value,null);
 });
 
 test('PSF-derived MTF curves retain normalized frequency, line-style changes and missing arrays without invented S/T or MTF50',()=>{

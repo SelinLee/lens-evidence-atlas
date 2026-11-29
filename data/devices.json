@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "as_of": "2026-11-29",
+  "as_of": "2026-11-30",
   "sources": [
     {
       "id": "apple_phone",
@@ -528,7 +528,7 @@
       "url": "https://www.nature.com/articles/s41467-026-73103-2",
       "kind": "peer_reviewed_paper",
       "checked_on": "2026-11-14",
-      "scope": "11页正式主文，限定读设计/制备、PSF/效率/近眼系统、Methods和Data availability；视觉核pp.5/7/8。RGB450/532/635nm为离散设计/实测，不是410–750nm连续实测；后者为模拟。定量表征未明确逐项绑定TPL或NIL，保留未归属表征集，不复制性能。f4.5mm仅汇总，不补逐λ精确f；NA0.21与理想FWHM近似差异保留。"
+      "scope": "11页正式主文，限定读设计/制备、PSF/效率/近眼系统、Methods和Data availability；视觉核pp.5/7/8。RGB450/532/635nm为离散设计/实测，不是410–750nm连续实测；后者为模拟。定量表征未明确逐项绑定TPL或NIL，保留未归属表征集，不复制性能。f4.5mm仅汇总，不补逐λ精确f；NA0.21与理想FWHM近似差异保留。 2026-11-30 核 p.5 三个作者理想 FWHM 原印字和第 6 组 USAF 元素可辨结论。"
     },
     {
       "id": "jeon_rgb_si_2026",
@@ -537,7 +537,7 @@
       "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-73103-2/MediaObjects/41467_2026_73103_MOESM1_ESM.pdf",
       "kind": "supplementary_material",
       "checked_on": "2026-11-14",
-      "scope": "42页SI，限定读取Note7–9/14–17/20–22/25及相关表图；视觉核pp.16/17/26/28/34/39，其他只相关文字/图注。Table2逐色μW功率/实测效率与模拟列分开；S15频率为f/fc，蓝MTF线型与红绿不同，按各行图例，不据此判错。实验焦圈未完整定义，不移用模拟3FWHMideal半径。47°为作者系统报告，眼距/公式参数条件差异保留。"
+      "scope": "42页SI，限定读取Note7–9/14–17/20–22/25及相关表图；视觉核pp.16/17/26/28/34/39，其他只相关文字/图注。Table2逐色μW功率/实测效率与模拟列分开；S15频率为f/fc，蓝MTF线型与红绿不同，按各行图例，不据此判错。实验焦圈未完整定义，不移用模拟3FWHMideal半径。47°为作者系统报告，眼距/公式参数条件差异保留。 2026-11-30 视觉核 p.27 Note 16、Fig. S16a–b 的独立标靶台及三色／白光图。"
     },
     {
       "id": "jeon_rgb_review_2026",
@@ -4211,6 +4211,15 @@
       "scope": "PMC10160079.1 JATS Supplementary Movie 1；21.28 s H.264 640×556。核抽帧的 3／3.6／4.5 μm 标注和焦斑随偏振变化。原始二维 PSF 数组、物方像元和轴位置未随视频提供。",
       "checked_on": "2026-11-30",
       "publication_source": "chen_mwir_polarization_vor_2023"
+    },
+    {
+      "id": "jeon_usaf_nominal_dimensions_2026",
+      "title": "Edmund Optics · 1951 USAF 标靶名义线宽计算",
+      "url": "https://www.edmundoptics.ca/knowledge-center/tech-tools/1951-usaf-resolution",
+      "kind": "manufacturer_technical",
+      "scope": "原厂 1951 USAF Resolution Calculator，按 Group 6 与 Element 6 输入换算，对应约 114 lp/mm。用于换算标准靶纹的名义单线宽。Jeon 论文所用实物靶的制造商、量值校准、公差及图像采样均未报告。",
+      "checked_on": "2026-11-30",
+      "publication_source": "jeon_rgb_2026"
     }
   ],
   "domains": {
@@ -50411,6 +50420,18 @@
               ],
               "ratio_numerator": "focused_power_uw",
               "ratio_denominator": "incident_power_uw"
+            },
+            "diffraction_limited_reference_fwhm_um": {
+              "value": 1.125,
+              "source": "jeon_rgb_2026",
+              "location": "正式主文 p.5 Demonstration of diffraction-limited 3D RGB achromatic metalens，ideal FWHM 原印字 450 nm；p.7 Fig. 4c 左图",
+              "note": "作者用 λ/(2 NA) 给出的理想横向宽度；该印字序列对应式中约 0.20 的 NA，原文另报器件名义 NA 0.21。保留作者参考值和精度。Fig. 4c 实测 x 向 FWHM 另列。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "reference_model": "author_lambda_over_2na",
+              "direction": "unspecified",
+              "display": "1.125"
             }
           },
           "configuration_role": "unassigned_measurement_set",
@@ -50646,6 +50667,18 @@
               ],
               "ratio_numerator": "focused_power_uw",
               "ratio_denominator": "incident_power_uw"
+            },
+            "diffraction_limited_reference_fwhm_um": {
+              "value": 1.33,
+              "source": "jeon_rgb_2026",
+              "location": "正式主文 p.5 Demonstration of diffraction-limited 3D RGB achromatic metalens，ideal FWHM 原印字 532 nm；p.7 Fig. 4c 中图",
+              "note": "作者用 λ/(2 NA) 给出的理想横向宽度；该印字序列对应式中约 0.20 的 NA，原文另报器件名义 NA 0.21。保留作者参考值和精度。Fig. 4c 实测 x 向 FWHM 另列。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "reference_model": "author_lambda_over_2na",
+              "direction": "unspecified",
+              "display": "1.330"
             }
           },
           "configuration_role": "unassigned_measurement_set",
@@ -50881,6 +50914,18 @@
               ],
               "ratio_numerator": "focused_power_uw",
               "ratio_denominator": "incident_power_uw"
+            },
+            "diffraction_limited_reference_fwhm_um": {
+              "value": 1.588,
+              "source": "jeon_rgb_2026",
+              "location": "正式主文 p.5 Demonstration of diffraction-limited 3D RGB achromatic metalens，ideal FWHM 原印字 635 nm；p.7 Fig. 4c 右图",
+              "note": "作者用 λ/(2 NA) 给出的理想横向宽度；该印字序列对应式中约 0.20 的 NA，原文另报器件名义 NA 0.21。保留作者参考值和精度。Fig. 4c 实测 x 向 FWHM 另列。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "reference_model": "author_lambda_over_2na",
+              "direction": "unspecified",
+              "display": "1.588"
             }
           },
           "configuration_role": "unassigned_measurement_set",
@@ -186807,9 +186852,464 @@
               "display": "标靶强度剖线已见；MTF 待补"
             }
           }
+        },
+        {
+          "id": "jeon2026_usaf_450",
+          "achromatic_type": "discrete",
+          "model": "Jeon 2026 · USAF 有限共轭测量 · 450 nm · 蓝光 · 制程待核",
+          "study_id": "jeon2026",
+          "specimen_id": "usaf_imaging",
+          "module": "",
+          "variant": "1.89 mm RGB 镜 · 独立 USAF 光路",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "独立有限共轭标靶台用于同篇 1.89 mm RGB 镜。Fig. S16 的样片制程待核，候选为 TPL master 或 NIL replica。该记录对应一套测量配置。",
+          "configuration_role": "unassigned_measurement_set",
+          "candidate_specimen_ids": [
+            "tpl_master",
+            "nil_replica"
+          ],
+          "values": {
+            "diameter_um": {
+              "value": 1890,
+              "source": "jeon_rgb_2026",
+              "location": "PDF p.5制备段D1.89mm；p.7 Fig.4",
+              "note": "正文说明 1.89 mm RGB 设计，Fig. S16 为此设计的标靶测量，样片制程待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "jeon_rgb_2026",
+                "jeon_rgb_si_2026"
+              ]
+            },
+            "na": {
+              "value": 0.21,
+              "source": "jeon_rgb_2026",
+              "location": "PDF p.5 Demonstration段；p.7 Fig.4b三图内NA=0.21",
+              "note": "镜片设计名义 NA 0.21。Fig. S16a 的 0.50 是标靶前的照明物镜 NA。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "jeon_rgb_2026",
+                "jeon_rgb_si_2026"
+              ]
+            },
+            "design_focal_um": {
+              "value": 4500,
+              "source": "jeon_rgb_2026",
+              "location": "PDF p.5 Demonstration段；审稿p22 Response1.5",
+              "note": "正文给共同设计焦距 4.5 mm。Fig. S16 的标靶物距和采集像距未报告。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "jeon_rgb_2026",
+                "jeon_rgb_review_2026",
+                "jeon_rgb_si_2026"
+              ]
+            },
+            "illumination": {
+              "value": "反相 USAF 1951 标靶 · 450 nm · 蓝光",
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 3 幅；透明审稿 PDF p.24 Response 1.7 同幅",
+              "note": "Fig. S16a 画出 RGB 激光合束、光纤准直、线偏振片、孔阑、NA 0.50 的 50× 照明物镜，再到实物反相标靶。超透镜、管镜和 CCD 在标靶后接收。透明审稿图版四幅有 25 μm 图示标尺，作者说明来自实物靶尺寸。正式补件图版无标尺，物距、像距、台位和原始像元标定仍待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "object_conjugate": "finite",
+              "illumination_objective_na": 0.5,
+              "illumination_objective_magnification": 50,
+              "figure_scale_bar_um": 25,
+              "figure_scale_reference": "physical_usaf_target_nominal_dimensions",
+              "sourceIds": [
+                "jeon_rgb_si_2026",
+                "jeon_rgb_review_2026"
+              ],
+              "target": "negative USAF 1951",
+              "polarization": "linear_axis_unspecified"
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 3 幅",
+              "note": "补件给标靶实拍，无对比阈值、原始数组、物方采样、固定像面说明或系统 MTF。另一焦斑台的 f/fc 曲线见 Fig. S15。",
+              "basis": "unresolved",
+              "checked_on": "2026-11-30",
+              "display": "标靶实拍已见；系统 MTF 待补"
+            },
+            "wavelength_nm": {
+              "value": 450,
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 3 幅",
+              "note": "补件图示激光名义波长与对应颜色的实拍。光谱线宽和轴上场点未给。",
+              "basis": "measured",
+              "checked_on": "2026-11-30"
+            },
+            "resolved_test_line_width_um": {
+              "value": 4.385,
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 3 幅；正式主文 p.5 Demonstration 一节的 G6E5／G6E6 句；Edmund 1951 USAF 计算器 Group 6 × Element 6",
+              "note": "作者明确报告在该波长可辨第 6 组第 6 元。本库按 USAF 1951 标称组元换算实物靶的单线宽，约 114.0 lp/mm。原文未报告数值门限、场点、图像放大率或标靶校准。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "atlas",
+              "target": "negative USAF 1951",
+              "target_group": 6,
+              "target_element": 6,
+              "approximate": true,
+              "display": "约 4.385（可辨靶线）",
+              "statistic": "finest_displayed_resolved_target_element",
+              "formula": "500 / 2^(group + (element - 1)/6)",
+              "field_point": null,
+              "contrast_threshold": null,
+              "evaluation_plane_um": null,
+              "sourceIds": [
+                "jeon_rgb_si_2026",
+                "jeon_rgb_2026",
+                "jeon_usaf_nominal_dimensions_2026"
+              ]
+            }
+          }
+        },
+        {
+          "id": "jeon2026_usaf_532",
+          "achromatic_type": "discrete",
+          "model": "Jeon 2026 · USAF 有限共轭测量 · 532 nm · 绿光 · 制程待核",
+          "study_id": "jeon2026",
+          "specimen_id": "usaf_imaging",
+          "module": "",
+          "variant": "1.89 mm RGB 镜 · 独立 USAF 光路",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "独立有限共轭标靶台用于同篇 1.89 mm RGB 镜。Fig. S16 的样片制程待核，候选为 TPL master 或 NIL replica。该记录对应一套测量配置。",
+          "configuration_role": "unassigned_measurement_set",
+          "candidate_specimen_ids": [
+            "tpl_master",
+            "nil_replica"
+          ],
+          "values": {
+            "diameter_um": {
+              "value": 1890,
+              "source": "jeon_rgb_2026",
+              "location": "PDF p.5制备段D1.89mm；p.7 Fig.4",
+              "note": "正文说明 1.89 mm RGB 设计，Fig. S16 为此设计的标靶测量，样片制程待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "jeon_rgb_2026",
+                "jeon_rgb_si_2026"
+              ]
+            },
+            "na": {
+              "value": 0.21,
+              "source": "jeon_rgb_2026",
+              "location": "PDF p.5 Demonstration段；p.7 Fig.4b三图内NA=0.21",
+              "note": "镜片设计名义 NA 0.21。Fig. S16a 的 0.50 是标靶前的照明物镜 NA。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "jeon_rgb_2026",
+                "jeon_rgb_si_2026"
+              ]
+            },
+            "design_focal_um": {
+              "value": 4500,
+              "source": "jeon_rgb_2026",
+              "location": "PDF p.5 Demonstration段；审稿p22 Response1.5",
+              "note": "正文给共同设计焦距 4.5 mm。Fig. S16 的标靶物距和采集像距未报告。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "jeon_rgb_2026",
+                "jeon_rgb_review_2026",
+                "jeon_rgb_si_2026"
+              ]
+            },
+            "illumination": {
+              "value": "反相 USAF 1951 标靶 · 532 nm · 绿光",
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 2 幅；透明审稿 PDF p.24 Response 1.7 同幅",
+              "note": "Fig. S16a 画出 RGB 激光合束、光纤准直、线偏振片、孔阑、NA 0.50 的 50× 照明物镜，再到实物反相标靶。超透镜、管镜和 CCD 在标靶后接收。透明审稿图版四幅有 25 μm 图示标尺，作者说明来自实物靶尺寸。正式补件图版无标尺，物距、像距、台位和原始像元标定仍待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "object_conjugate": "finite",
+              "illumination_objective_na": 0.5,
+              "illumination_objective_magnification": 50,
+              "figure_scale_bar_um": 25,
+              "figure_scale_reference": "physical_usaf_target_nominal_dimensions",
+              "sourceIds": [
+                "jeon_rgb_si_2026",
+                "jeon_rgb_review_2026"
+              ],
+              "target": "negative USAF 1951",
+              "polarization": "linear_axis_unspecified"
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 2 幅",
+              "note": "补件给标靶实拍，无对比阈值、原始数组、物方采样、固定像面说明或系统 MTF。另一焦斑台的 f/fc 曲线见 Fig. S15。",
+              "basis": "unresolved",
+              "checked_on": "2026-11-30",
+              "display": "标靶实拍已见；系统 MTF 待补"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 2 幅",
+              "note": "补件图示激光名义波长与对应颜色的实拍。光谱线宽和轴上场点未给。",
+              "basis": "measured",
+              "checked_on": "2026-11-30"
+            },
+            "resolved_test_line_width_um": {
+              "value": 4.385,
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 2 幅；正式主文 p.5 Demonstration 一节的 G6E5／G6E6 句；Edmund 1951 USAF 计算器 Group 6 × Element 6",
+              "note": "作者明确报告在该波长可辨第 6 组第 6 元。本库按 USAF 1951 标称组元换算实物靶的单线宽，约 114.0 lp/mm。原文未报告数值门限、场点、图像放大率或标靶校准。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "atlas",
+              "target": "negative USAF 1951",
+              "target_group": 6,
+              "target_element": 6,
+              "approximate": true,
+              "display": "约 4.385（可辨靶线）",
+              "statistic": "finest_displayed_resolved_target_element",
+              "formula": "500 / 2^(group + (element - 1)/6)",
+              "field_point": null,
+              "contrast_threshold": null,
+              "evaluation_plane_um": null,
+              "sourceIds": [
+                "jeon_rgb_si_2026",
+                "jeon_rgb_2026",
+                "jeon_usaf_nominal_dimensions_2026"
+              ]
+            }
+          }
+        },
+        {
+          "id": "jeon2026_usaf_635",
+          "achromatic_type": "discrete",
+          "model": "Jeon 2026 · USAF 有限共轭测量 · 635 nm · 红光 · 制程待核",
+          "study_id": "jeon2026",
+          "specimen_id": "usaf_imaging",
+          "module": "",
+          "variant": "1.89 mm RGB 镜 · 独立 USAF 光路",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "独立有限共轭标靶台用于同篇 1.89 mm RGB 镜。Fig. S16 的样片制程待核，候选为 TPL master 或 NIL replica。该记录对应一套测量配置。",
+          "configuration_role": "unassigned_measurement_set",
+          "candidate_specimen_ids": [
+            "tpl_master",
+            "nil_replica"
+          ],
+          "values": {
+            "diameter_um": {
+              "value": 1890,
+              "source": "jeon_rgb_2026",
+              "location": "PDF p.5制备段D1.89mm；p.7 Fig.4",
+              "note": "正文说明 1.89 mm RGB 设计，Fig. S16 为此设计的标靶测量，样片制程待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "jeon_rgb_2026",
+                "jeon_rgb_si_2026"
+              ]
+            },
+            "na": {
+              "value": 0.21,
+              "source": "jeon_rgb_2026",
+              "location": "PDF p.5 Demonstration段；p.7 Fig.4b三图内NA=0.21",
+              "note": "镜片设计名义 NA 0.21。Fig. S16a 的 0.50 是标靶前的照明物镜 NA。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "jeon_rgb_2026",
+                "jeon_rgb_si_2026"
+              ]
+            },
+            "design_focal_um": {
+              "value": 4500,
+              "source": "jeon_rgb_2026",
+              "location": "PDF p.5 Demonstration段；审稿p22 Response1.5",
+              "note": "正文给共同设计焦距 4.5 mm。Fig. S16 的标靶物距和采集像距未报告。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "jeon_rgb_2026",
+                "jeon_rgb_review_2026",
+                "jeon_rgb_si_2026"
+              ]
+            },
+            "illumination": {
+              "value": "反相 USAF 1951 标靶 · 635 nm · 红光",
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 1 幅；透明审稿 PDF p.24 Response 1.7 同幅",
+              "note": "Fig. S16a 画出 RGB 激光合束、光纤准直、线偏振片、孔阑、NA 0.50 的 50× 照明物镜，再到实物反相标靶。超透镜、管镜和 CCD 在标靶后接收。透明审稿图版四幅有 25 μm 图示标尺，作者说明来自实物靶尺寸。正式补件图版无标尺，物距、像距、台位和原始像元标定仍待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "object_conjugate": "finite",
+              "illumination_objective_na": 0.5,
+              "illumination_objective_magnification": 50,
+              "figure_scale_bar_um": 25,
+              "figure_scale_reference": "physical_usaf_target_nominal_dimensions",
+              "sourceIds": [
+                "jeon_rgb_si_2026",
+                "jeon_rgb_review_2026"
+              ],
+              "target": "negative USAF 1951",
+              "polarization": "linear_axis_unspecified"
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 1 幅",
+              "note": "补件给标靶实拍，无对比阈值、原始数组、物方采样、固定像面说明或系统 MTF。另一焦斑台的 f/fc 曲线见 Fig. S15。",
+              "basis": "unresolved",
+              "checked_on": "2026-11-30",
+              "display": "标靶实拍已见；系统 MTF 待补"
+            },
+            "wavelength_nm": {
+              "value": 635,
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 1 幅",
+              "note": "补件图示激光名义波长与对应颜色的实拍。光谱线宽和轴上场点未给。",
+              "basis": "measured",
+              "checked_on": "2026-11-30"
+            },
+            "resolved_test_line_width_um": {
+              "value": 4.385,
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 1 幅；正式主文 p.5 Demonstration 一节的 G6E5／G6E6 句；Edmund 1951 USAF 计算器 Group 6 × Element 6",
+              "note": "作者明确报告在该波长可辨第 6 组第 6 元。本库按 USAF 1951 标称组元换算实物靶的单线宽，约 114.0 lp/mm。原文未报告数值门限、场点、图像放大率或标靶校准。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "atlas",
+              "target": "negative USAF 1951",
+              "target_group": 6,
+              "target_element": 6,
+              "approximate": true,
+              "display": "约 4.385（可辨靶线）",
+              "statistic": "finest_displayed_resolved_target_element",
+              "formula": "500 / 2^(group + (element - 1)/6)",
+              "field_point": null,
+              "contrast_threshold": null,
+              "evaluation_plane_um": null,
+              "sourceIds": [
+                "jeon_rgb_si_2026",
+                "jeon_rgb_2026",
+                "jeon_usaf_nominal_dimensions_2026"
+              ]
+            }
+          }
+        },
+        {
+          "id": "jeon2026_usaf_white",
+          "achromatic_type": "discrete",
+          "model": "Jeon 2026 · USAF 有限共轭测量 · 白光图 · 制程待核",
+          "study_id": "jeon2026",
+          "specimen_id": "usaf_imaging",
+          "module": "",
+          "variant": "1.89 mm RGB 镜 · 独立 USAF 光路",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "独立有限共轭标靶台用于同篇 1.89 mm RGB 镜。Fig. S16 的样片制程待核，候选为 TPL master 或 NIL replica。该记录对应一套测量配置。",
+          "configuration_role": "unassigned_measurement_set",
+          "candidate_specimen_ids": [
+            "tpl_master",
+            "nil_replica"
+          ],
+          "values": {
+            "diameter_um": {
+              "value": 1890,
+              "source": "jeon_rgb_2026",
+              "location": "PDF p.5制备段D1.89mm；p.7 Fig.4",
+              "note": "正文说明 1.89 mm RGB 设计，Fig. S16 为此设计的标靶测量，样片制程待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "jeon_rgb_2026",
+                "jeon_rgb_si_2026"
+              ]
+            },
+            "na": {
+              "value": 0.21,
+              "source": "jeon_rgb_2026",
+              "location": "PDF p.5 Demonstration段；p.7 Fig.4b三图内NA=0.21",
+              "note": "镜片设计名义 NA 0.21。Fig. S16a 的 0.50 是标靶前的照明物镜 NA。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "jeon_rgb_2026",
+                "jeon_rgb_si_2026"
+              ]
+            },
+            "design_focal_um": {
+              "value": 4500,
+              "source": "jeon_rgb_2026",
+              "location": "PDF p.5 Demonstration段；审稿p22 Response1.5",
+              "note": "正文给共同设计焦距 4.5 mm。Fig. S16 的标靶物距和采集像距未报告。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "jeon_rgb_2026",
+                "jeon_rgb_review_2026",
+                "jeon_rgb_si_2026"
+              ]
+            },
+            "illumination": {
+              "value": "反相 USAF 1951 标靶 · 白光图",
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 4 幅；透明审稿 PDF p.24 Response 1.7 同幅",
+              "note": "Fig. S16a 画出 RGB 激光合束、光纤准直、线偏振片、孔阑、NA 0.50 的 50× 照明物镜，再到实物反相标靶。超透镜、管镜和 CCD 在标靶后接收。透明审稿图版四幅有 25 μm 图示标尺，作者说明来自实物靶尺寸。正式补件图版无标尺，物距、像距、台位和原始像元标定仍待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "object_conjugate": "finite",
+              "illumination_objective_na": 0.5,
+              "illumination_objective_magnification": 50,
+              "figure_scale_bar_um": 25,
+              "figure_scale_reference": "physical_usaf_target_nominal_dimensions",
+              "sourceIds": [
+                "jeon_rgb_si_2026",
+                "jeon_rgb_review_2026"
+              ],
+              "target": "negative USAF 1951",
+              "polarization": "linear_axis_unspecified"
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 4 幅",
+              "note": "补件给标靶实拍，无对比阈值、原始数组、物方采样、固定像面说明或系统 MTF。另一焦斑台的 f/fc 曲线见 Fig. S15。",
+              "basis": "unresolved",
+              "checked_on": "2026-11-30",
+              "display": "标靶实拍已见；系统 MTF 待补"
+            },
+            "wavelength_nm": {
+              "value": null,
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 4 幅",
+              "note": "图注称白光，未给白光谱形、三激光同步方式或图版合成处理。",
+              "basis": "unresolved",
+              "checked_on": "2026-11-30",
+              "display": "白光图，谱形待核"
+            },
+            "resolved_test_line_width_um": {
+              "value": null,
+              "source": "jeon_rgb_si_2026",
+              "location": "正式补件 PDF p.27 Note 16、Fig. S16a 及 Fig. S16b 第 4 幅",
+              "note": "第 4 幅显示 G6E5 和 G6E6 图样。主文的明确可辨结论绑定三个离散 RGB 测点，白光的阈值、谱形和图版生成方法待核。",
+              "basis": "unresolved",
+              "checked_on": "2026-11-30",
+              "target": "negative USAF 1951",
+              "target_group": 6,
+              "target_element": null,
+              "field_point": null,
+              "contrast_threshold": null,
+              "display": "G6E5／E6 白光图；定量待补"
+            }
+          }
         }
       ],
-      "scope": "71 项研究、235 个器件／测量／系统配置、1087 条比较记录。可按连续波段与离散设计波长筛选。",
+      "scope": "71 项研究、236 个器件／测量／系统配置、1091 条比较记录。可按连续波段与离散设计波长筛选。",
       "task_guidance": [
         {
           "task": "消色差、通光与画质联合评价",
