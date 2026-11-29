@@ -67,11 +67,20 @@ test('Chang only imports an explicitly assigned efficiency point and an explicit
  }
 });
 
-test('Choi lens data preserve RGB-only scope, designed NA and measured rather than simulated PSF values',()=>{
- for(const [wave,fw,sr,e]of [[450,.4821,.71,10.05],[532,.4732,.83,10.64],[635,.5565,.75,9.51]]){
+test('Choi lens data preserve RGB-only scope and distinct measured and simulated widths',()=>{
+ for(const [wave,fw,sr,e,model,na]of [[450,.4821,.71,10.05,.336,.4798],[532,.4732,.83,10.64,.4029,.5779],[635,.5565,.75,9.51,.469,.5865]]){
   const v=get('choi2025_rgb_'+wave);assert.equal(v.diameter_um.value,10000);assert.equal(v.na.value,.7);assert.equal(v.height_nm.value,700);
   assert.equal(v.design_focal_um.value,5100);assert.equal(v.design_focal_um.approximate,true);
   assert.equal(v.fwhm_um.value,fw);assert.equal(v.strehl.value,sr);assert.equal(v.efficiency_at_lambda_pct.value,e);
+  assert.equal(v.fwhm_um.basis,'measured');
+  assert.equal(v.simulated_psf_fwhm_x_um.value,model);
+  assert.equal(v.simulated_psf_fwhm_x_um.basis,'model');
+  assert.equal(v.simulated_psf_fwhm_x_um.direction,'x');
+  assert.equal(v.effective_na_from_psf.value,na);
+  assert.equal(v.effective_na_from_psf.value,Math.round(1e4*.514*wave/1e3/fw)/1e4);
+  assert.equal(v.effective_na_from_psf.calculation_origin,'atlas');
+  assert.equal(v.effective_na_from_psf.basis,'derived_from_measurement');
+  assert.deepEqual(v.effective_na_from_psf.sample_wavelengths_nm,[wave]);
   for(const id of ['lambda_min_nm','lambda_max_nm','fov_deg','psnr_db','focus_variation_um'])assert.equal(v[id],undefined);
   assert.equal(v.measured_focal_um.value,null);
   assert.equal(v.psf_protocol.axial_scan_step_um,.5);
@@ -98,7 +107,9 @@ test('Choi plots the author-reported red error relative to design and the separa
  const summary=get('choi2025_rgb_psf_summary');
  assert.equal(summary.wavelength_nm,undefined);
  assert.deepEqual(summary.effective_na_from_psf.sample_wavelengths_nm,[450,532,635]);
- assert.deepEqual(axisPoints(rows,'diameter_um','effective_na_from_psf').map(({x,y})=>[x,y]),[[10000,.55]]);
+ assert.equal(summary.effective_na_from_psf.calculation_origin,'authors');
+ assert.deepEqual(axisPoints(rows,'diameter_um','effective_na_from_psf').map(({x,y})=>[x,y]),[[10000,.4798],[10000,.5779],[10000,.5865],[10000,.55]]);
+ assert.deepEqual(axisPoints(rows,'wavelength_nm','simulated_psf_fwhm_x_um').map(({x,y})=>[x,y]),[[450,.336],[532,.4029],[635,.469]]);
  assert.equal(workspace.sources.get('device-choi_rgb_ned_si_2025').publication_source,
   workspace.sources.get('device-choi_rgb_ned_2025').id);
 });

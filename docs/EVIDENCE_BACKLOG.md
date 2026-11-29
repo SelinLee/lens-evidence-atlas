@@ -133,6 +133,7 @@
 | QUALITY-001dg 消色差比较按具体配置和通道准入 | review | 2026-11-29 复核 81 篇、355 个配置。Hsu 4 mm 对照及其余 354 条对照或证据不足的工况退出比较。详见[准入审计](ACHROMATIC_COMPARISON_AUDIT_2026-11-29.md)。 |
 | QUALITY-001di 消色差论文应用需求 | review | 69 篇逐篇记录用途与原文位置，按应用统计篇数并与同级应用领域双向导航。见[需求底稿](../data/achromatic_applications.json)。 |
 | QUALITY-001dh 消色差波谱筛选及双波长共焦复核 | review | 2026-11-29 对比较中 80 篇研究逐项核连续／离散校正。可见光组合筛选与分享链接纳入验收。见[波谱准入复核](ACHROMATIC_SPECTRAL_SCOPE_2026-11-29.md)。 |
+| QUALITY-001dj Choi 三色焦斑和宽带成像准入 | in_progress | 2026-11-29 核指定参考目录 Choi 原文 pp.4–5 与正式补件，给既有 450／532／635 nm 三行补 FDTD FWHM 与按作者公式的实测有效 NA。共同面焦斑、原始轴扫和 MTF 仍缺。核 Yoon 2026 可见光实物与两个对照的正文、SI、作者数据，主镜保留色散，宽带对照待焦位证据。Lee 2026 RGB 双层实物为大类二区，Crossref 和 OpenAlex 均 0。继续追 Feng、Zhang 原件，优先同谱点直接测量。[Choi 核验](CHOI_RGB_AXIAL_EVIDENCE_2026-11-20.md) · [宽带筛查](WIDEBAND_CHROMATIC_SCREENING_2026-11-29.md) |
 | QUALITY-002 手机SNR/MTF/色差独立测量 | in_progress | 本机Codex，2026-11-14；先核有型号和协议的SNR及MTF原始研究；外接镜组、场景与处理链不得写进原生模组，PSNR不替代SNR |
 | QUALITY-003 VRAR MTF与色差 | in_progress | 本机Codex，2026-11-14；复核开放PR #69数据及原文，优先MTF/截止频率、颜色/场点/眼位、色差和先进设备独立测量，不能从曲线猜统一单值 |
 | QUALITY-001a 文献器件首批 | done | 4项原始研究/8器件配置/21行，几何、波段、逐谱点焦距/FWHM/Strehl、PSNR及冲突；见[首批核验](QUALITY_BATCH_2026-11-14.md)；PR #72/23fdecb与Pages43571286647实页验收，不关闭父目标 |

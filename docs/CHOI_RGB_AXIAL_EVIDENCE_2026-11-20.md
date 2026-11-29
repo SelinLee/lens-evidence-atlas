@@ -14,3 +14,15 @@ Choi 等，*Nature Materials* 24, 535–543，DOI `10.1038/s41563-025-02121-0`�
 | USAF 成像与系统条纹对比 | 排版稿 p.5 Fig. 3e；补件 pp.21–22 Note 11、p.29–30 Note 14 | Fig. 3e 是按 6.4 倍缩小的 USAF 靶，作者明确补件的分辨率还受前置 0.30 NA 物镜制约。裸镜仅公布 PSF、靶图及剖面。近眼系统用 Eq. S31 的 Michelson 条纹对比度评价 CGH 校正，保留在 XR 配置 |
 
 2026-11-20 核原刊 Data availability、Supplementary Information、作者 POSTECH 发布目录及档案检索。作者说明可向通讯作者合理请求数据。原刊补件区列一份 PDF，未列独立 Source Data。POSTECH 条目指回原刊并链接报道。按 DOI 查 DataCite 的关联标识符和 Zenodo 均为 0。公开数表、原始二维及轴向 PSF、横向标尺、轴向零点、去背景或裁剪协议、逐色测量的功率分母和积分范围仍缺。原文数值入库，轴扫图保留定位，绝对焦距轴留空。[原刊](https://www.nature.com/articles/s41563-025-02121-0) · [作者目录](https://photonics.postech.ac.kr/publications) · [DataCite DOI 关联查询](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1038%2Fs41563-025-02121-0%22)
+
+## 2026-11-29 三色模拟焦斑和有效 NA 复算
+
+再核用户参考目录的排版稿 p.4 Characterization of metalens 和 p.5 Fig. 3c–d。灰虚线为优化理想镜 FDTD 横向剖线，彩色实线为各色各自最佳焦面的 x 剖线。两序列共用 1 cm、设计 NA 0.70 和三设计波长。波长由 nm 换成 μm 后用论文公式 `0.514 × λ / FWHM` 复算。按三个未舍入值等权平均约 0.548，与论文的约 0.55 一致。[原刊 Fig. 3](https://www.nature.com/articles/s41563-025-02121-0/figures/3)
+
+| 波长 (nm) | FDTD FWHM (μm) | 实测 FWHM (μm) | 实测相对 FDTD 增量 (μm) | 本库复算有效 NA |
+| --- | --- | --- | --- | --- |
+| 450 | 0.336 | 0.4821 | +0.1461 | 约 0.4798 |
+| 532 | 0.4029 | 0.4732 | +0.0703 | 约 0.5779 |
+| 635 | 0.469 | 0.5565 | +0.0875 | 约 0.5865 |
+
+p.4 将实测／模型差异联系到制作误差和照明不均。三色焦斑是在各自最佳焦面测得，共同评价平面的焦斑及残余焦差对像质的独立影响仍待测。现有 635 nm 对名义设计面偏差 5.77 μm 保留在对应谱点。p.3 另有三个模型效率和 3 × FWHM 的通量说明，Note 9 对应模型优化目标，逐值谱点顺序和光通量分母待核。本轮正式期刊 HTML 200，PDF 入口返回 HTML。正式补件取到 34 页、2,235,231 字节，SHA-256 与上一轮相同。[正式期刊](https://www.nature.com/articles/s41563-025-02121-0) · [补件 Notes 9–10](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=18)

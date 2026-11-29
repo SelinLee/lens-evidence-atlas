@@ -8430,7 +8430,7 @@
           "axis_bounds": {
             "min": 0
           },
-          "definition": "作者以焦斑横宽反推的有效数值孔径。",
+          "definition": "按作者报告或用其公式从焦斑横宽求得的有效数值孔径。",
           "conditions": "公式、测量波长、剖面方向、焦面与汇总统计。",
           "definition_refs": [
             {
@@ -28976,6 +28976,38 @@
               "display": "0.4821",
               "direction": "x"
             },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.336,
+              "source": "choi_rgb_ned_2025",
+              "location": "排版稿 p.4 Characterization of metalens 的 FDTD 宽度句；p.5 Fig. 3d 蓝光灰虚线",
+              "note": "作者给出优化后理想超透镜的焦面 x 向半高全宽。图中为归一化强度，模型轴向取峰细节和横向网格未明确。",
+              "basis": "model",
+              "checked_on": "2026-11-29",
+              "calculation_origin": "authors",
+              "direction": "x",
+              "statistic": "simulated_transverse_fwhm"
+            },
+            "effective_na_from_psf": {
+              "value": 0.4798,
+              "source": "choi_rgb_ned_2025",
+              "location": "排版稿 p.4 Characterization of metalens 给公式；p.5 Fig. 3d 蓝光实测 FWHM 印字",
+              "note": "按作者公式，以 λ=450 nm 和 0.4821 μm 的实测 x 向 FWHM 复算。焦斑取各自最佳焦面。有效 NA 基于横宽，名义设计 NA 为 0.70。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-11-29",
+              "calculation_origin": "atlas",
+              "direction": "x",
+              "statistic": "single_wavelength",
+              "sample_wavelengths_nm": [
+                450
+              ],
+              "formula": "0.514 * wavelength / FWHM",
+              "input_metrics": [
+                "wavelength_nm",
+                "fwhm_um"
+              ],
+              "rounding_decimals": 4,
+              "approximate": true
+            },
             "strehl": {
               "value": 0.71,
               "source": "choi_rgb_ned_2025",
@@ -29154,6 +29186,38 @@
               "display": "0.4732",
               "direction": "x"
             },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.4029,
+              "source": "choi_rgb_ned_2025",
+              "location": "排版稿 p.4 Characterization of metalens 的 FDTD 宽度句；p.5 Fig. 3d 绿光灰虚线",
+              "note": "作者给出优化后理想超透镜的焦面 x 向半高全宽。图中为归一化强度，模型轴向取峰细节和横向网格未明确。",
+              "basis": "model",
+              "checked_on": "2026-11-29",
+              "calculation_origin": "authors",
+              "direction": "x",
+              "statistic": "simulated_transverse_fwhm"
+            },
+            "effective_na_from_psf": {
+              "value": 0.5779,
+              "source": "choi_rgb_ned_2025",
+              "location": "排版稿 p.4 Characterization of metalens 给公式；p.5 Fig. 3d 绿光实测 FWHM 印字",
+              "note": "按作者公式，以 λ=532 nm 和 0.4732 μm 的实测 x 向 FWHM 复算。焦斑取各自最佳焦面。有效 NA 基于横宽，名义设计 NA 为 0.70。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-11-29",
+              "calculation_origin": "atlas",
+              "direction": "x",
+              "statistic": "single_wavelength",
+              "sample_wavelengths_nm": [
+                532
+              ],
+              "formula": "0.514 * wavelength / FWHM",
+              "input_metrics": [
+                "wavelength_nm",
+                "fwhm_um"
+              ],
+              "rounding_decimals": 4,
+              "approximate": true
+            },
             "strehl": {
               "value": 0.83,
               "source": "choi_rgb_ned_2025",
@@ -29331,6 +29395,38 @@
               "checked_on": "2026-11-14",
               "display": "0.5565",
               "direction": "x"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.469,
+              "source": "choi_rgb_ned_2025",
+              "location": "排版稿 p.4 Characterization of metalens 的 FDTD 宽度句；p.5 Fig. 3d 红光灰虚线",
+              "note": "作者给出优化后理想超透镜的焦面 x 向半高全宽。图中为归一化强度，模型轴向取峰细节和横向网格未明确。",
+              "basis": "model",
+              "checked_on": "2026-11-29",
+              "calculation_origin": "authors",
+              "direction": "x",
+              "statistic": "simulated_transverse_fwhm"
+            },
+            "effective_na_from_psf": {
+              "value": 0.5865,
+              "source": "choi_rgb_ned_2025",
+              "location": "排版稿 p.4 Characterization of metalens 给公式；p.5 Fig. 3d 红光实测 FWHM 印字",
+              "note": "按作者公式，以 λ=635 nm 和 0.5565 μm 的实测 x 向 FWHM 复算。焦斑取各自最佳焦面。有效 NA 基于横宽，名义设计 NA 为 0.70。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-11-29",
+              "calculation_origin": "atlas",
+              "direction": "x",
+              "statistic": "single_wavelength",
+              "sample_wavelengths_nm": [
+                635
+              ],
+              "formula": "0.514 * wavelength / FWHM",
+              "input_metrics": [
+                "wavelength_nm",
+                "fwhm_um"
+              ],
+              "rounding_decimals": 4,
+              "approximate": true
             },
             "strehl": {
               "value": 0.75,
