@@ -12,9 +12,9 @@ const studyRows=filteredRows(domain,{visible:true,achromatic:'discrete',models:n
 const paper='device-zhang_rgb_imaging_2025';
 
 test('Zhang Fig. 2 identifies three experimental spectra and x/y curves without numerical MTF',()=>{
- assert.equal(studyRows.length,5);
+ assert.equal(studyRows.length,19);
  assert.deepEqual([...new Set(studyRows.map(row=>row.paper))],[paper]);
- assert.deepEqual([...new Set(studyRows.map(row=>row.specimen_id))],['rgb_d410','rgb_d410_projected_usaf']);
+ assert.deepEqual([...new Set(studyRows.map(row=>row.specimen_id))],['rgb_d410','rgb_d410_projected_usaf','rgb_d410_image_recovery']);
  const optical=studyRows.filter(row=>row.id.includes('_psf_'));
  assert.deepEqual(axisPoints(optical,'wavelength_nm','diameter_um').map(({x,y})=>[x,y]),[[488,410],[550,410],[633,410]]);
  for(const [row,panel] of optical.map((row,index)=>[row,['c','b','a'][index]])){
@@ -52,4 +52,27 @@ test('Zhang Fig. 3 target feature width belongs to the RGB imaging system and ca
  assert.equal(chart.values.mtf_curve,undefined);
  assert.equal(axisPoints(studyRows,'diameter_um','resolved_test_line_width_um').length,1);
  assert.ok(valueSources(width).every(source=>atlas.sources.get(source).publication_source===paper));
+});
+
+test('Zhang retains optical capture and processing stages at their published figure conditions',()=>{
+ const aperture=studyRows.find(row=>row.id==='zhang2025rgbimaging_aperture');
+ assert.match(aperture.values.material.value,/c-Si.*蓝宝石/);
+ assert.match(aperture.values.material.note,/模拟偏折效率/);
+ const charts=studyRows.filter(row=>/usaf_(captured|contrast_enhanced)_/.test(row.id));
+ assert.deepEqual(charts.map(row=>row.values.wavelength_nm.value),[488,488,550,550,633,633]);
+ assert.deepEqual(charts.map(row=>row.values.chromatic.basis),['measured','reconstruction','measured','reconstruction','measured','reconstruction']);
+ assert.ok(charts.every(row=>row.specimen_id==='rgb_d410_projected_usaf'&&row.values.chromatic.figure_scale_bar_um===2));
+ const imagePairs=studyRows.filter(row=>row.specimen_id==='rgb_d410_image_recovery');
+ assert.deepEqual(imagePairs.map(row=>row.values.chromatic.color_channel),['red','red','green','green','blue','blue','rgb','rgb']);
+ for(const [index,row] of imagePairs.entries()){
+  const {chromatic,wavelength_nm}=row.values;
+  assert.equal(wavelength_nm.value,null);
+  assert.equal(chromatic.processing_stage,index%2?'neural_network_restoration':'captured');
+  assert.equal(chromatic.basis,index%2?'reconstruction':'measured');
+  assert.equal(chromatic.figure_scale_bar_um,index%2?5:undefined);
+  assert.ok(valueSources(chromatic).every(source=>atlas.sources.get(source).publication_source===paper));
+ }
+ for(const metric of ['measured_focal_um','efficiency_at_lambda_pct','mtf_value','psnr_db','ssim']){
+  assert.equal(axisPoints([...charts,...imagePairs],'diameter_um',metric).length,0);
+ }
 });
