@@ -52,7 +52,7 @@ test('Balli retains exact worksheet provenance and negative and zero scatter rea
     assert.equal(values[metric].reference_wavelength_nm, null);
     assert.equal(values.focus_error_protocol.zero_value_wavelength_nm, 1400);
   }
-  const primary = balli.filter(row => !row.id.includes('_supp_experiment_'));
+  const primary = balli.filter(row => !row.id.includes('_supp_'));
   const points = axisPoints(primary, 'wavelength_nm', metric);
   assert.equal(points.length, 45);
   assert.equal(points.filter(p => p.x === 1400 && p.y === 0).length, 5);
@@ -98,4 +98,49 @@ test('Balli distinguishes the main-text maxima, workbook spans and supplementary
   assert.match(supplementary[0].values[metric].location, /Supplementary Figure 2-d!D24/);
   assert.match(supplementary.at(-1).values.efficiency_at_lambda_pct.location, /Supplementary Figure 2-c!L7/);
   assert.equal(axisPoints(balli, 'wavelength_nm', 'measured_focal_um').length, 0);
+});
+
+
+test('Balli keeps the three FDTD output sequences separate from the source workbook experiments', () => {
+  const modelRows = balli.filter(row => row.id.includes('_supp_fdtd_'));
+  const error = 'simulated_signed_normalized_focal_error_pct';
+  const expected = [
+    [1000, 1.85, 63.54, 3.14], [1100, 2.03, 70.82, 2.56], [1200, 2.22, 75.58, 2.56],
+    [1300, 2.4, 79.19, 1.99], [1400, 2.59, 81.17, 0], [1500, 2.78, 82.24, -2.85],
+    [1600, 2.96, 84.63, -5.14], [1700, 3.14, 86.92, -5.99], [1800, 3.33, 91.93, -6.27],
+  ];
+  assert.deepEqual(modelRows.map(({values}) => [values.wavelength_nm.value, values.simulated_fwhm_um.value,
+    values.simulated_focusing_efficiency_pct.value, values[error].value]), expected);
+  assert.deepEqual(axisPoints(balli, 'wavelength_nm', error).map(({x,y}) => [x,y]), expected.map(([wave,,,value]) => [wave,value]));
+  for (const [i, row] of modelRows.entries()) {
+    const values = row.values;
+    const column = 'DEFGHIJKL'[i];
+    assert.equal(row.specimen_id, 'merged20');
+    assert.equal(hasVisibleLight(lens, row), false);
+    for (const [key, location] of [['simulated_fwhm_um',`2-b!${column}7`],
+      ['simulated_focusing_efficiency_pct',`2-c!${column}8`], [error,`2-d!${column}25`]]) {
+      assert.equal(values[key].source, 'device-balli_haml_source_2020');
+      assert.ok(values[key].location.includes(location));
+      assert.equal(values[key].basis, 'model');
+      assert.equal(values[key].calculation_origin, 'authors');
+    }
+    assert.equal(values[error].reference_wavelength_nm, null);
+    assert.equal(values.focus_error_protocol.normalization_denominator, null);
+    assert.equal(values.efficiency_protocol.integration_window, null);
+    assert.equal(values.psf_protocol.sensor_pixel_pitch_um, undefined);
+    for (const key of ['fwhm_um','measured_focal_um','efficiency_at_lambda_pct',metric]) assert.equal(values[key], undefined);
+  }
+  const experimentalBench = air100[1].values.psf_protocol;
+  assert.equal(experimentalBench.sensor_pixel_pitch_um, 15);
+  assert.deepEqual(experimentalBench.sensor_resolution_px, [640,512]);
+  assert.equal(experimentalBench.transverse_sampling_um, null);
+});
+
+test('a simulated signed focal error requires a model wavelength and protocol', () => {
+  const sample = 'balli2020_merged20_supp_fdtd_1400';
+  for (const change of [values => values.wavelength_nm.basis = 'measured', values => delete values.focus_error_protocol]) {
+    const bad = structuredClone(data);
+    change(bad.domains.metalens.rows.find(row => row.id === sample).values);
+    assert.throws(() => validateDevices(bad, catalog), /simulated signed normalized focal error context/);
+  }
 });

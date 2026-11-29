@@ -47,3 +47,25 @@ Balli、Sultan、Lami 和 Hastings 的 *A hybrid achromatic metalens* 发表于 
 复算对同一表列九个百分数做最大值减最小值。报告数字与复算均各自保留出处。20 μm 镜的 Discussion 另称相对平均焦距小于 4.8%，归一分母、绝对焦面和与 p.5 汇总的对应未说明。工作簿的 1400 nm 列各样品均印零，百分数不据此换算成微米。[正式主文 pp.5–7](https://www.nature.com/articles/s41467-020-17646-y.pdf#page=5) · [出版社 Source Data](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17646-y/MediaObjects/41467_2020_17646_MOESM3_ESM.xlsx)
 
 补件 pp.2–3 Note 2、Fig. S2a–d 对 20 μm／NA 0.27 的设计给出另一组实验和 FDTD 结果。已录九条实验行，沿用同一器件配置和研究编号。原文未另标物理样片编号。对应的 `Experiment` 行分别为 `Supplementary Figure 2-b!D6:L6`、`Supplementary Figure 2-c!D7:L7`、`Supplementary Figure 2-d!D24:L24`。这三张表给 2.21–3.67 μm 横向 FWHM、38.71%–78.07% 聚焦效率及 +2.85% 至 −6.05% 有符号焦距误差，极差为 8.90 个百分点。例如，1800 nm 的补件宽度为 3.67 μm，主文工作表为 4.3 μm。实验条目标明所用的图表。效率沿用主文焦面圆半径 1.5×FWHM、同孔径石英入射面的分母定义，补件未列独立功率校准及逐色重复数。原始相机 PSF、逐色绝对焦位、物方采样和横向色差仍待核。[补件 Fig. S2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17646-y/MediaObjects/41467_2020_17646_MOESM1_ESM.pdf#page=3)
+
+## 2026-11-30 一体式 20 μm 的全镜 FDTD 与实测对读
+
+重取同版补件及 `41467_2020_17646_MOESM3_ESM.xlsx`，SHA-256 与上表一致。按补件 pp.2–3 Note 2 和 Fig. S2a–d，口径 20 μm、名义 NA 0.27 的一体式 HAML 可整体用 Lumerical FDTD 模拟。工作簿三张表的 `Simulation` 行依次为 `Supplementary Figure 2-b!D7:L7`、`2-c!D8:L8`、`2-d!D25:L25`。`Wavelength (nm)` 分别位于第 5、6、23 行。主文 p.6 FDTD 段有范围单位 μm 的误印，补件图与数据表均标 nm。九个模拟谱点入库，和同配置的 `Experiment` 已录行分别展示。[补件 Fig. S2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17646-y/MediaObjects/41467_2020_17646_MOESM1_ESM.pdf#page=3) · [出版社 Source Data](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17646-y/MediaObjects/41467_2020_17646_MOESM3_ESM.xlsx)
+
+| 波长 (nm) | 模拟 FWHM (μm) | 模拟聚焦效率 (%) | 模拟有符号焦距误差 (%) | 工作表列 |
+| ---: | ---: | ---: | ---: | --- |
+| 1000 | 1.85 | 63.54 | +3.14 | D |
+| 1100 | 2.03 | 70.82 | +2.56 | E |
+| 1200 | 2.22 | 75.58 | +2.56 | F |
+| 1300 | 2.40 | 79.19 | +1.99 | G |
+| 1400 | 2.59 | 81.17 | 0 | H |
+| 1500 | 2.78 | 82.24 | −2.85 | I |
+| 1600 | 2.96 | 84.63 | −5.14 | J |
+| 1700 | 3.14 | 86.92 | −5.99 | K |
+| 1800 | 3.33 | 91.93 | −6.27 | L |
+
+Note 2 报实测与模型的最大 FWHM 差出现在 1300 nm，正文写 0.7 μm。工作簿该列印 3.23 与 2.40 μm，相减为 0.83 μm，1200 nm 一列的 2.92 减 2.22 才是 0.70 μm。保留出处和正文差异。按九点等权，模拟效率为约 79.56%，实测约 60.89%，与补件的 80% 和 61% 报告量级一致。实测与模拟的有符号百分数跨度分别为 8.90 和 9.41 个百分点，两序列都在 1400 nm 印零，归一化分母和焦面参考仍待核。所见光斑或效率差同时涉及光学色差、制作和采集条件，无法逐项归因。[补件 Note 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17646-y/MediaObjects/41467_2020_17646_MOESM1_ESM.pdf#page=2) · [工作簿](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17646-y/MediaObjects/41467_2020_17646_MOESM3_ESM.xlsx)
+
+主文 pp.6–7 Methods 的 FDTD 段用焦面二维频域监测器及纵向坡印廷矢量。具体模拟积分焦圈、功率分母、各色取焦和网格间距未单列。实测采用半径 1.5×FWHM 焦圈、同孔径石英入射面总功率与单独校准流程。补件 Note 3 提到 40 μm、NA 0.06 的制备归属，主文明确给 80 μm、NA 0.06 的测量组及 40 μm、NA 0.11 的一体镜。本批没有将这组数字迁入 Fig. 4 的实物行。[正式主文](https://www.nature.com/articles/s41467-020-17646-y.pdf#page=6) · [补件 Note 3](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17646-y/MediaObjects/41467_2020_17646_MOESM1_ESM.pdf#page=4)
+
+焦斑台主文 p.7 的相机写作 NINOX-VS-CL-640。Raptor 原版规格的旧款 VIS-SWIR CameraLink 型号为 NX1.7-VS-CL-640，像元 15 × 15 μm、阵列 640 × 512。型号同族，论文未列完整订单号。参数进入实测接收协议，实际相机模式、光路倍率、物方标定、绝对轴位、PSF 原始数组与 MTF 继续留空。PDF 实取 246676 字节，SHA-256 为 `b49dbeb8db143d48c3edcd9108cce3e23ec48458a596d26d19ddd9108b0ad8b4`。[厂家规格 p.2](https://www.gmp.ch/pdf/Ninox_camera.pdf#page=2)

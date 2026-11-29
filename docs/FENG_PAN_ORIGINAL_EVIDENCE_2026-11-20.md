@@ -28,3 +28,9 @@ ACS Figshare 的公开 OAI-PMH 与文件列表定位组件 `10.1021/acs.nanolett
 ## 2026-11-29 Feng 附件下载复核
 
 独立无头 Chrome 重取 Crossref .s003 与 ACS Figshare 文件清单均为 HTTP 200。清单将文件状态登记为公开、可用。`acs.figshare.com` 文件直连、元数据登记的 `ndownloader.figstatic.com/files/34997879`，以及 ACS 原刊补件入口均返回 403。可复查的登记仍为 13 页、904970 字节、MD5 `96979d46bae2d8bf8003e9fe214f7574`。ResearchGate 只索引到摘要与索取全文入口。综述与后续论文的焦距和效率说法归检索线索，逐色数据等待原刊或明确归属的作者原件。[组件登记](https://api.crossref.org/works/10.1021/acs.nanolett.2c00486.s003) · [公开文件登记](https://widgets.figshare.com/public/articles/19705298/versions/1/files) · [原刊摘要](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.2c00486)
+
+## 2026-11-30 补件对象与作者档案
+
+追到中山大学两位通讯作者的发表清单，均列同文题名和页码。FAPESP 公开号 107023 项目可访问。原论文期刊全文及公开数据档案仍待取得。2026-11-30 的 Crossref 为 102 次，OpenAlex 为 104 次，OpenAlex 只列正式 DOI 与 PubMed 索引。[梁浩文清单](https://phys.sysu.edu.cn/teacher/LiangHaowen) · [李俊韬清单](https://phys.sysu.edu.cn/index.php/teacher/LiJuntao) · [FAPESP](https://bv.fapesp.br/pt/auxilios/107023/metasuperficies-para-imageamento-e-sensoriamento/) · [Crossref](https://api.crossref.org/works/10.1021/acs.nanolett.2c00486) · [OpenAlex](https://api.openalex.org/works/W4229019726)
+
+两个影片的公开文件登记均返回 200。`.s001` 对应 `19705292` 的 `34997873/nl2c00486_si_001.mp4`，14748930 字节，MD5 `69e7caf163adb178758ef572bf8c2a9e`。`.s002` 对应 `19705295` 的 `34997876/nl2c00486_si_002.mp4`，5498385 字节，MD5 `870d672bcdb32839d33a2d7f3c62fe6a`。ACS Figshare 的公开文件级存储入口对两段影片和 `34997879/nl2c00486_si_003.pdf` 均返回 403。圣保罗大学精确仓库查询返回 403，合作者新闻页在本机超时。逐色焦位、FWHM、MTF、功率积分协议和不同补件样品仍待实际文件核对。[影片 1 登记](https://widgets.figshare.com/public/articles/19705292/versions/1/files) · [影片 2 登记](https://widgets.figshare.com/public/articles/19705295/versions/1/files) · [补件登记](https://widgets.figshare.com/public/articles/19705298/versions/1/files)

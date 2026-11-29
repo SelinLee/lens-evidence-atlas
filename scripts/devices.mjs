@@ -425,6 +425,14 @@ export function validateDevices(d,catalog){
    !psf?.value||!protocol?.value||ref!==protocol.reference_wavelength_nm||
    !(ref===null||Number.isFinite(ref)&&ref>0))errors.push('signed normalized focal error context');
  }
+ const modeledSignedError=r.values.simulated_signed_normalized_focal_error_pct;
+ if(Number.isFinite(modeledSignedError?.value)){
+  const wave=r.values.wavelength_nm,protocol=r.values.focus_error_protocol,ref=modeledSignedError.reference_wavelength_nm;
+  if(!(Number.isFinite(wave?.value)&&wave.value>0)||wave.basis!=='model'||
+   modeledSignedError.basis!=='model'||modeledSignedError.calculation_origin!=='authors'||!modeledSignedError.original_quantity||
+   psf?.basis!=='model'||!psf.value||protocol?.basis!=='model'||!protocol.value||ref!==protocol.reference_wavelength_nm||
+   !(ref===null||Number.isFinite(ref)&&ref>0))errors.push('simulated signed normalized focal error context');
+ }
  for(const k of ['operation_efficiency_at_lambda_pct','operation_efficiency_band_mean_pct']){
   const v=r.values[k];if(!Number.isFinite(v?.value))continue;
   const protocol=r.values.operation_efficiency_protocol?.value;
