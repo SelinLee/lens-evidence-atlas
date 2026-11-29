@@ -20,3 +20,9 @@ Yi Xu 等，*Advanced Functional Materials* 33(35), 2302821，DOI `10.1002/adfm.
 | 43.1% 作者报告带内聚焦效率均值 | 原刊摘要、Fig. 5c | 原数归消色差镜。汇总没有赋给任何单点，均值权重、功率分母及焦区边界待补。原值 0.5–1.1 THz，真空波长轴按 $c/\nu$ 换算约 272,539–599,585 nm |
 
 同篇色散对照单列一行。图注来源聚合到同一原文编号，实测波长、焦位、FWHM、残余色差、横向采样尺度、原始 PSF 和 MTF 都留空。Wiley 只列 `adfm202302821-sup-0001-SuppMat.pdf`（690.4 KB）。正刊声明数据可合理请求，PDFDirect 与补件均返回 403。天津大学课题组目录指回 DOI，中南大学作者目录为题录。DataCite 精确关联 0 项。IRMMW-THz 会议摘要重复给出实验波段、名义 NA 和平均效率，具体样片 ID 无法比对，本批沿实验期刊论文编号记录。[Fig. 2 图注](https://www.researchgate.net/figure/Building-of-the-meta-atom-library-and-the-unit-cells-on-the-metalens-a-b-are_fig2_370618039) · [Fig. 4 实验图注](https://www.researchgate.net/figure/Experimental-results-for-our-designed-achromatic-metalens-and-its-chromatic-counterpart_fig4_370618039) · [Fig. 5 性能图注](https://www.researchgate.net/figure/Performances-of-the-proposed-metalens-a-Measured-focal-lengths-of-the-achromatic_fig5_370618039) · [天津大学作者目录](https://terahertz.tju.edu.cn/publication.htm) · [会议 DOI](https://doi.org/10.1109/IRMMW-THz57677.2023.10299150)
+
+## 2026-11-30 · Peng 的焦场与两栖成像复核
+
+原刊 Fig. 2c–f 是制成样品与显微图，2g–h 是横向焦斑与 PSF，2i 是 z–y 截面。复查出版预览、原图显示及专门下载，仍只从索引读到图注，独立无头 Chrome 对两种图像 URL 和 13.1 MB DOCX 返回 403。Crossref 核到在线日、正式卷期及空关联项。设计区间 450–850 nm 和摘要所述 445–620 nm FWHM 区间继续保留其原始证据口径。实测波长、焦移参考面、焦位、逐波长 FWHM、效率分母与 MTF 原值留空。[原刊 Fig. 2](https://www.researchgate.net/figure/The-morphology-and-focusing-performance-of-the-AML-a-Comparison-between-the-AML-based_fig2_398068560) · [补件目录](https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.202519496)
+
+Fig. 3 给 OLED 参考与相机全彩采集对照。Fig. 4a 是 Canon EOS 550D 参考，4b/c 是陆上日间／夜间，4d 是水下场景，4e/f 是水下日间／夜间。局部边缘图归图像处理展示。保护窗及介质路径参数、两相机曝光和响应、逐通道横向色差、SNR、MTF 和时延原始数值未核到。 [正式图注预览](https://www.researchgate.net/publication/398068560_Achromatic_Metalens-Enabled_Mixed_Reality_Near-Eye_Display_for_Adaptive_Visual_Enhancement_in_Complex_Environments)
