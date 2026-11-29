@@ -1635,3 +1635,13 @@ DEMAND-001。按六个任务分别核对性能数据和重要性依据，所读�
 本批核 Wiley 在 ResearchGate 的出版预览 p.1 及原刊 Figs. 2、3 图注，Zhang 2025 的 410 μm 实物补 488／550／633 nm 三行焦面实验 PSF 与 x／y MTF，曲线图横轴 0–2000 lp/mm，纵轴 0–1。共同评价面、最佳焦位、原始 PSF、MTF 数表、计算与归一化留待原作。Fig. 3 USAF 第 9 组第 3 元的 0.775 μm 单线宽登记为同镜成像系统结果，并注明采集与对比度增强图。正式正文、补件和逐波长效率仍待取件。[Zhang 核验](ZHANG_RGB_IMAGING_REVIEW_2026-11-19.md)
 
 Feng 双层镜的 Crossref 组件 DOI、Figshare 文件登记为 200，ACS、Figshare 永久文件和 CDN 下载仍为 403。下一批沿作者论文、机构存档及真实原始数据继续补可见光器件的焦位、焦斑与功率分母。[Feng 复核](FENG_PAN_ORIGINAL_EVIDENCE_2026-11-20.md)
+
+## 2026-11-29-07 · Dai 五色轴向实验复刊
+
+上一批 v0.3.99 经 [PR #272](https://github.com/SelinLee/lens-evidence-atlas/pull/272) 合并至 `81ef5a1`。388 项测试、[主线 CI](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46276306661) 与 [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46276306540) 成功。独立无头 Chrome 核三色散点、标靶线宽、筛选、引用往返及六视口。279 个线上文件和本机构建逐字节一致，两张备选图版 HTTP 200。
+
+QUALITY-001ca。取得原研究六位共同作者的《光电工程》正文及复刊图，核 §3.1.1、图 3d 和参考文献 [47]。确认同一实物五色轴向强度、焦面强度和双向剖面，补单元材料及逐列出处。团队正文的五个焦斑横向尺寸原印值保留为文字，原刊 FWHM 定义待核。合成前设计参数保留出处，样片口径和设计参考面待核。共同轴向参考线刻度 20，参考波长、逐色最佳焦位和峰峰焦移未核。ACS Figshare 组件与唯一六页补件文件登记核到，原件和预览仍为 403。原始 PSF、MTF、Strehl、效率条件欠缺。主库仍 69 篇、236 个配置、1065 条比较记录。[本批核验](DAI_2021_HOLOGRAPHIC_ACHROMATIC_EVIDENCE_2026-11-22.md#2026-11-29-五波长复刊实验)
+
+对照了 Lin 2025 厘米级超临界镜的作者全文索引，§2B 报七点 FWHM，400／450 nm 的宽度未达到文中亚衍射判据；图 4b 为光学消色差实测。器件是多级光刻胶环带，仍保留为 MDL 检索记录。Zhao 2026 DOI 10.1364/PRJ.609697 已核 Crossref 正式发布日期为 2026-09-30，OpenAlex 本次未列公开全文。下一批优先查 Hasegawa 2026 的原补件 Fig. S1、Tables S2 和 S4，核失谐焦距的证据性质及滤片条件；继续区分新见折超混合镜的实际光学校正、模拟和图像重建。[Lin 核验](LIN_2025_CENTIMETER_ASCL_EVIDENCE_2026-11-22.md) · [Zhao 正式题录](https://api.crossref.org/works/10.1364/PRJ.609697)
+
+v0.3.100 本机校验、388 项测试、构建和独立无头 Chrome 预览通过。核同文分组、五个波长／NA 散点、可见光和离散筛选、横向尺寸显示、焦位留空及引用往返。团队 PDF 与图文件的哈希匹配，Figshare 文件登记 HTTP 200。
