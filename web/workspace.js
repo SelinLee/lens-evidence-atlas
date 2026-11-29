@@ -46,7 +46,7 @@ async function activateDomain(id) {
   }
 }
 const initial = new URL(location.href), oldRoute = initial.hash.slice(1).split('/');
-const state = {domain:'phone', module:'main', x:'mp', y:'f', mode:'scatter', sort:'original', visible:false, models:null, columns:null, query:'', evidence:'', evidenceTab:'metrics', compare:[]};
+const state = {domain:'phone', module:'main', x:'mp', y:'f', mode:'scatter', sort:'original', visible:false, achromatic:'', models:null, columns:null, query:'', evidence:'', evidenceTab:'metrics', compare:[]};
 let viewQuery = location.search, zoom = null;
 let referenceGroups = new Map(), citations = new Map(), activeRows = [], activeColumns = [], activePoints = [], activeSetting = 'models';
 let customData, draftDomain, draftMetrics, chartRows = [];
@@ -134,7 +134,10 @@ function saveCustomData(id, sample = null) {
   $('custom-dialog').close();
   if (draftDomain !== state.domain) return;
   customData = next;
-  if (sample) Object.assign(state,customSampleAxes(customRow(sample,chartMetrics()),state.x,state.y));
+  if (sample) {
+    state.achromatic = '';
+    Object.assign(state,customSampleAxes(customRow(sample,chartMetrics()),state.x,state.y));
+  }
   zoom = null;
   render();
 }
@@ -162,6 +165,7 @@ async function importCustomFile() {
       customData = data;
       const metrics = chartMetrics(), rows = added.map(sample=>customRow(sample,metrics));
       const row = rows.find(row=>axisPoints([row],state.x,state.y).length) ?? rows[0];
+      state.achromatic = '';
       Object.assign(state,customSampleAxes(row,state.x,state.y));
       zoom = null;
       render();
@@ -203,7 +207,7 @@ function citeSources(ids) {
 function defaults(id) {
   zoom = null;
   refPage = 0;
-  state.domain = id; state.models = null; state.columns = null; state.query = ''; state.evidence = ''; state.compare = [];
+  state.domain = id; state.models = null; state.columns = null; state.query = ''; state.evidence = ''; state.achromatic = ''; state.compare = [];
   customData = loadCustomData(id);
   const numeric = domain().metrics.filter(m => m.numeric);
   if (domain().app) {
@@ -237,6 +241,7 @@ function saveView() {
   for (const key of ['domain','module','x','y','mode','sort','evidence']) if (state[key]) url.searchParams.set(key, state[key]);
   if (zoom) url.searchParams.set('zoom',JSON.stringify(zoom));
   if (state.visible) url.searchParams.set('visible','1');
+  if (state.achromatic) url.searchParams.set('achromatic',state.achromatic);
   if (state.query) url.searchParams.set('q', state.query);
   for (const key of ['models','columns']) if (state[key] !== null) url.searchParams.set(key, JSON.stringify(state[key]));
   if (state.compare.length) url.searchParams.set('compare', JSON.stringify(state.compare));
@@ -260,6 +265,8 @@ function restore(url) {
         range[0] < range[1] && range[2] < range[3]) zoom = range;
   } catch {}
   state.visible = p.get('visible')==='1';
+  const achromatic = p.get('achromatic');
+  if (state.domain === 'metalens' && ['continuous','discrete'].includes(achromatic)) state.achromatic = achromatic;
   state.query = p.get('q') || '';
   if (oldRoute[1] === 'compare' && evidence.comparisonFor(state.domain)) { state.evidenceTab = 'compare'; state.compare = oldRoute.slice(2); }
   else if (['metrics','priority','best'].includes(oldRoute[1])) state.evidenceTab = oldRoute[1];
@@ -299,6 +306,8 @@ function controls() {
     $(axis).value = state[axis];
   }
   $('visible-light').checked = state.visible;
+  $('achromatic-setting').hidden = d.id !== 'metalens';
+  $('achromatic-type').value = state.achromatic;
   $('model-search').value = state.query;
   const candidates = filteredRows(d, {...state, models:null});
   $('selection-count').textContent = `${activeRows.length} / ${candidates.length} 条记录`;
@@ -350,7 +359,7 @@ function drawChart() {
     `${allPoints.length} 个点${customStatus} · ${chartRows.length-allPoints.length} 项缺少所选单值`;
   if (!allPoints.length) {
     const absent = [state.x,state.y].filter(id=>id!=='$model'&&!metricAvailability(chartRows,id)).map(id=>ms.find(m=>m.id===id)?.label).filter(Boolean);
-    const reason = !chartRows.length ? (state.visible ? '当前范围没有符合可见光条件的记录。可取消可见光或调整样本筛选。' : '当前没有选中的样本，请全选样本或清除筛选条件。') : absent.length ? `当前 ${chartRows.length} 个样本暂无“${absent.join(' / ')}”的数值。` : '所选两个指标没有同时具备数值的样本。';
+    const reason = !chartRows.length ? (state.achromatic ? '当前条件下没有符合该消色差类型的记录，可调整波段或样本筛选。' : state.visible ? '当前范围没有符合可见光条件的记录。可取消可见光或调整样本筛选。' : '当前没有选中的样本，请全选样本或清除筛选条件。') : absent.length ? `当前 ${chartRows.length} 个样本暂无“${absent.join(' / ')}”的数值。` : '所选两个指标没有同时具备数值的样本。';
     const recovery=availableAxes({metrics:ms},chartRows),canRecover=axisPoints(chartRows,recovery.x,recovery.y).length>0;
     $('chart').innerHTML = `<div class="empty-plot" role="status"><strong>当前指标暂无可绘制数据</strong><p>${esc(reason)}</p><p>未知值不补零，区间或复合参数保留原文。</p>${canRecover?'<button class="recover-chart" data-recover-chart>显示已有数据的散点图</button>':''}<a href="#data-table">查看已收集的数据 ↓</a></div>`;
     return;
@@ -767,7 +776,8 @@ function renderDefinitions() {
 function render(updateControls = true) {
   const d=domain(); activeRows=sortRows(filteredRows(d,state)); sourceIndex(); activeColumns=d.metrics.filter(m=>state.columns===null||state.columns.includes(m.id));
   const axes = chartMetrics();
-  chartRows = [...activeRows, ...customData.samples.map(sample=>customRow(sample,axes))];
+  const customRows = state.achromatic ? [] : customData.samples.map(sample=>customRow(sample,axes));
+  chartRows = [...activeRows, ...customRows];
   if ((state.x !== '$model' && !axes.some(m=>m.id===state.x)) || !axes.some(m=>m.id===state.y)) {
     Object.assign(state,availableAxes({metrics:axes},chartRows));
   }
@@ -777,7 +787,7 @@ function render(updateControls = true) {
   $('view-count').textContent=(paperCount ? paperCount+' 篇文献 · ' : '')+activeRows.length+' 条记录';
   document.title=d.name+' · 透镜评价证据库';
   drawChart();
-  $('plot-note').textContent=(state.visible?'可见光 380–780 nm。保留波段交叠及明确可见光用途的记录，波段未知时隐藏。 ':'')+'虚线标出当前点的横、纵坐标。'+(d.app?' 同名同单位仍需核对条件。':d.id==='metalens'?' 仅比较具备光学色差校正依据的配置和通道。同一器件的多个谱点共用样片。':' 厂商标称与独立实测分别理解。');
+  $('plot-note').textContent=(state.visible?'可见光 380–780 nm。保留波段交叠及明确可见光用途的记录，波段未知时隐藏。 ':'')+'虚线标出当前点的横、纵坐标。'+(d.app?' 同名同单位仍需核对条件。':d.id==='metalens'?' 连续消色差按波段校正，离散消色差至少覆盖三个设计波长。同一器件的多个谱点共用样片。':' 厂商标称与独立实测分别理解。');
   table(); referenceList();
   if ($('evidence-notes').open) renderDefinitions();
   $('date').textContent=`本页样本维护日期 ${d.asOf}；逐条保留原核验日期与读取范围。样本不代表完整市场覆盖。`;
@@ -880,6 +890,7 @@ for(const key of ['module','x','y','sort','evidence']) $(key).addEventListener('
 $('model-search').addEventListener('input',()=>{zoom=null;state.query=$('model-search').value;render();$('model-search').focus();});
 for(const [id,key,value] of [['all-models','models',null],['no-models','models',[]],['all-columns','columns',null],['no-columns','columns',[]]]) $(id).addEventListener('click',()=>{if(key==='models')zoom=null;state[key]=value;render();});
 $('visible-light').addEventListener('change',()=>{zoom=null;state.visible=$('visible-light').checked;render();});
+$('achromatic-type').addEventListener('change',event=>{zoom=null;state.achromatic=event.target.value;render();});
 $('reset-zoom').addEventListener('click',()=>applyZoom(null));
 $('reset-view').addEventListener('click',()=>{defaults(state.domain);state.visible=false;state.mode='scatter';state.sort='original';render();});
 document.addEventListener('change',event=>{

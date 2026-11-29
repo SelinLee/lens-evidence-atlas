@@ -16,6 +16,8 @@ export function validateDevices(d,catalog){
  const rids=new Set();for(const r of c.rows){if(rids.has(r.id))errors.push('duplicate row');rids.add(r.id);
  if(r.evidence_type==='study'&&(!r.study_id||!r.measurement_scope))errors.push('study scope');
  if(r.comparison_exclusion!==undefined&&(domain!=='metalens'||typeof r.comparison_exclusion!=='string'||!r.comparison_exclusion.trim()))errors.push('invalid achromatic comparison exclusion');
+ const requiresAchromaticType = domain==='metalens' && !r.comparison_exclusion;
+ if(requiresAchromaticType ? !['continuous','discrete'].includes(r.achromatic_type) : r.achromatic_type!==undefined)errors.push('invalid achromatic type');
  if(r.configuration_role==='unassigned_measurement_set'){
   const candidates=r.candidate_specimen_ids;
   if(!Array.isArray(candidates)||candidates.length<2||new Set(candidates).size!==candidates.length||

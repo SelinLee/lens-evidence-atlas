@@ -124,10 +124,10 @@ test('each paper owns its configurations and its supplementary source IDs resolv
 
 test('visible-light filtering prioritizes the actual spectral row and keeps unknown wavelengths separate',()=>{
  const lens=atlas.domains.find(d=>d.id==='metalens'), filtered=filteredRows(lens,{visible:true,models:null});
- assert.equal(filtered.length,683);
+ assert.equal(filtered.length,625);
  assert.deepEqual(filtered.filter(r=>r.study_id==='lin2025').map(r=>r.values.wavelength_nm.value),[650,700,650,700]);
  assert.ok(!filtered.some(r=>['balli2020','shrestha2018'].includes(r.study_id)));
- assert.equal(groupRows(filtered).length,55);
+ assert.equal(groupRows(filtered).length,47);
  const band={lambda_min_nm:{value:350},lambda_max_nm:{value:920}};
  const passes=values=>hasVisibleLight({id:'metalens'},{values});
  assert.ok(passes(band));assert.ok(!passes({}));assert.ok(!passes({...band,wavelength_nm:{value:1000}}));
@@ -222,4 +222,26 @@ test('lazy domain files preserve every row and resolve each citation to its orig
      }
    }
  } finally {fs.rmSync(directory,{recursive:true,force:true});}
+});
+
+test('achromatic filters partition eligible records and distinguish different devices from the same study', () => {
+ const lens = atlas.domains.find(domain => domain.id === 'metalens');
+ const state = {visible:true,models:null};
+ const all = filteredRows(lens,state);
+ const continuous = filteredRows(lens,{...state,achromatic:'continuous'});
+ const discrete = filteredRows(lens,{...state,achromatic:'discrete'});
+ assert.deepEqual(new Set([...continuous,...discrete]),new Set(all));
+ assert.equal(continuous.length+discrete.length,all.length);
+ assert.equal(axisPoints(continuous,'diameter_um','efficiency_at_lambda_pct').length,44);
+ assert.equal(axisPoints(discrete,'diameter_um','efficiency_at_lambda_pct').length,45);
+ assert.ok(continuous.some(row => row.id==='hu2023_asymptotic_550'));
+ assert.ok(discrete.some(row => row.id==='hu2023_model_rgb_531'));
+ assert.ok(discrete.some(row => row.id==='avayu2017_rgb_550'));
+ assert.ok(discrete.some(row => row.id==='zhao2015geometricphase_multispectral_0'));
+ const full = filteredRows(lens,{models:null});
+ const excluded = new Set(['arbabi2018dual','arbabi2016metamolecule','eisenbach2015dualfzp',
+  'arbabi2016dichroic','hsu2022polar','chen2024tweezer','zang2026nv','ji2025sted','barulin2024fcs',
+  'zhou2018nir','arbabi2016spatial']);
+ assert.ok(full.every(row => !excluded.has(row.study_id)));
+ assert.ok(full.every(row => !['sted','sted_model','sted_l1','sted_l4'].includes(row.specimen_id)));
 });
