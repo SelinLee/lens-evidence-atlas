@@ -273,3 +273,19 @@ export function mergeCustomImport(file, domain, existing, draftMetrics = []) {
   if (!added.length && !duplicates) throw new Error('文件中还没有指标数值，请至少填写一个数字。');
   return {data:{metrics,samples:[...existing.samples,...added]},added,duplicates};
 }
+
+// Membership is paper-level. A paper can serve multiple needs, once per application.
+export function applicationCounts(evidence, rows, stage = '') {
+  const ids = new Set(rows.map(row => row.study_id));
+  const groups = new Map();
+  for (const paper of evidence.papers) {
+    if (!ids.has(paper.id)) continue;
+    for (const need of paper.needs) {
+      if (stage && need.stage !== stage) continue;
+      if (!groups.has(need.application)) groups.set(need.application, new Set());
+      groups.get(need.application).add(paper.id);
+    }
+  }
+  return [...groups].map(([id, papers]) => ({id, ...evidence.categories[id], papers, count:papers.size}))
+    .sort((a,b) => b.count - a.count || a.label.localeCompare(b.label,'zh-CN') || a.id.localeCompare(b.id));
+}

@@ -1,3 +1,4 @@
+import {applicationEvidence} from './application-needs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -5,6 +6,7 @@ import {createWorkspace, valueSources} from '../web/workspace-data.js';
 
 export function writeWorkspaceBundles(directory, catalog, devices) {
   const atlas = createWorkspace(catalog,devices);
+  const applicationData = applicationEvidence(catalog.achromaticApplications, atlas, devices);
   const domains = [];
   const folder = path.join(directory,'domains');
   fs.mkdirSync(folder,{recursive:true});
@@ -58,7 +60,7 @@ export function writeWorkspaceBundles(directory, catalog, devices) {
     if (app) evidence.sources = catalog.sources.filter(s=>ids.has(s.id));
     const headers = sources.map(({id,publication_source,title,doi,url,bibliography,paperLabel,source_year,checked_on,evidence_scope})=>
       ({id,publication_source,title,doi,url,bibliography,paperLabel,source_year,checked_on,evidence_scope,detailsUrl:detailUrls.get(id)}));
-    const url = writeJson('domains/'+domain.id+'.json',{domain,sources:headers,evidence,values});
+    const url = writeJson('domains/'+domain.id+'.json',{domain,sources:headers,evidence,values,applicationEvidence:applicationData.get(domain.id)});
     domains.push({id:domain.id,name:domain.name,category:domain.category,url});
   }
   for (const subdirectory of ['domains','references']) {
