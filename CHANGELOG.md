@@ -4,6 +4,10 @@
 
 # Changelog
 
+## 0.3.99 — 2026-11-29
+
+- 核 Wiley 出版预览，补 Zhang 2025 的三色实验 PSF、两方向 MTF 曲线和 USAF 1951 标靶线宽。沿用同一研究编号，保留曲线与定量数据的证据范围。[原文核验](docs/ZHANG_RGB_IMAGING_REVIEW_2026-11-19.md)
+
 ## 0.3.98 — 2026-11-29
 
 - 为 Choi 2025 的 1 cm RGB 镜补三色 FDTD x 向焦斑宽度和按实测焦斑复算的逐色有效 NA。[原文核验](docs/CHOI_RGB_AXIAL_EVIDENCE_2026-11-20.md#2026-11-29-三色模拟焦斑和有效-na-复算)

@@ -1,0 +1,55 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {load} from '../scripts/catalog.mjs';
+import {axisPoints,createWorkspace,filteredRows,valueSources} from '../web/workspace-data.js';
+
+const data=JSON.parse(fs.readFileSync(new URL('../data/devices.json',import.meta.url)));
+const atlas=createWorkspace(load(),data);
+const domain=atlas.domains.find(candidate=>candidate.id==='metalens');
+const studyRows=filteredRows(domain,{visible:true,achromatic:'discrete',models:null})
+ .filter(row=>row.study_id==='zhang2025rgbimaging');
+const paper='device-zhang_rgb_imaging_2025';
+
+test('Zhang Fig. 2 identifies three experimental spectra and x/y curves without numerical MTF',()=>{
+ assert.equal(studyRows.length,5);
+ assert.deepEqual([...new Set(studyRows.map(row=>row.paper))],[paper]);
+ assert.deepEqual([...new Set(studyRows.map(row=>row.specimen_id))],['rgb_d410','rgb_d410_projected_usaf']);
+ const optical=studyRows.filter(row=>row.id.includes('_psf_'));
+ assert.deepEqual(axisPoints(optical,'wavelength_nm','diameter_um').map(({x,y})=>[x,y]),[[488,410],[550,410],[633,410]]);
+ for(const [row,panel] of optical.map((row,index)=>[row,['c','b','a'][index]])){
+  const values=row.values;
+  const curve=values.mtf_curve;
+  assert.equal(values.psf_protocol.polarization,'x_linear');
+  assert.equal(values.psf_protocol.evaluation_plane,'focal_plane_selection_unreported');
+  assert.equal(values.measured_focal_um.value,null);
+  assert.equal(values.fwhm_um.value,null);
+  assert.equal(curve.basis,'measured');
+  assert.match(curve.location,new RegExp(`Fig\\. 2${panel}`));
+  assert.deepEqual(curve.directions,['x','y']);
+  assert.equal(curve.frequency_unit,'lp/mm');
+  assert.deepEqual(curve.frequency_range_lpmm,[0,2000]);
+  assert.equal(curve.calculation_method,null);
+  assert.equal(curve.normalization,null);
+  assert.equal(curve.field_point_deg,null);
+  assert.deepEqual(curve.data_availability,{status:'curves_only',author_numeric_mtf:null,raw_psf:null,independently_recomputed_mtf:null});
+  assert.equal(values.mtf_spatial_frequency_lpmm,undefined);
+  assert.ok(valueSources(curve).every(source=>atlas.sources.get(source).publication_source===paper));
+ }
+});
+
+test('Zhang Fig. 3 target feature width belongs to the RGB imaging system and carries processing limits',()=>{
+ const chart=studyRows.find(row=>row.id==='zhang2025rgbimaging_usaf');
+ const width=chart.values.resolved_test_line_width_um;
+ assert.equal(width.value,.775);
+ assert.equal(width.target_group,9);
+ assert.equal(width.target_element,3);
+ assert.equal(width.processing_stage,'capture_and_contrast_enhancement_displayed');
+ assert.equal(width.contrast_threshold,null);
+ assert.deepEqual(width.sample_wavelengths_nm,[633,550,488]);
+ assert.equal(chart.values.wavelength_nm,undefined);
+ assert.equal(chart.values.fwhm_um,undefined);
+ assert.equal(chart.values.mtf_curve,undefined);
+ assert.equal(axisPoints(studyRows,'diameter_um','resolved_test_line_width_um').length,1);
+ assert.ok(valueSources(width).every(source=>atlas.sources.get(source).publication_source===paper));
+});

@@ -1626,3 +1626,12 @@ DEMAND-001。按六个任务分别核对性能数据和重要性依据，所读�
 以主分支 `fecfa8c` 的连续／离散比较范围为基线。Choi 2025 的 1 cm、设计 NA 0.70 器件在 450／532／635 nm 的 FDTD 横向宽度为 0.336／0.4029／0.469 μm，与 Fig. 3d 实测 0.4821／0.4732／0.5565 μm 对应。按作者公式从实测焦斑复算三个有效 NA：约 0.4798／0.5779／0.5865。保留作者三色均值约 0.55。共补三条既有记录的六个字段，逐色最佳焦面与共同评价面的测量缺口见[Choi 核验](CHOI_RGB_AXIAL_EVIDENCE_2026-11-20.md)。
 
 同批核对 Yoon 2026 正式主文、93 页补件、透明审稿及数据入口。主样片用滤片与色散响应抑制近处遮挡，补件明确列为保留色散。宽带对照的固定面实测焦斑和 MTF 可核，校正各色最佳焦位的证据待补。Lee 2026 的 RGB 实物为大类二区，Crossref／OpenAlex 均为 0。Feng 专利为同作者三层实施例，期刊双层实物的补件文件仍待取得。Zhang 2025 定位 Fig. 2–3 图版线索，正式全文与补件仍为 403。Yuan 2017 数据登记可读，文件入口仍为 403。详见[筛查记录](WIDEBAND_CHROMATIC_SCREENING_2026-11-29.md)。
+
+
+## 2026-11-29-06 · Zhang 三色实验曲线与标靶
+
+上一批 v0.3.98 经 [PR #271](https://github.com/SelinLee/lens-evidence-atlas/pull/271) 合并 `0e36cc7`，386 项测试、[主线 CI](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46275387489) 与 [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46275387487) 成功。独立无头 Chrome 核了三色模拟和实测焦斑、三色复算 NA、来源往返、六视口及 279 个线上文件。
+
+本批核 Wiley 在 ResearchGate 的出版预览 p.1 及原刊 Figs. 2、3 图注，Zhang 2025 的 410 μm 实物补 488／550／633 nm 三行焦面实验 PSF 与 x／y MTF，曲线图横轴 0–2000 lp/mm，纵轴 0–1。共同评价面、最佳焦位、原始 PSF、MTF 数表、计算与归一化留待原作。Fig. 3 USAF 第 9 组第 3 元的 0.775 μm 单线宽登记为同镜成像系统结果，并注明采集与对比度增强图。正式正文、补件和逐波长效率仍待取件。[Zhang 核验](ZHANG_RGB_IMAGING_REVIEW_2026-11-19.md)
+
+Feng 双层镜的 Crossref 组件 DOI、Figshare 文件登记为 200，ACS、Figshare 永久文件和 CDN 下载仍为 403。下一批沿作者论文、机构存档及真实原始数据继续补可见光器件的焦位、焦斑与功率分母。[Feng 复核](FENG_PAN_ORIGINAL_EVIDENCE_2026-11-20.md)

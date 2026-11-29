@@ -12,3 +12,19 @@ Pengshuai Zhang 等，*Laser & Photonics Reviews* 19(18)，e00460，DOI 10.1002/
 
 - 2026-11-19 独立无头 Chrome 读取 Crossref，`message.DOI` 与文章一致，`message.abstract` 含原刊作者摘要。用出版社公开索引核对摘要、Data Availability Statement 和补件清单。作者声明数据可向通讯作者合理请求。期刊 PDF、ePDF、Advanced 品牌同站全文入口与 `lpor70101-sup-0001-SuppMat.docx` 返回 403。[作者发布条目与补件清单](https://onlinelibrary.wiley.com/doi/abs/10.1002/lpor.202500460) · [Crossref 作者摘要](https://api.crossref.org/works/10.1002/lpor.202500460)
 - OpenAlex 返回一条 DOI 出版版位置，无独立 PDF。DataCite 的精确关联 DOI 查询返回零。梁浩文的 ORCID 条目指向同一 DOI，中山大学页面为机构题录。本批仍缺可读全文、补件和可归属的原始光学记录。[OpenAlex](https://api.openalex.org/works/https://doi.org/10.1002/lpor.202500460) · [DataCite](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1002%2Flpor.202500460%22) · [中山大学作者页](https://phys.sysu.edu.cn/teacher/LiangHaowen)
+
+## 2026-11-29 · Wiley 公开图注与分色实测
+
+读到 Wiley 的正式出版预览第 1 页和 Figs. 1–5 图注。引言末段描述空间复用，以二聚体纳米天线组成超光栅元胞。Fig. 1c–d 对应器件的分色区域和实制显微图。实物口径沿用正式摘要的 410 μm。作者将设计描述为偏振不敏感，Fig. 2 的实测条件为 x 线偏振。其他偏振和场点仍待原文。[Wiley 出版预览](https://www.researchgate.net/publication/392659815_RGB_Achromatic_Metalens_for_Neural_Network-Enhanced_High_Resolution_Digital_Imaging)
+
+| 实测波长 | 图号 | 表征位置 |
+| --- | --- | --- |
+| 488 nm | Fig. 2c | 第 2 列实验二维 PSF，第 3–4 列 x／y MTF 的实验虚线 |
+| 550 nm | Fig. 2b | 第 2 列实验二维 PSF，第 3–4 列 x／y MTF 的实验虚线 |
+| 633 nm | Fig. 2a | 第 2 列实验二维 PSF，第 3–4 列 x／y MTF 的实验虚线 |
+
+第 1 列是模拟 PSF。第 3–4 列实线是模拟 MTF。图版显示 PSF 坐标为 X、Y（μm），MTF 频率轴 0–2000 lp/mm，纵轴 0–1。仅对图版有印字的轴做核对，波长、实测与模拟归属以 Wiley 图注为依据。`x/y` 沿图中坐标，尚无与弧矢／切向或视场的对应说明。补件、原始二维 PSF、样品面像素标尺、逐色轴峰、FWHM、逐频数表、FFT、窗函数与归一化条件待核。Wiley 数据声明指向合理请求，未向作者发出请求。[正式 Fig. 2 图注](https://www.researchgate.net/figure/Focusing-performance-of-the-RGB-achromatic-metalens-on-the-focal-plane-at-wavelengths-of_fig2_392659815) · [核轴所用图版转载](https://i-blog.csdnimg.cn/direct/084bf228b7f547f3a0cb53bdbbf6a56b.jpeg) · [Wiley 数据说明](https://onlinelibrary.wiley.com/doi/abs/10.1002/lpor.202500460)
+
+Fig. 3a–c 以 633、550、488 nm 显示投影标靶、实测采集图与对比度增强图。图注明确为 USAF 1951 第 9 组第 3 元、单线宽 0.775 μm。按组元关系计算的半节距约 0.7751 μm，与原图舍入值相符。该值登记在同镜成像系统的标靶列。现有图注未给原始采集图的定量对比度阈值和场点，也未指定作者所报分辨率对应哪一列的判别结果。Fig. 5 是后续神经网络恢复。Fig. 3 的 2 μm 图像比例尺仅用于该标靶图，Fig. 2 的 PSF 采样仍待原件。[正式 Fig. 3 图注](https://www.researchgate.net/figure/Imaging-resolution-characterization-of-the-RGB-achromatic-metalens-at-wavelengths-of-a_fig3_392659815) · [核面板所用图版转载](https://i-blog.csdnimg.cn/direct/044c8c228f604ae7abb56588816f0fe6.jpeg)
+
+独立无头 Chrome 对 ResearchGate 出版预览、图注页、原图文件和 Wiley 正文返回 403。图注与首面正文通过公开索引读取。两份转载图版可直达，Fig. 2 为 148536 字节，SHA-256 `b62db9ab2240ed83fb9a180a3b69d60fb0c168a297742ebbf2b9c949aef88f87`。Fig. 3 为 90484 字节，SHA-256 `37c7aa331cc3856962ee7b3a25a791a83cb344cd589aa79e7d5a01611b4dbbb9`。两份均是图版 JPEG。全文、补件、0.97 NA 与三色效率的原始文段及校准条件仍待获得。[正式主文入口](https://doi.org/10.1002/lpor.202500460)
