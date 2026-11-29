@@ -20,7 +20,7 @@ test('Wang groups the measured RIL, Fresnel control, imaging path and array in o
   for (const source of ['device-wang_holographic_ustc_2024', 'device-wang_holographic_si_2024']) {
     assert.equal(atlas.sources.get(source).publication_source, group.paper);
   }
-  assert.equal(filteredRows(lens, { query: 'Wang 2024', visible: true, models: null }).filter(row => rows.includes(row)).length, 11);
+  assert.equal(filteredRows(lens, { query: 'Wang 2024', visible: true, models: null }).filter(row => rows.includes(row)).length, 10);
   assert.equal(sample('ril_summary').na.calculation_origin, 'atlas');
   assert.equal(sample('ril_summary').design_focal_um.value, 60);
   assert.equal(sample('fresnel_summary').na.value, null);

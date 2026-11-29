@@ -1597,3 +1597,8 @@ Cao 2024 ACS Nano 4c13213 的 Figshare PDF 和视频实际文件登记已定位�
 同期重查 Feng 2022、Tang 2026、Liu 2024、Ou 2022 的 ACS Figshare 文件登记，四个公共登记仍可读、文件下载及预览直连均403；不能将公开登记当已取得原件。Feng 在两份综述中存在效率数字线索但有差异，不据二级文献填数值。Martins 2022 官方摘要为球差/离轴像差校正，单色532 nm实验，不纳入消色差矩阵。Feng 仍优先沿作者原图、作者存档及补件公开入口查证。
 
 0.3.93 经 [PR #265](https://github.com/SelinLee/lens-evidence-atlas/pull/265) 合并 `1ba9de04017456bc871970d51ab85d87945a96f2`，378 项测试、校验、构建、[主线 CI 45595119677](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/45595119677) 与 [Pages 45595119245](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/45595119245) 成功。独立无头 Google Chrome 检查六视口、可见光筛选、焦斑与 Strehl 散点、蓝光冲突值不绘数值点、MTF 双方向及单位、专利引用往返，A1 PDF 和 B2 HTML 均 200；265 个公开文件与本地构建逐字节一致。主库 81 篇、355 配置、1507 条；可见 56 篇、907 条。发布复核进一步确认 PMC XML 清单确为 9 个对象（4 个文本相关文件及 5 个发表图），更正来源描述中的计数，不改变器件数据和证据结论。下一批优先查 Feng 2022 未能获取的正式补件和作者关联原始材料，继续核近期 Zhang 2025 的实测 RGB 焦位/PSF 证据。
+
+
+## 2026-11-29-01 · 消色差比较准入
+
+QUALITY-001dg。以公开散点中的 Hsu 方柱单镜为起点，复核当前 81 篇的器件与工况。原刊附录 §§5、9、12 明确区分单镜色移、效率测量和偏振复用实物。本地独立无头 Chrome 复现公开 56% 后，验证修改版的同链接参数和全光谱下两个单镜效率均已退出散点，Hsu 附录记录仍能直达。其余资料范围和准入判定见[本批审计](ACHROMATIC_COMPARISON_AUDIT_2026-11-29.md)。
