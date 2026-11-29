@@ -1699,3 +1699,13 @@ QUALITY-001bj。从用户参考目录和出版社 Source Data 复核 Balli 2020 
 QUALITY-001ad。Feng 的两位通讯作者清单与三件正式补件登记匹配。2026-11-30 Crossref 102 次、OpenAlex 104 次。PDF 和两个原视频实际取件仍为 403，未新增逐色性能。接续可见光实物优先补 Lin 2025 用户指定参考 DOI `10.1038/s41377-024-01731-8` 的高 NA 配置与同参考面的轴向证据，同时留 Feng／Qikai Chen 原件待查。[Feng 核验](FENG_PAN_ORIGINAL_EVIDENCE_2026-11-20.md#2026-11-30-补件对象与作者档案)
 
 v0.3.105 本机校验、394 项测试、构建及独立无头 Chrome 预览通过。主矩阵 71 篇、236 个配置、1100 条记录。可见光 47 篇、636 条，离散可见光 20 篇、232 条。核 27 个模型散点、九个同表实测焦差百分数、绝对焦位轴空值、三原件哈希、两种导出、引用往返和六视口。
+
+## 2026-11-30-05 · 高 NA SPDC 标靶、增强图与实测证据
+
+上一批 v0.3.105 经 [PR #278](https://github.com/SelinLee/lens-evidence-atlas/pull/278) 合并至 `09f4f36`。394 项测试、[主线 CI](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46286275467) 与 [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46286275457) 通过。281 个线上文件逐字节一致。独立无头 Chrome 核 27 个模型点和九个实测焦差百分数、筛选、出处往返与六视口。
+
+QUALITY-001e。按指定参考的 Lin 2025 正式主文和补件校验，补 60 μm、NA 0.7 的独立标靶系统。Fig. S6 与 Fig. 4 各自入五个照明条件。宽带 1.10 μm 单列为作者报告，判读阶段、阈值、物像面与系统 MTF 待核。另补 40.2 μm、NA 0.9 的五个 FDTD 效率，焦面圆半径 3×FWHM 和入射分母依补件。两实测配置加相机厂家标称像元 5.5 μm。NA 0.7 的 Fig. S5a 白线与 z 轴 30 μm 刻度齐平，精确参考原点、逐色轴峰和物方采样未给。PMC 文件及 DataCite 检索未定位原始数组。[Lin 核验](LIN_2025_SPDC_TARGET_EVIDENCE_2026-11-30.md)
+
+后续优先查同团队 Zhang 2025 的高 NA RGB 显微系统补件与作者目录，核原光学像和神经网络重建的测量边界，继续追逐色最佳焦位及 MTF 数表。[Zhang 待核](ZHANG_RGB_IMAGING_REVIEW_2026-11-19.md)
+
+v0.3.106 本机校验、395 项测试、构建及独立无头 Chrome 通过。主矩阵 71 篇、237 个配置、1116 条记录，可见光 47 篇、643 条，离散可见光 20 篇、232 条。核宽带线宽散点、10 条图版条件、两组五点效率、实测焦位空轴、三份原刊文件和厂家规格、CSV／SVG、引用往返及六视口。
