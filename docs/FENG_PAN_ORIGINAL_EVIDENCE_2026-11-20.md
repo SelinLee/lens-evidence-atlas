@@ -24,3 +24,7 @@ Crossref 组件 `.s003` 的 `message.relation.is-component-of[0].id` 和 `messag
 ## 2026-11-23 Feng 原始补件文件登记
 
 ACS Figshare 的公开 OAI-PMH 与文件列表定位组件 `10.1021/acs.nanolett.2c00486.s003`、条目 19705298 v1、文件 34997879。登记 `nl2c00486_si_003.pdf` 为 13 页、904970 字节，MD5 `96979d46bae2d8bf8003e9fe214f7574`。条目 19705292 和 19705295 为两个影片组件。Figshare 预览、文件下载和 ACS 出版者入口未取得 PDF 字节。逐色焦位、PSF、MTF 与效率计量仍待查。[ACS 文件登记](https://widgets.figshare.com/public/articles/19705298/versions/1/files) · [Crossref 组件](https://api.crossref.org/works/10.1021/acs.nanolett.2c00486.s003)
+
+## 2026-11-29 Feng 附件下载复核
+
+独立无头 Chrome 重取 Crossref .s003 与 ACS Figshare 文件清单均为 HTTP 200。清单将文件状态登记为公开、可用。`acs.figshare.com` 文件直连、元数据登记的 `ndownloader.figstatic.com/files/34997879`，以及 ACS 原刊补件入口均返回 403。可复查的登记仍为 13 页、904970 字节、MD5 `96979d46bae2d8bf8003e9fe214f7574`。ResearchGate 只索引到摘要与索取全文入口。综述与后续论文的焦距和效率说法归检索线索，逐色数据等待原刊或明确归属的作者原件。[组件登记](https://api.crossref.org/works/10.1021/acs.nanolett.2c00486.s003) · [公开文件登记](https://widgets.figshare.com/public/articles/19705298/versions/1/files) · [原刊摘要](https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.2c00486)
