@@ -26,3 +26,17 @@ Choi 等，*Nature Materials* 24, 535–543，DOI `10.1038/s41563-025-02121-0`�
 | 635 | 0.469 | 0.5565 | +0.0875 | 约 0.5865 |
 
 p.4 将实测／模型差异联系到制作误差和照明不均。三色焦斑是在各自最佳焦面测得，共同评价平面的焦斑及残余焦差对像质的独立影响仍待测。现有 635 nm 对名义设计面偏差 5.77 μm 保留在对应谱点。p.3 另有三个模型效率和 3 × FWHM 的通量说明，Note 9 对应模型优化目标，逐值谱点顺序和光通量分母待核。本轮正式期刊 HTML 200，PDF 入口返回 HTML。正式补件取到 34 页、2,235,231 字节，SHA-256 与上一轮相同。[正式期刊](https://www.nature.com/articles/s41563-025-02121-0) · [补件 Notes 9–10](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=18)
+
+## 2026-11-30 有限共轭标靶分辨率及焦斑接收链
+
+补件 pp.21–22 Note 11、Fig. S10a–b 对同一 1 cm、设计 NA 0.70 的三色镜使用独立标靶台。各色激光经扩散片照明反相 USAF 1951 靶。UPLFLN 10X 前置物镜把靶像缩小 6.4 倍，PLN 40X 放在超透镜位置标定尺度。超透镜、Thorlabs TTL180-A 管镜和 Lumenera INFINITY2-1RC CCD 接收。下表采用 p.22 最后一句的逐色印字，对应第 6 组实拍可辨对象侧单线宽。[补件 Fig. S10](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=21)
+
+| 波长 (nm) | 作者辨认的最小单线宽 (μm) | 前置物镜的 Abbe 参考 (μm) | 原图 |
+| --- | ---: | ---: | --- |
+| 450 | 0.8625 | 0.75 | Fig. S10b 左，蓝光 |
+| 532 | 0.96875 | 0.8867 | Fig. S10b 中，绿光 |
+| 635 | 1.0875 | 1.0583 | Fig. S10b 右，红光 |
+
+p.21 图注列 G6E2、E3、E4 与 450、532、635 nm，按文字次序配对时，E2 的标称线宽最大，E4 最小，与 p.22 的逐色数值顺序相反。第 6 组线宽按 USAF 标准标称尺寸并除以 6.4，E4、E3、E2 依次约 0.86、0.97、1.09 μm。数据库保留 p.22 明确绑定波长的原值，逐色元素号留空。三图的剖线横轴为 X（μm），纵轴为归一化强度，蓝／绿／红所示位置范围约 0–5.1／6.2／7.2 μm。Fig. S10b 未给共同评价面、像距、数值场点、对比阈值、剖线数据数组和 MTF。主文 Fig. 3e 的第 4 组用于较粗靶纹展示。p.22 的 `λ/(2 NA)` 参考取前置物镜 NA 0.30，其分辨率会限制最小靶线。[补件 p.22](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=22) · [USAF 组元计算](https://www.edmundoptics.ca/knowledge-center/tech-tools/1951-usaf-resolution)
+
+另核 Note 10、Fig. S9 的独立焦斑接收链。Evident M1703E 厂家目录 PDF p.20 的 LMPLFLN100X 行标称 NA 0.80、f 1.8 mm、工作距 3.4 mm。Lumenera 厂家规格 PDF p.2 对 INFINITY2-1R 系列给出 4.65 × 4.65 μm 像元、1392 × 1040 像素、支持 2×2 与 4×4 合并，Ordering Information 列论文同型号 INFINITY2-1RC。实际合并模式、系统继像放大率、焦面坐标原点、原始强度阵列和去背景条件仍待作者数据。Note 10 和 Note 11 对同型号 TTL180-A 的厂商归属有差异，已按各注保留定位。补件、目录、相机规格复载实际取件 200，后两份的 SHA-256 分别为 `dac49cd7302d9e4b9e4ed25fe2821f7c25f31b59ca22223ae708693da49e531c`、`b1e14f37d02b70e80a2958015c12ec1ecd4c967a89e8d72971d9696f03827069`。[补件 Fig. S9](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=20) · [Evident 目录](https://adobeassets.evidentscientific.com/content/dam/downloads/276827715/M1703E_MicroscopeComponentsGuide_EN_2023_10_Web.pdf#page=20) · [Lumenera 数据表复载](https://microscopeinternational.com/content/PDF/catalog/lumenera-infinity-2-1r-datasheet.pdf#page=2)
