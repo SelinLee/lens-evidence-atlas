@@ -51,11 +51,11 @@ test('Hsu keeps the control-lens chromatic shift and measured efficiency on the 
  assert.equal(axisPoints(hsu,'wavelength_nm','fwhm_um').length,0);
 });
 
-test('the published comparison excludes the 4 mm control at both wavelengths and retains Hsu’s multiplexed device', () => {
+test('the comparison excludes both the 4 mm control and Hsu’s two-channel prototype', () => {
  for (const visible of [true,false]) {
   const rows=filteredRows(lens,{visible,models:null});
-  assert.ok(rows.some(row => row.id === 'hsu2022polar_multiplexed_780_x'));
-  assert.ok(rows.filter(row => row.study_id === 'hsu2022polar').every(row => row.specimen_id === 'multiplexed'));
+  assert.ok(rows.every(row => row.study_id !== 'hsu2022polar'));
+  assert.match(hsu.find(row => row.id === 'hsu2022polar_multiplexed_780_x').comparison_exclusion,/仅双波长/);
   const efficiencies=axisPoints(rows,'diameter_um','efficiency_at_lambda_pct');
   assert.ok(efficiencies.every(point => point.x !== 4000 || ![56,58].includes(point.y)));
  }
@@ -64,11 +64,11 @@ test('the published comparison excludes the 4 mm control at both wavelengths and
 
 test('comparison eligibility follows the corrected optical configuration and operating channel', () => {
  const rows = new Set(filteredRows(lens,{models:null}).map(row => row.id));
- for (const id of ['du2025_summary','arbabi2016dichroic_f100_780_opposite','shi2018multiwavelength_mam_510_off_design','hu2023_linear_700']) {
+ for (const id of ['du2025_summary','arbabi2016dichroic_f100_780_opposite','arbabi2016dichroic_f100_780_matched','shi2018multiwavelength_mam_510_off_design','hu2023_linear_700']) {
   assert.ok(lens.rows.some(row => row.id === id && row.comparison_exclusion),id);
   assert.ok(!rows.has(id),id);
  }
- for (const id of ['arbabi2016dichroic_f100_780_matched','shi2018multiwavelength_mam_460','hu2023_linear_750','li2024aplanatic_nonaplanatic_focus_490','javed2026_rcp_633']) {
+ for (const id of ['shi2018multiwavelength_mam_460','hu2023_linear_750','li2024aplanatic_nonaplanatic_focus_490','javed2026_rcp_633']) {
   assert.ok(rows.has(id),id);
  }
 });
