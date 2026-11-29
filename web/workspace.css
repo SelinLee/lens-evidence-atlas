@@ -138,3 +138,34 @@
 .custom-file-tools { display:flex; gap:8px; flex-wrap:wrap; }
 #custom-form #custom-import-result { color:var(--green); }
 #custom-form #custom-import-result[data-error] { color:#9b3624; }
+
+#achromatic-setting { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.atlas-workspace [hidden] { display:none !important; }
+.settings #application-stage-label { display:block; }
+#application-stage { margin-top:4px; }
+.application-scroll { flex:1; min-height:0; overflow:auto; display:flex; align-items:safe center; }
+.workspace-chart .application-scroll svg { flex:none; min-height:0; max-height:none; cursor:default; }
+.application-scroll a { cursor:pointer; }
+.application-scroll a:hover rect:nth-of-type(2), .application-scroll a:focus rect:nth-of-type(2) { fill:#ac5735; }
+.application-picker { display:flex; align-items:center; justify-content:space-between; gap:6px 12px; flex-wrap:wrap; padding:6px 12px; border-top:1px solid var(--line); font-size:12px; }
+.application-picker label { display:flex; align-items:center; gap:6px; }
+.application-picker select { max-width:170px; font:inherit; }
+.application-picker a { color:var(--green); }
+.application-paper { padding:16px 0; border-top:1px solid var(--line); }
+.application-paper h3 { margin:0 0 3px; font-size:16px; }
+.application-paper a, #application-papers .section-heading a { color:var(--green); }
+.application-paper small { color:var(--muted); }
+.application-paper ul { padding-left:20px; margin:10px 0; }
+.application-paper li p { margin:4px 0 8px; font-size:14px; }
+.application-paper summary, .application-paper details > a { font-size:13px; }
+.application-paper details > summary { cursor:pointer; font-weight:600; }
+.application-paper dl { display:grid; gap:10px; margin:12px 0; }
+.application-paper dl > div { display:grid; grid-template-columns:minmax(100px,28%) 1fr; gap:12px; }
+.application-paper dt, .application-paper dd { font-size:13px; margin:0; overflow-wrap:anywhere; }
+.application-paper dd small { display:block; }
+#application-papers { scroll-margin-top:64px; }
+@media(max-width:759px) {
+  .settings #application-stage-label { grid-column:1/-1; }
+  .workspace:has(#mode option[value=applications]:checked) { min-height:885px; }
+}
+.paper-needs { padding:12px; font-size:13px; }

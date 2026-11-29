@@ -15,7 +15,7 @@
     window.addEventListener('error',atlasLoadFailure,true);
     window.addEventListener('unhandledrejection',atlasLoadFailure);
   </script>
-  <link rel="stylesheet" href="style.css?v=454c704d42d3eb95"><link rel="stylesheet" href="workspace.css?v=62f91c99fd07fc5e">
+  <link rel="stylesheet" href="style.css?v=454c704d42d3eb95"><link rel="stylesheet" href="workspace.css?v=f47bdde55706bbe1">
 </head>
 <body class="atlas-workspace">
   <header class="atlas-header">
@@ -32,11 +32,13 @@
           <label id="evidence-label">证据范围<select id="evidence"><option value="">全部证据</option><option value="manufacturer">厂商 / 商业规格</option><option value="research">科研 / 标准等</option></select></label>
         </div>
         <div id="achromatic-setting" class="control-pair" hidden>
+          <label>图表内容<select id="mode"><option value="scatter">器件指标散点图</option><option value="applications">应用需求柱状图</option></select></label>
           <label for="achromatic-type">消色差类型<select id="achromatic-type"><option value="">全部类型</option><option value="continuous">连续消色差</option><option value="discrete">离散消色差</option></select></label>
         </div>
+        <label id="application-stage-label" class="control-label" hidden>应用证据<select id="application-stage"><option value="">全部证据层级</option><option value="demonstrated">应用演示</option><option value="component">面向应用的元件验证</option><option value="modeled">应用设计／模拟</option><option value="proposed">作者展望</option></select></label>
         <div class="axis-controls"><label>横轴指标<select id="x"></select></label><label>纵轴指标<select id="y"></select></label></div>
         <div class="control-pair">
-          <div class="spectrum-setting"><label for="visible-light" title="按测量波长或工作波段筛选。保留已知可见光用途的记录，波段未知的记录暂时隐藏。"><span>波段筛选</span><span class="visible-check"><input id="visible-light" type="checkbox">仅可见光</span></label><input id="mode" type="hidden" value="scatter"></div>
+          <div class="spectrum-setting"><label for="visible-light" title="按测量波长或工作波段筛选。保留已知可见光用途的记录，波段未知的记录暂时隐藏。"><span>波段筛选</span><span class="visible-check"><input id="visible-light" type="checkbox">仅可见光</span></label></div>
           <label>排列方式<select id="sort"><option value="original">目录顺序</option><option value="model">名称顺序</option><option value="x">横轴值升序</option><option value="y">纵轴值升序</option></select></label>
         </div>
         <button id="mobile-filter-toggle" class="mobile-filter-toggle" aria-haspopup="dialog">筛选样本 / 选择表格列</button>
@@ -62,6 +64,7 @@
         <div class="plot-footer"><p id="plot-note">虚线标出当前点的横、纵坐标。</p><span id="status" role="status" aria-live="polite"></span></div>
       </div>
     </section>
+    <section class="data-section" id="application-papers" tabindex="-1" aria-labelledby="application-title" hidden></section>
     <section class="data-section" id="data-table" aria-labelledby="table-title">
       <div class="section-heading"><div><div class="eyebrow">01 / COLLECTED DATA</div><h2 id="table-title">收集到的数据</h2><p>展开论文查看样本和测量条件，点击数值旁的编号查阅原始来源。</p></div><div class="section-actions"><button id="export-csv">下载当前表格 CSV ↓</button><a href="#workspace">返回图表 ↑</a></div></div>
       <div id="table" aria-label="文献与样本数据表"></div>
@@ -107,6 +110,6 @@
     <div class="custom-actions"><button id="remove-custom" type="button" hidden>删除此样本</button><button type="submit" form="custom-form">保存并绘制</button></div>
   </dialog>
   <dialog id="detail"><div class="dialog-head"><h2 id="detailTitle"></h2><button id="closeDialog" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog>
-  <script>window.UNIFIED_WORKSPACE=true;</script><script src="workspace-index.js?v=43f9952b7a9ca429"></script><script src="app.js?v=0572af034fddc76f"></script><script src="devices.js?v=8673ece999211d24"></script><script type="module" src="workspace.js?v=d8ac9ebbdcd4db9f"></script>
+  <script>window.UNIFIED_WORKSPACE=true;</script><script src="workspace-index.js?v=3acaa7c1271cca72"></script><script src="app.js?v=0572af034fddc76f"></script><script src="devices.js?v=8673ece999211d24"></script><script type="module" src="workspace.js?v=f73363280c0dd647"></script>
 </body>
 </html>

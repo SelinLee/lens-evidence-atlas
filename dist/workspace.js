@@ -1,4 +1,4 @@
-import {groupRows, valueSources, filteredRows, axisPoints, metricAvailability, availableAxes, customSampleAxes, metricKey, customImportTemplate, mergeCustomImport} from './workspace-data.js?v=cd4d41009599a3bb';
+import {applicationCounts, groupRows, valueSources, filteredRows, axisPoints, metricAvailability, availableAxes, customSampleAxes, metricKey, customImportTemplate, mergeCustomImport} from './workspace-data.js?v=6ac9f8ae46ef2f28';
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -30,6 +30,7 @@ async function activateDomain(id) {
       for (const key of Object.keys(row.values)) row.values[key] = bundle.values[row.values[key]];
     }
     currentDomain = bundle.domain;
+    currentDomain.applicationEvidence = bundle.applicationEvidence;
     domainDefinitions = bundle.evidence.metrics;
     atlas.sources = new Map(bundle.sources.map(s=>[s.id,s]));
     evidence.setEvidenceCatalog({sources:[],...bundle.evidence,meta:window.WORKSPACE_INDEX.meta,
@@ -207,6 +208,7 @@ function citeSources(ids) {
 function defaults(id) {
   zoom = null;
   refPage = 0;
+  state.mode = 'scatter'; state.stage = ''; state.application = '';
   state.domain = id; state.models = null; state.columns = null; state.query = ''; state.evidence = ''; state.achromatic = ''; state.compare = [];
   customData = loadCustomData(id);
   const numeric = domain().metrics.filter(m => m.numeric);
@@ -236,15 +238,21 @@ function sourceIndex() {
     citations.set(main,group.number);
   }
 }
-function saveView() {
+function currentViewURL() {
   const url = new URL(location.href); url.search = '';
   for (const key of ['domain','module','x','y','mode','sort','evidence']) if (state[key]) url.searchParams.set(key, state[key]);
   if (zoom) url.searchParams.set('zoom',JSON.stringify(zoom));
   if (state.visible) url.searchParams.set('visible','1');
+  if (showingApplications() && state.application) url.searchParams.set('application',state.application);
+  if (showingApplications() && state.stage) url.searchParams.set('stage',state.stage);
   if (state.achromatic) url.searchParams.set('achromatic',state.achromatic);
   if (state.query) url.searchParams.set('q', state.query);
   for (const key of ['models','columns']) if (state[key] !== null) url.searchParams.set(key, JSON.stringify(state[key]));
   if (state.compare.length) url.searchParams.set('compare', JSON.stringify(state.compare));
+  return url;
+}
+function saveView() {
+  const url = currentViewURL();
   if (/^#app_\d+/.test(url.hash) || (/^#(?:row|cell|ref|paper|specimen)-/.test(url.hash) && !knownAnchor(decodeAnchor(url.hash)))) url.hash = '';
   history.replaceState(null, '', url);
   viewQuery = url.search;
@@ -265,6 +273,11 @@ function restore(url) {
         range[0] < range[1] && range[2] < range[3]) zoom = range;
   } catch {}
   state.visible = p.get('visible')==='1';
+  if (id === 'metalens' && p.get('mode') === 'applications') {
+    state.mode = 'applications';
+    if (Object.hasOwn(domain().applicationEvidence.categories,p.get('application'))) state.application = p.get('application');
+    if (['demonstrated','component','modeled','proposed'].includes(p.get('stage'))) state.stage = p.get('stage');
+  }
   const achromatic = p.get('achromatic');
   if (state.domain === 'metalens' && ['continuous','discrete'].includes(achromatic)) state.achromatic = achromatic;
   state.query = p.get('q') || '';
@@ -308,6 +321,13 @@ function controls() {
   $('visible-light').checked = state.visible;
   $('achromatic-setting').hidden = d.id !== 'metalens';
   $('achromatic-type').value = state.achromatic;
+  const bars = showingApplications();
+  document.querySelector('.axis-controls').hidden = bars;
+  $('sort').closest('label').hidden = bars;
+  $('custom-samples').hidden = bars;
+  $('application-stage-label').hidden = !bars;
+  $('application-stage').value = state.stage;
+  document.querySelector('.inspection-tools').hidden = bars;
   $('model-search').value = state.query;
   const candidates = filteredRows(d, {...state, models:null});
   $('selection-count').textContent = `${activeRows.length} / ${candidates.length} 条记录`;
@@ -334,13 +354,14 @@ function pointDescription(p) {
   return `${p.label}；${xm?.label || '样本序号'}：${valueText(xv) === '未公开 / 未核验' && state.x === '$model' ? p.x : valueText(xv)}；${ym?.label || '纵轴'}：${valueText(yv)}；${p.row.variant}；${[xv,yv].filter(Boolean).map(v=>[v.evidence,v.note,v.location].filter(Boolean).join(' · ')).join('；')}；${[...new Set([...valueSources(xv), ...valueSources(yv)])].map(id => { const s = atlas.sources.get(id); return `[${citations.get(id)}] ${s?.title}；${s?.evidence_scope || s?.scope || ''}；核验 ${s?.checked_on}`; }).join('；')}`;
 }
 const inspectHint = '鼠标拖动框选放大，点击数据点固定读数。';
-let plotWidth = 0, positionReadout;
+let plotWidth = 0, applicationSize = '', positionReadout;
 const pinnedRows = new Set();
 function drawChart() {
   pinnedRows.clear();
   plotWidth = Math.min(900, Math.max(280, $('chart').clientWidth - 2));
   positionReadout = null;
 
+  if (showingApplications()) { applicationChart(); return; }
   $('point-detail').textContent = inspectHint;
   const d = domain(), ms = chartMetrics(), categorical = state.x === '$model';
   for (const row of $('table').querySelectorAll('.plot-selected')) row.classList.remove('plot-selected');
@@ -669,7 +690,14 @@ function table() {
       rowOwners.set(rowAnchor(row),{paper:id,specimen});
       if (specimen) specimenOwners.set(specimen,id);
     }
-    tableBodies.set(id,()=>specimenTables(rows));
+    tableBodies.set(id,()=>{
+      const study = domain().id === 'metalens' && domain().applicationEvidence?.papers.find(p=>p.id===group.key);
+      const needs = study ? '<div class="paper-needs">应用需求　'+study.needs.map(n=>{
+        const query = new URLSearchParams({domain:'metalens',mode:'applications',application:n.application});
+        return `<a href="?${esc(query.toString())}#application-papers">${esc(domain().applicationEvidence.categories[n.application].label)}（${esc(stages[n.stage])}）</a>`;
+      }).join(' · ')+'</div>' : '';
+      return needs+specimenTables(rows);
+    });
     output+=`<details class="paper-table" id="${esc(id)}" ${open.has(id)?'open':''}><summary><span class="paper-citation">${heading}</span><small>${count}</small></summary></details>`;
   }
   flushOther();
@@ -773,8 +801,89 @@ function renderDefinitions() {
   else $('definitions').innerHTML = evidence.panelMarkup(d.app, state.evidenceTab);
   linkEvidence();
 }
+const stages = {demonstrated:'应用演示', component:'面向应用的元件验证', modeled:'应用设计／模拟', proposed:'作者展望', unspecified:'终端用途未明确'};
+const showingApplications = () => state.domain === 'metalens' && state.mode === 'applications';
+let applicationGroups = [];
+
+function applicationChart() {
+  const bars = applicationGroups.filter(g => g.id !== 'unspecified');
+  const unknown = applicationGroups.find(g => g.id === 'unspecified');
+  const choices = unknown ? [...bars,unknown] : bars;
+  const oldScroll = $('chart').querySelector('.application-scroll')?.scrollLeft || 0;
+  activePoints = [];
+  const url = currentViewURL();
+  const detail = id => {
+    url.searchParams.set('application',id);
+    return url.search+'#application-papers';
+  };
+  const max = bars[0]?.count || 1;
+  const step = Math.max(1, Math.ceil(max / 5)), ceiling = Math.ceil(max / step) * step;
+  applicationSize = [$('chart').clientWidth,$('chart').clientHeight].join('x');
+  const viewport = $('chart').clientWidth - 2;
+  const angled = bars.length > 12;
+  const left = 43, right = angled ? 79 : 20;
+  const width = Math.max(viewport,left + bars.length * (angled ? 29 : 64) + right);
+  const height = Math.max(220,Math.min(630,$('chart').clientHeight-(viewport<520 ? 105 : 75)));
+  const top = 42, bottom = height - (angled ? 113 : 86);
+  const slot = (width-left-right) / Math.max(1,bars.length), barWidth = Math.min(48,slot*.65);
+  const y = n => bottom - n / ceiling * (bottom-top);
+  const ticks = [];
+  for (let n=0;n<=ceiling;n+=step) {
+    ticks.push(`<path d="M${left} ${y(n)}H${width-right}" stroke="#d5e1da"/><text x="${left-8}" y="${y(n)+4}" text-anchor="end">${n}</text>`);
+  }
+  const columns = bars.map((g,i) => {
+    const x = left + slot*(i+.5);
+    const label = angled ? esc(g.label) : (g.label.match(/.{1,4}/gu) || []).map((part,j) =>
+      `<tspan x="${x}" dy="${j ? 16 : 0}">${esc(part)}</tspan>`).join('');
+    const labelPosition = angled ? `transform="translate(${x-2},${bottom+12}) rotate(53)" text-anchor="start"` : `x="${x}" y="${bottom+18}"`;
+    return `<a data-application="${esc(g.id)}" href="${esc(detail(g.id))}" aria-label="${esc(g.label)}，${g.count} 篇"><title>${esc(g.label)} · ${g.count} 篇</title>
+      <rect x="${x-slot/2}" y="${top-18}" width="${slot}" height="${bottom-top+18}" fill="transparent"/>
+      <rect x="${x-barWidth/2}" y="${y(g.count)}" width="${barWidth}" height="${bottom-y(g.count)}" rx="3" fill="${g.id===state.application?'#aa4d2c':'#33786c'}"/>
+      <text x="${x}" y="${y(g.count)-7}" font-weight="bold">${g.count}</text><text ${labelPosition}>${label}</text></a>`;
+  }).join('');
+  const svg = `<div class="application-scroll" tabindex="0" role="region" aria-label="按文献数量降序排列的应用柱状图"><svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="width:${width}px;height:${height}px" font-family="sans-serif" font-size="12" fill="#203d36" aria-label="应用需求与文献数量"><text x="10" y="15">文献数量（篇）</text>${ticks.join('')}<g text-anchor="middle">${columns}</g><text x="${Math.min(viewport,width)/2}" y="${height-5}" text-anchor="middle">应用需求</text></svg></div>`;
+  $('chart').innerHTML = (bars.length ? svg : '<div class="empty-plot"><strong>当前筛选下没有已归类的应用</strong></div>') +
+    `<div class="application-picker"><label>查看应用 <select id="application-choice"><option value="">全部应用</option>${choices.map(g=>`<option value="${esc(g.id)}"${state.application===g.id?' selected':''}>${esc(g.label)}（${g.count} 篇）</option>`).join('')}</select></label>
+      ${unknown ? `<a href="${esc(detail(unknown.id))}" data-application="unspecified">终端用途未明确（${unknown.count} 篇）</a>` : ''}</div>`;
+  const scroll = $('chart').querySelector('.application-scroll');
+  if (scroll) scroll.scrollLeft = oldScroll;
+  $('status').textContent = bars.length ? `${bars.length} 类应用 · 文献数降序` : '';
+}
+
+function renderApplicationPapers() {
+  const d = domain(), data = d.applicationEvidence, panel = $('application-papers');
+  const selected = showingApplications() && state.application;
+  panel.hidden = !data || (d.id === 'metalens' && !selected);
+  if (panel.hidden) { panel.replaceChildren(); return; }
+  const group = selected && applicationGroups.find(g => g.id === selected);
+  const papers = selected ? data.papers.filter(p => group?.papers.has(p.id)) : data.papers;
+  const title = selected ? data.categories[selected].label : d.name;
+  const links = selected ? data.categories[selected].domains.map(id => {
+    const peer = atlas.domains.find(d => d.id === id);
+    return `<a href="?domain=${encodeURIComponent(id)}#application-papers">${esc(peer.name)}</a>`;
+  }) : [];
+  const records = papers.map((p,index) => {
+    const needs = p.needs.filter(n => !selected || (n.application === selected && (!state.stage || state.stage === n.stage)));
+    const needsHtml = needs.map(n => `<li><strong>${esc(data.categories[n.application].label)}</strong> · ${esc(stages[n.stage])}<p>${esc(n.need)} <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(n.location)} ↗</a></p></li>`).join('');
+    const readings = p.readings.map(m => `<div><dt>${esc(m.label)}</dt><dd><strong>${esc(m.text)}</strong><small>${esc(m.evidence)} · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.location)} ↗</a></small></dd></div>`).join('');
+    const categoryLinks = p.related.filter(row => selected ? data.categories[selected].domains.includes(row.domain) : row.domain === d.id)
+      .map(row => `<a href="?domain=${esc(row.domain)}#row-${esc(row.domain)}-${esc(row.id)}">${esc(row.name)} · ${esc(row.model)}</a>`);
+    return `<article class="application-paper"><h3><a href="?domain=metalens#paper-metalens-${esc(p.id)}">${esc(p.title)}</a></h3><small>${esc(p.label)}</small><ul>${needsHtml}</ul>
+      <details ${index===0?'open':''}><summary>论文指标 · ${esc(p.model)}</summary><dl>${readings}</dl><a href="?domain=metalens#row-metalens-${esc(p.record)}">完整测量条件与逐项出处 →</a>${categoryLinks.length?'<p>同篇应用记录　'+categoryLinks.join(' · ')+'</p>':''}</details></article>`;
+  }).join('');
+  const chartLink = selected ? '<a href="#workspace">返回柱状图 ↑</a>' : '<a href="?domain=metalens&amp;mode=applications">查看全部应用分布 →</a>';
+  const related = links.length ? '<p>对应应用类别　'+links.join(' · ')+'</p>' :
+    (selected && selected !== 'unspecified' ? '<p>已有应用类别中暂无直接对应项。</p>' : '');
+  panel.innerHTML = `<div class="section-heading"><div><h2 id="application-title">${esc(title)} · 消色差文献</h2><p>${papers.length} 篇文献</p>${related}</div>${chartLink}</div>${records || '<p>当前筛选范围内没有相关文献。</p>'}`;
+}
+
 function render(updateControls = true) {
-  const d=domain(); activeRows=sortRows(filteredRows(d,state)); sourceIndex(); activeColumns=d.metrics.filter(m=>state.columns===null||state.columns.includes(m.id));
+  const d=domain(), rows=filteredRows(d,state);
+  const bars = showingApplications();
+  applicationGroups = bars ? applicationCounts(d.applicationEvidence,rows,state.stage) : [];
+  if (state.application && !applicationGroups.some(g=>g.id===state.application)) state.application = '';
+  const displayed = bars ? new Set(applicationGroups.filter(g=>!state.application || g.id===state.application).flatMap(g=>[...g.papers])) : null;
+  activeRows=sortRows(displayed ? rows.filter(r=>displayed.has(r.study_id)) : rows); sourceIndex(); activeColumns=d.metrics.filter(m=>state.columns===null||state.columns.includes(m.id));
   const axes = chartMetrics();
   const customRows = state.achromatic ? [] : customData.samples.map(sample=>customRow(sample,axes));
   chartRows = [...activeRows, ...customRows];
@@ -782,13 +891,20 @@ function render(updateControls = true) {
     Object.assign(state,availableAxes({metrics:axes},chartRows));
   }
   if(updateControls) controls();
-  $('view-title').textContent=d.name; $('scope').textContent=d.scope; $('scope').title=d.scope;
+  $('view-title').textContent=bars ? '消色差文献的应用需求' : d.name; $('scope').textContent=d.scope; $('scope').title=d.scope;
   const paperCount = groupRows(activeRows).filter(g=>g.paper || g.rows[0].study_id).length;
   $('view-count').textContent=(paperCount ? paperCount+' 篇文献 · ' : '')+activeRows.length+' 条记录';
   document.title=d.name+' · 透镜评价证据库';
   drawChart();
   $('plot-note').textContent=(state.visible?'可见光 380–780 nm。保留波段交叠及明确可见光用途的记录，波段未知时隐藏。 ':'')+'虚线标出当前点的横、纵坐标。'+(d.app?' 同名同单位仍需核对条件。':d.id==='metalens'?' 连续消色差按波段校正，离散消色差至少覆盖三个设计波长。同一器件的多个谱点共用样片。':' 厂商标称与独立实测分别理解。');
-  table(); referenceList();
+  if (bars) {
+    $('scope').textContent = '每项应用按独立论文计数。同篇可面向多项应用，柱高之和可超过论文总数。';
+    $('scope').title = $('scope').textContent;
+    $('plot-note').textContent = '横向滚动查看全部应用，选择柱子查看论文和指标。波段与消色差类型按配置筛选，用途归属于论文。';
+    const total = new Set(applicationGroups.flatMap(g=>[...g.papers])).size;
+    $('view-count').textContent = total+' 篇文献';
+  }
+  renderApplicationPapers(); table(); referenceList();
   if ($('evidence-notes').open) renderDefinitions();
   $('date').textContent=`本页样本维护日期 ${d.asOf}；逐条保留原核验日期与读取范围。样本不代表完整市场覆盖。`;
   saveView();
@@ -890,6 +1006,29 @@ for(const key of ['module','x','y','sort','evidence']) $(key).addEventListener('
 $('model-search').addEventListener('input',()=>{zoom=null;state.query=$('model-search').value;render();$('model-search').focus();});
 for(const [id,key,value] of [['all-models','models',null],['no-models','models',[]],['all-columns','columns',null],['no-columns','columns',[]]]) $(id).addEventListener('click',()=>{if(key==='models')zoom=null;state[key]=value;render();});
 $('visible-light').addEventListener('change',()=>{zoom=null;state.visible=$('visible-light').checked;render();});
+$('mode').addEventListener('change',()=>{
+  state.mode = $('mode').value; state.application = ''; state.stage = ''; zoom = null; render();
+});
+$('application-stage').addEventListener('change',()=>{
+  state.stage = $('application-stage').value; state.application = ''; render();
+});
+$('chart').addEventListener('click',event=>{
+  const bar = event.target.closest('[data-application]');
+  if (!bar || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  chooseApplication(bar.dataset.application);
+});
+$('chart').addEventListener('change',event=>{
+  if (event.target.id==='application-choice') chooseApplication(event.target.value);
+});
+function chooseApplication(id) {
+  if (state.application !== id) history.pushState(null,'',location.href);
+  state.application = id;
+  render();
+  if (!id) { $('application-choice').focus(); return; }
+  const panel = $('application-papers');
+  panel.focus({preventScroll:true}); panel.scrollIntoView({block:'start'});
+}
 $('achromatic-type').addEventListener('change',event=>{zoom=null;state.achromatic=event.target.value;render();});
 $('reset-zoom').addEventListener('click',()=>applyZoom(null));
 $('reset-view').addEventListener('click',()=>{defaults(state.domain);state.visible=false;state.mode='scatter';state.sort='original';render();});
@@ -1008,7 +1147,7 @@ window.matchMedia('(min-width:760px)').addEventListener('change',event=>{if(even
 
 new ResizeObserver(()=>{
   const width = Math.min(900, Math.max(280, $('chart').clientWidth - 2));
-  if (width !== plotWidth) {
+  if (width !== plotWidth || (showingApplications() && applicationSize !== [$('chart').clientWidth,$('chart').clientHeight].join('x'))) {
     for (const row of $('table').querySelectorAll('.plot-selected')) row.classList.remove('plot-selected');
     drawChart();
   } else positionReadout?.();
