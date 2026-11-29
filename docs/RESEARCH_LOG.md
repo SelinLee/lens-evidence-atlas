@@ -1689,3 +1689,13 @@ QUALITY-001o。Jeon 2026 同一论文新增 1.89 mm RGB 镜独立有限共轭配
 QUALITY-001dc。Qikai Chen 2024 的浙江大学作者目录和 ORCID 指回正式 DOI。正文与补件直接下载仍未取得。另复核 Wang 2026 COL 的新近 RGB 反透镜、经典 Chen 2023 及 2026 RGB 波导研究，已核焦斑／焦距结果属模型。后续继续追 Qikai Chen Fig. S10 和同团队后续原作，并核已知 Feng 2022 高 NA 可见光实物的作者补件入口。[折超筛查](HYBRID_ACHROMATIC_SCREENING_2026-11-30.md#作者目录与新近可见光检索复查)
 
 v0.3.104 本机校验、392 项测试、构建及独立无头 Chrome 预览通过。主矩阵 71 篇、236 个配置、1091 条记录。可见光 47 篇、636 条，离散可见光 20 篇、232 条。验收三组三色读数、白光和焦位空值、CSV／SVG、六个视口、引用往返，取到主文和两份补件原 PDF 并核哈希。Edmund 页面公式用于独立核对 114.0 lp/mm 和 4.385 μm。
+
+## 2026-11-30-04 · Balli 全镜模型与九谱点实测对照
+
+上一批 v0.3.104 经 [PR #277](https://github.com/SelinLee/lens-evidence-atlas/pull/277) 合并至 `bd80324`。392 项测试、[主线 CI](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46285258398) 与 [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46285258352) 通过。线上 281 个文件逐字节一致。本机独立无头 Chrome 验证标靶与实测、理想焦斑的三色散点、可见光筛选、出处和六视口。
+
+QUALITY-001bj。从用户参考目录和出版社 Source Data 复核 Balli 2020 的 20 μm、NA 0.27 一体镜。按 Supplementary Figure 2-b／c／d 的 Simulation 行补 1000–1800 nm 九个谱点的模型焦斑、效率和有符号焦距误差，沿用同一器件号。模型的效率积分圈、分母和焦距百分差参考待核。1300 nm 正文宽度差 0.7 μm，数表相减为 0.83 μm，两出处均保存。给已有焦斑台补厂家名义 15 μm 像元与 640 × 512 阵列，实际物方采样仍未知。[Balli 核验](BALLI_2020_AIR_SPACED_REVIEW_2026-11-19.md#2026-11-30-一体式-20-μm-的全镜-fdtd-与实测对读)
+
+QUALITY-001ad。Feng 的两位通讯作者清单与三件正式补件登记匹配。2026-11-30 Crossref 102 次、OpenAlex 104 次。PDF 和两个原视频实际取件仍为 403，未新增逐色性能。接续可见光实物优先补 Lin 2025 用户指定参考 DOI `10.1038/s41377-024-01731-8` 的高 NA 配置与同参考面的轴向证据，同时留 Feng／Qikai Chen 原件待查。[Feng 核验](FENG_PAN_ORIGINAL_EVIDENCE_2026-11-20.md#2026-11-30-补件对象与作者档案)
+
+v0.3.105 本机校验、394 项测试、构建及独立无头 Chrome 预览通过。主矩阵 71 篇、236 个配置、1100 条记录。可见光 47 篇、636 条，离散可见光 20 篇、232 条。核 27 个模型散点、九个同表实测焦差百分数、绝对焦位轴空值、三原件哈希、两种导出、引用往返和六视口。

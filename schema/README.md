@@ -108,6 +108,8 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 
 `signed_normalized_focal_error_pct` 保存作者根据同一实物波长扫描报告的单谱点有符号百分差。用实际照明波长、`basis: derived_from_measurement`、作者计算、`statistic: author_reported_signed_normalized_focal_error` 与原始列项名，关联 `focus_error_protocol` 和 `psf_protocol`。零值照录，参考波长和归一化分母未知时显式留空。工作簿的零点波长可在协议注明，绝对焦位、带内汇总和物理焦差各自使用对应字段。
 
+`simulated_signed_normalized_focal_error_pct` 保存作者光学模型输出的单谱点有符号焦距百分差。建模波长、`psf_protocol`、`focus_error_protocol` 和数值格均用 `basis: model`。数值格标 `calculation_origin: authors`、原列名和与协议相同的 `reference_wavelength_nm`，未知参考面与归一化分母留空。模型的逐波长绝对轴位与百分差各用相应字段。
+
 `optical_transmittance_pct`保存作者报告的总透射与入射参考值的百分比。口径内入射功率用 `incident_through_aperture`，作者明示为总入射光强积分时用 `incident_light_total_intensity` 并在协议中设置同一分母和实际已知的入射范围。`focusing_efficiency_transmitted_pct`保存焦区积分功率与总透过功率的百分比，分母为`transmitted_power`。两个字段均要求实测谱点、`basis: derived_from_measurement`、`calculation_origin: authors`及`efficiency_protocol`。焦区长度尺度和形状分别记录，半径或直径未明时保留缺口。
 
 `polarization_isolation_ratio` 保存作者由实测焦区功率得到的无量纲偏振隔离比。保留 `unit: power_ratio`、作者计算、两个积分区域的定义及 `psf_protocol`。作者仅报告最大值时用 `statistic: author_reported_maximum`，在汇总行保存采样范围。具体波长、偏振和截向未给时留空。聚焦效率仍使用其入射或透射功率分母。

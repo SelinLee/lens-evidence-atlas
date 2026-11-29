@@ -250,7 +250,7 @@
       "title": "Balli et al. (2020): Source Data for Figure 4 and Supplementary Figures",
       "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17646-y/MediaObjects/41467_2020_17646_MOESM3_ESM.xlsx",
       "kind": "research_data",
-      "scope": "正式 XLSX 41467_2020_17646_MOESM3_ESM.xlsx。Figure 4c–f 对应主文四器件九谱点；本轮重核 Figure 4e 及 Supplementary Figure 4-a、4-b、4-c 的轴标签、完整数列和样品行。Supplementary Figure 2 的同口径实验与模拟各有数列，样品与数字未迁移。文件含工作簿数表，未见二维原始 PSF 或逐频 MTF。",
+      "scope": "正式 XLSX 41467_2020_17646_MOESM3_ESM.xlsx。Figure 4c–f 对应主文四器件九谱点；本轮重核 Figure 4e 及 Supplementary Figure 4-a、4-b、4-c 的轴标签、完整数列和样品行。Supplementary Figure 2 的同口径实验与模拟各有数列，样品与数字未迁移。文件含工作簿数表，未见二维原始 PSF 或逐频 MTF。 2026-11-30 重新检验 Supplementary Figure 2-b/c/d 的 Simulation 三个整行与同波长 Experiment 行，实际下载 SHA-256 不变。",
       "checked_on": "2026-11-19"
     },
     {
@@ -259,7 +259,7 @@
       "title": "Balli et al. (2020): Supplementary Information",
       "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17646-y/MediaObjects/41467_2020_17646_MOESM1_ESM.pdf#page=5",
       "kind": "supplementary_material",
-      "scope": "出版社 7 页补件。逐读 Notes 2–3 和 5、视觉核 p.5 Fig. S4a–c，确认另制 EPD 100 μm、名义 NA 0.24、间隙 7 μm 的独立空气间隔器件。工作簿与三子图逐格对齐。保留焦长参考/归一化分母、偏振、FWHM 方向及原始 PSF 缺口。",
+      "scope": "出版社 7 页补件。逐读 Notes 2–3 和 5、视觉核 p.5 Fig. S4a–c，确认另制 EPD 100 μm、名义 NA 0.24、间隙 7 μm 的独立空气间隔器件。工作簿与三子图逐格对齐。保留焦长参考/归一化分母、偏振、FWHM 方向及原始 PSF 缺口。 2026-11-30 视觉核 p.3 Fig. S2 各子图及其量纲，并核 p.2 Note 2 的 FDTD 和差异陈述。",
       "checked_on": "2026-11-19"
     },
     {
@@ -4220,6 +4220,15 @@
       "scope": "原厂 1951 USAF Resolution Calculator，按 Group 6 与 Element 6 输入换算，对应约 114 lp/mm。用于换算标准靶纹的名义单线宽。Jeon 论文所用实物靶的制造商、量值校准、公差及图像采样均未报告。",
       "checked_on": "2026-11-30",
       "publication_source": "jeon_rgb_2026"
+    },
+    {
+      "id": "raptor_ninox640_balli_2020",
+      "publication_source": "balli_haml_2020",
+      "title": "Raptor Photonics · 原版 Ninox SWIR 640 规格",
+      "url": "https://www.gmp.ch/pdf/Ninox_camera.pdf#page=2",
+      "kind": "manufacturer_technical",
+      "scope": "厂家规格复载 PDF p.2 Specification 与 Ordering Information 列旧款 VIS-SWIR CameraLink 型号 NX1.7-VS-CL-640，640×512、15×15 μm 像元。论文用 NINOX-VS-CL-640 简称，未给完整订单号、采集模式及继像有效采样。",
+      "checked_on": "2026-11-30"
     }
   ],
   "domains": {
@@ -8107,6 +8116,23 @@
             {
               "source": "balli_haml_source_2020",
               "location": "Figure 4e!C5:L10；Supplementary Figure 4-c!C4:L6"
+            }
+          ]
+        },
+        {
+          "id": "simulated_signed_normalized_focal_error_pct",
+          "label": "逐波长模拟有符号归一化焦距误差 (%)",
+          "definition": "作者由同一设计的光学模型报告的逐波长有符号焦距百分差。",
+          "conditions": "模拟谱点、模型出处、参考焦面或波长与归一化分母。保留原表正负号及零值，未知参考和分母留空。",
+          "numeric": true,
+          "definition_refs": [
+            {
+              "source": "balli_haml_si_2020",
+              "location": "PDF pp.2–3 Note 2，Fig. S2d"
+            },
+            {
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!C22:L25"
             }
           ]
         },
@@ -16563,12 +16589,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -16576,7 +16603,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -16763,12 +16797,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -16776,7 +16811,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -16963,12 +17005,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -16976,7 +17019,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -17163,12 +17213,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -17176,7 +17227,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -17363,12 +17421,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -17376,7 +17435,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -17563,12 +17629,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -17576,7 +17643,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -17763,12 +17837,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -17776,7 +17851,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -17963,12 +18045,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -17976,7 +18059,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -18163,12 +18253,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -18176,7 +18267,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -18372,12 +18470,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -18385,7 +18484,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -18572,12 +18678,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -18585,7 +18692,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -18772,12 +18886,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -18785,7 +18900,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -18972,12 +19094,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -18985,7 +19108,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -19172,12 +19302,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -19185,7 +19316,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -19372,12 +19510,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -19385,7 +19524,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -19572,12 +19718,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -19585,7 +19732,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -19772,12 +19926,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -19785,7 +19940,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -19972,12 +20134,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -19985,7 +20148,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -20181,12 +20351,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -20194,7 +20365,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -20381,12 +20559,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -20394,7 +20573,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -20581,12 +20767,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -20594,7 +20781,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -20781,12 +20975,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -20794,7 +20989,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -20981,12 +21183,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -20994,7 +21197,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -21181,12 +21391,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -21194,7 +21405,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -21381,12 +21599,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -21394,7 +21613,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -21581,12 +21807,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -21594,7 +21821,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -21781,12 +22015,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -21794,7 +22029,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -21990,12 +22232,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -22003,7 +22246,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -22190,12 +22440,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -22203,7 +22454,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -22390,12 +22648,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -22403,7 +22662,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -22590,12 +22856,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -22603,7 +22870,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -22790,12 +23064,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -22803,7 +23078,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -22990,12 +23272,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -23003,7 +23286,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -23190,12 +23480,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -23203,7 +23494,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -23390,12 +23688,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -23403,7 +23702,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -23590,12 +23896,13 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -23603,7 +23910,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -23775,14 +24089,25 @@
             "psf_protocol": {
               "value": "主文 Fig. 4a 图注的焦面距镜片 34.5 μm",
               "source": "balli_haml_2020",
-              "location": "正式 PDF p.5 Fig. 4a,b 图注；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6",
-              "note": "透镜置于 z=0。作者为图中焦面给一个距离；逐波长轴向强度峰位、图中各横向帧的单独取面条件与不确定度均未细列。34.5 μm 按报告的焦面距离登记。",
+              "location": "正式 PDF p.5 Fig. 4a,b 图注；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "透镜置于 z=0。作者为图中焦面给一个距离；逐波长轴向强度峰位、图中各横向帧的单独取面条件与不确定度均未细列。34.5 μm 按报告的焦面距离登记。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-23",
+              "checked_on": "2026-11-30",
               "figure_reported_focal_plane_um": 34.5,
               "lens_axial_position_um": 0,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sourceIds": [
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
+              ],
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             }
           }
         },
@@ -24147,19 +24472,27 @@
             "psf_protocol": {
               "value": "补件 Fig. S2a,b 焦面 PSF 实验序列",
               "source": "balli_haml_si_2020",
-              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6",
-              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。",
+              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-23",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_si_2020",
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
               "evaluation_plane_um": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_at_lambda_pct": {
               "value": 38.71,
@@ -24300,19 +24633,27 @@
             "psf_protocol": {
               "value": "补件 Fig. S2a,b 焦面 PSF 实验序列",
               "source": "balli_haml_si_2020",
-              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6",
-              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。",
+              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-23",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_si_2020",
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
               "evaluation_plane_um": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_at_lambda_pct": {
               "value": 52.77,
@@ -24453,19 +24794,27 @@
             "psf_protocol": {
               "value": "补件 Fig. S2a,b 焦面 PSF 实验序列",
               "source": "balli_haml_si_2020",
-              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6",
-              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。",
+              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-23",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_si_2020",
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
               "evaluation_plane_um": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_at_lambda_pct": {
               "value": 42.03,
@@ -24606,19 +24955,27 @@
             "psf_protocol": {
               "value": "补件 Fig. S2a,b 焦面 PSF 实验序列",
               "source": "balli_haml_si_2020",
-              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6",
-              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。",
+              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-23",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_si_2020",
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
               "evaluation_plane_um": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_at_lambda_pct": {
               "value": 64.31,
@@ -24759,19 +25116,27 @@
             "psf_protocol": {
               "value": "补件 Fig. S2a,b 焦面 PSF 实验序列",
               "source": "balli_haml_si_2020",
-              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6",
-              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。",
+              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-23",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_si_2020",
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
               "evaluation_plane_um": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_at_lambda_pct": {
               "value": 71.6,
@@ -24912,19 +25277,27 @@
             "psf_protocol": {
               "value": "补件 Fig. S2a,b 焦面 PSF 实验序列",
               "source": "balli_haml_si_2020",
-              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6",
-              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。",
+              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-23",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_si_2020",
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
               "evaluation_plane_um": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_at_lambda_pct": {
               "value": 68.29,
@@ -25065,19 +25438,27 @@
             "psf_protocol": {
               "value": "补件 Fig. S2a,b 焦面 PSF 实验序列",
               "source": "balli_haml_si_2020",
-              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6",
-              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。",
+              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-23",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_si_2020",
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
               "evaluation_plane_um": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_at_lambda_pct": {
               "value": 62.61,
@@ -25218,19 +25599,27 @@
             "psf_protocol": {
               "value": "补件 Fig. S2a,b 焦面 PSF 实验序列",
               "source": "balli_haml_si_2020",
-              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6",
-              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。",
+              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-23",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_si_2020",
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
               "evaluation_plane_um": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_at_lambda_pct": {
               "value": 69.6,
@@ -25371,19 +25760,27 @@
             "psf_protocol": {
               "value": "补件 Fig. S2a,b 焦面 PSF 实验序列",
               "source": "balli_haml_si_2020",
-              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6",
-              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。",
+              "location": "正式补件 pp.2–3 Note 2，Fig. S2b–d；正式主文 PDF p.7 Optical testing；补件 p.7 Fig. S6；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "准直轴上入射，逐色测量。主文一般轴扫 2 μm，焦差 0.5 μm。补件的实际横向物方采样和每个横向宽度的取面规则待补。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-23",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_si_2020",
-                "balli_haml_2020"
+                "balli_haml_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
               "evaluation_plane_um": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_at_lambda_pct": {
               "value": 78.07,
@@ -25621,13 +26018,14 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_2020",
-                "balli_haml_si_2020"
+                "balli_haml_si_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -25635,7 +26033,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "mtf_curve": {
               "value": "已核材料给出焦斑宽度、效率和焦距误差；未取得逐频 MTF 或二维原始 PSF",
@@ -25764,13 +26169,14 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_2020",
-                "balli_haml_si_2020"
+                "balli_haml_si_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -25778,7 +26184,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_lambda_nm": {
               "value": 1000,
@@ -25931,13 +26344,14 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_2020",
-                "balli_haml_si_2020"
+                "balli_haml_si_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -25945,7 +26359,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_lambda_nm": {
               "value": 1100,
@@ -26098,13 +26519,14 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_2020",
-                "balli_haml_si_2020"
+                "balli_haml_si_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -26112,7 +26534,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_lambda_nm": {
               "value": 1200,
@@ -26265,13 +26694,14 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_2020",
-                "balli_haml_si_2020"
+                "balli_haml_si_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -26279,7 +26709,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_lambda_nm": {
               "value": 1300,
@@ -26432,13 +26869,14 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_2020",
-                "balli_haml_si_2020"
+                "balli_haml_si_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -26446,7 +26884,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_lambda_nm": {
               "value": 1400,
@@ -26599,13 +27044,14 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_2020",
-                "balli_haml_si_2020"
+                "balli_haml_si_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -26613,7 +27059,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_lambda_nm": {
               "value": 1500,
@@ -26766,13 +27219,14 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_2020",
-                "balli_haml_si_2020"
+                "balli_haml_si_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -26780,7 +27234,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_lambda_nm": {
               "value": 1600,
@@ -26933,13 +27394,14 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_2020",
-                "balli_haml_si_2020"
+                "balli_haml_si_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -26947,7 +27409,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_lambda_nm": {
               "value": 1700,
@@ -27100,13 +27569,14 @@
             "psf_protocol": {
               "value": "准直轴上入射；焦面横向 FWHM；镜片沿光轴移动采集",
               "source": "balli_haml_2020",
-              "location": "PDF pp.5,7 Experimental results / Optical testing",
-              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。",
+              "location": "PDF pp.5,7 Experimental results / Optical testing；Raptor 规格 PDF p.2 Pixel Pitch 与 Ordering Information",
+              "note": "通用装置为 40×／NA 0.55 物镜、Mitutoyo MT-1 筒镜与 NINOX-VS-CL-640。轴向扫描通常 2 μm，焦距误差用 0.5 μm 步进。继像光路色差由针孔逐波长标定并补偿。实际 FWHM 方向、相机物方采样、单谱点选面细则与原始强度数组未报告。 厂家旧款 VIS-SWIR CameraLink 相机标称像元为 15 μm。实际相机模式、系统放大倍率和物方采样尚未标定。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-11-30",
               "sourceIds": [
                 "balli_haml_2020",
-                "balli_haml_si_2020"
+                "balli_haml_si_2020",
+                "raptor_ninox640_balli_2020"
               ],
               "incidence": "on_axis",
               "object_conjugate": "collimated",
@@ -27114,7 +27584,14 @@
               "evaluation_plane_um": null,
               "reference_plane": null,
               "axial_scan_step_um": 2,
-              "focus_error_scan_step_um": 0.5
+              "focus_error_scan_step_um": 0.5,
+              "sensor_pixel_pitch_um": 15,
+              "sensor_resolution_px": [
+                640,
+                512
+              ],
+              "sensor_model_evidence": "nominal_camera_family",
+              "transverse_sampling_um": null
             },
             "efficiency_lambda_nm": {
               "value": 1800,
@@ -187307,9 +187784,1404 @@
               "display": "G6E5／E6 白光图；定量待补"
             }
           }
+        },
+        {
+          "id": "balli2020_merged20_supp_fdtd_1000",
+          "achromatic_type": "continuous",
+          "model": "Balli 2020 · 20 μm 全镜 FDTD · 1000 nm",
+          "module": "",
+          "variant": "同一一体式 HAML · 全镜 FDTD",
+          "evidence_type": "study",
+          "study_id": "balli2020",
+          "specimen_id": "merged20",
+          "visible_light_use": false,
+          "measurement_scope": "同一 20 μm EPD、名义 NA 0.27 一体式 HAML 的全镜 FDTD 模型。与补件 Fig. S2b–d 同光谱实验可逐波长对读。模型与实物沿用同一器件号。",
+          "values": {
+            "diameter_um": {
+              "value": 20,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部与图注",
+              "note": "作者全口径 FDTD 的入瞳直径 EPD。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "diameter_definition": "entrance_pupil_diameter"
+            },
+            "na": {
+              "value": 0.27,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部",
+              "note": "模拟配置对应的名义 NA。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "lambda_min_nm": {
+              "value": 1000,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "lambda_max_nm": {
+              "value": 1800,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "wavelength_nm": {
+              "value": 1000,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!D5；2-c!D6；2-d!D23",
+              "note": "同一模型输出的谱点，按三张工作表的 Wavelength (nm) 行。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "psf_protocol": {
+              "value": "全镜 Lumerical FDTD · 焦面二维频域监测",
+              "source": "balli_haml_si_2020",
+              "location": "补件 PDF pp.2–3 Note 2、Fig. S2a–b；主文 pp.6–7 FDTD simulations",
+              "note": "Fig. S2 对全镜 FDTD 的输出，焦面频域二维监测器记录强度。作者未列各谱点取焦规则、绝对 z、网格间距和剖面方向。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_si_2020",
+                "balli_haml_2020"
+              ],
+              "simulator": "Lumerical FDTD",
+              "direction": "unspecified",
+              "evaluation_plane_um": null
+            },
+            "simulated_fwhm_um": {
+              "value": 1.85,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!D7，Simulation 行；补件 p.3 Fig. S2b",
+              "note": "作者的焦面横向半高全宽，焦位和剖线方向未单列。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "direction": "unspecified",
+              "evaluation_plane_um": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "全镜模型的聚焦效率 · 纵向坡印廷矢量",
+              "source": "balli_haml_2020",
+              "location": "主文 PDF pp.6–7 FDTD simulations；补件 p.3 Fig. S2c",
+              "note": "作者用纵向坡印廷矢量计算效率。模型的积分圈和独立分母未单列。1.5×FWHM 焦圈与同孔径石英入射面分母见实验 Optical testing。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "integration_window": null,
+              "denominator": "author_denominator_unreported",
+              "denominator_note": "实际模拟参考场、归一化位置、分母和积分范围未单列。",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 63.54,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-c!D8，Simulation 行；补件 p.3 Fig. S2c",
+              "note": "直接照录模拟聚焦效率，逐点归属和积分或归一化限制见模型协议。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported",
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "focus_error_protocol": {
+              "value": "Fig. S2d · 作者模拟焦长百分差",
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!C22:L25；补件 p.3 Fig. S2d",
+              "note": "保留原表正负号和零值。1400 nm 为数表零值谱点，正式补件未定义参考焦面、归一分母或公式。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "reference_wavelength_nm": null,
+              "normalization_denominator": null,
+              "reference_plane_um": null,
+              "zero_value_wavelength_nm": 1400,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_signed_normalized_focal_error_pct": {
+              "value": 3.14,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!D25，Simulation 行；补件 p.3 Fig. S2d",
+              "note": "直接照录归一化百分差。实际模型焦位与物理焦差未由百分差推算。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "original_quantity": "Focal Length Error (%)",
+              "reference_wavelength_nm": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            }
+          }
+        },
+        {
+          "id": "balli2020_merged20_supp_fdtd_1100",
+          "achromatic_type": "continuous",
+          "model": "Balli 2020 · 20 μm 全镜 FDTD · 1100 nm",
+          "module": "",
+          "variant": "同一一体式 HAML · 全镜 FDTD",
+          "evidence_type": "study",
+          "study_id": "balli2020",
+          "specimen_id": "merged20",
+          "visible_light_use": false,
+          "measurement_scope": "同一 20 μm EPD、名义 NA 0.27 一体式 HAML 的全镜 FDTD 模型。与补件 Fig. S2b–d 同光谱实验可逐波长对读。模型与实物沿用同一器件号。",
+          "values": {
+            "diameter_um": {
+              "value": 20,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部与图注",
+              "note": "作者全口径 FDTD 的入瞳直径 EPD。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "diameter_definition": "entrance_pupil_diameter"
+            },
+            "na": {
+              "value": 0.27,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部",
+              "note": "模拟配置对应的名义 NA。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "lambda_min_nm": {
+              "value": 1000,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "lambda_max_nm": {
+              "value": 1800,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "wavelength_nm": {
+              "value": 1100,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!E5；2-c!E6；2-d!E23",
+              "note": "同一模型输出的谱点，按三张工作表的 Wavelength (nm) 行。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "psf_protocol": {
+              "value": "全镜 Lumerical FDTD · 焦面二维频域监测",
+              "source": "balli_haml_si_2020",
+              "location": "补件 PDF pp.2–3 Note 2、Fig. S2a–b；主文 pp.6–7 FDTD simulations",
+              "note": "Fig. S2 对全镜 FDTD 的输出，焦面频域二维监测器记录强度。作者未列各谱点取焦规则、绝对 z、网格间距和剖面方向。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_si_2020",
+                "balli_haml_2020"
+              ],
+              "simulator": "Lumerical FDTD",
+              "direction": "unspecified",
+              "evaluation_plane_um": null
+            },
+            "simulated_fwhm_um": {
+              "value": 2.03,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!E7，Simulation 行；补件 p.3 Fig. S2b",
+              "note": "作者的焦面横向半高全宽，焦位和剖线方向未单列。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "direction": "unspecified",
+              "evaluation_plane_um": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "全镜模型的聚焦效率 · 纵向坡印廷矢量",
+              "source": "balli_haml_2020",
+              "location": "主文 PDF pp.6–7 FDTD simulations；补件 p.3 Fig. S2c",
+              "note": "作者用纵向坡印廷矢量计算效率。模型的积分圈和独立分母未单列。1.5×FWHM 焦圈与同孔径石英入射面分母见实验 Optical testing。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "integration_window": null,
+              "denominator": "author_denominator_unreported",
+              "denominator_note": "实际模拟参考场、归一化位置、分母和积分范围未单列。",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 70.82,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-c!E8，Simulation 行；补件 p.3 Fig. S2c",
+              "note": "直接照录模拟聚焦效率，逐点归属和积分或归一化限制见模型协议。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported",
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "focus_error_protocol": {
+              "value": "Fig. S2d · 作者模拟焦长百分差",
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!C22:L25；补件 p.3 Fig. S2d",
+              "note": "保留原表正负号和零值。1400 nm 为数表零值谱点，正式补件未定义参考焦面、归一分母或公式。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "reference_wavelength_nm": null,
+              "normalization_denominator": null,
+              "reference_plane_um": null,
+              "zero_value_wavelength_nm": 1400,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_signed_normalized_focal_error_pct": {
+              "value": 2.56,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!E25，Simulation 行；补件 p.3 Fig. S2d",
+              "note": "直接照录归一化百分差。实际模型焦位与物理焦差未由百分差推算。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "original_quantity": "Focal Length Error (%)",
+              "reference_wavelength_nm": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            }
+          }
+        },
+        {
+          "id": "balli2020_merged20_supp_fdtd_1200",
+          "achromatic_type": "continuous",
+          "model": "Balli 2020 · 20 μm 全镜 FDTD · 1200 nm",
+          "module": "",
+          "variant": "同一一体式 HAML · 全镜 FDTD",
+          "evidence_type": "study",
+          "study_id": "balli2020",
+          "specimen_id": "merged20",
+          "visible_light_use": false,
+          "measurement_scope": "同一 20 μm EPD、名义 NA 0.27 一体式 HAML 的全镜 FDTD 模型。与补件 Fig. S2b–d 同光谱实验可逐波长对读。模型与实物沿用同一器件号。",
+          "values": {
+            "diameter_um": {
+              "value": 20,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部与图注",
+              "note": "作者全口径 FDTD 的入瞳直径 EPD。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "diameter_definition": "entrance_pupil_diameter"
+            },
+            "na": {
+              "value": 0.27,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部",
+              "note": "模拟配置对应的名义 NA。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "lambda_min_nm": {
+              "value": 1000,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "lambda_max_nm": {
+              "value": 1800,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "wavelength_nm": {
+              "value": 1200,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!F5；2-c!F6；2-d!F23",
+              "note": "同一模型输出的谱点，按三张工作表的 Wavelength (nm) 行。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "psf_protocol": {
+              "value": "全镜 Lumerical FDTD · 焦面二维频域监测",
+              "source": "balli_haml_si_2020",
+              "location": "补件 PDF pp.2–3 Note 2、Fig. S2a–b；主文 pp.6–7 FDTD simulations",
+              "note": "Fig. S2 对全镜 FDTD 的输出，焦面频域二维监测器记录强度。作者未列各谱点取焦规则、绝对 z、网格间距和剖面方向。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_si_2020",
+                "balli_haml_2020"
+              ],
+              "simulator": "Lumerical FDTD",
+              "direction": "unspecified",
+              "evaluation_plane_um": null
+            },
+            "simulated_fwhm_um": {
+              "value": 2.22,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!F7，Simulation 行；补件 p.3 Fig. S2b",
+              "note": "作者的焦面横向半高全宽，焦位和剖线方向未单列。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "direction": "unspecified",
+              "evaluation_plane_um": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "全镜模型的聚焦效率 · 纵向坡印廷矢量",
+              "source": "balli_haml_2020",
+              "location": "主文 PDF pp.6–7 FDTD simulations；补件 p.3 Fig. S2c",
+              "note": "作者用纵向坡印廷矢量计算效率。模型的积分圈和独立分母未单列。1.5×FWHM 焦圈与同孔径石英入射面分母见实验 Optical testing。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "integration_window": null,
+              "denominator": "author_denominator_unreported",
+              "denominator_note": "实际模拟参考场、归一化位置、分母和积分范围未单列。",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 75.58,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-c!F8，Simulation 行；补件 p.3 Fig. S2c",
+              "note": "直接照录模拟聚焦效率，逐点归属和积分或归一化限制见模型协议。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported",
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "focus_error_protocol": {
+              "value": "Fig. S2d · 作者模拟焦长百分差",
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!C22:L25；补件 p.3 Fig. S2d",
+              "note": "保留原表正负号和零值。1400 nm 为数表零值谱点，正式补件未定义参考焦面、归一分母或公式。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "reference_wavelength_nm": null,
+              "normalization_denominator": null,
+              "reference_plane_um": null,
+              "zero_value_wavelength_nm": 1400,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_signed_normalized_focal_error_pct": {
+              "value": 2.56,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!F25，Simulation 行；补件 p.3 Fig. S2d",
+              "note": "直接照录归一化百分差。实际模型焦位与物理焦差未由百分差推算。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "original_quantity": "Focal Length Error (%)",
+              "reference_wavelength_nm": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            }
+          }
+        },
+        {
+          "id": "balli2020_merged20_supp_fdtd_1300",
+          "achromatic_type": "continuous",
+          "model": "Balli 2020 · 20 μm 全镜 FDTD · 1300 nm",
+          "module": "",
+          "variant": "同一一体式 HAML · 全镜 FDTD",
+          "evidence_type": "study",
+          "study_id": "balli2020",
+          "specimen_id": "merged20",
+          "visible_light_use": false,
+          "measurement_scope": "同一 20 μm EPD、名义 NA 0.27 一体式 HAML 的全镜 FDTD 模型。与补件 Fig. S2b–d 同光谱实验可逐波长对读。模型与实物沿用同一器件号。",
+          "values": {
+            "diameter_um": {
+              "value": 20,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部与图注",
+              "note": "作者全口径 FDTD 的入瞳直径 EPD。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "diameter_definition": "entrance_pupil_diameter"
+            },
+            "na": {
+              "value": 0.27,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部",
+              "note": "模拟配置对应的名义 NA。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "lambda_min_nm": {
+              "value": 1000,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "lambda_max_nm": {
+              "value": 1800,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "wavelength_nm": {
+              "value": 1300,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!G5；2-c!G6；2-d!G23",
+              "note": "同一模型输出的谱点，按三张工作表的 Wavelength (nm) 行。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "psf_protocol": {
+              "value": "全镜 Lumerical FDTD · 焦面二维频域监测",
+              "source": "balli_haml_si_2020",
+              "location": "补件 PDF pp.2–3 Note 2、Fig. S2a–b；主文 pp.6–7 FDTD simulations",
+              "note": "Fig. S2 对全镜 FDTD 的输出，焦面频域二维监测器记录强度。作者未列各谱点取焦规则、绝对 z、网格间距和剖面方向。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_si_2020",
+                "balli_haml_2020"
+              ],
+              "simulator": "Lumerical FDTD",
+              "direction": "unspecified",
+              "evaluation_plane_um": null
+            },
+            "simulated_fwhm_um": {
+              "value": 2.4,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!G7，Simulation 行；补件 p.3 Fig. S2b",
+              "note": "作者的焦面横向半高全宽，焦位和剖线方向未单列。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "direction": "unspecified",
+              "evaluation_plane_um": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "全镜模型的聚焦效率 · 纵向坡印廷矢量",
+              "source": "balli_haml_2020",
+              "location": "主文 PDF pp.6–7 FDTD simulations；补件 p.3 Fig. S2c",
+              "note": "作者用纵向坡印廷矢量计算效率。模型的积分圈和独立分母未单列。1.5×FWHM 焦圈与同孔径石英入射面分母见实验 Optical testing。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "integration_window": null,
+              "denominator": "author_denominator_unreported",
+              "denominator_note": "实际模拟参考场、归一化位置、分母和积分范围未单列。",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 79.19,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-c!G8，Simulation 行；补件 p.3 Fig. S2c",
+              "note": "直接照录模拟聚焦效率，逐点归属和积分或归一化限制见模型协议。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported",
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "focus_error_protocol": {
+              "value": "Fig. S2d · 作者模拟焦长百分差",
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!C22:L25；补件 p.3 Fig. S2d",
+              "note": "保留原表正负号和零值。1400 nm 为数表零值谱点，正式补件未定义参考焦面、归一分母或公式。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "reference_wavelength_nm": null,
+              "normalization_denominator": null,
+              "reference_plane_um": null,
+              "zero_value_wavelength_nm": 1400,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_signed_normalized_focal_error_pct": {
+              "value": 1.99,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!G25，Simulation 行；补件 p.3 Fig. S2d",
+              "note": "直接照录归一化百分差。实际模型焦位与物理焦差未由百分差推算。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "original_quantity": "Focal Length Error (%)",
+              "reference_wavelength_nm": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            }
+          }
+        },
+        {
+          "id": "balli2020_merged20_supp_fdtd_1400",
+          "achromatic_type": "continuous",
+          "model": "Balli 2020 · 20 μm 全镜 FDTD · 1400 nm",
+          "module": "",
+          "variant": "同一一体式 HAML · 全镜 FDTD",
+          "evidence_type": "study",
+          "study_id": "balli2020",
+          "specimen_id": "merged20",
+          "visible_light_use": false,
+          "measurement_scope": "同一 20 μm EPD、名义 NA 0.27 一体式 HAML 的全镜 FDTD 模型。与补件 Fig. S2b–d 同光谱实验可逐波长对读。模型与实物沿用同一器件号。",
+          "values": {
+            "diameter_um": {
+              "value": 20,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部与图注",
+              "note": "作者全口径 FDTD 的入瞳直径 EPD。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "diameter_definition": "entrance_pupil_diameter"
+            },
+            "na": {
+              "value": 0.27,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部",
+              "note": "模拟配置对应的名义 NA。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "lambda_min_nm": {
+              "value": 1000,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "lambda_max_nm": {
+              "value": 1800,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "wavelength_nm": {
+              "value": 1400,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!H5；2-c!H6；2-d!H23",
+              "note": "同一模型输出的谱点，按三张工作表的 Wavelength (nm) 行。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "psf_protocol": {
+              "value": "全镜 Lumerical FDTD · 焦面二维频域监测",
+              "source": "balli_haml_si_2020",
+              "location": "补件 PDF pp.2–3 Note 2、Fig. S2a–b；主文 pp.6–7 FDTD simulations",
+              "note": "Fig. S2 对全镜 FDTD 的输出，焦面频域二维监测器记录强度。作者未列各谱点取焦规则、绝对 z、网格间距和剖面方向。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_si_2020",
+                "balli_haml_2020"
+              ],
+              "simulator": "Lumerical FDTD",
+              "direction": "unspecified",
+              "evaluation_plane_um": null
+            },
+            "simulated_fwhm_um": {
+              "value": 2.59,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!H7，Simulation 行；补件 p.3 Fig. S2b",
+              "note": "作者的焦面横向半高全宽，焦位和剖线方向未单列。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "direction": "unspecified",
+              "evaluation_plane_um": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "全镜模型的聚焦效率 · 纵向坡印廷矢量",
+              "source": "balli_haml_2020",
+              "location": "主文 PDF pp.6–7 FDTD simulations；补件 p.3 Fig. S2c",
+              "note": "作者用纵向坡印廷矢量计算效率。模型的积分圈和独立分母未单列。1.5×FWHM 焦圈与同孔径石英入射面分母见实验 Optical testing。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "integration_window": null,
+              "denominator": "author_denominator_unreported",
+              "denominator_note": "实际模拟参考场、归一化位置、分母和积分范围未单列。",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 81.17,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-c!H8，Simulation 行；补件 p.3 Fig. S2c",
+              "note": "直接照录模拟聚焦效率，逐点归属和积分或归一化限制见模型协议。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported",
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "focus_error_protocol": {
+              "value": "Fig. S2d · 作者模拟焦长百分差",
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!C22:L25；补件 p.3 Fig. S2d",
+              "note": "保留原表正负号和零值。1400 nm 为数表零值谱点，正式补件未定义参考焦面、归一分母或公式。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "reference_wavelength_nm": null,
+              "normalization_denominator": null,
+              "reference_plane_um": null,
+              "zero_value_wavelength_nm": 1400,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_signed_normalized_focal_error_pct": {
+              "value": 0.0,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!H25，Simulation 行；补件 p.3 Fig. S2d",
+              "note": "直接照录归一化百分差。实际模型焦位与物理焦差未由百分差推算。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "original_quantity": "Focal Length Error (%)",
+              "reference_wavelength_nm": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            }
+          }
+        },
+        {
+          "id": "balli2020_merged20_supp_fdtd_1500",
+          "achromatic_type": "continuous",
+          "model": "Balli 2020 · 20 μm 全镜 FDTD · 1500 nm",
+          "module": "",
+          "variant": "同一一体式 HAML · 全镜 FDTD",
+          "evidence_type": "study",
+          "study_id": "balli2020",
+          "specimen_id": "merged20",
+          "visible_light_use": false,
+          "measurement_scope": "同一 20 μm EPD、名义 NA 0.27 一体式 HAML 的全镜 FDTD 模型。与补件 Fig. S2b–d 同光谱实验可逐波长对读。模型与实物沿用同一器件号。",
+          "values": {
+            "diameter_um": {
+              "value": 20,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部与图注",
+              "note": "作者全口径 FDTD 的入瞳直径 EPD。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "diameter_definition": "entrance_pupil_diameter"
+            },
+            "na": {
+              "value": 0.27,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部",
+              "note": "模拟配置对应的名义 NA。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "lambda_min_nm": {
+              "value": 1000,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "lambda_max_nm": {
+              "value": 1800,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "wavelength_nm": {
+              "value": 1500,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!I5；2-c!I6；2-d!I23",
+              "note": "同一模型输出的谱点，按三张工作表的 Wavelength (nm) 行。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "psf_protocol": {
+              "value": "全镜 Lumerical FDTD · 焦面二维频域监测",
+              "source": "balli_haml_si_2020",
+              "location": "补件 PDF pp.2–3 Note 2、Fig. S2a–b；主文 pp.6–7 FDTD simulations",
+              "note": "Fig. S2 对全镜 FDTD 的输出，焦面频域二维监测器记录强度。作者未列各谱点取焦规则、绝对 z、网格间距和剖面方向。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_si_2020",
+                "balli_haml_2020"
+              ],
+              "simulator": "Lumerical FDTD",
+              "direction": "unspecified",
+              "evaluation_plane_um": null
+            },
+            "simulated_fwhm_um": {
+              "value": 2.78,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!I7，Simulation 行；补件 p.3 Fig. S2b",
+              "note": "作者的焦面横向半高全宽，焦位和剖线方向未单列。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "direction": "unspecified",
+              "evaluation_plane_um": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "全镜模型的聚焦效率 · 纵向坡印廷矢量",
+              "source": "balli_haml_2020",
+              "location": "主文 PDF pp.6–7 FDTD simulations；补件 p.3 Fig. S2c",
+              "note": "作者用纵向坡印廷矢量计算效率。模型的积分圈和独立分母未单列。1.5×FWHM 焦圈与同孔径石英入射面分母见实验 Optical testing。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "integration_window": null,
+              "denominator": "author_denominator_unreported",
+              "denominator_note": "实际模拟参考场、归一化位置、分母和积分范围未单列。",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 82.24,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-c!I8，Simulation 行；补件 p.3 Fig. S2c",
+              "note": "直接照录模拟聚焦效率，逐点归属和积分或归一化限制见模型协议。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported",
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "focus_error_protocol": {
+              "value": "Fig. S2d · 作者模拟焦长百分差",
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!C22:L25；补件 p.3 Fig. S2d",
+              "note": "保留原表正负号和零值。1400 nm 为数表零值谱点，正式补件未定义参考焦面、归一分母或公式。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "reference_wavelength_nm": null,
+              "normalization_denominator": null,
+              "reference_plane_um": null,
+              "zero_value_wavelength_nm": 1400,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_signed_normalized_focal_error_pct": {
+              "value": -2.85,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!I25，Simulation 行；补件 p.3 Fig. S2d",
+              "note": "直接照录归一化百分差。实际模型焦位与物理焦差未由百分差推算。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "original_quantity": "Focal Length Error (%)",
+              "reference_wavelength_nm": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            }
+          }
+        },
+        {
+          "id": "balli2020_merged20_supp_fdtd_1600",
+          "achromatic_type": "continuous",
+          "model": "Balli 2020 · 20 μm 全镜 FDTD · 1600 nm",
+          "module": "",
+          "variant": "同一一体式 HAML · 全镜 FDTD",
+          "evidence_type": "study",
+          "study_id": "balli2020",
+          "specimen_id": "merged20",
+          "visible_light_use": false,
+          "measurement_scope": "同一 20 μm EPD、名义 NA 0.27 一体式 HAML 的全镜 FDTD 模型。与补件 Fig. S2b–d 同光谱实验可逐波长对读。模型与实物沿用同一器件号。",
+          "values": {
+            "diameter_um": {
+              "value": 20,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部与图注",
+              "note": "作者全口径 FDTD 的入瞳直径 EPD。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "diameter_definition": "entrance_pupil_diameter"
+            },
+            "na": {
+              "value": 0.27,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部",
+              "note": "模拟配置对应的名义 NA。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "lambda_min_nm": {
+              "value": 1000,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "lambda_max_nm": {
+              "value": 1800,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "wavelength_nm": {
+              "value": 1600,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!J5；2-c!J6；2-d!J23",
+              "note": "同一模型输出的谱点，按三张工作表的 Wavelength (nm) 行。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "psf_protocol": {
+              "value": "全镜 Lumerical FDTD · 焦面二维频域监测",
+              "source": "balli_haml_si_2020",
+              "location": "补件 PDF pp.2–3 Note 2、Fig. S2a–b；主文 pp.6–7 FDTD simulations",
+              "note": "Fig. S2 对全镜 FDTD 的输出，焦面频域二维监测器记录强度。作者未列各谱点取焦规则、绝对 z、网格间距和剖面方向。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_si_2020",
+                "balli_haml_2020"
+              ],
+              "simulator": "Lumerical FDTD",
+              "direction": "unspecified",
+              "evaluation_plane_um": null
+            },
+            "simulated_fwhm_um": {
+              "value": 2.96,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!J7，Simulation 行；补件 p.3 Fig. S2b",
+              "note": "作者的焦面横向半高全宽，焦位和剖线方向未单列。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "direction": "unspecified",
+              "evaluation_plane_um": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "全镜模型的聚焦效率 · 纵向坡印廷矢量",
+              "source": "balli_haml_2020",
+              "location": "主文 PDF pp.6–7 FDTD simulations；补件 p.3 Fig. S2c",
+              "note": "作者用纵向坡印廷矢量计算效率。模型的积分圈和独立分母未单列。1.5×FWHM 焦圈与同孔径石英入射面分母见实验 Optical testing。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "integration_window": null,
+              "denominator": "author_denominator_unreported",
+              "denominator_note": "实际模拟参考场、归一化位置、分母和积分范围未单列。",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 84.63,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-c!J8，Simulation 行；补件 p.3 Fig. S2c",
+              "note": "直接照录模拟聚焦效率，逐点归属和积分或归一化限制见模型协议。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported",
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "focus_error_protocol": {
+              "value": "Fig. S2d · 作者模拟焦长百分差",
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!C22:L25；补件 p.3 Fig. S2d",
+              "note": "保留原表正负号和零值。1400 nm 为数表零值谱点，正式补件未定义参考焦面、归一分母或公式。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "reference_wavelength_nm": null,
+              "normalization_denominator": null,
+              "reference_plane_um": null,
+              "zero_value_wavelength_nm": 1400,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_signed_normalized_focal_error_pct": {
+              "value": -5.14,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!J25，Simulation 行；补件 p.3 Fig. S2d",
+              "note": "直接照录归一化百分差。实际模型焦位与物理焦差未由百分差推算。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "original_quantity": "Focal Length Error (%)",
+              "reference_wavelength_nm": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            }
+          }
+        },
+        {
+          "id": "balli2020_merged20_supp_fdtd_1700",
+          "achromatic_type": "continuous",
+          "model": "Balli 2020 · 20 μm 全镜 FDTD · 1700 nm",
+          "module": "",
+          "variant": "同一一体式 HAML · 全镜 FDTD",
+          "evidence_type": "study",
+          "study_id": "balli2020",
+          "specimen_id": "merged20",
+          "visible_light_use": false,
+          "measurement_scope": "同一 20 μm EPD、名义 NA 0.27 一体式 HAML 的全镜 FDTD 模型。与补件 Fig. S2b–d 同光谱实验可逐波长对读。模型与实物沿用同一器件号。",
+          "values": {
+            "diameter_um": {
+              "value": 20,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部与图注",
+              "note": "作者全口径 FDTD 的入瞳直径 EPD。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "diameter_definition": "entrance_pupil_diameter"
+            },
+            "na": {
+              "value": 0.27,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部",
+              "note": "模拟配置对应的名义 NA。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "lambda_min_nm": {
+              "value": 1000,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "lambda_max_nm": {
+              "value": 1800,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "wavelength_nm": {
+              "value": 1700,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!K5；2-c!K6；2-d!K23",
+              "note": "同一模型输出的谱点，按三张工作表的 Wavelength (nm) 行。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "psf_protocol": {
+              "value": "全镜 Lumerical FDTD · 焦面二维频域监测",
+              "source": "balli_haml_si_2020",
+              "location": "补件 PDF pp.2–3 Note 2、Fig. S2a–b；主文 pp.6–7 FDTD simulations",
+              "note": "Fig. S2 对全镜 FDTD 的输出，焦面频域二维监测器记录强度。作者未列各谱点取焦规则、绝对 z、网格间距和剖面方向。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_si_2020",
+                "balli_haml_2020"
+              ],
+              "simulator": "Lumerical FDTD",
+              "direction": "unspecified",
+              "evaluation_plane_um": null
+            },
+            "simulated_fwhm_um": {
+              "value": 3.14,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!K7，Simulation 行；补件 p.3 Fig. S2b",
+              "note": "作者的焦面横向半高全宽，焦位和剖线方向未单列。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "direction": "unspecified",
+              "evaluation_plane_um": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "全镜模型的聚焦效率 · 纵向坡印廷矢量",
+              "source": "balli_haml_2020",
+              "location": "主文 PDF pp.6–7 FDTD simulations；补件 p.3 Fig. S2c",
+              "note": "作者用纵向坡印廷矢量计算效率。模型的积分圈和独立分母未单列。1.5×FWHM 焦圈与同孔径石英入射面分母见实验 Optical testing。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "integration_window": null,
+              "denominator": "author_denominator_unreported",
+              "denominator_note": "实际模拟参考场、归一化位置、分母和积分范围未单列。",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 86.92,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-c!K8，Simulation 行；补件 p.3 Fig. S2c",
+              "note": "直接照录模拟聚焦效率，逐点归属和积分或归一化限制见模型协议。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported",
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "focus_error_protocol": {
+              "value": "Fig. S2d · 作者模拟焦长百分差",
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!C22:L25；补件 p.3 Fig. S2d",
+              "note": "保留原表正负号和零值。1400 nm 为数表零值谱点，正式补件未定义参考焦面、归一分母或公式。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "reference_wavelength_nm": null,
+              "normalization_denominator": null,
+              "reference_plane_um": null,
+              "zero_value_wavelength_nm": 1400,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_signed_normalized_focal_error_pct": {
+              "value": -5.99,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!K25，Simulation 行；补件 p.3 Fig. S2d",
+              "note": "直接照录归一化百分差。实际模型焦位与物理焦差未由百分差推算。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "original_quantity": "Focal Length Error (%)",
+              "reference_wavelength_nm": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            }
+          }
+        },
+        {
+          "id": "balli2020_merged20_supp_fdtd_1800",
+          "achromatic_type": "continuous",
+          "model": "Balli 2020 · 20 μm 全镜 FDTD · 1800 nm",
+          "module": "",
+          "variant": "同一一体式 HAML · 全镜 FDTD",
+          "evidence_type": "study",
+          "study_id": "balli2020",
+          "specimen_id": "merged20",
+          "visible_light_use": false,
+          "measurement_scope": "同一 20 μm EPD、名义 NA 0.27 一体式 HAML 的全镜 FDTD 模型。与补件 Fig. S2b–d 同光谱实验可逐波长对读。模型与实物沿用同一器件号。",
+          "values": {
+            "diameter_um": {
+              "value": 20,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部与图注",
+              "note": "作者全口径 FDTD 的入瞳直径 EPD。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "diameter_definition": "entrance_pupil_diameter"
+            },
+            "na": {
+              "value": 0.27,
+              "source": "balli_haml_si_2020",
+              "location": "PDF p.3 Fig. S2a 顶部",
+              "note": "模拟配置对应的名义 NA。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "lambda_min_nm": {
+              "value": 1000,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "lambda_max_nm": {
+              "value": 1800,
+              "source": "balli_haml_2020",
+              "location": "主文 p.6 Finite-difference time domain (FDTD) simulations；补件 p.3 Fig. S2a",
+              "note": "主文段落的范围单位误印 μm，补件图与工作簿明确单位 nm。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020",
+                "balli_haml_source_2020"
+              ]
+            },
+            "wavelength_nm": {
+              "value": 1800,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!L5；2-c!L6；2-d!L23",
+              "note": "同一模型输出的谱点，按三张工作表的 Wavelength (nm) 行。",
+              "basis": "model",
+              "checked_on": "2026-11-30"
+            },
+            "psf_protocol": {
+              "value": "全镜 Lumerical FDTD · 焦面二维频域监测",
+              "source": "balli_haml_si_2020",
+              "location": "补件 PDF pp.2–3 Note 2、Fig. S2a–b；主文 pp.6–7 FDTD simulations",
+              "note": "Fig. S2 对全镜 FDTD 的输出，焦面频域二维监测器记录强度。作者未列各谱点取焦规则、绝对 z、网格间距和剖面方向。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "balli_haml_si_2020",
+                "balli_haml_2020"
+              ],
+              "simulator": "Lumerical FDTD",
+              "direction": "unspecified",
+              "evaluation_plane_um": null
+            },
+            "simulated_fwhm_um": {
+              "value": 3.33,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-b!L7，Simulation 行；补件 p.3 Fig. S2b",
+              "note": "作者的焦面横向半高全宽，焦位和剖线方向未单列。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "direction": "unspecified",
+              "evaluation_plane_um": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "全镜模型的聚焦效率 · 纵向坡印廷矢量",
+              "source": "balli_haml_2020",
+              "location": "主文 PDF pp.6–7 FDTD simulations；补件 p.3 Fig. S2c",
+              "note": "作者用纵向坡印廷矢量计算效率。模型的积分圈和独立分母未单列。1.5×FWHM 焦圈与同孔径石英入射面分母见实验 Optical testing。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "integration_window": null,
+              "denominator": "author_denominator_unreported",
+              "denominator_note": "实际模拟参考场、归一化位置、分母和积分范围未单列。",
+              "sourceIds": [
+                "balli_haml_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 91.93,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-c!L8，Simulation 行；补件 p.3 Fig. S2c",
+              "note": "直接照录模拟聚焦效率，逐点归属和积分或归一化限制见模型协议。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported",
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "focus_error_protocol": {
+              "value": "Fig. S2d · 作者模拟焦长百分差",
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!C22:L25；补件 p.3 Fig. S2d",
+              "note": "保留原表正负号和零值。1400 nm 为数表零值谱点，正式补件未定义参考焦面、归一分母或公式。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "reference_wavelength_nm": null,
+              "normalization_denominator": null,
+              "reference_plane_um": null,
+              "zero_value_wavelength_nm": 1400,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            },
+            "simulated_signed_normalized_focal_error_pct": {
+              "value": -6.27,
+              "source": "balli_haml_source_2020",
+              "location": "Supplementary Figure 2-d!L25，Simulation 行；补件 p.3 Fig. S2d",
+              "note": "直接照录归一化百分差。实际模型焦位与物理焦差未由百分差推算。",
+              "basis": "model",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "original_quantity": "Focal Length Error (%)",
+              "reference_wavelength_nm": null,
+              "sourceIds": [
+                "balli_haml_source_2020",
+                "balli_haml_si_2020"
+              ]
+            }
+          }
         }
       ],
-      "scope": "71 项研究、236 个器件／测量／系统配置、1091 条比较记录。可按连续波段与离散设计波长筛选。",
+      "scope": "71 项研究、236 个器件／测量／系统配置、1100 条比较记录。可按连续波段与离散设计波长筛选。",
       "task_guidance": [
         {
           "task": "消色差、通光与画质联合评价",
