@@ -29,3 +29,5 @@ Fig. 4b 的效率是针孔焦区实测功率除以入射到镜面的总功率。
 ## 2026-11-23 Tang 原始补件文件登记
 
 ACS Figshare 的公开 OAI-PMH 与文件列表定位组件 `10.1021/acsphotonics.6c00399.s001`、条目 32029879 v1、文件 63774052。登记 `ph6c00399_si_001.pdf` 为 17 页、1423163 字节，MD5 `78f1fd684ae24b7da9fd1654e3ed7697`。Figshare 预览、文件下载和 ACS 出版者入口未取得 PDF 字节。逐样品谱点、<1 μm 的分配、原始 PSF、MTF 数表与协议仍缺。[ACS 文件登记](https://widgets.figshare.com/public/articles/32029879/versions/1/files) · [Crossref 组件](https://api.crossref.org/works/10.1021/acsphotonics.6c00399.s001)
+
+2026-11-29 复核公开文件登记与 Crossref 主文题录，均可读。ACS 正文、Figshare 官方公共文件 API、公开 ndownloader 和 PDF 预览仍返回 HTTP 403。按完整题名、通讯作者 Bo Dai／Dawei Zhang、上海理工大学机构和资助编号查到正式摘要，暂未取得作者全文。<1 μm 维持论文层级原述，等待逐个原型的实际谱点、取焦和残差定义。[官方文件 API](https://api.figshare.com/v2/file/download/63774052) · [主文题录](https://api.crossref.org/works/10.1021/acsphotonics.6c00399)

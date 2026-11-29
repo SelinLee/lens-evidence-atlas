@@ -1657,3 +1657,13 @@ QUALITY-001dk。定向检索近三年原始超透镜和折超研究，以 DOI �
 Cao 2024 作者专利取得并核为跨可见／红外的独立计算例，期刊器件参数待原图补证。另筛 PhotoniX 2024 DOI 10.1186/s43074-024-00132-9，Fig. 3 有实际 RGB 光学校正。器件是带轴向螺旋结构的多层胆甾液晶反射几何相位镜，暂列相邻技术，需再按器件范围核定。下一批继续近期可见光实制，优先查 Tang 2026 的多焦点器件逐波长实测归属与补件。[Cao 核验](CAO_GRAPHENE_REVIEW_2026-11-19.md#2026-11-29-作者专利归属核验) · [PhotoniX 原作](https://link.springer.com/article/10.1186/s43074-024-00132-9)
 
 v0.3.101 本机校验、389 项测试、构建和独立无头 Chrome 验收通过。主矩阵为 70 篇、233 个配置、1077 条记录，开启可见光为 47 篇、629 条。核六滤片中四个无冲突波长散点、五个模拟焦位和宽度、实测轴向空值、CSV／SVG 和原件往返。补件与主文、Thorlabs 手册和 Mitutoyo 目录实际取件并核哈希。
+
+## 2026-11-30-01 · 三波长六偏振实物的焦斑与效率
+
+上一批 v0.3.101 经 [PR #274](https://github.com/SelinLee/lens-evidence-atlas/pull/274) 合并至 `9aa887e`。389 项测试、[主线 CI](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46280535945) 与 [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46280535900) 通过。280 个线上文件逐字节一致，本机无头 Chrome 验证 Wang 的四个实测滤片散点、五个模拟焦位及宽度、可见光筛选、出处往返和六个视口。
+
+QUALITY-001bh。Tang 2026 的 ACS 正文和 Figshare 官方公共文件 API、预览及下载仍为 403，文件登记可读，<1 μm 暂保留论文层级。Zhao 2026 折超混合镜取得期刊登记的作者摘要，正文跳转验证码，继续核逐波长光学校正。Lu 2021 两库截至 2026-11-29 各 50 次，尚未超过经典门槛。[Tang 核验](TANG_ARBABI_DUAL_FOCUS_REVIEW_2026-11-19.md) · [Zhao 题录](https://api.crossref.org/works/10.1364/PRJ.609697) · [Lu Crossref](https://api.crossref.org/works/10.1364/OE.417036) · [Lu OpenAlex](https://api.openalex.org/works/https://doi.org/10.1364/OE.417036)
+
+QUALITY-001dl。沿光学偏振复用前作录入 Chen 2023。该研究于 2023-05-04 正式上线，2026-11-29 Crossref 115 次、OpenAlex 128 次。400 μm 的全硅实物在 3／3.6／4.5 μm 各做两种偏振，式 (3) 共用轴向设计焦面。录 Fig. 3c 六个径向 FWHM、p.4 五个作者效率、光路与归一和缺项。第六项效率 76.78% 的原文重复标左旋，Fig. 3b 对应通道标右旋，数值轴留空。五波长十通道模型与 1 mm 成像件另存实况和准入理由。主矩阵增一篇、一配置、七条。继续核三段作者视频、残余焦位来源及有实测的近期可见光或折超工作。[Chen 核验](CHEN_2023_MWIR_POLARIZATION_EVIDENCE_2026-11-30.md)
+
+v0.3.102 本机校验、390 项测试、构建及独立无头 Chrome 验收通过。主矩阵 71 篇、234 个配置、1084 条记录。可见光 47 篇、629 条，离散可见光 20 篇、225 条。浏览器核六个宽度、五个效率、焦位空值、两原件的哈希、CSV／SVG、引用往返及六个视口。
