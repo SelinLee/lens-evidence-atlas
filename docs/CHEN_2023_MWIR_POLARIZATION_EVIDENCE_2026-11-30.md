@@ -28,3 +28,15 @@ PMC 主文 11 页，SHA-256 为 `1025f3eae63294b35c03f97a930577a6ce20060b098f15d
 Jiuxu Wang 等 2026，DOI `10.1038/s41377-026-02233-5`，正式版 Fig. 3b 报五个波长与各自偏振的实测全息图评价面，目标为 700 μm。Methods 给 600 × 600 μm 非局域硅超表面。主文和 SI Notes 6–10 的实验目标为预设矢量全息图投射，色差约束写进光学设计。属于有实测的消色差全息器件，物体成像或点聚焦的独立透镜证据未定位。留作相邻研究。五个焦位为柱图，逐点数表待补。主文 p.11 声明原始数据可向通讯作者合理请求。PMC 清单仅有文章、图版和补件，DataCite 精确关系 0 项。[正式版 Fig. 3](https://pmc-oa-opendata.s3.amazonaws.com/PMC12982823.1/PMC12982823.1.pdf#page=6) · [正式补件](https://pmc-oa-opendata.s3.amazonaws.com/PMC12982823.1/41377_2026_2233_MOESM1_ESM.pdf)
 
 Zhao 等 2026 的折超混合镜 DOI `10.1364/PRJ.609697` 于 2026-09-30 正式上线，*Photonics Research* 为 2025 年 3 月中科院物理与天体物理大类一区。作者登记的摘要写一折射镜与两超表面联用，报告 8–12 μm、50° 视场、入瞳到传感器 14.12 mm 的光路，以及物距 20 cm 的 USAF 分辨结果 2 lp/mm。原刊直连和 PDF 跳转到验证码，实际焦面、各波长光学校正及分辨读数的图像处理待核。保留候选。[作者摘要及发表登记](https://api.crossref.org/works/10.1364/PRJ.609697) · [原刊卷期](https://opg.optica.org/prj/issue.cfm?issue=10&volume=14) · [2025 版分区](https://www.ablesci.com/journal/detail?id=DMAGeD)
+
+## 2026-11-30 补件视频及公开数据复查
+
+PMC `PMC10160079.1` 的 JATS `supplementary-material` 将三段视频分别归为焦斑、涡旋和偏振成像，三件均实际下载并抽查间隔帧。[PMC JATS 原件](https://pmc-oa-opendata.s3.amazonaws.com/PMC10160079.1/PMC10160079.1.xml)
+
+| 作者视频与文件 | 取件规格 | 本次可核的条件 |
+| --- | --- | --- |
+| Movie 1，`41377_2023_1140_MOESM2_ESM.mp4` | 21.28 s，640×556，8,923,993 字节 | 3／3.6／4.5 μm 与偏振叠字、热点位置随通道轮换。抽查画面未标 z 坐标、物方采样、线性强度或原始轴扫参数。[文件](https://pmc-oa-opendata.s3.amazonaws.com/PMC10160079.1/41377_2023_1140_MOESM2_ESM.mp4) |
+| Movie 2，`41377_2023_1140_MOESM3_ESM.mp4` | 20.96 s，640×556，3,470,056 字节 | 波长、偏振及拓扑荷叠字，对应独立涡旋样片。[文件](https://pmc-oa-opendata.s3.amazonaws.com/PMC10160079.1/41377_2023_1140_MOESM3_ESM.mp4) |
+| Movie 3，`41377_2023_1140_MOESM4_ESM.mp4` | 7.05 s，1600×1200，15,891,142 字节 | 熊猫和竹子偏振图样，显示映射范围随画面调整，未标各通道最佳像面、共用面或原始采集标定。[文件](https://pmc-oa-opendata.s3.amazonaws.com/PMC10160079.1/41377_2023_1140_MOESM4_ESM.mp4) |
+
+按表中顺序，SHA-256 依次为 `bc27d271298e305e06fc6ff1662cf25b9987337667b98955e6c5b67b3ee0c939`、`1a0870d45784a951e75891d39a67a1b5afc4c37b0d48bb2887a0f249175313b3`、`1e2ebff1fc181b9bfe8bc08d104be6813d91ac3a17b3da176aa9489cb34a5c56`。DataCite 精确关联 DOI 与精确题名本轮成功返回，各为零项。新增焦斑视频出处，逐通道轴位、残余焦差、原始 PSF、Strehl、MTF 和未定归属的第六项效率留待原作者记录。[DataCite 关联 DOI](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1038%2Fs41377-023-01140-3%22)

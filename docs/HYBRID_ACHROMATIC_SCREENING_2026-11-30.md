@@ -1,0 +1,10 @@
+# 2026-11-30 折超混合镜的实测消色差筛查
+
+先按现库 DOI、待办及原著索引去重。复核 Zhao 2026 的正文入口和 65 条引文，沿第 54 条追到一项近期可见光 AR 研究。本轮两项均保留候选，逐谱点光学校正依据须由正式图表或作者原始实验材料核实。
+
+| 候选及来源 | 纳入理由与当前证据 | 后续核验 |
+| --- | --- | --- |
+| Zhao 等，*Photonics Research*，2026-09-30，DOI `10.1364/PRJ.609697` | 期刊 2025 年 3 月中科院物理与天体物理大类一区。正式摘要给一折射镜、两超表面、8–12 μm，50° 视场和 14.12 mm 入瞳到传感器间距，报告物距 0.2 m 的 USAF 分辨力 2 lp/mm。题名明确消色差并使用波前重建。[正式题录与作者摘要](https://api.crossref.org/works/10.1364/PRJ.609697) · [分区](https://www.ablesci.com/journal/detail?id=DMAGeD) | Optica 原刊摘要页和 `viewmedia` 请求均落至验证码，中文合作入口拒绝正文。OpenAlex 为 closed，Europe PMC 精确 DOI 和 DataCite DOI 关联各 0，核公开 ORCID 记录未定位附件。需取得正式 p.4456 起实验与原始像，确认透镜光学校正、实测波长、固定评价面和处理阶段。与 2025 年另篇 `10.3788/IRLA20250393` 题名近似，作者、DOI 和系统参数分别核对。[原刊卷期](https://opg.optica.org/prj/issue.cfm?issue=10&volume=14) · [OpenAlex](https://api.openalex.org/works/W7202249614) |
+| Qikai Chen 等，*ACS Photonics*，2024-09-06，DOI `10.1021/acsphotonics.4c00989` | Zhao 第 54 条引文，期刊 2025 年 3 月中科院物理与天体物理大类一区。作者摘要给 3.2 mm 入瞳、整组长度 <7.7 mm、30° 范围内畸变 <2%，并说明计算增强。正式补件目录列 Fig. S1 折射非球面与超表面的相反色散，S3 理想 MTF 和畸变，S4–S5 PSF 和 MTF，S10 滤片对照消色差实验，S11 实拍与 PSF 模拟比较，S14 计算增强。[原刊](https://pubs.acs.org/doi/10.1021/acsphotonics.4c00989) · [分区](https://topj.lib.whu.edu.cn/show.asp?cat=sci&id=13654) | 已核补件 DOI `.s001` 隶属同论文。Figshare `26954985` v1，文件 `49048413`，`ph4c00989_si_001.pdf`，11 页、1,883,377 字节，登记 MD5 `c45493a5baa6667823c6279e4fc62c53`。文件登记可读，正式正文、下载、预览和缩略图请求均为 403，Zenodo DOI 搜索 0，OpenAlex 为 closed。优先取 S10 实验图，核滤片中心和带宽、同面比较、波长间焦位和处理前是否光学校正，厘清 S4–S5 的方向、场点和证据性质。[补件 DOI 登记](https://api.crossref.org/works/10.1021/acsphotonics.4c00989.s001) · [Figshare 文件登记](https://widgets.figshare.com/public/articles/26954985/versions/1/files) |
+
+另核 Zhao 引文附近的 Huang 2025 `10.1109/JLT.2024.3519381` 有 5 mm 红外实拍，200 μm 条目属于仿真。2025 年 3 月中科院工程技术大类二区，2026-11-30 Crossref 与 OpenAlex 均 19 次。Chen 2026 `10.1002/nap2.70228` 与 Zhao 有合著关系，核到的可见光 4.584 mm 口径及相对焦移小于 0.3% 来自模拟。两者留在检索记录。[Huang Crossref](https://api.crossref.org/works/10.1109/JLT.2024.3519381) · [Huang 分区](https://www.ais.cn/journal/database/4727) · [Chen 原刊 PDF](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/nap2.70228)

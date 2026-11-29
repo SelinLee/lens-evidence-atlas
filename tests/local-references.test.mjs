@@ -10,11 +10,11 @@ const added=lens.rows.filter(r=>studies.includes(r.study_id));
 const get=id=>lens.rows.find(r=>r.id===id).values;
 
 test('four supplied studies are deduplicated across versions, supplements and spectral rows',()=>{
- assert.equal(added.length,78);assert.equal(new Set(added.map(r=>r.study_id)).size,4);
- assert.equal(new Set(added.map(r=>r.study_id+'/'+r.specimen_id)).size,13);
- assert.equal(lens.rows.length,1535);assert.equal(new Set(lens.rows.map(r=>r.study_id)).size,83);
+ assert.equal(added.length,81);assert.equal(new Set(added.map(r=>r.study_id)).size,4);
+ assert.equal(new Set(added.map(r=>r.study_id+'/'+r.specimen_id)).size,14);
+ assert.equal(lens.rows.length,1538);assert.equal(new Set(lens.rows.map(r=>r.study_id)).size,83);
  assert.ok(!added.some(r=>/arxiv|proxy/i.test(r.study_id)));
- assert.equal(data.sources.length,469);assert.ok(data.sources.filter(s=>/balli_|lin_spdc|chang_dispersion|choi_rgb/.test(s.id)&&!s.id.includes('_cloud')).every(s=>s.checked_on===(s.id.startsWith('balli_haml_')?'2026-11-19':'2026-11-14')&&s.scope));
+ assert.equal(data.sources.length,472);assert.ok(data.sources.filter(s=>/balli_|lin_spdc|chang_dispersion|choi_rgb/.test(s.id)&&!s.id.includes('_cloud')).every(s=>s.checked_on===(s.id.startsWith('balli_haml_')?'2026-11-19':'2026-11-14')&&s.scope));
 });
 
 test('Lin measured x and y PSF widths and complete-device efficiency retain the original ordered sequences',()=>{
@@ -112,6 +112,40 @@ test('Choi plots the author-reported red error relative to design and the separa
  assert.deepEqual(axisPoints(rows,'wavelength_nm','simulated_psf_fwhm_x_um').map(({x,y})=>[x,y]),[[450,.336],[532,.4029],[635,.469]]);
  assert.equal(workspace.sources.get('device-choi_rgb_ned_si_2025').publication_source,
   workspace.sources.get('device-choi_rgb_ned_2025').id);
+});
+
+test('Choi USAF line widths track three actual wavelengths and the separate finite-conjugate bench',()=>{
+ const rows=lens.rows.filter(row=>row.study_id==='choi2025'&&row.specimen_id==='rgb_usaf_relay');
+ assert.deepEqual(rows.map(row=>row.values.wavelength_nm.value),[450,532,635]);
+ for(const [i,row] of rows.entries()){
+  const v=row.values,w=v.resolved_test_line_width_um;
+  assert.equal(row.achromatic_type,'discrete');
+  assert.equal(row.visible_light_use,true);
+  assert.equal(v.diameter_um.value,10000);
+  assert.equal(v.na.value,.7);
+  assert.equal(v.illumination.input_objective_na,.30);
+  assert.equal(v.illumination.target_scale_divisor,6.4);
+  assert.equal(w.value,[.8625,.96875,1.0875][i]);
+  assert.equal(w.basis,'derived_from_measurement');
+  assert.equal(w.calculation_origin,'authors');
+  assert.equal(w.source,'choi_rgb_ned_si_2025');
+  assert.match(w.location,/p\.22.*p\.21 Fig\. S10b/);
+  assert.equal(w.target_group,6);
+  assert.equal(w.target_element,null);
+  assert.equal(w.contrast_threshold,null);
+  assert.equal(w.field_point,null);
+  assert.equal(v.mtf_curve.value,null);
+  assert.equal(v.measured_focal_um,undefined);
+  assert.equal(v.fwhm_um,undefined);
+ }
+ const workspace=createWorkspace(load(),data);
+ const seen=workspace.domains.find(domain=>domain.id==='metalens').rows.filter(row=>row.specimen_id==='rgb_usaf_relay');
+ assert.deepEqual(axisPoints(seen,'wavelength_nm','resolved_test_line_width_um').map(({x,y})=>[x,y]),[[450,.8625],[532,.96875],[635,1.0875]]);
+ const relay=get('choi2025_rgb_450').psf_protocol;
+ assert.equal(relay.relay_objective_na,.8);
+ assert.equal(relay.sensor_pixel_pitch_um,4.65);
+ assert.equal(relay.transverse_sampling_um,null);
+ assert.equal(relay.detector_binning,null);
 });
 
 test('the near-eye prototype keeps diagonal FOV and author bar contrast separate from CPD, MTF50 and panel refresh',()=>{
