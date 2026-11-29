@@ -45,3 +45,11 @@ p.14 列补件 `lpor72174-sup-0001-SuppMat.pdf`。补件直连、Wiley 下载接
 原文的理论参考 FWHM 三值单独进入模型参考字段，基于 Fig. 4d 所用理想曲线，未核到精确公式。p.9 §2.5 作者从约 1.2 mm 的传感器有效像圈给总角视场 9.8°（±4.9°）；对应物距 20 mm、USAF 放大率 0.38 的实拍配置。Fig. 6c 文中给出 10 lp/mm 的亮暗差判据（高于最大值的 15%），其频率参考面、方向及明确对比度公式待核，不当作系统 MTF 数值。[正式稿 §2.4](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/lpor.72174#page=7) · [§2.5](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/lpor.72174#page=9)
 
 2026-11-25 本机独立无头 Chrome 取得大学正式发布 PDF 1337214 字节及 502×419 的复刊实测 MTF 图。图中频率轴 cycles/mm、x 截线、色彩图谱同前记录，未核到原 PSF 与逐频数表。Crossref 登记可达，Europe PMC 精确 DOI、DataCite 关联查找均零项。补件直连实际 403，另部分出版商入口连接复位。原文 ARIM 号 `JPMXP1226UTU1231`，大学发布 PDF p.5 则为 `JPMXP1226UT1231`。已查两种印字及课题号，尚未定位公开附属数据。失谐 2%／6%／5% 的归属和逐偏振原值继续留空。[大学联合发布 PDF](https://www.tuat.ac.jp/documents/tuat/outline/disclosure/pressrelease/2026/20261111_01.pdf) · [复刊图](https://www.tuat.ac.jp/images/tuat/outline/disclosure/pressrelease/2026/20261111_01_03.png)
+
+## 2026-11-29 补取接收链标称规格与会议线索
+
+重读正式版 p.9 §2.4 指向 Fig. S1／Table S2 的失谐段。上下句分别采用数值评估和实测焦距表述。p.12 §4.3 只列三个准直激光通道及七个卤素滤片通道，轴扫使用手动测微台。Table S2 的器件、统计定义、2%／6%／5% 是模拟还是实测，以及 Table S4 的唯一滤片型号／带宽仍待核。Wiley 原件和两域补件直连 403，Zenodo 精确关联检索 0，OpenAlex 只列期刊版，TUAT 作者或 DOI 搜索未返回可用结果。本次新增可访问的厂家说明与补件入口，继续保留实验缺口。[主文 §2.4](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/lpor.72174#page=9) · [正式补件](https://onlinelibrary.wiley.com/doi/suppl/10.1002/lpor.72174/supinfo/lpor72174-sup-0001-SuppMat.pdf)
+
+采集链的 Thorlabs CS165MU/M 手册 §5.1 给 **3.45 × 3.45 μm** 标称传感器像元。Mitutoyo M Plan Apo 20X 官方目录给无限远校正、物镜 NA 0.42、550 nm 物镜焦距 10 mm。20× 是物镜标称值。实际管镜、放大倍率、像元合并、焦斑面 μm/px、轴扫步长和重复数均待核。物镜 NA 与样片设计 NA 0.1 各自保留。490／580 nm 实测有轴向副焦斑，§2.4 合述的约 4.6、5.5 mm 属 Fig. 5i 的 Rayleigh–Sommerfeld 轴向强度计算，该段没有逐色独立的实测峰值。[Thorlabs 手册印刷 p.22](https://l-optics.ru/upload/iblock/97b/q4wcq2k7w4i6dhrz816x6zdyjg51gihn/CS165MU_M-Manual.pdf#page=26) · [Mitutoyo 目录](https://www2.mitutoyo.co.jp/eng/support/service/catalog/04/E14020.pdf#page=14)
+
+同作者组 OMN 2025 前序会议，DOI `10.1109/OMN65869.2025.11125995`，会议手册索引提到 450／532／633 nm 共焦与 ±1% 实验焦距误差。作者目录和 Crossref 实取 200，IEEE 条目 202 空响应、PDF 418，手册直连 404。未得到会议完整方法、样片编号、口径或误差参考，会议数字只留线索。期刊实物两个光路用各自的 90／30 μm 结果。[同作者会议目录](https://ykawaguchi-photonics.github.io/publications/2025-hasegawa-omn/) · [会议手册索引](https://omn2025.org/programlist/OMN2025Booklet.pdf) · [会议正式题录](https://api.crossref.org/works/10.1109/OMN65869.2025.11125995)

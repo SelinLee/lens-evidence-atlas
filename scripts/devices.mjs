@@ -279,12 +279,14 @@ export function validateDevices(d,catalog){
  const simulatedFocal=r.values.simulated_focal_um;
  if(Number.isFinite(simulatedFocal?.value)){
   const wavelength=r.values.wavelength_nm,protocol=r.values.psf_protocol;
-  const fromAxialPeak=simulatedFocal.position_definition==='axial_intensity_maximum'&&wavelength?.value>0&&wavelength.basis==='model';
+  const hasSimulatedWavelength=wavelength?.value>0&&wavelength.basis==='model';
+  const fromAxialScan=hasSimulatedWavelength&&
+   ['axial_intensity_maximum','author_reported_axial_scan'].includes(simulatedFocal.position_definition);
   const tableWithDesignOnly=simulatedFocal.position_definition==='author_reported_unspecified'&&
    simulatedFocal.model_wavelength_status==='author_nominal_design_only'&&wavelength?.value===null&&
    protocol?.nominal_design_wavelength_nm>0;
   if(!(simulatedFocal.value>0)||simulatedFocal.basis!=='model'||simulatedFocal.calculation_origin!=='authors'||
-   !(fromAxialPeak||tableWithDesignOnly)||!protocol?.value||Number.isFinite(r.values.measured_focal_um?.value))errors.push('simulated focal context');
+   !(fromAxialScan||tableWithDesignOnly)||!protocol?.value||Number.isFinite(r.values.measured_focal_um?.value))errors.push('simulated focal context');
  }
  const measuredFocal=r.values.measured_focal_um;
  if(measuredFocal?.position_definition==='minimum_transverse_fwhm'&&

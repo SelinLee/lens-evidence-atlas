@@ -1640,8 +1640,20 @@ Feng 双层镜的 Crossref 组件 DOI、Figshare 文件登记为 200，ACS、Fig
 
 上一批 v0.3.99 经 [PR #272](https://github.com/SelinLee/lens-evidence-atlas/pull/272) 合并至 `81ef5a1`。388 项测试、[主线 CI](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46276306661) 与 [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46276306540) 成功。独立无头 Chrome 核三色散点、标靶线宽、筛选、引用往返及六视口。279 个线上文件和本机构建逐字节一致，两张备选图版 HTTP 200。
 
-QUALITY-001ca。取得原研究六位共同作者的《光电工程》正文及复刊图，核 §3.1.1、图 3d 和参考文献 [47]。确认同一实物五色轴向强度、焦面强度和双向剖面，补单元材料及逐列出处。团队正文的五个焦斑横向尺寸原印值保留为文字，原刊 FWHM 定义待核。合成前设计参数保留出处，样片口径和设计参考面待核。共同轴向参考线刻度 20，参考波长、逐色最佳焦位和峰峰焦移未核。ACS Figshare 组件与唯一六页补件文件登记核到，原件和预览仍为 403。原始 PSF、MTF、Strehl、效率条件欠缺。主库仍 69 篇、236 个配置、1065 条比较记录。[本批核验](DAI_2021_HOLOGRAPHIC_ACHROMATIC_EVIDENCE_2026-11-22.md#2026-11-29-五波长复刊实验)
+QUALITY-001ca。取得原研究六位共同作者的《光电工程》正文及复刊图，核 §3.1.1、图 3d 和参考文献 [47]。确认同一实物五色轴向强度、焦面强度和双向剖面，补单元材料及逐列出处。团队正文的五个焦斑横向尺寸原印值保留为文字，原刊 FWHM 定义待核。合成前设计参数保留出处，样片口径和设计参考面待核。共同轴向参考线刻度 20，参考波长、逐色最佳焦位和峰峰焦移未核。ACS Figshare 组件与唯一六页补件文件登记核到，原件和预览仍为 403。原始 PSF、MTF、Strehl、效率条件欠缺。主库仍 69 篇、231 个配置、1065 条比较记录。[本批核验](DAI_2021_HOLOGRAPHIC_ACHROMATIC_EVIDENCE_2026-11-22.md#2026-11-29-五波长复刊实验)
 
 对照了 Lin 2025 厘米级超临界镜的作者全文索引，§2B 报七点 FWHM，400／450 nm 的宽度未达到文中亚衍射判据；图 4b 为光学消色差实测。器件是多级光刻胶环带，仍保留为 MDL 检索记录。Zhao 2026 DOI 10.1364/PRJ.609697 已核 Crossref 正式发布日期为 2026-09-30，OpenAlex 本次未列公开全文。下一批优先查 Hasegawa 2026 的原补件 Fig. S1、Tables S2 和 S4，核失谐焦距的证据性质及滤片条件；继续区分新见折超混合镜的实际光学校正、模拟和图像重建。[Lin 核验](LIN_2025_CENTIMETER_ASCL_EVIDENCE_2026-11-22.md) · [Zhao 正式题录](https://api.crossref.org/works/10.1364/PRJ.609697)
 
 v0.3.100 本机校验、388 项测试、构建和独立无头 Chrome 预览通过。核同文分组、五个波长／NA 散点、可见光和离散筛选、横向尺寸显示、焦位留空及引用往返。团队 PDF 与图文件的哈希匹配，Figshare 文件登记 HTTP 200。
+
+## 2026-11-29-08 · 采样规格与近期中波红外消色差实拍
+
+上一批 v0.3.100 经 [PR #273](https://github.com/SelinLee/lens-evidence-atlas/pull/273) 合并 `e087b15`。388 项测试、[主线 CI](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46278322870) 和 [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46278322894) 通过。线上 279 个文件与本机构建逐字节一致，独立无头 Chrome 核验 Dai 的五色散点、焦斑文字、滤选、来源往返和六个视口。
+
+QUALITY-001bl。补 Hasegawa 2026 三条准直激光及七条卤素滤片行的接收链出处。厂家标称像元 3.45 μm，接收物镜 NA 0.42。有效横向采样、轴步进和滤片规格仍待原刊补件，490／580 nm 的实测副峰与 Fig. 5i 模拟分别记录。前序 OMN 2025 同团队会议题录已核，全文及与期刊实物对应未核。失谐焦距 2%／6%／5% 的测量性质待 Fig. S1、Table S2。[Hasegawa 核验](HASEGAWA_2026_MODEL_EVIDENCE_2026-11-19.md#2026-11-29-补取接收链标称规格与会议线索)
+
+QUALITY-001dk。定向检索近三年原始超透镜和折超研究，以 DOI 对照现有条目。新增 2026-11-03 上线的 Wang 中波红外论文，ACS Nano 为 2025 年中科院材料科学大类一区。主文明确 MS-ID 按五波长光学校正。取得 PMC 正式 PDF、补件，Fig. S8a 提供同一实物六带固定像面原始传感器图，S8b 为双曲相位对照。89 mm 稀疏外径、356 mm 名义焦距、8 m 物距、原始图、带宽与五个模拟焦位/FWHM 分别入库。两组滤片中心冲突留空，逐色实测轴峰、残差、MTF、Strehl 和聚焦效率待核。新增 1 篇、2 个可比较配置、12 条可比较记录，普通对照另存。中波红外应用已关联。[Wang 核验](WANG_2026_SPARSE_MWIR_EVIDENCE_2026-11-29.md)
+
+Cao 2024 作者专利取得并核为跨可见／红外的独立计算例，期刊器件参数待原图补证。另筛 PhotoniX 2024 DOI 10.1186/s43074-024-00132-9，Fig. 3 有实际 RGB 光学校正。器件是带轴向螺旋结构的多层胆甾液晶反射几何相位镜，暂列相邻技术，需再按器件范围核定。下一批继续近期可见光实制，优先查 Tang 2026 的多焦点器件逐波长实测归属与补件。[Cao 核验](CAO_GRAPHENE_REVIEW_2026-11-19.md#2026-11-29-作者专利归属核验) · [PhotoniX 原作](https://link.springer.com/article/10.1186/s43074-024-00132-9)
+
+v0.3.101 本机校验、389 项测试、构建和独立无头 Chrome 验收通过。主矩阵为 70 篇、233 个配置、1077 条记录，开启可见光为 47 篇、629 条。核六滤片中四个无冲突波长散点、五个模拟焦位和宽度、实测轴向空值、CSV／SVG 和原件往返。补件与主文、Thorlabs 手册和 Mitutoyo 目录实际取件并核哈希。

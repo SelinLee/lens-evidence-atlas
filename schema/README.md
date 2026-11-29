@@ -73,7 +73,7 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 
 `system_contrast_protocol`区分作者称MTF contrast的USAF线对Michelson对比度与PSF-FFT/严格正弦MTF。`metric_kind: usaf_michelson_linepair_contrast`、`direction_aggregation`（horizontal/vertical/mean_of_horizontal_vertical）、`frequency_unit: lp/mm`、`field_point`（未知null）、实际谱点和`processing_stage`必须保留；captured标作者`derived_from_measurement`、deconvolved标`reconstruction`，不能互换或把横纵平均改成独立S/T。多谱点汇总不绑定一个数值波长。MTF低于0.01的阈值不是频率测量值，中心像素/传感器圆域总计数也不混入聚焦功率效率。
 
-`simulated_focal_um`保存作者模拟轴向焦位，正值、`basis: model`、`calculation_origin: authors`和`psf_protocol`。轴向峰强度取焦用`position_definition: axial_intensity_maximum`及明确模型谱点（`wavelength_nm`也为`model`）。原表报告模型焦位但取焦细节和实际网格波长待核时，可用`author_reported_unspecified`及`model_wavelength_status: author_nominal_design_only`，`wavelength_nm.value`留空并保留`psf_protocol.nominal_design_wavelength_nm`。同一行的数值型模拟和实测焦位互斥。报告的模型焦位、设计f、实测焦位和本库复算各自溯源。
+`simulated_focal_um`保存作者模拟轴向焦位，正值、`basis: model`、`calculation_origin: authors`和`psf_protocol`。轴向峰强度取焦用`position_definition: axial_intensity_maximum`及明确模型谱点（`wavelength_nm`也为`model`）。作者逐谱点报告轴扫焦位且峰值判据未给时，用 `author_reported_axial_scan`，保留模拟波长和轴扫参考。原表报告模型焦位但取焦细节和实际网格波长待核时，可用`author_reported_unspecified`及`model_wavelength_status: author_nominal_design_only`，`wavelength_nm.value`留空并保留`psf_protocol.nominal_design_wavelength_nm`。同一行的数值型模拟和实测焦位互斥。报告的模型焦位、设计f、实测焦位和本库复算各自溯源。
 
 实测轴向最小横向FWHM取焦用`measured_focal_um`、`position_definition: minimum_transverse_fwhm`、`basis: derived_from_measurement`及作者计算，绑定实测谱点与`psf_protocol`。轴位、区间宽度和示例剖面采集面的来源分开。`cylindrical_aperture_width_um`保存柱面光学器件具有光焦度方向的横向尺度，圆形口径列按器件的原始定义填写。
 
