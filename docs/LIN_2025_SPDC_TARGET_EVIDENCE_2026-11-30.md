@@ -1,0 +1,37 @@
+# Lin 2025 高 NA SPDC 超透镜的标靶实拍与效率核验
+
+Jingen Lin 等，*Light: Science & Applications* 14, 110，DOI `10.1038/s41377-024-01731-8`，正式在线日期 2025-03-05。2025 年 3 月中科院期刊分区表物理与天体物理大类一区。研究以高低折射率台阶补偿传播色散，并在径向分区复用纳米柱，验证 650–1000 nm 内同一实物的轴向聚焦。优先核指定参考目录已存正式 PDF 和 DOCX，沿用原 `lin2025` 文献号。高 NA 0.9 焦斑记录与 NA 0.7 标靶系统分别定位。[正式主文](https://www.nature.com/articles/s41377-024-01731-8.pdf) · [正式出版日期](https://api.crossref.org/works/10.1038/s41377-024-01731-8) · [分区条目](https://www.iikx.com/sci/technology/20600.html)
+
+两份原件分别为 1,960,052 与 1,974,967 字节。SHA-256 分别为 `2602cb420e753f103a55cbdecce860277da51d1b330626aed481496dc57df490` 和 `50c22a1ceaf13c8d1c925639773ecc80d1dab451f5f9318bd182f53edbc2e8af`，与指定参考目录一致。PMC 的正式 DOCX 副本也一致。主文 Fig. 4 正式图版实际取件 69,587 字节，SHA-256 `2f87bb20778da0e08d962a80879fbca8224c0e92f65a090d905a4cf4a62bcff8`。[补件](https://static-content.springer.com/esm/art%3A10.1038%2Fs41377-024-01731-8/MediaObjects/41377_2024_1731_MOESM1_ESM.docx) · [PMC Fig. 4](https://pmc-oa-opendata.s3.amazonaws.com/PMC11880545.1/41377_2024_1731_Fig4_HTML.jpg)
+
+## NA 0.7 的独立成像台
+
+主文 p.6 Imaging performance 与 p.8 Fig. 4、Table 1 公开半径 30.0 μm（口径 60 μm）、NA 0.7 实物，经有限共轭光路拍摄 1951 USAF 第 8 组第 6 元。补件 `word/media/image54.png` 的 Fig. S4b 给出 YSL SC-pro 7 光源、带通滤片、20× 照明物镜、实物靶、超透镜、100× 接收物镜、管镜与 CMOS。x 线偏振片标在另一个聚焦台 Fig. S4a。台位、放大率校准、物像距离和逐色是否重调焦未报告。[正式主文 p.6](https://www.nature.com/articles/s41377-024-01731-8.pdf#page=6) · [补件 Fig. S4](https://static-content.springer.com/esm/art%3A10.1038%2Fs41377-024-01731-8/MediaObjects/41377_2024_1731_MOESM1_ESM.docx)
+
+| 照明 | 作者原始图版 Fig. S6 | MSR 增强 Fig. 4 | 标尺 |
+| --- | --- | --- | ---: |
+| 650–1000 nm 宽带 | 左侧 | 左侧 | 2 μm |
+| 700 nm | 右上左侧 | 右上左侧 | 2 μm |
+| 800 nm | 右上右侧 | 右上右侧 | 2 μm |
+| 900 nm | 右下左侧 | 右下左侧 | 2 μm |
+| 1000 nm | 右下右侧 | 右下右侧 | 2 μm |
+
+各组图各有五条条件记录。主文明确 Fig. 4 经过多尺度 Retinex（MSR）。补件 Discussion 3 末句写原始图在 Fig. S5，正式 Docx 的 Fig. S5 图注和 `word/media/image55.png` 是焦斑。所指标靶图由 Fig. S6 图注和 `word/media/image56.png` 核定，其 SHA-256 为 `41a32fbd816ff6bcd9b7ee538eb88d034ab976cdfbc029f4e3caf4c0659c8029`。这份公开排版图的原始传感器灰度、曝光、剪裁和强度校准仍待核。[补件原件](https://static-content.springer.com/esm/art%3A10.1038%2Fs41377-024-01731-8/MediaObjects/41377_2024_1731_MOESM1_ESM.docx) · [Fig. 4](https://pmc-oa-opendata.s3.amazonaws.com/PMC11880545.1/41377_2024_1731_Fig4_HTML.jpg)
+
+宽带成像的 **1.10 μm** 保留作者原印字，出自 p.6 Imaging performance 和 p.8 Table 1 的 NA 0.7 行。原文未交代哪一图像阶段用于判断最细线宽，所以单列宽带汇总并保留阶段不详。各单谱点分别有原始和增强图，阈值、空间频率响应、数值场点和横向色差数表未公布。[主文 p.8](https://www.nature.com/articles/s41377-024-01731-8.pdf#page=8)
+
+## 轴向证据与聚焦效率
+
+主文 Fig. 3b–e 的 NA 0.9 数据来自 x 线偏振的五色轴扫和对应焦面剖线。NA 0.7 的补件 Fig. S5a 五图白线齐于 z 轴 30 μm 刻度，图注称焦面，实际参考原点和逐色峰位未列。双向 FWHM 继续各用作者原值。Fig. 2e 为模拟。主文 p.9 正式数据声明指向主文和补件，额外数据可向通讯作者请求。PMC11880545.1 的 10 项公开对象含正文、正式 Docx 和出版图版，DataCite 精确 DOI 关联 0 项，未取得原始 PSF 和 MTF 数表。[主文 Fig. 3, Methods](https://www.nature.com/articles/s41377-024-01731-8.pdf#page=7) · [PMC 文件清单](https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC11880545.1%2F) · [DataCite](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1038%2Fs41377-024-01731-8%22)
+
+接收相机 Basler acA2040-90um 的 `General Specifications` 给名义像元 **5.5 × 5.5 μm**、2048 × 2048 阵列。该值附于焦斑与成像光路，原位放大率、实际物方采样、滤片通带、轴向步长及逐色最佳焦面继续留空。[厂家规格](https://docs.baslerweb.com/aca2040-90um#general-specifications)
+
+| 波长 (nm) | NA 0.9 作者 FDTD (%) | NA 0.9 作者实测 (%) | NA 0.7 作者实测 (%) |
+| ---: | ---: | ---: | ---: |
+| 650 | 22.4 | 8.43 | 7.1 |
+| 700 | 27.9 | 8.08 | 7.8 |
+| 800 | 29.1 | 13.15 | 9.2 |
+| 900 | 23.9 | 10.07 | 11.3 |
+| 1000 | 25.9 | 15.18 | 10.4 |
+
+五个模拟值采自 Supplementary Discussion 3 同一明确列表。该段的计量为焦面半径 3×FWHM 圆内的功率除以入射光功率，进一步的参考光阑、椭圆斑宽度取向和统计误差未知。既有实测协议里误写的“设计焦面”已按作者原句改为“焦面”。[Supplementary Discussion 3](https://static-content.springer.com/esm/art%3A10.1038%2Fs41377-024-01731-8/MediaObjects/41377_2024_1731_MOESM1_ESM.docx)

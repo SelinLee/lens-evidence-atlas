@@ -10,16 +10,16 @@ const added=lens.rows.filter(r=>studies.includes(r.study_id));
 const get=id=>lens.rows.find(r=>r.id===id).values;
 
 test('four supplied studies are deduplicated across versions, supplements and spectral rows',()=>{
- assert.equal(added.length,90);assert.equal(new Set(added.map(r=>r.study_id)).size,4);
- assert.equal(new Set(added.map(r=>r.study_id+'/'+r.specimen_id)).size,14);
- assert.equal(lens.rows.length,1551);assert.equal(new Set(lens.rows.map(r=>r.study_id)).size,83);
+ assert.equal(added.length,106);assert.equal(new Set(added.map(r=>r.study_id)).size,4);
+ assert.equal(new Set(added.map(r=>r.study_id+'/'+r.specimen_id)).size,15);
+ assert.equal(lens.rows.length,1567);assert.equal(new Set(lens.rows.map(r=>r.study_id)).size,83);
  assert.ok(!added.some(r=>/arxiv|proxy/i.test(r.study_id)));
- assert.equal(data.sources.length,474);assert.ok(data.sources.filter(s=>/balli_|lin_spdc|chang_dispersion|choi_rgb/.test(s.id)&&!s.id.includes('_cloud')).every(s=>s.checked_on>=(s.id.startsWith('balli_haml_')?'2026-11-19':'2026-11-14')&&s.scope));
+ assert.equal(data.sources.length,477);assert.ok(data.sources.filter(s=>/balli_|lin_spdc|chang_dispersion|choi_rgb/.test(s.id)&&!s.id.includes('_cloud')).every(s=>s.checked_on>=(s.id.startsWith('balli_haml_')?'2026-11-19':'2026-11-14')&&s.scope));
 });
 
 test('Lin measured x and y PSF widths and complete-device efficiency retain the original ordered sequences',()=>{
  for(const [spec,diam,na,x,y,e]of [['na09',40.2,.9,[401,458,495,524,656],[388,402,441,480,574],[8.43,8.08,13.15,10.07,15.18]],['na07',60,.7,[575,571,820,839,851],[549,524,748,785,848],[7.1,7.8,9.2,11.3,10.4]]]){
-  const rows=added.filter(r=>r.study_id==='lin2025'&&r.specimen_id===spec);
+  const rows=added.filter(r=>r.study_id==='lin2025'&&r.specimen_id===spec&&r.values.fwhm_x_um);
   assert.deepEqual(rows.map(r=>r.values.wavelength_nm.value),[650,700,800,900,1000]);
   for(const [i,r]of rows.entries()){
    const v=r.values;assert.equal(v.diameter_um.value,diam);assert.equal(v.na.value,na);assert.equal(v.height_nm.value,500);
@@ -29,6 +29,51 @@ test('Lin measured x and y PSF widths and complete-device efficiency retain the 
    if(spec==='na07')assert.equal(v.design_focal_um,undefined);else assert.equal(v.design_focal_um.value,9.7);
   }
  }
+});
+
+test('Lin distinguishes the original and Retinex images, author resolution, and NA 0.9 efficiency model',()=>{
+ const rows=added.filter(row=>row.study_id==='lin2025');
+ const imaging=rows.filter(row=>row.specimen_id==='na07_imaging');
+ assert.equal(imaging.length,11);
+ for(const suffix of ['broadband',700,800,900,1000]){
+  const raw=get(`lin2025_na07_usaf_captured_${suffix}`),enhanced=get(`lin2025_na07_usaf_retinex_${suffix}`);
+  assert.equal(raw.chromatic.processing_stage,'captured');
+  assert.equal(raw.chromatic.basis,'measured');
+  assert.match(raw.chromatic.location,/Fig. S6.*word\/media\/image56.png/);
+  assert.equal(enhanced.chromatic.processing_stage,'multi_scale_retinex');
+  assert.equal(enhanced.chromatic.basis,'reconstruction');
+  assert.match(enhanced.chromatic.location,/Fig. 4/);
+  assert.equal(raw.chromatic.figure_scale_bar_um,2);
+  assert.equal(enhanced.chromatic.figure_scale_bar_um,2);
+  for(const values of [raw,enhanced]){
+   assert.equal(values.resolved_test_line_width_um,undefined);
+   assert.equal(values.measured_focal_um,undefined);
+   if(typeof suffix==='number')assert.equal(values.wavelength_nm.value,suffix);
+   else assert.equal(values.wavelength_nm,undefined);
+  }
+ }
+ const summary=get('lin2025_na07_usaf_broadband_summary');
+ assert.equal(summary.resolved_test_line_width_um.value,1.1);
+ assert.equal(summary.resolved_test_line_width_um.display,'1.10');
+ assert.equal(summary.resolved_test_line_width_um.processing_stage,'author_resolution_stage_unreported');
+ assert.equal(summary.mtf_curve.value,null);
+ const model=rows.filter(row=>row.id.startsWith('lin2025_na09_fdtd_'));
+ assert.deepEqual(model.map(({values:v})=>[v.wavelength_nm.value,v.simulated_focusing_efficiency_pct.value]),[[650,22.4],[700,27.9],[800,29.1],[900,23.9],[1000,25.9]]);
+ for(const {values:v} of model){
+  assert.equal(v.wavelength_nm.basis,'model');
+  assert.equal(v.simulated_focusing_efficiency_pct.calculation_origin,'authors');
+  assert.equal(v.efficiency_protocol.integration_radius_fwhm_factor,3);
+  assert.equal(v.efficiency_at_lambda_pct,undefined);
+ }
+ const focus=get('lin2025_na07_700').psf_protocol;
+ assert.match(focus.note,/白线齐于 z 轴 30 μm 刻度/);
+ assert.equal(focus.evaluation_plane_um,null);
+ assert.equal(focus.sensor_pixel_pitch_um,5.5);
+ assert.equal(focus.transverse_sampling_um,null);
+ const workspace=createWorkspace(load(),data), lensDomain=workspace.domains.find(domain=>domain.id==='metalens');
+ const rowsInPlot=lensDomain.rows.filter(row=>row.study_id==='lin2025');
+ assert.deepEqual(axisPoints(rowsInPlot,'diameter_um','resolved_test_line_width_um').map(({x,y})=>[x,y]),[[60,1.1]]);
+ assert.equal(axisPoints(rowsInPlot,'wavelength_nm','measured_focal_um').length,0);
 });
 
 test('Balli primary source data retain four measured devices, exact efficiency series and per-cell locators',()=>{
