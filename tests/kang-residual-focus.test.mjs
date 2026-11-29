@@ -45,16 +45,39 @@ test('Kang modeled widths and curve-only evidence preserve the authority and una
     assert.equal(v.simulated_fwhm_um.basis, 'model');
     assert.equal(v.simulated_fwhm_um.direction, 'unspecified');
     assert.equal(v.simulated_fwhm_um.evaluation_plane_um, null);
-    assert.equal(v.efficiency_at_lambda_pct, undefined);
   }
   for (const { values: v } of si) {
     assert.equal(v.efficiency_protocol.denominator, 'incident_power_on_metalens');
     assert.equal(v.efficiency_protocol.radius_um, null);
+    assert.equal(v.efficiency_at_lambda_pct.value, null);
+    assert.equal(v.efficiency_at_lambda_pct.basis, 'unresolved');
     assert.equal(v.mtf_curve.frequency_unit, null);
     assert.equal(v.mtf_curve.data_availability.raw_psf, null);
   }
-  assert.ok(zr.every(row => row.values.efficiency_protocol === undefined
+  assert.ok(zr.every(row => row.values.efficiency_protocol === undefined && row.values.efficiency_at_lambda_pct === undefined
     && row.values.mtf_curve.data_availability.status === 'no_mtf_in_checked_material'));
+});
+
+test('Kang pairs best-focus measurements with same-wavelength model widths and binds the correct collection hardware', () => {
+  const sinx = rows.filter(row => row.specimen_id === 'kang_sinx' && row.values.fwhm_um);
+  const per = rows.filter(row => row.specimen_id === 'kang_zro2' && row.values.fwhm_um);
+  const differences = group => group.map(row => row.values.fwhm_um.same_wavelength_model_comparison.absolute_difference_um);
+  assert.deepEqual(differences(sinx), [1.3028, 0.4097, 0.1258, 1.1737, 1.0643]);
+  assert.deepEqual(differences(per), [2.7, 3.2, 2.6, 2.2, 3.8, 2.7, 1.5, 2.3, 1.8, 3]);
+  assert.deepEqual(sinx.map(row => row.values.psf_protocol.nominal_collection_magnification), [15, 20, 20, 20, 20]);
+  assert.deepEqual(sinx.map(row => row.values.psf_protocol.collection_objective_nominal_na), [0.31, 0.4, 0.4, 0.4, 0.4]);
+  assert.ok(sinx.every(row => row.values.psf_protocol.detector_pixel_pitch_um === 6.5));
+  assert.ok(per.every(row => row.values.psf_protocol.detector_pixel_pitch_um === null));
+  for (const {values} of [...sinx, ...per]) {
+    const comparison = values.fwhm_um.same_wavelength_model_comparison;
+    assert.equal(comparison.calculation_origin, 'atlas');
+    assert.equal(comparison.measured_evaluation_plane_um, values.measured_focal_um.value);
+    assert.equal(comparison.measured_fwhm_um, values.fwhm_um.value);
+    assert.equal(comparison.simulated_fwhm_um, values.simulated_fwhm_um.value);
+    assert.equal(comparison.simulated_evaluation_plane_um, null);
+    assert.equal(values.psf_protocol.object_plane_pixel_size_um, null);
+    assert.equal(values.psf_protocol.common_design_plane_raw_psf, null);
+  }
 });
 
 test('a spectral peak-to-peak result rejects a wrong value or a different specimen', () => {
