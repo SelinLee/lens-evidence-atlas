@@ -4,6 +4,7 @@
 
 按应用查询透镜指标的定义、重要性依据与性能参考。仓库与查询网页均按用户确认**公开**。
 
+- [应用需求试点：热成像、工业远心测量、微透镜](https://selinlee.github.io/lens-evidence-atlas/requirements.html)可按任务查看指标重要性、公开性能、测试条件与原文。
 - [GitHub Pages 查询网页](https://selinlee.github.io/lens-evidence-atlas/)
 - [证据与比较规则](docs/EVIDENCE_POLICY.md)
 - [贡献与更新方法](CONTRIBUTING.md)

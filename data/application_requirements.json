@@ -1,0 +1,578 @@
+{
+  "checked_on": "2026-11-29",
+  "labels": {
+    "koenig_thermal_2020": "König 等（PTB），2020",
+    "jobert_thermal_ogi_2026": "Jobert 等（Lynred），2026",
+    "flir_a700_science_24": "FLIR A700 专业科学套件，P/N 85903-0102",
+    "flir_thermal_distance_2023": "FLIR，热像仪测温距离指南",
+    "yuan_telecentric_edges_2025": "袁竟等，光学精密工程，2025",
+    "lai_telecentric_dimensions_2026": "Lai 等，Measurement，2026",
+    "tele_definition": "Edmund Optics，Distortion and Telecentricity",
+    "edmund_platinumtl_62913": "Edmund Optics，PlatinumTL #62-913",
+    "austin_cpmd_2025": "Austin 等，BNL 作者稿，2025",
+    "li_telecentricity_compensation_2019": "Li 等，Measurement，2019",
+    "li_telecentric_depth_2025": "李文杰等，光学精密工程，2025",
+    "richards": "Richards 等，Nature Communications，2023",
+    "richards_si": "Richards 等，Nature Communications，2023，补充材料",
+    "kim_lee_plenoptic_2025": "Kim 与 Lee，Scientific Reports，2025"
+  },
+  "applications": [
+    {
+      "id": "app_10",
+      "name": "长波红外热成像",
+      "tasks": [
+        {
+          "id": "thermal-contrast",
+          "title": "辨别工件表面的微小温差",
+          "goal": "在规定距离、目标尺寸和温差下识别热点，并满足现场允许的漏检率。",
+          "metrics": [
+            {
+              "name": "噪声等效温差（NETD）",
+              "importance": "关键项",
+              "basis": "实验定义与同机对照支持的编辑判断",
+              "why": "NETD 量化时域噪声折算的等效温差。目标与背景温差接近这个量级时，噪声会掩盖对比度。",
+              "basisRefs": [
+                {
+                  "location": "§4.1.3，时域噪声与信噪比为 1 的定义",
+                  "source_id": "koenig_thermal_2020",
+                  "anchor": "#page=7"
+                },
+                {
+                  "location": "§3 Materials and Methods，表 1。DOI 10.3390/s26103270",
+                  "source_id": "jobert_thermal_ogi_2026"
+                }
+              ],
+              "requirement": "待给定最小目标温差、可接受的漏检率和观察时间，再用实际目标验证。",
+              "results": [
+                {
+                  "kind": "商业规格",
+                  "value": "<25 mK",
+                  "conditions": "A700 非制冷整机，24° 镜头，目标 +30 °C，7.5–14 μm。时间滤波和积分时间未列。",
+                  "location": "Imaging and optical data / Thermal sensitivity，Detector data",
+                  "source_id": "flir_a700_science_24"
+                },
+                {
+                  "kind": "同机实测",
+                  "value": "19.2 mK（宽带）／85 mK（加窄带滤片）",
+                  "conditions": "用于气体成像研究的PICO640S BB 7–14 非制冷配置，6.5–14.0 μm 宽带与加装 7.0–8.75 μm 滤片对照。镜头 35 mm、f/1.0，系统 30 Hz。数据由传感器厂商研究团队报告。该装置的工件热点检出率待验证。",
+                  "location": "§3 Materials and Methods，表 1。DOI 10.3390/s26103270",
+                  "overview": "同一非制冷系统，更换滤片前后",
+                  "source_id": "jobert_thermal_ogi_2026"
+                },
+                {
+                  "kind": "实验室实测",
+                  "value": "73.5 mK ／34.6 mK",
+                  "conditions": "PTB 匿名非制冷相机 2／3，30.0 °C 板源，方法 A 连续 100 帧逐像素分析。两机原配光路与波段不同。",
+                  "location": "§4.1.3，表 5。相机配置见表 2",
+                  "source_id": "koenig_thermal_2020",
+                  "anchor": "#page=8"
+                }
+              ],
+              "gap": "同机加滤片前后的差异可比较。不同来源的目标温度、光路和噪声带宽还未对齐。",
+              "id": "netd"
+            },
+            {
+              "name": "单像素瞬时视场（IFOV）",
+              "importance": "关键项",
+              "basis": "原厂采样参数与目标尺寸指南支持的编辑判断",
+              "why": "同一热点距离越远，占据的像素越少。像素混入周围背景时，读出的温差会被压低。",
+              "basisRefs": [
+                {
+                  "location": "How Far Can You Measure with a Thermal Camera?，目标覆盖像素段",
+                  "source_id": "flir_thermal_distance_2023"
+                }
+              ],
+              "requirement": "先记录最小热点直径与最大工作距离，再用该尺寸的热靶验证可见对比度。",
+              "results": [
+                {
+                  "kind": "商业规格",
+                  "value": "0.65 mrad/像素",
+                  "conditions": "A700 的 24° × 18° 配置，焦距 18 mm，640 × 480 像素，像元间距 12 μm。该值描述角采样。",
+                  "location": "Imaging and optical data / Spatial resolution (IFOV)，Detector data",
+                  "source_id": "flir_a700_science_24"
+                }
+              ],
+              "gap": "此配置的全场 MTF 和给定尺寸热靶的检出率仍待测量。",
+              "id": "ifov"
+            }
+          ]
+        },
+        {
+          "id": "thermal-absolute",
+          "title": "判定工件绝对温度是否超限",
+          "goal": "在规定温度、环境、距离与目标表面条件下，将温度示值和可溯源参考比较，并为临界读数留出判定余量。",
+          "metrics": [
+            {
+              "name": "绝对测温误差",
+              "importance": "验收项",
+              "basis": "厂商限定规格与校准方法支持的编辑判断",
+              "why": "示值相对参考温度的偏差可能使临近限值的工件被错判。验收应覆盖实际工作量程与环境。",
+              "basisRefs": [
+                {
+                  "location": "Measurement / Object temperature range and accuracy",
+                  "source_id": "flir_a700_science_24"
+                },
+                {
+                  "location": "§3.2，校准源溯源方法",
+                  "source_id": "koenig_thermal_2020",
+                  "anchor": "#page=5"
+                }
+              ],
+              "requirement": "待指定工件温度限值、允许示值误差和超限判定规则。",
+              "results": [
+                {
+                  "kind": "商业规格",
+                  "value": "±2 °C",
+                  "conditions": "A700 选 −20 至 120 °C 量程，目标 −20 至 100 °C，环境 15 至 35 °C。",
+                  "location": "Measurement / Object temperature range and accuracy，第一量程",
+                  "source_id": "flir_a700_science_24"
+                }
+              ],
+              "gap": "实际工件的发射率、反射背景与校准偏差仍须独立确定。",
+              "id": "temperature-error"
+            },
+            {
+              "name": "校准扩展不确定度 U（k = 2）",
+              "importance": "关键项",
+              "basis": "论文不确定度预算支持的编辑判断",
+              "why": "临近限值时，校准本身的不确定度会影响超限判断。参考源改变，剩余判定余量也会改变。",
+              "basisRefs": [
+                {
+                  "location": "§5.2，表 13 及其后不确定度预算讨论",
+                  "source_id": "koenig_thermal_2020",
+                  "anchor": "#page=16"
+                }
+              ],
+              "requirement": "根据允许误判风险分配测量不确定度预算，报告覆盖因子和实际工况。",
+              "results": [
+                {
+                  "kind": "论文预算估计",
+                  "value": "0.19 °C（腔源）／1.22 °C（板源）",
+                  "conditions": "同一匿名相机 1，100.0 °C，分别用水热管腔源和板源校准。均为扩展不确定度估计，k = 2。",
+                  "location": "§5.2，p. 440 表 13，相机 1 的 100.0 °C 行",
+                  "overview": "同一相机，100 °C 校准，覆盖因子 k = 2",
+                  "source_id": "koenig_thermal_2020",
+                  "anchor": "#page=16"
+                }
+              ],
+              "gap": "两值只用于比较该相机的校准预算。现场的表面与环境贡献须另行计入。",
+              "id": "uncertainty"
+            },
+            {
+              "name": "源尺寸效应（SSE）",
+              "importance": "条件项",
+              "basis": "改变辐射源口径的对照实验支持的编辑判断",
+              "why": "小工件周围的辐射会经散射或反射进入测量区。中心温度相同，改变热源覆盖面积仍可使示值偏移。",
+              "basisRefs": [
+                {
+                  "location": "§4.1.4，图 8",
+                  "source_id": "koenig_thermal_2020",
+                  "anchor": "#page=8"
+                }
+              ],
+              "requirement": "用现场目标的视角和中心测量区复现几何条件，再规定允许的尺寸相关偏差。",
+              "results": [
+                {
+                  "kind": "论文图中估读",
+                  "value": "约 −0.4 K（相机 1）／−2.1 K（相机 2）",
+                  "conditions": "100.0 °C 板源，距两机均 400 mm。口径从 300 mm 缩至 60 mm，取中心直径 60 像素区域，相对各自 300 mm 示值读图。",
+                  "location": "§4.1.4，p. 432 图 8 左端点",
+                  "source_id": "koenig_thermal_2020",
+                  "anchor": "#page=8"
+                }
+              ],
+              "gap": "图中未列端点误差条。目标尺寸、距离或镜头变化后需要重新验证。",
+              "id": "source-size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app_03",
+      "name": "工业远心测量",
+      "tasks": [
+        {
+          "id": "planar-dimensions",
+          "title": "固定物距的二维尺寸验收",
+          "goal": "在指定视场和照明下测量工件外径，用独立参考件检查整机示值与基准的偏差。",
+          "metrics": [
+            {
+              "name": "相对参考件的尺寸偏差",
+              "importance": "验收项",
+              "basis": "按验收任务定义，研究提供实测依据",
+              "why": "靠近公差边界时，直径示值的偏差可能改变工件的合格判定。应以参考实物复核整套相机、镜头、光源和算法。",
+              "requirement": "待取得图纸公差、参考件不确定度及验收规则，再设整机允许误差。",
+              "basisRefs": [
+                {
+                  "location": "第 4 节设备说明，§4.2 图 11、表 4，pp. 2585、2588–2589",
+                  "source_id": "yuan_telecentric_edges_2025"
+                },
+                {
+                  "location": "摘要，Experiments and discussion 节公开节选",
+                  "source_id": "lai_telecentric_dimensions_2026"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "研究实测 · 二维整机",
+                  "value": "补偿后最大绝对偏差在 1.6 µm 以内",
+                  "conditions": "标称 1.5、3、5 mm 的测针球；参考直径 1.4994、2.9995、4.9994 mm。0.634× 双远心镜头、工作距离 45 mm；绿色平行光源 PWM 15、18、20、25、28 档。",
+                  "location": "第 4 节设备说明，§4.2 图 11、表 4，pp. 2585、2588–2589",
+                  "overview": "三种测针球、五档背光的二维测量",
+                  "source_id": "yuan_telecentric_edges_2025"
+                },
+                {
+                  "kind": "研究实测 · 摘要报告",
+                  "value": "平均误差 <1 µm，最大误差 <2 µm",
+                  "conditions": "独立的二维远心系统，结合畸变校正、轮廓约束和光强补偿。已核出版社摘要与实验节选；测试件尺寸、全场位置、重复数及平均误差定义待核。",
+                  "location": "摘要，Experiments and discussion 节公开节选",
+                  "source_id": "lai_telecentric_dimensions_2026"
+                }
+              ],
+              "gap": "两项研究的参考件和统计条件未对齐。当前可查看各自的结果，尚不能据此确定跨系统前沿。",
+              "id": "dimensional-error"
+            },
+            {
+              "name": "全视场几何畸变",
+              "importance": "关键项",
+              "basis": "原厂几何说明与系统实验，编辑归纳",
+              "why": "同一工件移到视场边缘，像点位置可能偏移。波浪形畸变在某个场点可接近零，单个场点难以代表整幅图。",
+              "requirement": "应分配畸变误差预算，并检查标定后中心和边缘的物方残差。",
+              "basisRefs": [
+                {
+                  "location": "Imaging Resource Guide §4.2，图 2–3",
+                  "source_id": "tele_definition"
+                },
+                {
+                  "location": "摘要，Experiments and discussion 节公开节选",
+                  "source_id": "lai_telecentric_dimensions_2026"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "商业规格 · 镜头",
+                  "value": "典型畸变 <0.020%",
+                  "conditions": "Edmund #62-913，588 nm，固定倍率 0.5×、工作距离 175 mm。规格对应镜头，交付系统需另测校正后的残差。",
+                  "location": "Specifications → Optical Properties",
+                  "source_id": "edmund_platinumtl_62913"
+                }
+              ],
+              "gap": "不同厂家可能使用几何畸变或电视畸变口径。比较须注明定义和场点。",
+              "id": "distortion"
+            },
+            {
+              "name": "光照变化导致的边缘定位偏移",
+              "importance": "关键项",
+              "basis": "同一试件改变照明的对照实验",
+              "why": "照明会移动灰度边缘的位置。对同一测针球，改变光强即可使未经补偿的直径示值变化数微米。",
+              "requirement": "在生产照明上下限重复测量参考件，把定位偏差计入直径误差预算。",
+              "basisRefs": [
+                {
+                  "location": "第 4 节设备说明，§4.2 图 11、表 4，pp. 2585、2588–2589",
+                  "source_id": "yuan_telecentric_edges_2025"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "按论文表 4 复算",
+                  "value": "5 mm 球：光强从 15 调到 28 档，原始示值相差 4.386 µm",
+                  "conditions": "固定物距、绿色平行背光。表 4 端点示值为 4999.877 和 4995.491 µm；同两档补偿后为 4999.902 和 5000.295 µm。差值由本库按表相减。",
+                  "location": "第 4 节设备说明，§4.2 图 11、表 4，pp. 2585、2588–2589",
+                  "source_id": "yuan_telecentric_edges_2025"
+                }
+              ],
+              "gap": "PWM 档位依赖该装置；移植到另一光源须重新测量边缘响应。",
+              "id": "edge-shift"
+            }
+          ]
+        },
+        {
+          "id": "variable-height",
+          "title": "工件高度变化时复测尺寸",
+          "goal": "覆盖夹具实际高度公差，在中心及边缘重复测量同一参考尺寸，检查更换高度后示值能否保持在误差预算内。",
+          "metrics": [
+            {
+              "name": "远心度与尺寸对高度的敏感性",
+              "importance": "关键项",
+              "basis": "几何模型与镜头规格，编辑归纳",
+              "why": "实际主光线与光轴存在夹角。同一条边离开标定平面后，像的位置会随高度变化，即使画面仍然清晰。",
+              "requirement": "按允许高度偏差和尺寸误差分配远心度；在实际波长、多个场点测量尺寸随高度的变化。",
+              "basisRefs": [
+                {
+                  "location": "§2.2.2，图 3–4，作者稿 PDF pp. 9–11，图 4 顶部标注",
+                  "source_id": "austin_cpmd_2025",
+                  "anchor": "#page=11"
+                },
+                {
+                  "location": "Introduction 中 0.1° 主光线倾角例",
+                  "source_id": "li_telecentricity_compensation_2019"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "研究实测 · 同条件光路对照",
+                  "value": "高度 −15 至 +15 mm：角点最大位移 X/Y 为 0.76/0.68 px 与 0.075/0.10 px",
+                  "conditions": "同一棋盘格轴移 30 mm，比较两个端面图像中的角点。前组为 Edmund #55-348 双远心镜头，后组为调过间距的傅里叶镜＋成像镜。数值按图 4 分轴标注；正文对后组另概述为 0.08 px。",
+                  "location": "§2.2.2，图 3–4，作者稿 PDF pp. 9–11，图 4 顶部标注",
+                  "overview": "同一棋盘格，两种光路的角点位移",
+                  "source_id": "austin_cpmd_2025",
+                  "anchor": "#page=11"
+                },
+                {
+                  "kind": "商业规格 · 镜头",
+                  "value": "典型远心度 <0.055°",
+                  "conditions": "Edmund #62-913，588 nm，0.5×、工作距离 175 mm。厂商未在该规格行提供倍率随高度的实测曲线。",
+                  "location": "Specifications → Optical Properties",
+                  "source_id": "edmund_platinumtl_62913"
+                },
+                {
+                  "kind": "模型示例 · 原文估算",
+                  "value": "轴向移动 1 mm，单侧径向误差约 1.7 µm",
+                  "conditions": "主光线倾角取 0.1°；1 mm × tan(0.1°) 约为 1.75 µm。示例描述单个场点的径向偏移，不直接给出工件直径误差。",
+                  "location": "Introduction 中 0.1° 主光线倾角例",
+                  "source_id": "li_telecentricity_compensation_2019"
+                }
+              ],
+              "gap": "图中像素位移对应角点稳定性，换算工件长度误差仍需特征间距、物方像素标尺和场点。商业镜头规格与该角点实验的型号不同。",
+              "id": "telecentricity"
+            },
+            {
+              "name": "满足对比度条件的景深",
+              "importance": "条件项",
+              "basis": "镜头测试条件，按装夹任务判断",
+              "why": "高度变化会降低边缘对比度；能否在不同高度定位同一条边，取决于工作光圈、目标空间频率和可接受对比度。",
+              "requirement": "覆盖夹具高度范围，并在实际边缘算法和照明下复核尺寸重复性。",
+              "basisRefs": [
+                {
+                  "location": "Specifications → Optical Properties",
+                  "source_id": "edmund_platinumtl_62913"
+                },
+                {
+                  "location": "第 4 节设备说明，§4.2 图 11、表 4，pp. 2585、2588–2589",
+                  "source_id": "yuan_telecentric_edges_2025"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "商业规格 · 镜头",
+                  "value": "景深 ±2.05 mm",
+                  "conditions": "Edmund #62-913，0.5×、175 mm 工作距离；f/10，以 20 lp/mm 时仍有 20% 对比度为判据。",
+                  "location": "Specifications → Optical Properties",
+                  "source_id": "edmund_platinumtl_62913"
+                }
+              ],
+              "gap": "判定景深的对比度阈值不能用来直接计算尺寸示值的不确定度。",
+              "id": "depth-of-field"
+            },
+            {
+              "name": "跨深度三维重建的球径偏差",
+              "importance": "条件项",
+              "basis": "三维结构光系统同装置对照",
+              "why": "工件表面需要三维重建时，不同深度的径向畸变会传入点云，从而改变拟合出来的球径。",
+              "requirement": "使用三维重建时，按实际深度范围和参考工件核定允许偏差。二维轮廓任务另做跨高度长度验证。",
+              "basisRefs": [
+                {
+                  "location": "实验装置与标定见图 6–8，标准球四个重建区域见 p. 173 图 13、表 4",
+                  "source_id": "li_telecentric_depth_2025"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "研究实测 · 三维整机",
+                  "value": "四区域中最大球径偏差 35.2 → 8.1 µm",
+                  "conditions": "同一枚出厂直径 38.0845 mm 标准球，在四个区域分别重建并拟合球面。对比固定参数与按深度修正参数；采用 12 步相移结构光。",
+                  "location": "实验装置与标定见图 6–8，标准球四个重建区域见 p. 173 图 13、表 4",
+                  "source_id": "li_telecentric_depth_2025"
+                }
+              ],
+              "gap": "该值只覆盖一枚球、四个球面区域和该套三维系统；二维投影长度仍缺同条件独立对照。",
+              "id": "sphere-fit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app_14",
+      "name": "微透镜阵列与光场",
+      "tasks": [
+        {
+          "id": "multicolor-focus",
+          "title": "单元在多个波长聚焦",
+          "goal": "在指定波长让光能集中到焦斑，并控制各色焦点沿光轴的偏移。",
+          "metrics": [
+            {
+              "name": "聚焦效率",
+              "importance": "关键项",
+              "basis": "依据实验的编辑判断",
+              "why": "效率决定有多少入射光进入可利用的焦斑。Richards 的同工艺对照显示，增大数值孔径会牺牲部分效率。",
+              "basisRefs": [
+                {
+                  "location": "结果 Fig. 3b/c；Methods / Focusing efficiency",
+                  "source_id": "richards",
+                  "anchor": "#Fig3"
+                },
+                {
+                  "location": "结果 Fig. 5；Discussion 中提高 NA 的对照",
+                  "source_id": "richards",
+                  "anchor": "#Fig5"
+                }
+              ],
+              "requirement": "由最弱波长的光功率预算给出最低效率，并约定是逐色调焦还是共用固定焦面。",
+              "results": [
+                {
+                  "kind": "论文内最佳",
+                  "value": "51–70%",
+                  "conditions": "488、542、612、633 nm；几何折衍混合双片，口径约 90 μm、NA 约 0.3。每个波长各取 10 个样品的最高值，再报四个最高值的范围。焦圈半径取焦斑半高全宽的 3 倍，功率相对于邻近空白基底同孔径参考。",
+                  "location": "结果 Fig. 3b/c；Methods / Focusing efficiency",
+                  "overview": "10 只微透镜，在四个波长分别取最佳样品",
+                  "source_id": "richards",
+                  "anchor": "#Fig3"
+                },
+                {
+                  "kind": "研究实测",
+                  "value": "45–64%",
+                  "conditions": "488、542、612、633 nm；几何折衍混合双片，口径约 90 μm、NA 约 0.3。每个波长各取上述 10 个样品的均值，再报四个均值的范围。焦圈半径取焦斑半高全宽的 3 倍，功率相对于邻近空白基底同孔径参考。",
+                  "location": "结果 Fig. 3b/c；Methods / Focusing efficiency",
+                  "source_id": "richards",
+                  "anchor": "#Fig3"
+                }
+              ],
+              "gap": "四个离散测点；固定共同焦面的带内最低效率待测。",
+              "id": "efficiency"
+            },
+            {
+              "name": "轴向色差（焦位随波长变化）",
+              "importance": "关键项",
+              "basis": "依据实验的编辑判断",
+              "why": "不同颜色的焦点前后错开时，固定像面只能让部分波长清晰。作者用轴向扫描比较折射与衍射组合对焦位的影响。",
+              "basisRefs": [
+                {
+                  "location": "结果 Fig. 3a；Methods / Focal length measurements",
+                  "source_id": "richards",
+                  "anchor": "#Fig3"
+                }
+              ],
+              "requirement": "最大允许焦移应由有效景深和图像清晰度要求给出，同时指定参考波长。",
+              "results": [
+                {
+                  "kind": "研究实测",
+                  "value": "约 4 μm（作者报约 2.8%）",
+                  "conditions": "488、542、612、633 nm；几何折衍混合双片，口径约 90 μm、NA 约 0.3。以 542 nm 为中心波长。图中各点是 10 个样品的平均焦距，正文给出中心焦距附近的平均焦距误差。",
+                  "location": "结果 Fig. 3a；Methods / Focal length measurements",
+                  "source_id": "richards",
+                  "anchor": "#Fig3"
+                }
+              ],
+              "gap": "作者报告的是相对中心焦距的误差描述；全带最大峰谷差和跨波长共同焦面尚待验证。",
+              "id": "chromatic-shift"
+            },
+            {
+              "name": "数值孔径（NA）",
+              "importance": "条件项",
+              "basis": "同工艺设计权衡",
+              "why": "更大的收光角可改变聚焦尺度，同时增加制造精细结构的难度。需要和实测效率、色差一起选定。",
+              "basisRefs": [
+                {
+                  "location": "结果 Fig. 5；Discussion 中提高 NA 的对照",
+                  "source_id": "richards",
+                  "anchor": "#Fig5"
+                },
+                {
+                  "location": "Table S1，p. 9，Fig. 5a 与 Fig. 5h 两行",
+                  "source_id": "richards_si"
+                }
+              ],
+              "requirement": "由工作介质、物方角度和所需焦斑确定目标 NA。",
+              "results": [
+                {
+                  "kind": "研究实测",
+                  "value": "NA 0.471（633 nm）",
+                  "conditions": "同研究九区衍射／双凸折射样品，样品数为 1。四个波长的实测效率依次为 38.9%、29.3%、35.7%、35.0%（488、542、612、633 nm）。",
+                  "location": "Table S1，p. 9，Fig. 5a 与 Fig. 5h 两行",
+                  "source_id": "richards_si"
+                }
+              ],
+              "gap": "此配置只有一件样品，无法估计同批产品的离散程度。",
+              "id": "na"
+            }
+          ]
+        },
+        {
+          "id": "plenoptic-depth",
+          "title": "用光场阵列分辨不同深度的细节",
+          "goal": "比较两种阵列安装方式，在规定线宽和目标深度内获得可辨认的图像。",
+          "metrics": [
+            {
+              "name": "物方可辨线宽与条纹对比度",
+              "importance": "关键项",
+              "basis": "据作者实测对照归纳",
+              "why": "同样的 7.8 μm 线条在两种安装和照明组合下有不同对比度。判断能否看清目标，要同时约定线宽和判读方法。",
+              "basisRefs": [
+                {
+                  "location": "结果 Fig. 6a–d 及相邻正文，USAF 线剖面",
+                  "source_id": "kim_lee_plenoptic_2025",
+                  "anchor": "#Fig6"
+                }
+              ],
+              "requirement": "用目标的最小线宽、最低对比度及要求覆盖的场点制定判据。",
+              "results": [
+                {
+                  "kind": "研究实测",
+                  "value": "7.8 μm 线宽 · 两种模组均可辨",
+                  "conditions": "10×、NA 0.25 物镜，USAF 1951 标靶 G6E1（64 lp/mm）；处理后的光场图像。直接贴装模组在同轴／环形照明下的线剖面对比度为 49%／55%，独立可调模组为 52%／48%。",
+                  "location": "结果 Fig. 6a–d 及相邻正文，USAF 线剖面",
+                  "source_id": "kim_lee_plenoptic_2025",
+                  "anchor": "#Fig6"
+                }
+              ],
+              "gap": "这是指定条纹的线宽与对比度。论文未据此确定全视场的极限分辨率。",
+              "id": "line-contrast"
+            },
+            {
+              "name": "可用景深（DOF）",
+              "importance": "关键项",
+              "basis": "同研究、同靶标对照",
+              "why": "在能分辨相同平面线宽时，安装方式仍改变可用深度。更细的条纹对离焦更敏感，景深判据必须指定目标纹理。",
+              "basisRefs": [
+                {
+                  "location": "结果 Fig. 7f、g 及相邻正文，直接贴装模组 PCM 1",
+                  "source_id": "kim_lee_plenoptic_2025",
+                  "anchor": "#Fig7"
+                },
+                {
+                  "location": "结果 Fig. 8f、g 及相邻正文，独立可调模组 PCM 2",
+                  "source_id": "kim_lee_plenoptic_2025",
+                  "anchor": "#Fig8"
+                }
+              ],
+              "requirement": "以样品所需深度、目标空间频率和可接受的对比度共同制定。",
+              "results": [
+                {
+                  "kind": "研究实测",
+                  "value": "500 μm／264 μm",
+                  "conditions": "阵列直接贴装到传感器（PCM 1），45° 倾斜景深靶，经处理的光场图像；两值分别对应靶上 5 LP／15 LP 区。",
+                  "location": "结果 Fig. 7f、g 及相邻正文，直接贴装模组 PCM 1",
+                  "source_id": "kim_lee_plenoptic_2025",
+                  "anchor": "#Fig7"
+                },
+                {
+                  "kind": "同研究较宽景深",
+                  "value": "1000 μm／957 μm",
+                  "conditions": "阵列独立安装、距传感器可调（PCM 2）。同一 45° 倾斜靶、相同区域顺序和成像流程。",
+                  "location": "结果 Fig. 8f、g 及相邻正文，独立可调模组 PCM 2",
+                  "overview": "可调阵列，45° 斜靶的 5 LP／15 LP 区景深",
+                  "source_id": "kim_lee_plenoptic_2025",
+                  "anchor": "#Fig8"
+                }
+              ],
+              "gap": "原文未给两种安装方式重复装配的不确定度。倾斜靶景深与轴向两点分辨率分别评价。",
+              "id": "depth-of-field"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
