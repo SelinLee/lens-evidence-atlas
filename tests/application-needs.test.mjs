@@ -51,7 +51,9 @@ test('missing reviews, duplicate assignments and metrics borrowed from another p
     d=>d.studies.choi2025.needs.push(d.studies.choi2025.needs[0]),
     d=>{d.studies.choi2025.record='lin2019_unit_summary';},
     d=>d.studies.choi2025.metrics.push('absent'),
-    d=>d.categories.xr.domains.push('missing-domain')
+    d=>d.categories.xr.domains.push('missing-domain'),
+    d=>{d.studies.feng2022.needs[0].source='pan_multilayer_si_2023';},
+    d=>{d.studies.feng2022.needs[0].source='unknown';}
   ]) {
     const draft = structuredClone(catalog.achromaticApplications);
     change(draft);

@@ -865,7 +865,7 @@ function renderApplicationPapers() {
   }) : [];
   const records = papers.map((p,index) => {
     const needs = p.needs.filter(n => !selected || (n.application === selected && (!state.stage || state.stage === n.stage)));
-    const needsHtml = needs.map(n => `<li><strong>${esc(data.categories[n.application].label)}</strong> · ${esc(stages[n.stage])}<p>${esc(n.need)} <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(n.location)} ↗</a></p></li>`).join('');
+    const needsHtml = needs.map(n => `<li><strong>${esc(data.categories[n.application].label)}</strong> · ${esc(stages[n.stage])}<p>${esc(n.need)} <a href="${esc(n.url ?? p.url)}" target="_blank" rel="noopener">${esc(n.location)} ↗</a></p></li>`).join('');
     const readings = p.readings.map(m => `<div><dt>${esc(m.label)}</dt><dd><strong>${esc(m.text)}</strong><small>${esc(m.evidence)} · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.location)} ↗</a></small></dd></div>`).join('');
     const categoryLinks = p.related.filter(row => selected ? data.categories[selected].domains.includes(row.domain) : row.domain === d.id)
       .map(row => `<a href="?domain=${esc(row.domain)}#row-${esc(row.domain)}-${esc(row.id)}">${esc(row.name)} · ${esc(row.model)}</a>`);
@@ -873,10 +873,10 @@ function renderApplicationPapers() {
       <details ${index===0?'open':''}><summary>论文指标 · ${esc(p.model)}</summary><dl>${readings}</dl><a href="?domain=metalens#row-metalens-${esc(p.record)}">完整测量条件与逐项出处 →</a>${categoryLinks.length?'<p>同篇应用记录　'+categoryLinks.join(' · ')+'</p>':''}</details></article>`;
   }).join('');
   const chartLink = selected ? '<a href="#workspace">返回柱状图 ↑</a>' : '<a href="?domain=metalens&amp;mode=applications">查看全部应用分布 →</a>';
-  const pilotLinks = (selected ? data.categories[selected].domains : [d.id]).flatMap(id => {
-    const peer = atlas.domains.find(entry => entry.id === id);
-    return peer?.requirements ? [`<a href="${esc(peer.requirements)}">查看${esc(peer.name)}的指标需求与性能数据 →</a>`] : [];
-  });
+  const requirements = window.WORKSPACE_INDEX.requirementPages;
+  const ids = new Set(selected ? [selected, ...data.categories[selected].domains] : [d.id]);
+  const pilotLinks = [...ids].filter(id => requirements?.[id]).map(id =>
+    `<a href="requirements-${encodeURIComponent(id)}.html">查看${esc(requirements[id])}的指标需求与性能数据 →</a>`);
   const related = links.length ? '<p>对应应用类别　'+links.join(' · ')+'</p>' :
     (selected && selected !== 'unspecified' ? '<p>已有应用类别中暂无直接对应项。</p>' : '');
   panel.innerHTML = `<div class="section-heading"><div><h2 id="application-title">${esc(title)} · 消色差文献</h2><p>${papers.length} 篇文献</p>${related}${pilotLinks.length ? '<p>'+pilotLinks.join(' · ')+'</p>' : ''}</div>${chartLink}</div>${records || '<p>当前筛选范围内没有相关文献。</p>'}`;

@@ -73,6 +73,7 @@ export function writeWorkspaceBundles(directory, catalog, devices) {
   const coverage = {applications:catalog.applications.length, metrics:catalog.metrics.length, benchmarks:catalog.benchmarks.length,
     editorial:catalog.applications.filter(a=>a.ranking_status==='editorial_synthesis').length,
     explicit:catalog.applications.filter(a=>a.ranking_status==='author_explicit').length};
-  const index = JSON.stringify({domains,meta:catalog.meta,coverage}).replaceAll('<','\\u003c');
+  const requirementPages = Object.fromEntries(catalog.applicationRequirements.applications.map(app => [app.id,app.name]));
+  const index = JSON.stringify({domains,meta:catalog.meta,coverage,requirementPages}).replaceAll('<','\\u003c');
   fs.writeFileSync(path.join(directory,'workspace-index.js'),'window.WORKSPACE_INDEX='+index+';\n');
 }

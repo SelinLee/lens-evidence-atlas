@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-30",
+  "checked_on": "2026-12-01",
   "labels": {
     "koenig_thermal_2020": "König 等（PTB），2020",
     "jobert_thermal_ogi_2026": "Jobert 等（Lynred），2026",
@@ -30,7 +30,12 @@
     "device-jeon_pmc_si_2026": "Jeon 等 2026，原刊补件 PDF（PMC）",
     "device-jeon_pmc_review_2026": "Jeon 等 2026，作者审稿答复（PMC）",
     "device-jeon_pmc_movie1_2026": "Jeon 等 2026，Supplementary Movie 1 · RGB 动态图案",
-    "device-jeon_pmc_movie2_2026": "Jeon 等 2026，Supplementary Movie 2 · RGB 动态图案"
+    "device-jeon_pmc_movie2_2026": "Jeon 等 2026，Supplementary Movie 2 · RGB 动态图案",
+    "device-feng_doublet_sysu_2022": "Feng 等，中山大学课题组报道",
+    "device-feng_doublet_sysu_figure_2022": "Feng 等，课题组第二幅原图",
+    "device-feng_doublet_abstract_2022": "Feng 等，原论文摘要（Europe PMC）",
+    "device-pan_multilayer_si_2023": "Pan 等，正式补充材料",
+    "device-pan_multilayer_vor_2023": "Pan 等，正式主文"
   },
   "applications": [
     {
@@ -1022,6 +1027,69 @@
                   "anchor": "#page=5",
                   "record_id": "jeon2026_usaf_635",
                   "study_id": "jeon2026"
+                }
+              ]
+            },
+            {
+              "id": "target-elements",
+              "name": "已拍摄靶组元与照明",
+              "importance": "条件项",
+              "why": "靶组元与光源确定了送入系统的图案，可用于核对分辨率声明。",
+              "basis": "作者给出实拍图版、照明和靶标编号",
+              "basisRefs": [
+                {
+                  "source_id": "device-pan_multilayer_si_2023",
+                  "location": "Fig. S9B，第 6 组第 5、6 单元的四幅条纹图及图注",
+                  "anchor": "#page=11"
+                },
+                {
+                  "source_id": "device-pan_multilayer_vor_2023",
+                  "location": "Imaging，靶与 MAM 的固定方式及彩色滤片",
+                  "anchor": "#page=8"
+                }
+              ],
+              "requirement": "若要判断极限分辨率，需给出逐色可辨组元、物方标定、场点、焦面及对比度判据。",
+              "gap": "Fig. S9A 用 50×、NA 0.4 物镜记录原靶。S9B 的 MAM 使用 NA 0.5。作者未给这四幅图的定量对比阈值或最小可辨线宽，逐色调焦方式待核。",
+              "results": [
+                {
+                  "kind": "系统实拍 · 测试靶与照明",
+                  "value": "G6E5、G6E6（蓝通道）",
+                  "conditions": "NA 0.5 的多层透镜拍摄 USAF 1951 条纹。图内标 450 nm，图注标 458 nm，Methods 列 FL457.9-10 滤片。单一波长待核。",
+                  "source_id": "device-pan_multilayer_si_2023",
+                  "location": "Fig. S9B，自左第 1 幅及图注",
+                  "anchor": "#page=11",
+                  "study_id": "pan2023",
+                  "record_id": "pan2023_imaging_s9_blue"
+                },
+                {
+                  "kind": "系统实拍 · 测试靶与照明",
+                  "value": "G6E5、G6E6（532 nm）",
+                  "conditions": "NA 0.5 的多层透镜拍摄 USAF 1951 条纹。绿光滤片。",
+                  "source_id": "device-pan_multilayer_si_2023",
+                  "location": "Fig. S9B，自左第 2 幅及图注",
+                  "anchor": "#page=11",
+                  "study_id": "pan2023",
+                  "record_id": "pan2023_imaging_s9_green"
+                },
+                {
+                  "kind": "系统实拍 · 测试靶与照明",
+                  "value": "G6E5、G6E6（633 nm）",
+                  "conditions": "NA 0.5 的多层透镜拍摄 USAF 1951 条纹。红光滤片。",
+                  "source_id": "device-pan_multilayer_si_2023",
+                  "location": "Fig. S9B，自左第 3 幅及图注",
+                  "anchor": "#page=11",
+                  "study_id": "pan2023",
+                  "record_id": "pan2023_imaging_s9_red"
+                },
+                {
+                  "kind": "系统实拍 · 测试靶与照明",
+                  "value": "G6E5、G6E6（白光）",
+                  "conditions": "NA 0.5 的多层透镜拍摄 USAF 1951 条纹。宽带照明，通带与光谱功率分布待核。",
+                  "source_id": "device-pan_multilayer_si_2023",
+                  "location": "Fig. S9B，自左第 4 幅及图注",
+                  "anchor": "#page=11",
+                  "study_id": "pan2023",
+                  "record_id": "pan2023_imaging_s9_white"
                 }
               ]
             }
@@ -2053,6 +2121,122 @@
                   "study_id": "jeon2026"
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "micro",
+      "category_id": "micro",
+      "name": "显微成像",
+      "tasks": [
+        {
+          "id": "projected-pattern",
+          "title": "用 RGB 双片镜拍摄微投影图案",
+          "goal": "核对物镜在什么条件下记录到了彩色动态图案，以及分辨和时间性能有何实验证据。",
+          "metrics": [
+            {
+              "id": "projected-pattern",
+              "name": "微投影图案成像",
+              "importance": "验收项",
+              "why": "实拍图案可检验微投影目标能否由这枚物镜成像。",
+              "basis": "课题组演示说明与对应实拍图",
+              "basisRefs": [
+                {
+                  "source_id": "device-feng_doublet_sysu_2022",
+                  "location": "文末 Nano Letters 段，双层 RGB 器件用于微投影图像的动态显微成像"
+                },
+                {
+                  "source_id": "device-feng_doublet_sysu_figure_2022",
+                  "location": "图 (c)，彩色 SYSU 图案与右下 10 μm 比例尺"
+                }
+              ],
+              "requirement": "任务须指定图案、照明、观察面和判读条件。可复查材料未给数值验收阈值。",
+              "gap": "图 (c) 的 10 μm 是比例尺。三通道实际中心波长、共同像面或逐色调焦、视场以及横向配准误差待核。",
+              "results": [
+                {
+                  "kind": "系统演示 · 课题组原图",
+                  "value": "取得彩色 SYSU 图像",
+                  "conditions": "动态显微成像见课题组说明。此图呈现一个画面，未披露逐帧采集条件。",
+                  "source_id": "device-feng_doublet_sysu_figure_2022",
+                  "location": "图 (c)，彩色 SYSU 图案与右下 10 μm 比例尺",
+                  "study_id": "feng2022",
+                  "record_id": "feng2022_primary",
+                  "overview": "Feng 2022，微投影目标的显微成像"
+                }
+              ]
+            },
+            {
+              "id": "objective",
+              "name": "双片物镜口径与设计 NA",
+              "importance": "条件项",
+              "why": "口径与设计 NA 标识本次演示所用样品，限定同类实验的比较范围。",
+              "basis": "作者摘要给出器件配置",
+              "basisRefs": [
+                {
+                  "source_id": "device-feng_doublet_abstract_2022",
+                  "location": "resultList.result[0].abstractText，Here, we demonstrate 一句"
+                },
+                {
+                  "source_id": "device-feng_doublet_sysu_2022",
+                  "location": "文末 Nano Letters 段，双层 RGB 器件用于微投影图像的动态显微成像"
+                }
+              ],
+              "requirement": "按目标物距、照明和所需分辨率给出物镜条件。作者未给通用口径或 NA 门槛。",
+              "gap": "实测有效 NA、采样尺度与不确定度待核。",
+              "results": [
+                {
+                  "kind": "器件配置 · 作者报告",
+                  "value": "1 mm",
+                  "conditions": "演示所用 RGB 双片镜的口径。",
+                  "source_id": "device-feng_doublet_abstract_2022",
+                  "location": "resultList.result[0].abstractText，Here, we demonstrate 一句",
+                  "study_id": "feng2022",
+                  "record_id": "feng2022_primary"
+                },
+                {
+                  "kind": "器件设计",
+                  "value": "0.8",
+                  "conditions": "双片镜的设计数值孔径（NA）。",
+                  "source_id": "device-feng_doublet_abstract_2022",
+                  "location": "resultList.result[0].abstractText，Here, we demonstrate 一句",
+                  "study_id": "feng2022",
+                  "record_id": "feng2022_primary"
+                }
+              ]
+            },
+            {
+              "id": "resolved-detail",
+              "name": "最小可辨细节",
+              "importance": "关键项",
+              "why": "有已知线宽和对比判据的显微标靶才能给出可辨细节的尺度。",
+              "basis": "原图只标图像尺度",
+              "basisRefs": [
+                {
+                  "source_id": "device-feng_doublet_sysu_figure_2022",
+                  "location": "图 (c)，彩色 SYSU 图案与右下 10 μm 比例尺"
+                }
+              ],
+              "requirement": "规定物方线宽、对比判据与采集焦面。",
+              "gap": "作者图中未给标靶组元、极限线宽或对比度。",
+              "results": []
+            },
+            {
+              "id": "frame-rate",
+              "name": "动态采集帧率",
+              "importance": "条件项",
+              "why": "采集帧率限定动态图案可跟踪的变化速度。",
+              "basis": "课题组描述了动态图案实验",
+              "basisRefs": [
+                {
+                  "source_id": "device-feng_doublet_sysu_2022",
+                  "location": "文末 Nano Letters 段，双层 RGB 器件用于微投影图像的动态显微成像"
+                }
+              ],
+              "requirement": "给出投影播放频率、相机采样率、曝光时间及二者的同步条件。",
+              "gap": "实际采集帧率、曝光时间和图案更新频率待核。",
+              "results": []
             }
           ]
         }

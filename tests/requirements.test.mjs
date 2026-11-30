@@ -220,3 +220,34 @@ test('Jeon OLED field measurements, geometrical calculations and laser bench rea
   assert.deepEqual(results('microdisplay-motion','display-refresh'),[]);
   assert.deepEqual(values('motion').chromatic.file_metadata.map(m => m.encoded_frame_count),[770,464]);
 });
+
+test('Feng microscopy distinguishes the demonstrated task from the design NA and unmeasured limits', () => {
+  const study = catalog.achromaticApplications.studies.feng2022;
+  const micro = study.needs.find(need => need.application === 'micro');
+  assert.equal(micro.stage, 'demonstrated');
+  assert.equal(micro.source, 'feng_doublet_sysu_2022');
+  for (const category of ['xr', 'projection']) {
+    assert.equal(study.needs.find(need => need.application === category).stage, 'proposed');
+  }
+  const task = data.applications.find(app => app.id === 'micro').tasks[0];
+  const results = task.metrics.flatMap(metric => metric.results);
+  assert.deepEqual(results.map(r => r.value), ['取得彩色 SYSU 图像', '1 mm', '0.8']);
+  assert.ok(results.every(r => r.record_id === study.record));
+  assert.equal(results[2].kind, '器件设计');
+  for (const id of ['resolved-detail', 'frame-rate']) {
+    assert.deepEqual(task.metrics.find(m => m.id === id).results, []);
+  }
+});
+
+test('Pan experimental test elements keep the blue discrepancy at its own configuration', () => {
+  const task = data.applications.find(app => app.id === 'camera').tasks[0];
+  const metric = task.metrics.find(m => m.id === 'target-elements');
+  for (const r of metric.results) {
+    const row = records.get('metalens/' + r.record_id);
+    assert.equal(row.study_id, 'pan2023');
+    assert.equal(r.anchor, '#page=11');
+    assert.match(r.value, /G6E5、G6E6/);
+  }
+  assert.match(metric.results[0].conditions, /450 nm.*458 nm/);
+  assert.equal(records.get('metalens/' + metric.results[0].record_id).values.wavelength_nm.value, null);
+});

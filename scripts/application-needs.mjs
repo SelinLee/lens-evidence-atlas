@@ -27,13 +27,17 @@ export function applicationEvidence(definitions, atlas, devices) {
     require(row?.study_id === id && paper && row.paper === paper.id, 'publication or configuration ' + id);
     require(study.metrics.length && study.needs.length, 'missing evidence ' + id);
     const seen = new Set();
-    for (const n of study.needs) {
+    const needs = study.needs.map(n => {
       require(Object.hasOwn(categories,n.application) && !seen.has(n.application) && n.location?.trim() && n.need?.trim(), 'invalid need ' + id);
       require(['demonstrated','component','modeled','proposed','unspecified'].includes(n.stage) &&
         ((n.application === 'unspecified') === (n.stage === 'unspecified')) &&
         (n.stage !== 'unspecified' || study.needs.length === 1), 'invalid stage ' + id);
       seen.add(n.application);
-    }
+      if (n.source === undefined) return n;
+      const material = atlas.sources.get(sourceIds.get(n.source));
+      require(material && (material.publication_source || material.id) === paper.id, 'source for ' + id + '/' + n.application);
+      return {...n, url:material.url};
+    });
     const readings = study.metrics.map(key => {
       const field = row.values[key], source = atlas.sources.get(field?.source);
       require(metrics.has(key) && source && field.location && (field.display || field.value != null), id + '/' + key);
@@ -41,7 +45,7 @@ export function applicationEvidence(definitions, atlas, devices) {
       return {label:metrics.get(key).label, text, evidence:field.evidence, location:field.location, note:field.note, url:source.url};
     });
     return {id, title:paper.bibliography?.title || paper.title, label:paper.paperLabel, url:paper.url, record:row.id,
-      model:row.model, readings, needs:study.needs, related:existingRows.get(paper.doi?.toLowerCase()) || []};
+      model:row.model, readings, needs, related:existingRows.get(paper.doi?.toLowerCase()) || []};
   });
   const byDomain = new Map();
   for (const d of atlas.domains) {
