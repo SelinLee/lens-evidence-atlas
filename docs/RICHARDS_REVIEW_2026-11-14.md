@@ -62,3 +62,11 @@
 接续引文路径复核为Richards参考文献47，已更正早期笔记中的26。Lin2019作者存档主文/SI已取得，视觉核主文Fig.2/3及SI S3/S4；下一批优先其三波长MTF原始数据与焦距测量条件，见[接续检查点](LIN_ARRAY_NEXT_CHECKPOINT_2026-11-14.md)。新篇数值尚未入库，持续目标active。
 
 主线并行更新#90（4dd7feb）在本批验收后合入期刊缩写/LSA式文献显示及DOI元数据；已同步保留，未改动本批测量数值。集成后160项测试/构建通过，公开12文件再次与当前本地一致，devices-data.js SHA256=b9c19ce45e39afed351ccb8d883fee75ae7ef10fdde53435ffebe45383098222，workspace-data.js SHA256=e226c9f934eb446a3efb363ec05dbc8f274aab8483f0ca549b9ce678eb8bcba3。最新线上独立无头Chrome重复Richards全部检查与Li2022回归均通过，已查看期刊缩写图中0.471/7.5读数，引用/旧栏目/六视口行为保持正确。
+
+## 2026-11-30 · 逐色调焦与任务表
+
+2026-11-30 查 Crossref 被引 65 次、OpenAlex 73 次，符合引用超过 50 次的经典原作条件。两层几何折衍微透镜以相反色散校正焦位。Fig. 3a 说明逐色焦距的每个点为十只样品的平均值。以 542 nm 为中心波长，作者对几何及 GRIN 混合配置报告约 4 μm、约 2.8% 的平均焦距误差。[Crossref](https://api.crossref.org/works/10.1038/s41467-023-38858-y) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1038/s41467-023-38858-y) · [正式论文 p.4](https://pmc-oa-opendata.s3.amazonaws.com/PMC10229656.1/PMC10229656.1.pdf#page=4)
+
+补件 p.9 Table S1 的 Fig. 5a 行明确给出 488、542、612、633 nm 下十件样品各自的平均效率为 45.3%、53.1%、60%、64%。主文 p.8 Methods 将接收物镜对准每个谱点的焦斑，针孔半径为放大焦斑 FWHM 的三倍，分母取附近空白基底的同孔径参考。补件 p.6 Fig. S5a 从左至右按 633、612、542、488 nm 排列，单件几何基准镜的 Strehl 印字依次为 0.52、0.65、0.6、0.45。应用表统一按波长升序展示，十件均值和随机一件的测量分别链接到各自的器件记录。固定共同焦面上的效率和 Strehl 缺少同等证据。[补件 Table S1](https://pmc-oa-opendata.s3.amazonaws.com/PMC10229656.1/41467_2023_38858_MOESM1_ESM.pdf#page=9) · [补件 Fig. S5](https://pmc-oa-opendata.s3.amazonaws.com/PMC10229656.1/41467_2023_38858_MOESM1_ESM.pdf#page=6)
+
+主文 Fig. 4 中的单镜宽带标靶成像与 Fig. 6 阵列光场采集分属两项演示。补件 Fig. S12 说明目标距刚过一倍焦距时采得的光场信息不足，重建不完整；增大物距后采得更多视角，原图锐度下降。作者未报对应的两物距数值或跨深度 MTF 数表。[单镜演示](https://pmc-oa-opendata.s3.amazonaws.com/PMC10229656.1/PMC10229656.1.pdf#page=6) · [阵列重建对照](https://pmc-oa-opendata.s3.amazonaws.com/PMC10229656.1/41467_2023_38858_MOESM1_ESM.pdf#page=11)
