@@ -10,7 +10,7 @@ const added=li.filter(r=>r.id.startsWith('li2021_na03_patent_')),find=id=>added.
 const a='device-li_rgb_vr_patent_a1_2021',b='device-li_rgb_vr_patent_b2_2023';
 
 test('Li 2021 original inventor disclosure supports two additional unambiguous spectral FWHMs and explicitly retains the blue printed width',()=>{
- assert.equal(li.length,21);assert.equal(added.length,4);assert.equal(groupRows(li).length,1);
+ assert.equal(li.length,25);assert.equal(added.length,4);assert.equal(groupRows(li).length,1);
  assert.equal(groupRows(li)[0].paper,'device-li_rgb_vr_2021');
  assert.ok(added.every(r=>hasVisibleLight(lens,r)));
  assert.deepEqual(axisPoints(added,'wavelength_nm','fwhm_x_um').map(p=>[p.x,p.y]),[[548,.787],[648,.94]]);

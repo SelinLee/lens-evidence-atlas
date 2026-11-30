@@ -35,3 +35,16 @@
 ## 入库
 
 同一文献按一篇归组。Seong 新增 14 条记录、8 个器件/测量/系统配置。Li 补 12 条记录、6 个测量/系统配置。两篇均未加入读图估值或独立复算的 MTF。合计 38 篇、221 个配置、1442 条记录。
+
+## 2026-11-30 · Li 的标靶成像与近眼显示任务
+
+Li 等在 2 mm、NA 0.7 三色镜上实测聚焦并给出约 1 μm 的跨色最大焦差，另以标靶和近眼光路测试成像。按经典文献保留；2026-11-30 查得 Crossref 328 次、OpenAlex 371 次。[Crossref](https://api.crossref.org/works/10.1126/sciadv.abe4458) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1126/sciadv.abe4458)
+
+| 光路及原文位置 | 原文支持的结论 | 比较条件及缺口 |
+| --- | --- | --- |
+| p.4 Fig. 3A–C，独立 USAF 台 | NA 0.7 镜在 488／532／658 nm 均可辨靶上约 2.2 μm 的最细单线，作者提到轻微彗差。 | 第 7 组第 5、6 元素，激光线宽约 1 nm。NA 0.3 的 Fig. 3I–L 另用超连续光源。各场点的极限分辨率、共同像面和定量对比阈值待核。[原图](https://pmc-oa-opendata.s3.amazonaws.com/PMC7840120.1/PMC7840120.1.pdf#page=4) |
+| p.5 Fig. 4A、C、D，被动 VR | VR 装置眼距约 7 cm。548 nm 照明下，盾形掩模内直径 1300 nm（1.3 μm）的圆点在模拟眼实拍中可辨。 | 筒镜模拟晶状体，CMOS 模拟视网膜。保留标靶尺寸、约值和照明条件；眼盒、圆点间距、实测 MTF 和人眼视力待核。[原图](https://pmc-oa-opendata.s3.amazonaws.com/PMC7840120.1/PMC7840120.1.pdf#page=5) |
+| pp.5–6 Fig. 4B、E–P，扫描 VR | 548 nm 的 E–H 是 1 MP 二值图案；I 的三角形用四级，J 的方形用五级，K 用连续调制。O 显示 RGB 字母；P 实拍七色盾形，三原色加四种混色。 | 二值示例用 Lissajous 扫描与开／关调制，1 MP 表示图案规模。各激光线宽 <5 nm。完整颜色坐标、整机配准误差及场点 MTF 待核。[正文](https://pmc-oa-opendata.s3.amazonaws.com/PMC7840120.1/PMC7840120.1.pdf#page=6) |
+| p.6 Fig. 5A–D，AR 合成器 | 被动紫色盾形（B）、扫描图标（C）和扫描 RGB 字母（D）分别与实景同框。 | 图注给出演示配置和内容。各色焦面、场点和叠加偏差未取得数表。[原图](https://pmc-oa-opendata.s3.amazonaws.com/PMC7840120.1/PMC7840120.1.pdf#page=6) |
+
+本机独立无头 Chrome 取得 PMC 正式 PDF 和 XML；PDF 为 8 页、1,689,230 字节，SHA-256 为 `d3f65dc84d74f4cc39fa01df4a8dae28b6e131681d2d45927aebca4b3f7c1da3`。对照 XML、PDF 印字、p.4–6 渲染图和相邻段落。期刊现行补件 PDF、旧 DC1、以关联 DOI 查询 Figshare 的入口和 Harvard 实验室正文镜像本批均返回 HTTP 403。S5、S6、S8、S9、S12 的检索仍开放。各系统沿用已登记光路，单镜 RGB 的三个数值不移入显示光源或 AR 实拍读数。p.7 Discussion 给出 VR 视场 <10° 的原因，方向和逐场原始测量仍待核。
