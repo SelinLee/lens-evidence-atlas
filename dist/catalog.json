@@ -1627,14 +1627,22 @@
         "source": "jeon_rgb_2026",
         "record": "jeon2026_oled_main",
         "metrics": [
-          "fov_deg"
+          "fov_deg",
+          "display_pixel_size_um",
+          "display_primary_fwhm_nm"
         ],
         "needs": [
           {
             "application": "xr",
             "stage": "demonstrated",
-            "location": "摘要末段，OLED 近眼成像实验及 Table 2",
-            "need": "把 RGB 目镜与 OLED 面板集成为全彩 VR 系统，报告系统视场。"
+            "location": "主文 pp.6–9 Fig. 5、Methods；补件 pp.31–36 Figs. S17–S21 和 p.39 Fig. S23",
+            "need": "OLED 全色图案在消色差观察面实拍并与普通镜的三个颜色观察面对照。棋盘格视场报告 47°。两段 RGB 几何视频验证动态成像；面板刷新率待核。"
+          },
+          {
+            "application": "camera",
+            "stage": "component",
+            "location": "主文 p.5 标靶段；SI p.27 Note 16、Fig. S16a,b",
+            "need": "独立标靶台用消色差透镜在三种激光照明下辨认 USAF G6E6；白光另有靶像。原文给辨认的组元，名义单线宽由本库换算。"
           }
         ]
       },
@@ -2790,7 +2798,12 @@
       "device-li_rgb_vr_pdf_2021": "Li 等，Science Advances，2021，正式论文",
       "device-li_inverse_pmc_pdf_2022": "Li、Pestourie 等，Nature Communications，2022，原刊 PDF",
       "device-li_inverse_pmc_si_2022": "Li、Pestourie 等，2022，正式补件",
-      "device-li_inverse_pmc_movie_2022": "Li、Pestourie 等，2022，Supplementary Movie"
+      "device-li_inverse_pmc_movie_2022": "Li、Pestourie 等，2022，Supplementary Movie",
+      "device-jeon_pmc_main_2026": "Jeon 等 2026，正式主文 PDF（PMC）",
+      "device-jeon_pmc_si_2026": "Jeon 等 2026，原刊补件 PDF（PMC）",
+      "device-jeon_pmc_review_2026": "Jeon 等 2026，作者审稿答复（PMC）",
+      "device-jeon_pmc_movie1_2026": "Jeon 等 2026，Supplementary Movie 1 · RGB 动态图案",
+      "device-jeon_pmc_movie2_2026": "Jeon 等 2026，Supplementary Movie 2 · RGB 动态图案"
     },
     "applications": [
       {
@@ -3647,10 +3660,20 @@
                     "source_id": "device-li_inverse_pmc_si_2022",
                     "location": "Fig. S11A–C，两色光混合照明",
                     "anchor": "#page=11"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "标靶结果段，RGB 均可辨 USAF 第 6 组第 6 元",
+                    "anchor": "#page=5"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Fig. S16b，三色及白光图版",
+                    "anchor": "#page=27"
                   }
                 ],
                 "requirement": "按任务指定三色最小线宽、对比阈值、物距、场点及是否共用像面。作者未给统一验收阈值。",
-                "gap": "Choi 的前置物镜 NA 0.30 限制输入，Fig. S10 图注与 p.22 的组元对应存在歧义。Li 2021 的成像台拍到了靶件上最细的线条。Li 2022 报告第 7 组内的最细线宽，两色及合成白光另有靶像。各实验的场点、统一对比阈值及逐色调焦条件待核。",
+                "gap": "Choi 的前置物镜 NA 0.30 限制输入，Fig. S10 图注与 p.22 的组元对应存在歧义。Li 2021 的成像台拍到了靶件上最细的线条。Li 2022 报告第 7 组内的最细线宽，两色及合成白光另有靶像。各实验的场点、统一对比阈值及逐色调焦条件待核。 Jeon 给出可辨组元，单线宽为本库按标准靶换算；白光阈值待核。",
                 "results": [
                   {
                     "kind": "作者报告的标靶实测",
@@ -3742,6 +3765,36 @@
                     "anchor": "#page=5",
                     "record_id": "li2022_rgb2_na07_usaf_658",
                     "study_id": "li2022"
+                  },
+                  {
+                    "kind": "本库按作者实拍可辨组元换算",
+                    "value": "约 4.385 μm（450 nm）",
+                    "conditions": "反相 USAF 1951 靶，三色各可辨 G6E6。依组元换算名义单线宽；物方标定、定量对比阈值、固定面或逐色调焦仍缺。",
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "标靶结果段 G6E5／G6E6，补件 Fig. S16b",
+                    "anchor": "#page=5",
+                    "record_id": "jeon2026_usaf_450",
+                    "study_id": "jeon2026"
+                  },
+                  {
+                    "kind": "本库按作者实拍可辨组元换算",
+                    "value": "约 4.385 μm（532 nm）",
+                    "conditions": "反相 USAF 1951 靶，三色各可辨 G6E6。依组元换算名义单线宽；物方标定、定量对比阈值、固定面或逐色调焦仍缺。",
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "标靶结果段 G6E5／G6E6，补件 Fig. S16b",
+                    "anchor": "#page=5",
+                    "record_id": "jeon2026_usaf_532",
+                    "study_id": "jeon2026"
+                  },
+                  {
+                    "kind": "本库按作者实拍可辨组元换算",
+                    "value": "约 4.385 μm（635 nm）",
+                    "conditions": "反相 USAF 1951 靶，三色各可辨 G6E6。依组元换算名义单线宽；物方标定、定量对比阈值、固定面或逐色调焦仍缺。",
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "标靶结果段 G6E5／G6E6，补件 Fig. S16b",
+                    "anchor": "#page=5",
+                    "record_id": "jeon2026_usaf_635",
+                    "study_id": "jeon2026"
                   }
                 ]
               }
@@ -4214,7 +4267,7 @@
           {
             "id": "microdisplay-detail",
             "title": "用三色目镜传递微显示面板的像素细节",
-            "goal": "在模拟眼中辨认面板像素，核对同一厘米级目镜的三色焦位差、焦斑质量和光通量。",
+            "goal": "以近眼相机图像检查显示细节，同时记录与该任务有关的独立目镜光学测量、照明和焦面。",
             "metrics": [
               {
                 "id": "pixel-size",
@@ -4232,10 +4285,15 @@
                     "source_id": "device-li_inverse_pmc_si_2022",
                     "location": "Fig. S18A，已搭建的背照光路",
                     "anchor": "#page=17"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "Methods，面板像素与 CMOS 采集",
+                    "anchor": "#page=9"
                   }
                 ],
                 "requirement": "指定面板尺寸、观察位置、评价面与判读阈值。",
-                "gap": "约值是面板像素尺寸。该次红光局部实拍的极限分辨率、面板填充因子、全视场 MTF 及眼盒待核。",
+                "gap": "Li 的约值对应红色盾形局部可辨的面板像素。Jeon 给出 OLED 像素规格，单像素可辨性、整机极限分辨率和全视场 MTF 待核。",
                 "results": [
                   {
                     "kind": "面板参数，单像素细节经实拍验证",
@@ -4248,6 +4306,16 @@
                     "study_id": "li2022",
                     "record_domain": "xr",
                     "overview": "微型液晶面板，红光盾形局部实拍"
+                  },
+                  {
+                    "kind": "作者报告的面板参数",
+                    "value": "7.2 μm",
+                    "conditions": "SY103WAM01 OLED 显示全色图案，经消色差镜后由 Arducam EK007 相机记录。像素尺寸属于面板。",
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "Methods，Optical measurement，VR imaging 段",
+                    "anchor": "#page=9",
+                    "record_id": "jeon2026_oled_main",
+                    "study_id": "jeon2026"
                   }
                 ]
               },
@@ -4262,10 +4330,15 @@
                     "source_id": "device-li_inverse_pmc_pdf_2022",
                     "location": "Fig. 5c 及正文的最大焦位差",
                     "anchor": "#page=7"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "Fig. 4d 的实验 XZ 图",
+                    "anchor": "#page=7"
                   }
                 ],
                 "requirement": "给出指定通道、参考像面、允许焦位差和容许的像质损失。",
-                "gap": "作者给出三色间最大互差，逐色绝对焦位和显示面上的残余模糊仍待核。",
+                "gap": "Li 给出三色最大互差。Jeon 的 Fig. 4d 给出实测轴扫图，未取得逐色峰位表或实测最大互差。两篇都缺逐色绝对焦位及显示图像上的定量离焦影响。",
                 "results": [
                   {
                     "kind": "作者根据目镜轴向实测给出的最大互差",
@@ -4281,7 +4354,7 @@
               },
               {
                 "id": "eyepiece-strehl",
-                "name": "目镜各色焦面的 Strehl 比",
+                "name": "目镜焦斑的 Strehl 比",
                 "importance": "关键项",
                 "why": "各色焦斑相对理想聚焦的峰值反映目镜保留细节的能力。",
                 "basis": "依据实物光路、原文的指标定义和采集条件",
@@ -4290,10 +4363,15 @@
                     "source_id": "device-li_inverse_pmc_si_2022",
                     "location": "Fig. S17A–C 与其后 Strehl 段",
                     "anchor": "#page=15"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "Fig. 4c，三幅 PSF 截线",
+                    "anchor": "#page=7"
                   }
                 ],
                 "requirement": "规定光瞳、波长、参考焦面和归一化方法。",
-                "gap": "Fig. 5d–f 是各色自身焦面，1 cm 口径上照明不均。共同固定像面的 Strehl 与显示图像的场点 MTF 待核。",
+                "gap": "Li 的读数对应各色自身焦面。Jeon 的 Fig. 4c 给出焦面焦斑，固定面或逐色寻峰细节未明。两篇均缺全视场显示 MTF。",
                 "results": [
                   {
                     "kind": "作者由目镜实测计算",
@@ -4324,6 +4402,36 @@
                     "anchor": "#page=15",
                     "record_id": "li2022_rgb10_na03_rgb_658",
                     "study_id": "li2022"
+                  },
+                  {
+                    "kind": "作者由实测焦斑计算",
+                    "value": "0.90（450 nm）",
+                    "conditions": "1.89 mm、NA 0.21、设计焦距 4.5 mm。独立激光表征，定量样片与 TPL／NIL 演示的逐件对应待核。",
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "Fig. 4c 第 1 幅，450 nm，Strehl ratio",
+                    "anchor": "#page=7",
+                    "record_id": "jeon2026_characterization_450",
+                    "study_id": "jeon2026"
+                  },
+                  {
+                    "kind": "作者由实测焦斑计算",
+                    "value": "0.89（532 nm）",
+                    "conditions": "1.89 mm、NA 0.21、设计焦距 4.5 mm。独立激光表征，定量样片与 TPL／NIL 演示的逐件对应待核。",
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "Fig. 4c 第 2 幅，532 nm，Strehl ratio",
+                    "anchor": "#page=7",
+                    "record_id": "jeon2026_characterization_532",
+                    "study_id": "jeon2026"
+                  },
+                  {
+                    "kind": "作者由实测焦斑计算",
+                    "value": "0.93（635 nm）",
+                    "conditions": "1.89 mm、NA 0.21、设计焦距 4.5 mm。独立激光表征，定量样片与 TPL／NIL 演示的逐件对应待核。",
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "Fig. 4c 第 3 幅，635 nm，Strehl ratio",
+                    "anchor": "#page=7",
+                    "record_id": "jeon2026_characterization_635",
+                    "study_id": "jeon2026"
                   }
                 ]
               },
@@ -4343,10 +4451,15 @@
                     "source_id": "device-li_inverse_pmc_si_2022",
                     "location": "Table S2，厘米级 RGB 镜的实测效率",
                     "anchor": "#page=15"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Note 17、Table 2 的入射与聚焦功率",
+                    "anchor": "#page=28"
                   }
                 ],
                 "requirement": "规定各色积分区域、焦面及入射功率的测量口径。",
-                "gap": "表 S2 未给焦圈半径和非均匀照明标定。整机入眼亮度、显示透过率及照明效率待核。",
+                "gap": "Li 的表 S2 和 Jeon 的表 2 均缺实测焦圈半径。各数值限定在独立目镜光路，整机入眼亮度待核。",
                 "results": [
                   {
                     "kind": "目镜实测",
@@ -4377,6 +4490,36 @@
                     "anchor": "#page=15",
                     "record_id": "li2022_rgb10_na03_rgb_658",
                     "study_id": "li2022"
+                  },
+                  {
+                    "kind": "作者由实测功率计算",
+                    "value": "27.1%（450 nm）",
+                    "conditions": "1.89 mm、NA 0.21、设计焦距 4.5 mm。独立激光表征，定量样片与 TPL／NIL 演示的逐件对应待核。 聚焦功率 11.1 μW，孔阑限制在有效口径内的入射功率 40.9 μW。",
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Table 2，450 nm 行，Focusing efficiency 列",
+                    "anchor": "#page=28",
+                    "record_id": "jeon2026_characterization_450",
+                    "study_id": "jeon2026"
+                  },
+                  {
+                    "kind": "作者由实测功率计算",
+                    "value": "28.2%（532 nm）",
+                    "conditions": "1.89 mm、NA 0.21、设计焦距 4.5 mm。独立激光表征，定量样片与 TPL／NIL 演示的逐件对应待核。 聚焦功率 14.2 μW，孔阑限制在有效口径内的入射功率 50.3 μW。",
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Table 2，532 nm 行，Focusing efficiency 列",
+                    "anchor": "#page=28",
+                    "record_id": "jeon2026_characterization_532",
+                    "study_id": "jeon2026"
+                  },
+                  {
+                    "kind": "作者由实测功率计算",
+                    "value": "29.1%（635 nm）",
+                    "conditions": "1.89 mm、NA 0.21、设计焦距 4.5 mm。独立激光表征，定量样片与 TPL／NIL 演示的逐件对应待核。 聚焦功率 23.5 μW，孔阑限制在有效口径内的入射功率 80.7 μW。",
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Table 2，635 nm 行，Focusing efficiency 列",
+                    "anchor": "#page=28",
+                    "record_id": "jeon2026_characterization_635",
+                    "study_id": "jeon2026"
                   }
                 ]
               },
@@ -4391,11 +4534,107 @@
                     "source_id": "device-li_inverse_pmc_pdf_2022",
                     "location": "Fig. 7a–h 与图注，实拍输入和模拟叠加",
                     "anchor": "#page=9"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "Fig. 5c，四个全色目标及两类镜的图像",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Figs. S18、S20，焦面与全色图像",
+                    "anchor": "#page=35"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_review_2026",
+                    "location": "Response 1.9，像面和模糊来源",
+                    "anchor": "#page=27"
                   }
                 ],
                 "requirement": "以同一目标、场点和像面测量各色像移，给出容差。",
-                "gap": "Fig. 7a–c、e–g 是逐通道实拍。d 和 h 的全彩图由作者叠加这些实拍输入得到。逐色调焦、场点和实测横向色差数表待核。",
+                "gap": "Li 的全彩图由逐通道实拍叠加。Jeon 实拍全色 OLED，把消色差镜的单一观察面与普通镜的 B／G／R 三个观察面比较，作者指出对照镜蓝像放大。各场点通道位移、绝对焦面及成因的分项贡献仍待核。",
                 "results": []
+              },
+              {
+                "id": "spot-width",
+                "name": "目镜焦斑 x 向半高全宽",
+                "importance": "关键项",
+                "why": "单色焦斑宽度约束目镜能传递的空间细节。",
+                "basis": "按原文的光路、测量定义和样片归属判断",
+                "basisRefs": [
+                  {
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "Fig. 4a–c，接收光路、焦斑图和 x 向截线",
+                    "anchor": "#page=7"
+                  }
+                ],
+                "requirement": "按实际谱带、方向、场点和指定像面规定允许焦斑宽度。",
+                "gap": "Jeon 的激光台未明确该批样片的 TPL／NIL 归属；y 向宽度及固定 OLED 像面的 PSF 待核。",
+                "results": [
+                  {
+                    "kind": "独立目镜实测",
+                    "value": "1.147 μm（450 nm）",
+                    "conditions": "1.89 mm、NA 0.21、设计焦距 4.5 mm。独立激光表征，定量样片与 TPL／NIL 演示的逐件对应待核。 x 向截线的作者印字。",
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "Fig. 4c 第 1 幅，450 nm，FWHM",
+                    "anchor": "#page=7",
+                    "record_id": "jeon2026_characterization_450",
+                    "study_id": "jeon2026"
+                  },
+                  {
+                    "kind": "独立目镜实测",
+                    "value": "1.376 μm（532 nm）",
+                    "conditions": "1.89 mm、NA 0.21、设计焦距 4.5 mm。独立激光表征，定量样片与 TPL／NIL 演示的逐件对应待核。 x 向截线的作者印字。",
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "Fig. 4c 第 2 幅，532 nm，FWHM",
+                    "anchor": "#page=7",
+                    "record_id": "jeon2026_characterization_532",
+                    "study_id": "jeon2026"
+                  },
+                  {
+                    "kind": "独立目镜实测",
+                    "value": "1.646 μm（635 nm）",
+                    "conditions": "1.89 mm、NA 0.21、设计焦距 4.5 mm。独立激光表征，定量样片与 TPL／NIL 演示的逐件对应待核。 x 向截线的作者印字。",
+                    "source_id": "device-jeon_pmc_main_2026",
+                    "location": "Fig. 4c 第 3 幅，635 nm，FWHM",
+                    "anchor": "#page=7",
+                    "record_id": "jeon2026_characterization_635",
+                    "study_id": "jeon2026"
+                  }
+                ]
+              },
+              {
+                "id": "source-bandwidth",
+                "name": "OLED 原色光谱半高全宽",
+                "importance": "条件项",
+                "why": "发光谱宽和谱峰与镜片设计波长的偏离会改变同一观察面上的成像。",
+                "basis": "按原文的光路、测量定义和样片归属判断",
+                "basisRefs": [
+                  {
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Fig. S17，四种屏色的归一化谱",
+                    "anchor": "#page=31"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_review_2026",
+                    "location": "Response 1.9(ii)，原色像素 FWHM",
+                    "anchor": "#page=27"
+                  }
+                ],
+                "requirement": "记录实际光源的各通道中心波长、谱宽和测量方法，再规定容许的偏差。",
+                "gap": "该约值为作者对 RGB 像素的一项概述。Fig. S17 的竖线标记模拟和光学测试波长，分色峰位、各色独立谱宽和数字谱表待核。",
+                "results": [
+                  {
+                    "kind": "作者概述的 OLED 像素谱宽",
+                    "value": "约 40 nm",
+                    "conditions": "光谱仪记录红、绿、蓝、白屏的相对反射谱。补件 Fig. S17 横轴 400–700 nm、纵轴为归一化强度。",
+                    "source_id": "device-jeon_pmc_review_2026",
+                    "location": "Response 1.9(ii)，FWHM at RGB pixels",
+                    "anchor": "#page=27",
+                    "record_id": "jeon2026_oled_main",
+                    "study_id": "jeon2026"
+                  }
+                ]
               }
             ]
           },
@@ -4419,10 +4658,23 @@
                   {
                     "source_id": "device-li_inverse_pmc_movie_2022",
                     "location": "视频流 0，红色跑猫片段"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_movie1_2026",
+                    "location": "视频流 0，RGB 几何图案的五列比较"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_movie2_2026",
+                    "location": "视频流 0，第二段动态对照"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Fig. S21，目标、消色差和对照画面",
+                    "anchor": "#page=36"
                   }
                 ],
                 "requirement": "指定显示刷新模式、实际呈现的独立帧数和时域验证方法。",
-                "gap": "作者报告显示刷新率。公开 MP4 编码为 25 帧/秒，本库以 ffprobe 核过视频流；显示器光学刷新波形、相机采样率、发光占空比和延迟仍缺。",
+                "gap": "作者报告显示刷新率。公开 MP4 编码为 25 帧/秒，本库以 ffprobe 核过视频流；显示器光学刷新波形、相机采样率、发光占空比和延迟仍缺。 Jeon 两段实拍对照视频以 30 帧/秒编码，显示刷新率与相机采样率未报告。",
                 "results": [
                   {
                     "kind": "作者报告的显示器参数，动态演示实拍",
@@ -4435,6 +4687,143 @@
                     "study_id": "li2022",
                     "record_domain": "xr",
                     "overview": "激光背照微型液晶屏，红色跑猫动态演示"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "near-eye-field",
+            "title": "在指定眼位验证近眼视场",
+            "goal": "用棋盘格实拍确定可见角范围，并对照指定眼位下的几何预测。",
+            "metrics": [
+              {
+                "id": "field-angle",
+                "name": "棋盘格实测视场与几何预测",
+                "importance": "验收项",
+                "why": "可见的角范围限定眼位处能观察到的图案。",
+                "basis": "按原文的光路、测量定义和样片归属判断",
+                "basisRefs": [
+                  {
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Fig. S19b,c 与 Eqs. S11–S13",
+                    "anchor": "#page=33"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Note 21 末段，三种条件",
+                    "anchor": "#page=34"
+                  }
+                ],
+                "requirement": "规定视场方向、眼位、可用图像边界及判据。",
+                "gap": "棋盘格拍摄所用眼距、方向和判定边缘的规则待核。作者另列模型的设定眼距；缺少该组全部几何量。",
+                "results": [
+                  {
+                    "kind": "棋盘格成像实测",
+                    "value": "47°",
+                    "conditions": "Fig. S19c 是棋盘图，正文给出视场。未标水平、垂直或对角方向。",
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Note 21 末句，checkerboard imaging",
+                    "anchor": "#page=34",
+                    "record_id": "jeon2026_oled_main",
+                    "study_id": "jeon2026",
+                    "overview": "OLED 近眼台，棋盘格实拍"
+                  },
+                  {
+                    "kind": "作者几何计算",
+                    "value": "45°",
+                    "conditions": "作者在眼距设为 10 mm、虚像尺寸 10 mm 时给出此值。",
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Note 21 末段第二句，calculated field of view",
+                    "anchor": "#page=34",
+                    "record_id": "jeon2026_oled_geometry_model",
+                    "study_id": "jeon2026"
+                  }
+                ]
+              },
+              {
+                "id": "eye-position",
+                "name": "眼距",
+                "importance": "条件项",
+                "why": "眼位是比较不同目镜视场的必要几何条件。",
+                "basis": "按原文的光路、测量定义和样片归属判断",
+                "basisRefs": [
+                  {
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Fig. S19b,c 与 Eqs. S11–S13",
+                    "anchor": "#page=33"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Note 21 末段，三种条件",
+                    "anchor": "#page=34"
+                  }
+                ],
+                "requirement": "规定测量眼位、参考面和允许偏移。",
+                "gap": "实测几何与模型条件逐项记录；棋盘格视场缺少对应眼距。",
+                "results": [
+                  {
+                    "kind": "装置实测",
+                    "value": "2 mm",
+                    "conditions": "作者列出的 VR 装置眼距 lₑ。",
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Note 21 末段第一句，lₑ",
+                    "anchor": "#page=34",
+                    "record_id": "jeon2026_oled_geometry",
+                    "study_id": "jeon2026"
+                  },
+                  {
+                    "kind": "作者模型设定",
+                    "value": "10 mm",
+                    "conditions": "用于视场计算的设定眼距 lₑ。",
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Note 21 末段第二句，lₑ",
+                    "anchor": "#page=34",
+                    "record_id": "jeon2026_oled_geometry_model",
+                    "study_id": "jeon2026"
+                  }
+                ]
+              },
+              {
+                "id": "display-geometry",
+                "name": "显示区域与目镜间距",
+                "importance": "条件项",
+                "why": "两项长度限定实物如何放置以及视场几何的输入。",
+                "basis": "按原文的光路、测量定义和样片归属判断",
+                "basisRefs": [
+                  {
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Fig. S19b,c 与 Eqs. S11–S13",
+                    "anchor": "#page=33"
+                  },
+                  {
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Note 21 末段，三种条件",
+                    "anchor": "#page=34"
+                  }
+                ],
+                "requirement": "给出有效显示尺寸、方向及目镜到显示面的距离。",
+                "gap": "作者给出显示区域的一个线性尺寸；方向、测距误差和眼盒范围待核。",
+                "results": [
+                  {
+                    "kind": "装置实测",
+                    "value": "3 mm（显示区域尺寸）",
+                    "conditions": "d_d 为作者采用的显示区域尺寸。",
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Note 21 第一处 3 mm，d_d",
+                    "anchor": "#page=34",
+                    "record_id": "jeon2026_oled_geometry",
+                    "study_id": "jeon2026"
+                  },
+                  {
+                    "kind": "装置实测",
+                    "value": "3 mm（目镜到显示面）",
+                    "conditions": "lᵢ 表示目镜至显示面的距离。",
+                    "source_id": "device-jeon_pmc_si_2026",
+                    "location": "Note 21 第二处 3 mm，lᵢ",
+                    "anchor": "#page=34",
+                    "record_id": "jeon2026_oled_geometry",
+                    "study_id": "jeon2026"
                   }
                 ]
               }

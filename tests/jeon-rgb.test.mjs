@@ -4,7 +4,7 @@ import {createWorkspace,groupRows,axisPoints,hasVisibleLight,valueSources} from 
 const data=JSON.parse(fs.readFileSync(new URL('../data/devices.json',import.meta.url))),catalog=load(),atlas=createWorkspace(catalog,data),lens=atlas.domains.find(d=>d.id==='metalens'),rows=lens.rows.filter(r=>r.study_id==='jeon2026'),get=id=>rows.find(r=>r.id==='jeon2026_'+id).values;
 
 test('Jeon 2026 keeps one publication and unresolved specimen links across measurement, fabrication and system configurations',()=>{
- assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,16);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,8);assert.equal(groupRows(rows).length,1);assert.ok(rows.every(r=>r.paper==='device-jeon_rgb_2026'&&hasVisibleLight(lens,r)));
+ assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,19);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,8);assert.equal(groupRows(rows).length,1);assert.ok(rows.every(r=>r.paper==='device-jeon_rgb_2026'&&hasVisibleLight(lens,r)));
  const measured=rows.filter(r=>r.specimen_id==='characterization');assert.equal(measured.length,4);assert.ok(measured.every(r=>r.configuration_role==='unassigned_measurement_set'&&r.candidate_specimen_ids.join(',')==='tpl_master,nil_replica'));
  for(const id of ['jeon_rgb_si_2026','jeon_rgb_review_2026'])assert.equal(atlas.sources.get('device-'+id).publication_source,'device-jeon_rgb_2026');assert.equal(atlas.sources.get('device-jeon_rgb_2026').bibliography.locator,'6310');
  for(const r of rows)for(const v of Object.values(r.values))for(const id of valueSources(v))assert.ok(atlas.sources.has(id));
@@ -63,7 +63,7 @@ test('fabrication records do not inherit quantitative values from an unassigned 
 });
 
 test('OLED focal-plane comparisons do not become monochromatic measurements or share an unsupported field of view',()=>{
- const main=get('oled_main');assert.equal(main.fov_deg.value,47);assert.match(main.fov_deg.note,/le2mm.*le10mm/);assert.match(main.fov_deg.display,/方向未明/);
+ const main=get('oled_main');assert.equal(main.fov_deg.value,47);assert.match(main.fov_deg.note,/眼距均未指明/);assert.match(main.fov_deg.display,/方向未明/);
  for(const id of ['oled_tpl','oled_nil','oled_control_blue','oled_control_green','oled_control_red']){const v=get(id);assert.equal(v.wavelength_nm.value,null);assert.equal(v.fov_deg,undefined);for(const key of ['diameter_um','design_focal_um','na','fwhm_x_um','efficiency_at_lambda_pct'])assert.equal(v[key],undefined);assert.equal(v.chromatic.basis,'measured');}
  assert.match(get('oled_control_blue').wavelength_nm.note,/全色OLED.*不是单色/);assert.equal(axisPoints(rows,'$model','fov_deg').length,1);
 });
