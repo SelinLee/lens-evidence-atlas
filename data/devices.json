@@ -1267,8 +1267,8 @@
       "title": "PMC · Li 2021 正式主文 PDF",
       "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7840120.1/PMC7840120.1.pdf",
       "kind": "peer_reviewed_paper",
-      "checked_on": "2026-11-18",
-      "scope": "Science Advances 7, eabe4458 正式PDF，1689230字节，SHA256 d3f65dc84d74f4cc39fa01df4a8dae28b6e131681d2d45927aebca4b3f7c1da3。视觉核p4/5，图5及讨论按原文定位。",
+      "checked_on": "2026-11-30",
+      "scope": "Science Advances 7, eabe4458 正式PDF，1689230字节，SHA256 d3f65dc84d74f4cc39fa01df4a8dae28b6e131681d2d45927aebca4b3f7c1da3。视觉核p4/5，图5及讨论按原文定位。 本批逐页核 pp.4–6 Figs. 3–5 及相邻正文，按 Fig. 4 子图区分被动标靶、二值扫描、灰度和混色图案。",
       "publication_source": "li_rgb_vr_2021"
     },
     {
@@ -10094,6 +10094,86 @@
             {
               "source": "chen_edge_vor_2021",
               "location": "正式版 p.3713 §3，Fig. 4 与对应正文（CityU PDF p.6）"
+            }
+          ]
+        },
+        {
+          "id": "resolved_test_dot_diameter_um",
+          "label": "可辨标靶圆点直径 (μm)",
+          "definition": "实拍图中可辨认的测试圆点的物理直径。",
+          "conditions": "物方标靶、照明波长、记录光路；另核可辨判据。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "p.5 Fig. 4C,D 与图注"
+            }
+          ]
+        },
+        {
+          "id": "nominal_eye_relief_cm",
+          "label": "标称眼距 (cm)",
+          "definition": "目镜到观察眼位的名义距离，按作者的装置定义。",
+          "conditions": "按具体近眼光路和示意面标记，保留约值。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "p.5 Fig. 4A，下方示意的 L"
+            }
+          ]
+        },
+        {
+          "id": "scan_pattern_megapixels",
+          "label": "扫描图案像素数 (MP)",
+          "definition": "作者给出的扫描显示图案像素数。",
+          "conditions": "图案、光纤轨迹、光强调制、照明条件。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "p.6 右栏首段，Fig. 4E–H"
+            }
+          ]
+        },
+        {
+          "id": "displayed_pattern_color_count",
+          "label": "示例图案所示颜色数",
+          "definition": "作者在指定图案中通过原色和混色展示的颜色数量。",
+          "conditions": "图案、光源、颜色组合和捕获条件。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "pp.5–6 Fig. 4P 与混色说明"
+            }
+          ]
+        },
+        {
+          "id": "scan_intensity_levels",
+          "label": "扫描图案光强调制级数",
+          "definition": "生成指定扫描图案时采用的离散光强输入级数。",
+          "conditions": "图案、输入调制方式、照明波长与采集光路。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "p.5 Fig. 4E–H 图注；p.6 右栏 Fig. 4I,J 灰度段"
             }
           ]
         }
@@ -102601,6 +102681,26 @@
               "note": "Fig.4C图注明确绿色被动照明。",
               "basis": "reported_configuration",
               "checked_on": "2026-11-18"
+            },
+            "resolved_test_dot_diameter_um": {
+              "value": 1.3,
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "p.5 Fig. 4C,D 图注，p.6 左栏末段",
+              "note": "作者报告绿光下可辨直径 1300 nm 的金属掩模圆点。数值取自靶点尺寸，系统 MTF 和最小可辨极限待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sample_wavelengths_nm": [
+                548
+              ]
+            },
+            "nominal_eye_relief_cm": {
+              "value": 7,
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "p.5 Fig. 4A 下方剖面与图注 L (~7 cm)",
+              "note": "VR 装置示意参数。以筒镜模拟眼晶状体、CMOS 模拟视网膜。眼盒范围待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "approximate": true
             }
           }
         },
@@ -102627,10 +102727,10 @@
             "chromatic": {
               "value": "光纤扫描VR实拍图",
               "source": "li_rgb_vr_pdf_2021",
-              "location": "正式主文 PDF p5 Fig.4E–P及近眼系统正文",
-              "note": "系统演示按相应的原图与文字归属。具体SNR、场点MTF和工作谱采样待核。",
+              "location": "p.5 Fig. 4E–P；p.6 右栏 Fig. 4I–P 段",
+              "note": "Fig. 4E–H 绿光二值，I 的三角形四级、J 的方形五级，K 用连续调制。O 实拍三色字母，P 实拍七色盾形。",
               "basis": "measured",
-              "checked_on": "2026-11-18"
+              "checked_on": "2026-11-30"
             },
             "fov_deg": {
               "value": null,
@@ -102657,6 +102757,113 @@
           }
         },
         {
+          "id": "li2021_system_vr_scan_binary",
+          "achromatic_type": "discrete",
+          "model": "Li 2021 · 光纤扫描 VR · 绿色二值图案",
+          "study_id": "li2021",
+          "specimen_id": "system_vr_scan",
+          "module": "",
+          "variant": "同一近眼原型 · 绿色二值图案",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "筒镜和 CMOS 模拟眼采集；仅包含该图案及其注明的输入条件。",
+          "values": {
+            "scan_intensity_levels": {
+              "value": 2,
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "p.5 Fig. 4E–H 图注，p.6 右栏首段",
+              "note": "Lissajous 扫描，开／关调制，四幅二值图案。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30"
+            },
+            "wavelength_nm": {
+              "value": 548,
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "p.5 Fig. 4E–H 图注",
+              "note": "图注明确给出四幅二值例图的绿光波长。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30"
+            },
+            "scan_pattern_megapixels": {
+              "value": 1,
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "p.6 右栏首段 Fig. 4E–H；p.5 图注",
+              "note": "四幅绿色二值图案的像素数，Lissajous 扫描和开／关光强调制。光学有效分辨率待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sample_wavelengths_nm": [
+                548
+              ]
+            }
+          }
+        },
+        {
+          "id": "li2021_system_vr_scan_triangle",
+          "achromatic_type": "discrete",
+          "model": "Li 2021 · 光纤扫描 VR · 四级三角形",
+          "study_id": "li2021",
+          "specimen_id": "system_vr_scan",
+          "module": "",
+          "variant": "同一近眼原型 · 四级三角形",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "筒镜和 CMOS 模拟眼采集；仅包含该图案及其注明的输入条件。",
+          "values": {
+            "scan_intensity_levels": {
+              "value": 4,
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "p.6 右栏灰度段 Fig. 4I；p.5 图",
+              "note": "Penrose 三角形，声光调制器的输入光强。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30"
+            }
+          }
+        },
+        {
+          "id": "li2021_system_vr_scan_square",
+          "achromatic_type": "discrete",
+          "model": "Li 2021 · 光纤扫描 VR · 五级方形",
+          "study_id": "li2021",
+          "specimen_id": "system_vr_scan",
+          "module": "",
+          "variant": "同一近眼原型 · 五级方形",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "筒镜和 CMOS 模拟眼采集；仅包含该图案及其注明的输入条件。",
+          "values": {
+            "scan_intensity_levels": {
+              "value": 5,
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "p.6 右栏灰度段 Fig. 4J；p.5 图",
+              "note": "Penrose 方形，声光调制器的输入光强。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30"
+            }
+          }
+        },
+        {
+          "id": "li2021_system_vr_scan_shield",
+          "achromatic_type": "discrete",
+          "model": "Li 2021 · 光纤扫描 VR · 七色盾形",
+          "study_id": "li2021",
+          "specimen_id": "system_vr_scan",
+          "module": "",
+          "variant": "同一近眼原型 · 七色盾形",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "筒镜和 CMOS 模拟眼采集；仅包含该图案及其注明的输入条件。",
+          "values": {
+            "displayed_pattern_color_count": {
+              "value": 7,
+              "source": "li_rgb_vr_pdf_2021",
+              "location": "p.5 Fig. 4P 及图注；p.6 右栏 Fig. 4P 混色段",
+              "note": "盾形示例含三种激光原色及四种混色。未量化该图的色域覆盖率或色差。",
+              "basis": "measured",
+              "checked_on": "2026-11-30"
+            }
+          }
+        },
+        {
           "id": "li2021_system_ar_passive",
           "achromatic_type": "discrete",
           "model": "Li 2021 · 被动显示AR",
@@ -102679,10 +102886,10 @@
             "chromatic": {
               "value": "被动显示AR实拍图",
               "source": "li_rgb_vr_pdf_2021",
-              "location": "正式主文 PDF p6 Fig.5B及近眼系统正文",
-              "note": "系统演示按相应的原图与文字归属。具体SNR、场点MTF和工作谱采样待核。",
+              "location": "p.6 Fig. 5A,B 及正文 AR 演示段",
+              "note": "被动显示的紫色盾形与实景同框。 Fig. 5A 给出光学合成器。图像配准误差和分场 MTF 未量化。",
               "basis": "measured",
-              "checked_on": "2026-11-18"
+              "checked_on": "2026-11-30"
             }
           }
         },
@@ -102709,10 +102916,10 @@
             "chromatic": {
               "value": "光纤扫描AR实拍图",
               "source": "li_rgb_vr_pdf_2021",
-              "location": "正式主文 PDF p6 Fig.5C–D及近眼系统正文",
-              "note": "系统演示按相应的原图与文字归属。具体SNR、场点MTF和工作谱采样待核。",
+              "location": "p.6 Fig. 5A,C,D 及正文 AR 演示段",
+              "note": "扫描图标及 RGB 字母分别与实景同框。 Fig. 5A 给出光学合成器。图像配准误差和分场 MTF 未量化。",
               "basis": "measured",
-              "checked_on": "2026-11-18"
+              "checked_on": "2026-11-30"
             }
           }
         },

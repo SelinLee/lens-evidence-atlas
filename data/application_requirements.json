@@ -21,7 +21,8 @@
     "device-richards_pmc_si_2023": "Richards 等，2023，PMC 原刊补件",
     "device-choi_rgb_ned_2025": "Choi 等，Nature Materials，2025",
     "device-choi_rgb_ned_si_2025": "Choi 等，2025，正式补件",
-    "device-choi_rgb_ned_fig5_2025": "Choi 等，2025，出版 Fig. 5 原图"
+    "device-choi_rgb_ned_fig5_2025": "Choi 等，2025，出版 Fig. 5 原图",
+    "device-li_rgb_vr_pdf_2021": "Li 等，Science Advances，2021，正式论文"
   },
   "applications": [
     {
@@ -858,10 +859,15 @@
                   "source_id": "device-choi_rgb_ned_si_2025",
                   "location": "Fig. S10b、Note 11 的标靶与横向截线",
                   "anchor": "#page=21"
+                },
+                {
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 3A–C，NA 0.7 标靶与最小线宽",
+                  "anchor": "#page=4"
                 }
               ],
               "requirement": "按任务指定三色最小线宽、对比阈值、物距、场点及是否共用像面。作者未给统一验收阈值。",
-              "gap": "前置物镜 NA 0.30 限制输入。图注组元次序与 p.22 波长对应存在歧义。精确物像距、逐色焦面设置、阈值和原始强度仍缺。",
+              "gap": "Choi 的前置物镜 NA 0.30 限制输入，Fig. S10 图注与 p.22 的组元对应存在歧义。Li 的成像台拍到了靶件上最细的线条。两文的场点、统一对比阈值及逐色调焦条件待核。",
               "results": [
                 {
                   "kind": "作者报告的标靶实测",
@@ -893,6 +899,36 @@
                   "anchor": "#page=22",
                   "record_id": "choi2025_rgb_usaf_635",
                   "study_id": "choi2025"
+                },
+                {
+                  "kind": "标靶实拍，作者报告可辨线宽",
+                  "value": "约 2.2 μm（488 nm）",
+                  "conditions": "2 mm、NA 0.7 超透镜，逐色激光二极管照明，线宽约 1 nm。USAF 第 7 组第 5、6 元素，数值为靶上最细单线宽。作者观察到彗差引起的轻微模糊。",
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 3A，图注 A–C 与右栏标靶段",
+                  "anchor": "#page=4",
+                  "record_id": "li2021_target_na07_target_488",
+                  "study_id": "li2021"
+                },
+                {
+                  "kind": "标靶实拍，作者报告可辨线宽",
+                  "value": "约 2.2 μm（532 nm）",
+                  "conditions": "2 mm、NA 0.7 超透镜，逐色激光二极管照明，线宽约 1 nm。USAF 第 7 组第 5、6 元素，数值为靶上最细单线宽。作者观察到彗差引起的轻微模糊。",
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 3B，图注 A–C 与右栏标靶段",
+                  "anchor": "#page=4",
+                  "record_id": "li2021_target_na07_target_532",
+                  "study_id": "li2021"
+                },
+                {
+                  "kind": "标靶实拍，作者报告可辨线宽",
+                  "value": "约 2.2 μm（658 nm）",
+                  "conditions": "2 mm、NA 0.7 超透镜，逐色激光二极管照明，线宽约 1 nm。USAF 第 7 组第 5、6 元素，数值为靶上最细单线宽。作者观察到彗差引起的轻微模糊。",
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 3C，图注 A–C 与右栏标靶段",
+                  "anchor": "#page=4",
+                  "record_id": "li2021_target_na07_target_658",
+                  "study_id": "li2021"
                 }
               ]
             }
@@ -1183,6 +1219,182 @@
               "requirement": "约定场点、方向、输入靶和最低条纹对比度，并保留频率单位。",
               "gap": "作者在 1、1.8、3.5、7、14、28 cycles/mm 采集条纹，裁剪最大视场区域，沿水平截线对亮峰和暗谷分别取均值，再计算 Michelson 对比度。原图仅有曲线，逐频率数值、视场角位置和对应角频率尚缺。",
               "results": []
+            }
+          ]
+        },
+        {
+          "id": "near-eye-mask-detail",
+          "title": "在近眼像中辨认静态标靶细节",
+          "goal": "在指定观察位置和照明下，以模拟眼采集经目镜放大的掩模图案。",
+          "metrics": [
+            {
+              "id": "mask-dot",
+              "name": "可辨掩模圆点直径",
+              "importance": "验收项",
+              "why": "已知直径的掩模圆点可检查近眼光路能否保留指定图案的细节。",
+              "basis": "按原文光路、图案及采集方式判断",
+              "basisRefs": [
+                {
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 4C,D，盾形图案及其放大图",
+                  "anchor": "#page=5"
+                }
+              ],
+              "requirement": "规定光源、目标直径、观察位置及可辨判据后验收。",
+              "gap": "该圆点只在绿光下展示。最小可分间距、判别对比度和逐场 MTF 待核。",
+              "results": [
+                {
+                  "kind": "实拍可辨，圆点为标靶尺寸",
+                  "value": "1.3 μm（548 nm）",
+                  "conditions": "激光照明被动金属掩模，以筒镜和 CMOS 模拟眼晶状体与视网膜。作者给出圆点直径 1300 nm，并在盾形放大图中辨出圆点。",
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 4C,D 及图注",
+                  "anchor": "#page=5",
+                  "record_id": "li2021_system_vr_passive",
+                  "study_id": "li2021",
+                  "overview": "绿光、被动掩模、模拟眼实拍"
+                }
+              ]
+            },
+            {
+              "id": "eye-relief",
+              "name": "装置标称眼距",
+              "importance": "条件项",
+              "why": "眼距限定图像的观察位置。",
+              "basis": "按原文光路、图案及采集方式判断",
+              "basisRefs": [
+                {
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 4A 下方剖面与图注 L",
+                  "anchor": "#page=5"
+                }
+              ],
+              "requirement": "给出目标眼距、允许偏移和可用眼盒范围。",
+              "gap": "原文给出装置的约值，眼位容差和眼盒尺寸待核。",
+              "results": [
+                {
+                  "kind": "作者报告的装置参数",
+                  "value": "约 7 cm",
+                  "conditions": "Fig. 4A 给出的 VR 装置眼距 L。作者用筒镜与相机模拟观察眼。",
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 4A 眼距 L 与图注",
+                  "anchor": "#page=5",
+                  "record_id": "li2021_system_vr_passive",
+                  "study_id": "li2021"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fiber-scanned-pattern",
+          "title": "以光纤扫描显示灰度和彩色图案",
+          "goal": "同步控制扫描轨迹和光强，由模拟眼采集二值、灰度及多原色合成图案。",
+          "metrics": [
+            {
+              "id": "pattern-pixels",
+              "name": "扫描图案像素数",
+              "importance": "条件项",
+              "why": "光纤运动与光强调制共同决定可绘制的图案采样。",
+              "basis": "按原文光路、图案及采集方式判断",
+              "basisRefs": [
+                {
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 4E–H，右栏首段对应的二值图案",
+                  "anchor": "#page=6"
+                }
+              ],
+              "requirement": "规定目标图案采样、刷新率及光学分辨判据。",
+              "gap": "作者报告图案像素数。每度可分辨像素、有效独立光斑数和刷新率待核。",
+              "results": [
+                {
+                  "kind": "作者报告的输入图案规模",
+                  "value": "1 MP（548 nm 二值图案）",
+                  "conditions": "Fig. 4E–H 四幅图使用绿色激光、Lissajous 光纤扫描及同步开／关调制，由模拟眼相机拍摄。",
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "右栏首段 Fig. 4E–H，one megapixel",
+                  "anchor": "#page=6",
+                  "record_id": "li2021_system_vr_scan_binary",
+                  "study_id": "li2021"
+                }
+              ]
+            },
+            {
+              "id": "intensity-levels",
+              "name": "演示图案的光强调制级数",
+              "importance": "条件项",
+              "why": "各级输入光强用于描绘二值和灰度形状。",
+              "basis": "按原文光路、图案及采集方式判断",
+              "basisRefs": [
+                {
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 4E–K 图注；p.6 右栏灰度段",
+                  "anchor": "#page=5"
+                }
+              ],
+              "requirement": "对指定灰阶数和光强响应逐级标定。",
+              "gap": "正文给出图案输入级数。实测亮度、逐级响应误差和动态范围待核。",
+              "results": [
+                {
+                  "kind": "输入调制条件，图像实拍",
+                  "value": "2 级",
+                  "conditions": "绿光二值图案，采用开／关光强调制。",
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 4E–H 图注",
+                  "anchor": "#page=5",
+                  "record_id": "li2021_system_vr_scan_binary",
+                  "study_id": "li2021"
+                },
+                {
+                  "kind": "输入调制条件，图像实拍",
+                  "value": "4 级",
+                  "conditions": "Penrose 三角形，声光调制器按四级光强驱动。",
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 4I，右栏灰度成像段",
+                  "anchor": "#page=6",
+                  "record_id": "li2021_system_vr_scan_triangle",
+                  "study_id": "li2021"
+                },
+                {
+                  "kind": "输入调制条件，图像实拍",
+                  "value": "5 级",
+                  "conditions": "Penrose 方形，声光调制器按五级光强驱动。",
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 4J，右栏灰度成像段",
+                  "anchor": "#page=6",
+                  "record_id": "li2021_system_vr_scan_square",
+                  "study_id": "li2021"
+                }
+              ]
+            },
+            {
+              "id": "pattern-colors",
+              "name": "同一图案展示的颜色数",
+              "importance": "关键项",
+              "why": "带有原色和混色的同一图案可以检验扫描时序与多色照明能否合成彩色内容。",
+              "basis": "按原文光路、图案及采集方式判断",
+              "basisRefs": [
+                {
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 4O,P，RGB 字母及七色盾形",
+                  "anchor": "#page=5"
+                }
+              ],
+              "requirement": "规定色刺激及其空间位置，用色度容差评判各色。",
+              "gap": "作者展示混色图案。完整色域、逐色配准误差和 RGB 激光中心波长仍待核。",
+              "results": [
+                {
+                  "kind": "全彩近眼系统实拍",
+                  "value": "7 色",
+                  "conditions": "同一盾形中展示三种激光原色和四种混色，各激光线宽 <5 nm。由模拟眼相机实拍；色度坐标待核。",
+                  "source_id": "device-li_rgb_vr_pdf_2021",
+                  "location": "Fig. 4P 盾形及图注；p.6 右栏混色说明",
+                  "anchor": "#page=5",
+                  "record_id": "li2021_system_vr_scan_shield",
+                  "study_id": "li2021",
+                  "overview": "三种激光原色与四种混色"
+                }
+              ]
             }
           ]
         }

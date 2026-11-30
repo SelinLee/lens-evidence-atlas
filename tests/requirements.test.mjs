@@ -80,7 +80,8 @@ test('microlens application readings link each cohort average and single-sample 
 test('the RGB target and holographic display link to measurements in their own domains', () => {
   const task = data.applications.find(app => app.id === 'xr').tasks[0];
   const camera = data.applications.find(app => app.id === 'camera').tasks[0];
-  const target = camera.metrics[0].results.map(result => records.get('metalens/' + result.record_id));
+  const target = camera.metrics[0].results.filter(result => result.study_id === 'choi2025')
+    .map(result => records.get('metalens/' + result.record_id));
   assert.deepEqual(target.map(r => r.values.wavelength_nm.value), [450,532,635]);
   assert.deepEqual(target.map(r => r.values.resolved_test_line_width_um.value), [0.8625,0.96875,1.0875]);
   for (const [id,key,expected] of [
@@ -107,4 +108,36 @@ test('the RGB target and holographic display link to measurements in their own d
   const draft = structuredClone(data);
   draft.applications.find(app => app.id === 'xr').tasks[0].metrics[0].results[0].record_domain='metalens';
   assert.throws(() => validate(draft), /study record/);
+});
+
+test('Li target, mask and scanned-pattern readings retain their optical paths and stimulus conditions', () => {
+  const tasks = data.applications.flatMap(application => application.tasks);
+  const readings = (taskId, metricId) => tasks.find(task => task.id === taskId)
+    .metrics.find(metric => metric.id === metricId).results.filter(result => result.study_id === 'li2021');
+  const target = readings('rgb-target-detail', 'line-width');
+  assert.deepEqual(target.map(r => records.get('metalens/' + r.record_id).values.wavelength_nm.value), [488,532,658]);
+  for (const r of target) {
+    assert.equal(records.get('metalens/' + r.record_id).values.resolved_test_line_width_um.value, 2.2);
+    assert.match(r.value, /约 2\.2 μm/);
+    assert.equal(r.anchor, '#page=4');
+  }
+  for (const [task,metric,field,path,expected] of [
+    ['near-eye-mask-detail','mask-dot','resolved_test_dot_diameter_um','vr_passive',1.3],
+    ['near-eye-mask-detail','eye-relief','nominal_eye_relief_cm','vr_passive',7],
+    ['fiber-scanned-pattern','pattern-pixels','scan_pattern_megapixels','vr_scan_binary',1],
+    ['fiber-scanned-pattern','pattern-colors','displayed_pattern_color_count','vr_scan_shield',7]
+  ]) {
+    const [result] = readings(task,metric);
+    assert.equal(result.record_id,'li2021_system_' + path);
+    assert.equal(records.get('metalens/' + result.record_id).values[field].value,expected);
+    assert.match(result.value,new RegExp(String(expected).replace('.', '\\.')));
+  }
+  const levels = readings('fiber-scanned-pattern','intensity-levels');
+  const rows = levels.map(r => records.get('metalens/' + r.record_id));
+  assert.deepEqual(rows.map(r => r.values.scan_intensity_levels.value),[2,4,5]);
+  assert.deepEqual(levels.map(r => parseInt(r.value)),[2,4,5]);
+  assert.ok(rows.every(r => r.specimen_id === 'system_vr_scan'));
+  assert.equal(rows[0].values.wavelength_nm.value,548);
+  assert.equal(rows[0].values.displayed_pattern_color_count,undefined);
+  assert.equal(records.get('metalens/li2021_system_vr_scan_shield').values.scan_pattern_megapixels,undefined);
 });
