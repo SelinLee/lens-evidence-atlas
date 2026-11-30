@@ -18,7 +18,10 @@
     "device-zhang_lwir_stokes_pdf_2022": "Zhang 等，Opto-Electronic Advances，2022",
     "device-zhang_lwir_stokes_si_2022": "Zhang 等，2022，原刊补充材料",
     "device-richards_pmc_pdf_2023": "Richards 等，2023，PMC 正式论文",
-    "device-richards_pmc_si_2023": "Richards 等，2023，PMC 原刊补件"
+    "device-richards_pmc_si_2023": "Richards 等，2023，PMC 原刊补件",
+    "device-choi_rgb_ned_2025": "Choi 等，Nature Materials，2025",
+    "device-choi_rgb_ned_si_2025": "Choi 等，2025，正式补件",
+    "device-choi_rgb_ned_fig5_2025": "Choi 等，2025，出版 Fig. 5 原图"
   },
   "applications": [
     {
@@ -829,6 +832,357 @@
                 }
               ],
               "gap": "各百分数与强度比均采用作者印字。9.6 μm 的 L/R 强度比为 34.0588，作者同时报告 2.91% 串扰，原始强度和误差传播待补。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "category_id": "camera",
+      "name": "彩色与宽带相机成像",
+      "tasks": [
+        {
+          "id": "rgb-target-detail",
+          "title": "在三色照明下分辨物方标靶细节",
+          "goal": "对同一成像光路逐色测量可辨认的最小条纹，保留标靶尺度和采集条件。",
+          "metrics": [
+            {
+              "id": "line-width",
+              "name": "物方可辨单线宽",
+              "importance": "验收项",
+              "why": "三色照明各自能分辨多细的靶纹，直接决定该光路可辨的物方细节。",
+              "basis": "根据原文的实验任务和测量方法判断",
+              "basisRefs": [
+                {
+                  "source_id": "device-choi_rgb_ned_si_2025",
+                  "location": "Fig. S10b、Note 11 的标靶与横向截线",
+                  "anchor": "#page=21"
+                }
+              ],
+              "requirement": "按任务指定三色最小线宽、对比阈值、物距、场点及是否共用像面。作者未给统一验收阈值。",
+              "gap": "前置物镜 NA 0.30 限制输入。图注组元次序与 p.22 波长对应存在歧义。精确物像距、逐色焦面设置、阈值和原始强度仍缺。",
+              "results": [
+                {
+                  "kind": "作者报告的标靶实测",
+                  "value": "0.8625 μm（450 nm）",
+                  "conditions": "同一 1 cm、设计 NA 0.70 超透镜。USAF 靶经 NA 0.30 物镜缩小 6.4 倍，以另一物镜标定，超透镜、管镜和 CCD 采集。数值为缩小后的第 6 组物方单线宽。",
+                  "source_id": "device-choi_rgb_ned_si_2025",
+                  "location": "Note 11 p.22 最后一句，450 nm 项；Fig. S10b 第 1 幅",
+                  "anchor": "#page=22",
+                  "record_id": "choi2025_rgb_usaf_450",
+                  "study_id": "choi2025",
+                  "overview": "450 nm，6.4 倍缩小的物方标靶"
+                },
+                {
+                  "kind": "作者报告的标靶实测",
+                  "value": "0.96875 μm（532 nm）",
+                  "conditions": "同一 1 cm、设计 NA 0.70 超透镜。USAF 靶经 NA 0.30 物镜缩小 6.4 倍，以另一物镜标定，超透镜、管镜和 CCD 采集。数值为缩小后的第 6 组物方单线宽。",
+                  "source_id": "device-choi_rgb_ned_si_2025",
+                  "location": "Note 11 p.22 最后一句，532 nm 项；Fig. S10b 第 2 幅",
+                  "anchor": "#page=22",
+                  "record_id": "choi2025_rgb_usaf_532",
+                  "study_id": "choi2025"
+                },
+                {
+                  "kind": "作者报告的标靶实测",
+                  "value": "1.0875 μm（635 nm）",
+                  "conditions": "同一 1 cm、设计 NA 0.70 超透镜。USAF 靶经 NA 0.30 物镜缩小 6.4 倍，以另一物镜标定，超透镜、管镜和 CCD 采集。数值为缩小后的第 6 组物方单线宽。",
+                  "source_id": "device-choi_rgb_ned_si_2025",
+                  "location": "Note 11 p.22 最后一句，635 nm 项；Fig. S10b 第 3 幅",
+                  "anchor": "#page=22",
+                  "record_id": "choi2025_rgb_usaf_635",
+                  "study_id": "choi2025"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xr",
+      "category_id": "xr",
+      "name": "近眼显示",
+      "tasks": [
+        {
+          "id": "full-color-hologram",
+          "title": "在宽视场内重建全彩全息图像",
+          "goal": "以同一台式近眼显示原型，检查实拍图像的视场、内容保真度、散斑和条纹细节。",
+          "metrics": [
+            {
+              "id": "diagonal-fov",
+              "name": "实拍对角视场",
+              "importance": "条件项",
+              "why": "对角视场限定实验展示图像的角度范围。",
+              "basis": "根据原文的实验任务和测量方法判断",
+              "basisRefs": [
+                {
+                  "source_id": "device-choi_rgb_ned_2025",
+                  "location": "排版稿 p.6，Fig. 5 相邻正文"
+                }
+              ],
+              "requirement": "同时规定目标视场与眼位，在要求的视场和眼盒内检验画质。",
+              "gap": "原文提供对角视场。水平和垂直视场、完整眼盒范围内的性能待核。",
+              "results": [
+                {
+                  "kind": "整机实拍",
+                  "value": "60°（对角）",
+                  "conditions": "台式 FLCoS 全息近眼显示。450、520、638 nm 激光，1 cm RGB 超透镜作目镜，实拍全彩图像。",
+                  "source_id": "device-choi_rgb_ned_2025",
+                  "location": "排版稿 p.6，Fig. 5 前一段，diagonal FOV",
+                  "record_id": "choi2025_holographic_ned",
+                  "study_id": "choi2025",
+                  "record_domain": "xr",
+                  "overview": "全息近眼原型，三个全彩场景"
+                }
+              ]
+            },
+            {
+              "id": "scene-psnr",
+              "name": "全彩实拍 PSNR（作者刻度）",
+              "importance": "关键项",
+              "why": "以目标图像为参考，比较不同计算全息图在同一场景的重建保真度。",
+              "basis": "根据原文的实验任务和测量方法判断",
+              "basisRefs": [
+                {
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 三个场景、三种条件的 PSNR 标签"
+                },
+                {
+                  "source_id": "device-choi_rgb_ned_si_2025",
+                  "location": "Note 14，目标图与实拍图的比较",
+                  "anchor": "#page=29"
+                }
+              ],
+              "requirement": "约定目标图、取样与曝光、像素值范围和通道汇总，再制定最低 PSNR。",
+              "gap": "图中未标单位，补件未给峰值、完整计算式或 ROI，保留作者刻度。",
+              "results": [
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "14",
+                  "conditions": "虎场景，8 帧，仅几何变换。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 1 组（虎），第 1 列右下角 PSNR",
+                  "record_id": "choi2025_ned_tiger_geometric_8",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "15.2",
+                  "conditions": "虎场景，8 帧，几何变换及空间变化像差校正。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 1 组（虎），第 2 列右下角 PSNR",
+                  "record_id": "choi2025_ned_tiger_corrected_8",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "15.8",
+                  "conditions": "虎场景，24 帧，几何变换及空间变化像差校正。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 1 组（虎），第 3 列右下角 PSNR",
+                  "record_id": "choi2025_ned_tiger_corrected_24",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "14.2",
+                  "conditions": "街车场景，8 帧，仅几何变换。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 2 组（街车），第 1 列右下角 PSNR",
+                  "record_id": "choi2025_ned_tram_geometric_8",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "15.2",
+                  "conditions": "街车场景，8 帧，几何变换及空间变化像差校正。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 2 组（街车），第 2 列右下角 PSNR",
+                  "record_id": "choi2025_ned_tram_corrected_8",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "15.8",
+                  "conditions": "街车场景，24 帧，几何变换及空间变化像差校正。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 2 组（街车），第 3 列右下角 PSNR",
+                  "record_id": "choi2025_ned_tram_corrected_24",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "12.4",
+                  "conditions": "水果场景，8 帧，仅几何变换。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 3 组（水果），第 1 列右下角 PSNR",
+                  "record_id": "choi2025_ned_fruit_geometric_8",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "14.6",
+                  "conditions": "水果场景，8 帧，几何变换及空间变化像差校正。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 3 组（水果），第 2 列右下角 PSNR",
+                  "record_id": "choi2025_ned_fruit_corrected_8",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "15.5",
+                  "conditions": "水果场景，24 帧，几何变换及空间变化像差校正。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 3 组（水果），第 3 列右下角 PSNR",
+                  "record_id": "choi2025_ned_fruit_corrected_24",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                }
+              ]
+            },
+            {
+              "id": "speckle",
+              "name": "散斑对比度 SC",
+              "importance": "关键项",
+              "why": "散斑强度起伏会掩盖图像细节，可在相同场景下比较校正和多帧叠加的效果。",
+              "basis": "根据原文的实验任务和测量方法判断",
+              "basisRefs": [
+                {
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 各场景 SC 标签"
+                },
+                {
+                  "source_id": "device-choi_rgb_ned_si_2025",
+                  "location": "Note 14，Eq. S30",
+                  "anchor": "#page=29"
+                }
+              ],
+              "requirement": "以相同场景、采样区域和曝光比较，按可容忍的散斑起伏制定上限。",
+              "gap": "SC 为强度标准差／平均值。作者未给各场景计算窗口、曝光、不确定度或统一验收阈值。",
+              "results": [
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "0.107",
+                  "conditions": "虎场景，8 帧，仅几何变换。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 1 组（虎），第 1 列右下角 SC",
+                  "record_id": "choi2025_ned_tiger_geometric_8",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "0.112",
+                  "conditions": "虎场景，8 帧，几何变换及空间变化像差校正。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 1 组（虎），第 2 列右下角 SC",
+                  "record_id": "choi2025_ned_tiger_corrected_8",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "0.078",
+                  "conditions": "虎场景，24 帧，几何变换及空间变化像差校正。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 1 组（虎），第 3 列右下角 SC",
+                  "record_id": "choi2025_ned_tiger_corrected_24",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "0.134",
+                  "conditions": "街车场景，8 帧，仅几何变换。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 2 组（街车），第 1 列右下角 SC",
+                  "record_id": "choi2025_ned_tram_geometric_8",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "0.135",
+                  "conditions": "街车场景，8 帧，几何变换及空间变化像差校正。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 2 组（街车），第 2 列右下角 SC",
+                  "record_id": "choi2025_ned_tram_corrected_8",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "0.08",
+                  "conditions": "街车场景，24 帧，几何变换及空间变化像差校正。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 2 组（街车），第 3 列右下角 SC",
+                  "record_id": "choi2025_ned_tram_corrected_24",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "0.113",
+                  "conditions": "水果场景，8 帧，仅几何变换。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 3 组（水果），第 1 列右下角 SC",
+                  "record_id": "choi2025_ned_fruit_geometric_8",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "0.111",
+                  "conditions": "水果场景，8 帧，几何变换及空间变化像差校正。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 3 组（水果），第 2 列右下角 SC",
+                  "record_id": "choi2025_ned_fruit_corrected_8",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                },
+                {
+                  "kind": "作者由实拍计算",
+                  "value": "0.081",
+                  "conditions": "水果场景，24 帧，几何变换及空间变化像差校正。同一 FLCoS 与 RGB 超透镜台式全息显示，450、520、638 nm 合成全彩图像后实拍。",
+                  "source_id": "device-choi_rgb_ned_fig5_2025",
+                  "location": "Fig. 5 第 3 组（水果），第 3 列右下角 SC",
+                  "record_id": "choi2025_ned_fruit_corrected_24",
+                  "study_id": "choi2025",
+                  "record_domain": "xr"
+                }
+              ]
+            },
+            {
+              "id": "stripe-contrast",
+              "name": "校正前后的条纹对比度",
+              "importance": "关键项",
+              "why": "比较不同空间频率的亮暗调制，检验计算像差校正对条纹细节的影响。",
+              "basis": "根据原文的实验任务和测量方法判断",
+              "basisRefs": [
+                {
+                  "source_id": "device-choi_rgb_ned_si_2025",
+                  "location": "Fig. S12a,b，校正前后的实拍及曲线",
+                  "anchor": "#page=29"
+                },
+                {
+                  "source_id": "device-choi_rgb_ned_si_2025",
+                  "location": "Note 14，Eq. S31",
+                  "anchor": "#page=30"
+                }
+              ],
+              "requirement": "约定场点、方向、输入靶和最低条纹对比度，并保留频率单位。",
+              "gap": "作者在 1、1.8、3.5、7、14、28 cycles/mm 采集条纹，裁剪最大视场区域，沿水平截线对亮峰和暗谷分别取均值，再计算 Michelson 对比度。原图仅有曲线，逐频率数值、视场角位置和对应角频率尚缺。",
+              "results": []
             }
           ]
         }

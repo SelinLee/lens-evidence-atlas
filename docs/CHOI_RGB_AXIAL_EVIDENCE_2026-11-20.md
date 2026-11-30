@@ -40,3 +40,19 @@ p.4 将实测／模型差异联系到制作误差和照明不均。三色焦斑�
 p.21 图注列 G6E2、E3、E4 与 450、532、635 nm，按文字次序配对时，E2 的标称线宽最大，E4 最小，与 p.22 的逐色数值顺序相反。第 6 组线宽按 USAF 标准标称尺寸并除以 6.4，E4、E3、E2 依次约 0.86、0.97、1.09 μm。数据库保留 p.22 明确绑定波长的原值，逐色元素号留空。三图的剖线横轴为 X（μm），纵轴为归一化强度，蓝／绿／红所示位置范围约 0–5.1／6.2／7.2 μm。Fig. S10b 未给共同评价面、像距、数值场点、对比阈值、剖线数据数组和 MTF。主文 Fig. 3e 的第 4 组用于较粗靶纹展示。p.22 的 `λ/(2 NA)` 参考取前置物镜 NA 0.30，其分辨率会限制最小靶线。[补件 p.22](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=22) · [USAF 组元计算](https://www.edmundoptics.ca/knowledge-center/tech-tools/1951-usaf-resolution)
 
 另核 Note 10、Fig. S9 的独立焦斑接收链。Evident M1703E 厂家目录 PDF p.20 的 LMPLFLN100X 行标称 NA 0.80、f 1.8 mm、工作距 3.4 mm。Lumenera 厂家规格 PDF p.2 对 INFINITY2-1R 系列给出 4.65 × 4.65 μm 像元、1392 × 1040 像素、支持 2×2 与 4×4 合并，Ordering Information 列论文同型号 INFINITY2-1RC。实际合并模式、系统继像放大率、焦面坐标原点、原始强度阵列和去背景条件仍待作者数据。Note 10 和 Note 11 对同型号 TTL180-A 的厂商归属有差异，已按各注保留定位。补件、目录、相机规格复载实际取件 200，后两份的 SHA-256 分别为 `dac49cd7302d9e4b9e4ed25fe2821f7c25f31b59ca22223ae708693da49e531c`、`b1e14f37d02b70e80a2958015c12ec1ecd4c967a89e8d72971d9696f03827069`。[补件 Fig. S9](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=20) · [Evident 目录](https://adobeassets.evidentscientific.com/content/dam/downloads/276827715/M1703E_MicroscopeComponentsGuide_EN_2023_10_Web.pdf#page=20) · [Lumenera 数据表复载](https://microscopeinternational.com/content/PDF/catalog/lumenera-infinity-2-1r-datasheet.pdf#page=2)
+
+## 2026-11-30 · 从标靶台到全息近眼显示
+
+三色标靶任务的 0.8625、0.96875、1.0875 μm 依次取自 Note 11 p.22 对 450、532、635 nm 的直接叙述。三幅图的剖线给出归一化强度，未给条纹可辨的数值阈值、逐色像面位置或全场条件。应用页按元件验证登记，并保留 NA 0.30 前置物镜和缩小倍率 6.4 的限制。[原件 pp.21–22](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=21)
+
+同一论文的台式近眼原型使用 450、520、638 nm 激光和二元 FLCoS。排版稿 p.6 给实拍对角视场 60°，补件 pp.23–24 说明在 20 ms 内显示 24 帧全彩 CGH。下表每格按 PSNR／SC 排列。三幅整图右下角印字已与原刊图像核对。PSNR 采用作者刻度，图内没有单位，Note 14 给出目标图与实拍图的比较，未给峰值范围、颜色汇总和具体 ROI。SC 为强度标准差除以均值。[正式 Fig. 5](https://www.nature.com/articles/s41563-025-02121-0/figures/5) · [补件 Note 14](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=29)
+
+| 全彩实拍场景 | 八帧，仅几何变换 | 八帧，像差校正后 | 二十四帧，像差校正后 |
+| --- | --- | --- | --- |
+| 虎 | 14／0.107 | 15.2／0.112 | 15.8／0.078 |
+| 街车 | 14.2／0.134 | 15.2／0.135 | 15.8／0.08 |
+| 水果 | 12.4／0.113 | 14.6／0.111 | 15.5／0.081 |
+
+固定八帧时三幅图的 PSNR 均上升，而 SC 在前两幅略增。固定已校正的算法，从八帧增加到二十四帧时，三幅图的 SC 均下降。论文的“约 32%”是作者概括，逐幅记录使用原图印字。正式 Fig. 5 PNG 为 3810945 字节，SHA-256 为 `dc864817ee5745c6e272911cbba7cc056d4e74ff4bb4ebd8f6352bcc793b84ff`。[期刊原图](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_Fig5_HTML.png)
+
+补件 Fig. S12a 标出 1、1.8、3.5、7、14、28 cycles/mm 六档条纹输入和两种重建实拍。Eq. S31 先对水平截线上的亮峰、暗谷分别平均，再以两者之差除以和求 Michelson 对比度。作者使用最大视场区域裁切，未给精确场角、每档输出对比度数表、统一的分辨阈值或角频率标定。应用表保留 Fig. S12b 曲线入口及上述频率，输出值留空。[原件 pp.29–30](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=29)

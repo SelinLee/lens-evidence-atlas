@@ -6,6 +6,12 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
 const appFile = app => 'requirements-' + app.id + '.html';
 
+export function requirementStudyRecords(workspace) {
+  return new Map(workspace.domains.flatMap(domain => domain.rows
+    .filter(row => row.study_id)
+    .map(row => [domain.id + '/' + row.id, row])));
+}
+
 export function validateRequirements(data, applicationIds, sourceIds, categories = {}, records = new Map()) {
   function check(ok, reason) {
     if (!ok) throw new Error('application requirements: ' + reason);
@@ -46,8 +52,8 @@ export function validateRequirements(data, applicationIds, sourceIds, categories
         for (const result of metric.results) {
           fields(result, ['kind','value','conditions'], context);
           source(result, context);
-          if (result.record_id !== undefined || result.study_id !== undefined) {
-            const record = records.get(result.record_id);
+          if (result.record_id !== undefined || result.study_id !== undefined || result.record_domain !== undefined) {
+            const record = records.get((result.record_domain ?? 'metalens') + '/' + result.record_id);
             const material = sourceIds.get(result.source_id);
             check(record && !record.comparison_exclusion && record.study_id === result.study_id &&
               record.paper === (material.publication_source || material.id), context + '/study record');
@@ -91,12 +97,19 @@ function overview(data) {
     <p class="role-guide"><b>验收项</b>直接判断任务是否达标　 <b>关键项</b>直接影响结果　 <b>条件项</b>限定测量或比较适用范围</p></section>`;
 }
 
+function readingLink(result) {
+  if (!result.record_id) return '';
+  const domain = encodeURIComponent(result.record_domain ?? 'metalens');
+  const href = 'index.html?domain=' + domain + '#row-' + domain + '-' + encodeURIComponent(result.record_id);
+  return ' · <a href="' + escapeHtml(href) + '">器件测量记录</a>';
+}
+
 function metricCard(metric, taskId, citation) {
   return `<article class="metric-entry" id="${taskId}-${metric.id}"><div class="metric-head">${role(metric)}<h4>${escapeHtml(metric.name)}</h4></div>
     <p class="why">${escapeHtml(metric.why)}</p>
     <div class="requirement"><b>需求门槛</b><span>${escapeHtml(metric.requirement)}</span></div>
     <details class="basis"><summary>重要性依据 · ${escapeHtml(metric.basis)}</summary><ul>${metric.basisRefs.map(ref=>'<li>'+citation(ref)+'</li>').join('')}</ul></details>
-    ${metric.results.map(r=>`<div class="reading"${r.overview?` id="sample-${taskId}"`:''}><div class="reading-head"><span>${escapeHtml(r.kind)}</span><strong>${escapeHtml(r.value)}</strong></div><p>${escapeHtml(r.conditions)}</p><small>${citation(r)}${r.record_id ? ' · <a href="index.html?domain=metalens#row-metalens-'+escapeHtml(r.record_id)+'">器件测量记录</a>' : ''}</small></div>`).join('')}
+    ${metric.results.map(r=>`<div class="reading"${r.overview?` id="sample-${taskId}"`:''}><div class="reading-head"><span>${escapeHtml(r.kind)}</span><strong>${escapeHtml(r.value)}</strong></div><p>${escapeHtml(r.conditions)}</p><small>${citation(r)}${readingLink(r)}</small></div>`).join('')}
     <p class="gap"><b>比较边界</b>　${escapeHtml(metric.gap)}</p></article>`;
 }
 function applicationPage(app, citation) {

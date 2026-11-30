@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {validateRequirements, writeRequirementPages} from './requirements.mjs';
+import {requirementStudyRecords,validateRequirements, writeRequirementPages} from './requirements.mjs';
 import {applicationEvidence} from './application-needs.mjs';
 import {createWorkspace} from '../web/workspace-data.js';
 import {writeWorkspaceBundles} from './workspace-bundles.mjs';
@@ -76,7 +76,7 @@ export function validate(d, devices = read('data/devices.json')){
  }
  if(errors.length)throw new Error(errors.join('\n'));
  const workspace = createWorkspace(d, devices);
- const records = new Map(workspace.domains.find(domain => domain.id === 'metalens').rows.map(row => [row.id, row]));
+ const records = requirementStudyRecords(workspace);
  validateRequirements(d.applicationRequirements, ids.applications, workspace.sources, d.achromaticApplications.categories, records);
  return {applications:d.applications.length,metrics:d.metrics.length,sources:d.sources.length,benchmarks:d.benchmarks.length,ranked_applications:d.applications.filter(a=>a.priorities.length).length,bests:d.bests.length};
 }
