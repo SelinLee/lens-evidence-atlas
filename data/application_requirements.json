@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-29",
+  "checked_on": "2026-11-30",
   "labels": {
     "koenig_thermal_2020": "König 等（PTB），2020",
     "jobert_thermal_ogi_2026": "Jobert 等（Lynred），2026",
@@ -14,7 +14,9 @@
     "li_telecentric_depth_2025": "李文杰等，光学精密工程，2025",
     "richards": "Richards 等，Nature Communications，2023",
     "richards_si": "Richards 等，Nature Communications，2023，补充材料",
-    "kim_lee_plenoptic_2025": "Kim 与 Lee，Scientific Reports，2025"
+    "kim_lee_plenoptic_2025": "Kim 与 Lee，Scientific Reports，2025",
+    "device-zhang_lwir_stokes_pdf_2022": "Zhang 等，Opto-Electronic Advances，2022",
+    "device-zhang_lwir_stokes_si_2022": "Zhang 等，2022，原刊补充材料"
   },
   "applications": [
     {
@@ -569,6 +571,160 @@
               ],
               "gap": "原文未给两种安装方式重复装配的不确定度。倾斜靶景深与轴向两点分辨率分别评价。",
               "id": "depth-of-field"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polarimetry",
+      "category_id": "polarimetry",
+      "name": "偏振成像",
+      "tasks": [
+        {
+          "id": "fixed-plane-stokes",
+          "title": "在共同焦面测量长波红外入射光的偏振态",
+          "goal": "在指定波长用六个偏振通道同时取光，恢复归一化 Stokes 参数，并用已知偏振态检验误差。",
+          "metrics": [
+            {
+              "id": "stokes-error",
+              "name": "归一化 Stokes 平均相对误差",
+              "importance": "验收项",
+              "basis": "依据偏振计整机实验的编辑判断",
+              "why": "将已知输入态与六通道推算的偏振态比较，可直接评价偏振测量准确度。",
+              "basisRefs": [
+                {
+                  "source_id": "device-zhang_lwir_stokes_pdf_2022",
+                  "location": "Polarization detection，Fig. 6a–d，归一化定义及平均误差",
+                  "anchor": "#page=9"
+                },
+                {
+                  "source_id": "device-zhang_lwir_stokes_si_2022",
+                  "location": "Tables S1–S4，理论态、测量态及相对误差",
+                  "anchor": "#page=7"
+                }
+              ],
+              "requirement": "按使用场景分别约定平均误差和单态允许误差，并指定工作波长、标定方法及评价面。本文未给任务验收阈值。",
+              "results": [
+                {
+                  "kind": "作者由整机实测计算",
+                  "value": "7.08%（9.3 μm）",
+                  "conditions": "六片硅超透镜在 1 cm 共同焦面采集六通道强度。作者对 X、Y、A、B、L、R、30° 线偏振和椭圆偏振分别计算归一化 Stokes 相对误差，再对八态取平均。",
+                  "source_id": "device-zhang_lwir_stokes_si_2022",
+                  "location": "Table S1，最后一行 Average relative error。共同焦面见主文 Fig. 6",
+                  "anchor": "#page=7",
+                  "study_id": "zhang2022lwirStokes",
+                  "record_id": "zhang2022lwirStokes_polarimetry_9300",
+                  "overview": "9.3 μm，固定焦面，八种入射偏振态的平均误差"
+                },
+                {
+                  "kind": "作者由整机实测计算",
+                  "value": "8.62%（9.6 μm）",
+                  "conditions": "六片硅超透镜在 1 cm 共同焦面采集六通道强度。作者对 X、Y、A、B、L、R、30° 线偏振和椭圆偏振分别计算归一化 Stokes 相对误差，再对八态取平均。",
+                  "source_id": "device-zhang_lwir_stokes_si_2022",
+                  "location": "Table S2，最后一行 Average relative error。共同焦面见主文 Fig. 6",
+                  "anchor": "#page=7",
+                  "study_id": "zhang2022lwirStokes",
+                  "record_id": "zhang2022lwirStokes_polarimetry_9600"
+                },
+                {
+                  "kind": "作者由整机实测计算",
+                  "value": "7.15%（10.3 μm）",
+                  "conditions": "六片硅超透镜在 1 cm 共同焦面采集六通道强度。作者对 X、Y、A、B、L、R、30° 线偏振和椭圆偏振分别计算归一化 Stokes 相对误差，再对八态取平均。",
+                  "source_id": "device-zhang_lwir_stokes_si_2022",
+                  "location": "Table S3，最后一行 Average relative error。共同焦面见主文 Fig. 6",
+                  "anchor": "#page=7",
+                  "study_id": "zhang2022lwirStokes",
+                  "record_id": "zhang2022lwirStokes_polarimetry_10300"
+                },
+                {
+                  "kind": "作者由整机实测计算",
+                  "value": "7.59%（10.6 μm）",
+                  "conditions": "六片硅超透镜在 1 cm 共同焦面采集六通道强度。作者对 X、Y、A、B、L、R、30° 线偏振和椭圆偏振分别计算归一化 Stokes 相对误差，再对八态取平均。",
+                  "source_id": "device-zhang_lwir_stokes_si_2022",
+                  "location": "Table S4，最后一行 Average relative error。共同焦面见主文 Fig. 6",
+                  "anchor": "#page=7",
+                  "study_id": "zhang2022lwirStokes",
+                  "record_id": "zhang2022lwirStokes_polarimetry_10600"
+                }
+              ],
+              "gap": "平均值来自表末。Fig. 6 图注和补表对左右旋的 S₃ 符号相反。表中 30° 输入的理论与测量 S₂ 异号，逐态复算需要作者说明。"
+            },
+            {
+              "id": "extinction",
+              "name": "正交偏振焦点强度消光比",
+              "importance": "关键项",
+              "basis": "依据论文正交通道对照的编辑判断",
+              "why": "消光比衡量所选偏振相对于正交偏振的聚焦强度，可检验子镜的偏振选择性。",
+              "basisRefs": [
+                {
+                  "source_id": "device-zhang_lwir_stokes_pdf_2022",
+                  "location": "Fig. 3 相邻消光比定义及 Fig. 5 实验",
+                  "anchor": "#page=6"
+                }
+              ],
+              "requirement": "应按允许的偏振重建误差给出各通道容差。论文未提供适用于其他系统的门槛。",
+              "results": [
+                {
+                  "kind": "作者由子镜实测计算",
+                  "value": "19.77、24.19、43.799、36.479",
+                  "conditions": "X/Y 偏振对。依次对应 9.3、9.6、10.3、10.6 μm。单子镜设计直径 1.7243 mm，设计焦距 10 mm。取强度的精确平面、像素窗口和不确定度待核。",
+                  "source_id": "device-zhang_lwir_stokes_pdf_2022",
+                  "location": "Characterization of the achromatic metalenses，Fig. 5a,b 相邻正文",
+                  "anchor": "#page=7",
+                  "study_id": "zhang2022lwirStokes",
+                  "record_id": "zhang2022lwirStokes_x_summary"
+                },
+                {
+                  "kind": "作者由子镜实测计算",
+                  "value": "49.515、34.0588、40.799、49.763",
+                  "conditions": "L/R 偏振对。依次对应 9.3、9.6、10.3、10.6 μm。单子镜设计直径 1.7243 mm，设计焦距 10 mm。取强度的精确平面、像素窗口和不确定度待核。",
+                  "source_id": "device-zhang_lwir_stokes_pdf_2022",
+                  "location": "Characterization of the achromatic metalenses，补件 Fig. S4a,b 相邻正文",
+                  "anchor": "#page=8",
+                  "study_id": "zhang2022lwirStokes",
+                  "record_id": "zhang2022lwirStokes_l_summary"
+                }
+              ],
+              "gap": "各百分数与强度比均采用作者印字。9.6 μm 的 L/R 强度比为 34.0588，作者同时报告 2.91% 串扰，原始强度和误差传播待补。"
+            },
+            {
+              "id": "crosstalk",
+              "name": "正交偏振通道串扰",
+              "importance": "关键项",
+              "basis": "依据论文正交通道对照的编辑判断",
+              "why": "泄漏会改变用于计算 Stokes 分量的通道强度差。",
+              "basisRefs": [
+                {
+                  "source_id": "device-zhang_lwir_stokes_pdf_2022",
+                  "location": "Fig. 3 相邻消光比定义及 Fig. 5 实验",
+                  "anchor": "#page=6"
+                }
+              ],
+              "requirement": "应按允许的偏振重建误差给出各通道容差。论文未提供适用于其他系统的门槛。",
+              "results": [
+                {
+                  "kind": "作者由子镜实测计算",
+                  "value": "5.06%、4.13%、2.28%、2.75%",
+                  "conditions": "X/Y 偏振对。依次对应 9.3、9.6、10.3、10.6 μm。单子镜设计直径 1.7243 mm，设计焦距 10 mm。取强度的精确平面、像素窗口和不确定度待核。",
+                  "source_id": "device-zhang_lwir_stokes_pdf_2022",
+                  "location": "Characterization of the achromatic metalenses，Fig. 5a,b 相邻正文",
+                  "anchor": "#page=7",
+                  "study_id": "zhang2022lwirStokes",
+                  "record_id": "zhang2022lwirStokes_x_summary"
+                },
+                {
+                  "kind": "作者由子镜实测计算",
+                  "value": "2.02%、2.91%、2.45%、2.01%",
+                  "conditions": "L/R 偏振对。依次对应 9.3、9.6、10.3、10.6 μm。单子镜设计直径 1.7243 mm，设计焦距 10 mm。取强度的精确平面、像素窗口和不确定度待核。",
+                  "source_id": "device-zhang_lwir_stokes_pdf_2022",
+                  "location": "Characterization of the achromatic metalenses，补件 Fig. S4a,b 相邻正文",
+                  "anchor": "#page=8",
+                  "study_id": "zhang2022lwirStokes",
+                  "record_id": "zhang2022lwirStokes_l_summary"
+                }
+              ],
+              "gap": "各百分数与强度比均采用作者印字。9.6 μm 的 L/R 强度比为 34.0588，作者同时报告 2.91% 串扰，原始强度和误差传播待补。"
             }
           ]
         }

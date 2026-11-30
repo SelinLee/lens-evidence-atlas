@@ -6,7 +6,7 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
 const appFile = app => 'requirements-' + app.id + '.html';
 
-export function validateRequirements(data, applicationIds, sourceIds) {
+export function validateRequirements(data, applicationIds, sourceIds, categories = {}, records = new Map()) {
   function check(ok, reason) {
     if (!ok) throw new Error('application requirements: ' + reason);
   }
@@ -22,7 +22,9 @@ export function validateRequirements(data, applicationIds, sourceIds) {
   check(data.applications?.length > 0, 'empty applications');
   const apps = new Set();
   for (const app of data.applications) {
-    check(applicationIds.has(app.id) && !apps.has(app.id), 'unknown or duplicate application ' + app.id);
+    const knownApp = app.category_id === undefined ? applicationIds.has(app.id) :
+      app.category_id === app.id && Object.hasOwn(categories, app.category_id);
+    check(knownApp && !apps.has(app.id), 'unknown or duplicate application ' + app.id);
     apps.add(app.id);
     fields(app, ['name'], app.id);
     check(app.tasks?.length > 0, app.id + '/tasks');
@@ -44,6 +46,12 @@ export function validateRequirements(data, applicationIds, sourceIds) {
         for (const result of metric.results) {
           fields(result, ['kind','value','conditions'], context);
           source(result, context);
+          if (result.record_id !== undefined || result.study_id !== undefined) {
+            const record = records.get(result.record_id);
+            const material = sourceIds.get(result.source_id);
+            check(record && !record.comparison_exclusion && record.study_id === result.study_id &&
+              record.paper === (material.publication_source || material.id), context + '/study record');
+          }
         }
       }
     }
@@ -88,12 +96,14 @@ function metricCard(metric, taskId, citation) {
     <p class="why">${escapeHtml(metric.why)}</p>
     <div class="requirement"><b>需求门槛</b><span>${escapeHtml(metric.requirement)}</span></div>
     <details class="basis"><summary>重要性依据 · ${escapeHtml(metric.basis)}</summary><ul>${metric.basisRefs.map(ref=>'<li>'+citation(ref)+'</li>').join('')}</ul></details>
-    ${metric.results.map(r=>`<div class="reading"${r.overview?` id="sample-${taskId}"`:''}><div class="reading-head"><span>${escapeHtml(r.kind)}</span><strong>${escapeHtml(r.value)}</strong></div><p>${escapeHtml(r.conditions)}</p><small>${citation(r)}</small></div>`).join('')}
+    ${metric.results.map(r=>`<div class="reading"${r.overview?` id="sample-${taskId}"`:''}><div class="reading-head"><span>${escapeHtml(r.kind)}</span><strong>${escapeHtml(r.value)}</strong></div><p>${escapeHtml(r.conditions)}</p><small>${citation(r)}${r.record_id ? ' · <a href="index.html?domain=metalens#row-metalens-'+escapeHtml(r.record_id)+'">器件测量记录</a>' : ''}</small></div>`).join('')}
     <p class="gap"><b>比较边界</b>　${escapeHtml(metric.gap)}</p></article>`;
 }
 function applicationPage(app, citation) {
+  const samples = app.category_id ? 'index.html?domain=metalens&amp;mode=applications&amp;application=' + encodeURIComponent(app.category_id)
+    : 'index.html?domain=' + encodeURIComponent(app.id) + '#data-table';
   const sidebar = `<div class="task-index"><nav aria-label="本应用任务"><b>本应用任务</b>${app.tasks.map(t=>`<a href="#${t.id}">${escapeHtml(t.title)}</a>`).join('')}</nav>
-    <a class="chart-return" href="index.html?domain=${app.id}#data-table">查看本应用样本表 →</a></div>`;
+    <a class="chart-return" href="${samples}">查看本应用样本表 →</a></div>`;
   const tasks = app.tasks.map(task=>`<section class="task-section" id="${task.id}" aria-labelledby="title-${task.id}">
     <h3 id="title-${task.id}">${escapeHtml(task.title)}</h3><p class="goal">${escapeHtml(task.goal)}</p>
     ${task.metrics.map(metric=>metricCard(metric,task.id,citation)).join('')}</section>`).join('');
@@ -101,7 +111,7 @@ function applicationPage(app, citation) {
 }
 
 export function writeRequirementPages(directory, data, sources) {
-  const sourceMap = new Map(sources.map(source=>[source.id,source]));
+  const sourceMap = sources instanceof Map ? sources : new Map(sources.map(source=>[source.id,source]));
   const citation = ref => {
     const url = sourceMap.get(ref.source_id).url + (ref.anchor || '');
     return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(data.labels[ref.source_id])} · ${escapeHtml(ref.location)} ↗</a>`;
@@ -110,6 +120,6 @@ export function writeRequirementPages(directory, data, sources) {
   for (const app of data.applications) pages.set(appFile(app), page(data,app,applicationPage(app,citation)));
   for (const [file, html] of pages) fs.writeFileSync(path.join(directory,file),html);
   for (const file of fs.readdirSync(directory)) {
-    if (/^requirements-app_\d+\.html$/.test(file) && !pages.has(file)) fs.unlinkSync(path.join(directory,file));
+    if (/^requirements-[a-z0-9_]+\.html$/.test(file) && !pages.has(file)) fs.unlinkSync(path.join(directory,file));
   }
 }

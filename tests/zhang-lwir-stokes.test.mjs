@@ -15,8 +15,8 @@ test('Zhang preserves the fixed-plane polarimeter and four-wavelength sub-lens e
  const [group]=groupRows(rows);
  assert.equal(group.paper,'device-zhang_lwir_stokes_2022');
  assert.equal(groupRows(rows).length,1);
- assert.equal(rows.length,14);
- assert.equal(new Set(rows.map(row=>row.specimen_id)).size,6);
+ assert.equal(rows.length,42);
+ assert.equal(new Set(rows.map(row=>row.specimen_id)).size,8);
  assert.ok(rows.every(row=>!hasVisibleLight(lens,row)));
  assert.equal(workspace.sources.get('device-zhang_lwir_stokes_si_2022').publication_source,group.paper);
  assert.equal(suffix('polarimetry').values.psf_protocol.evaluation_plane_um,10000);
@@ -45,4 +45,23 @@ test('Zhang preserves the fixed-plane polarimeter and four-wavelength sub-lens e
  }));
  assert.equal(axisPoints(rows,'wavelength_nm','measured_focal_um').length,0);
  assert.equal(axisPoints(rows,'wavelength_nm','fwhm_um').length,0);
+});
+
+
+test('measured polarization pairs, simulations and array Stokes errors keep their distinct conditions', () => {
+ const er='polarization_focal_intensity_extinction_ratio', ct='polarization_crosstalk_pct';
+ for (const [channel,ratio,leak] of [
+  ['x',[19.77,24.19,43.799,36.479],[5.06,4.13,2.28,2.75]],
+  ['l',[49.515,34.0588,40.799,49.763],[2.02,2.91,2.45,2.01]]
+ ]) {
+  const values=waves.map(w=>suffix(channel+'_'+w).values);
+  assert.deepEqual(values.map(v=>v[er].value),ratio);
+  assert.deepEqual(values.map(v=>v[ct].value),leak);
+  assert.ok(values.every(v=>v[er].basis==='derived_from_measurement' && v.psf_protocol.detector_pixel_pitch_um===12 && v.psf_protocol.effective_sample_pitch_um===null));
+ }
+ const models=rows.filter(r=>r.values[er]?.basis==='model');
+ assert.equal(models.length,24);
+ assert.equal(models.filter(r=>r.comparison_exclusion).length,12);
+ assert.ok(models.every(r=>!r.values[ct]));
+ assert.deepEqual(waves.map(w=>suffix('polarimetry_'+w).values.stokes_mean_relative_error_pct.value),[7.08,8.62,7.15,7.59]);
 });
