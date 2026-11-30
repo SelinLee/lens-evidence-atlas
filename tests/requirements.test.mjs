@@ -13,7 +13,7 @@ const apps = new Set(catalog.applications.map(app=>app.id));
 const devices = JSON.parse(fs.readFileSync(new URL('../data/devices.json', import.meta.url)));
 const workspace = createWorkspace(catalog, devices);
 const sources = workspace.sources;
-const records = requirementStudyRecords(workspace);
+const records = requirementStudyRecords(workspace, catalog.comparisons);
 const validate = draft => validateRequirements(draft, apps, sources, catalog.achromaticApplications.categories, records);
 
 test('requirements reject missing evidence, unscoped numbers, and conflicting routes', () => {
@@ -250,4 +250,53 @@ test('Pan experimental test elements keep the blue discrepancy at its own config
   }
   assert.match(metric.results[0].conditions, /450 nm.*458 nm/);
   assert.equal(records.get('metalens/' + metric.results[0].record_id).values.wavelength_nm.value, null);
+});
+
+test('Lin broadband microscopy keeps the reported resolution on the NA 0.7 imaging system and its unknown processing stage', () => {
+  const publication = catalog.achromaticApplications.studies.lin2025;
+  const task = data.applications.find(app => app.id === 'micro').tasks.find(t => t.id === 'broadband-target');
+  const [line, images, spots, efficiency, focal] = task.metrics;
+  const [result] = line.results;
+  assert.equal(publication.record, result.record_id);
+  const summary = records.get('metalens/' + result.record_id);
+  assert.deepEqual([summary.values.diameter_um.value, summary.values.na.value], [60, .7]);
+  assert.equal(result.value, '1.10 μm');
+  assert.equal(summary.values.resolved_test_line_width_um.processing_stage, 'author_resolution_stage_unreported');
+  assert.deepEqual(publication.needs.map(n => [n.application,n.stage]), [['micro','demonstrated'],['array','proposed'],['bio','proposed']]);
+  assert.equal(result.anchor, '#page=8');
+  assert.equal(images.results.length, 10);
+  for (const item of images.results) {
+    const row = records.get('metalens/' + item.record_id);
+    const raw = row.values.chromatic.processing_stage === 'captured';
+    assert.equal(item.kind, raw ? '系统实拍' : '作者图像处理');
+    assert.match(item.location, raw ? /S6/ : /Fig. 4/);
+    assert.equal(row.values.resolved_test_line_width_um?.value, undefined);
+  }
+  for (const [i, wave] of [650,700,800,900,1000].entries()) {
+    const item = spots.results[i], power = efficiency.results[i];
+    assert.equal(item.record_id, 'lin2025_na07_' + wave);
+    assert.equal(power.record_id, item.record_id);
+    const v = records.get('metalens/' + item.record_id).values;
+    assert.equal(item.value, Math.round(v.fwhm_x_um.value*1000) + ' / ' + Math.round(v.fwhm_y_um.value*1000) + ' nm（' + wave + ' nm）');
+    assert.equal(power.value, v.efficiency_at_lambda_pct.value + '%（' + wave + ' nm）');
+  }
+  assert.deepEqual(focal.results, []);
+  assert.equal(summary.values.chromatic.value, null);
+});
+
+test('Wang fluorescence uses the existing microscope scan record, with the two optical channels and the resolution estimate scoped to the microplate', () => {
+  const task = data.applications.find(app => app.id === 'bio').tasks[0];
+  const results = task.metrics.flatMap(m => m.results);
+  const scoped = records.get('app_04/wang_upconversion_scan_2021');
+  assert.equal(scoped.study_id, 'wang2021');
+  assert.equal(scoped.paper, 'wang_low_na_2021');
+  assert.ok(results.every(r => r.record_domain === 'app_04' && r.record_id === scoped.id));
+  assert.deepEqual(results.map(r => r.value), ['取得 HeLa 细胞荧光图','取得微板边缘荧光图','980 nm','655 nm（发射中心）','20 nm（发射线宽）','约 1.46 μm','1/3 Airy unit']);
+  assert.match(results[5].kind, /估计.*微板/);
+  assert.equal(catalog.achromaticApplications.studies.wang2021.needs.find(n => n.application === 'bio').stage, 'demonstrated');
+  const wrongStudy = [{application_id:'app_04', entries:[{record_id:scoped.id, study_id:'lin2025'}]}];
+  assert.ok(!requirementStudyRecords(workspace, wrongStudy).has('app_04/' + scoped.id));
+  const draft = structuredClone(data);
+  draft.applications.find(app => app.id === 'bio').tasks[0].metrics[0].results[0].record_domain = 'metalens';
+  assert.throws(() => validate(draft), /study record/);
 });

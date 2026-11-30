@@ -268,18 +268,33 @@
     },
     "lin2025": {
       "source": "lin_spdc_2025",
-      "record": "lin2025_na09_650",
+      "record": "lin2025_na07_usaf_broadband_summary",
       "metrics": [
-        "wavelength_nm",
-        "fwhm_x_um",
-        "fwhm_y_um"
+        "diameter_um",
+        "na",
+        "resolved_test_line_width_um"
       ],
       "needs": [
         {
           "application": "micro",
           "stage": "demonstrated",
-          "location": "摘要末段，显微成像实验",
-          "need": "白光照明下进行显微成像，作者报告分辨率 1.10 μm。下列焦斑宽度对应单波长测量。"
+          "source": "lin_spdc_pmc_pdf_2025",
+          "location": "主文 pp.6、8，Fig. 4 与 Table 1 本作 NA 0.7 行及脚注 a",
+          "need": "口径 60 μm、NA 0.7 的透镜在 650–1000 nm 照明下拍摄 USAF 靶，作者报告 1.10 μm 显微分辨率。原始图及 MSR 增强图均已公开，判读阶段待核。"
+        },
+        {
+          "application": "array",
+          "stage": "proposed",
+          "source": "lin_spdc_pmc_pdf_2025",
+          "location": "p.8 左栏讨论，achromatic microlens arrays 与 light-field imaging 段",
+          "need": "作者提出将台阶补偿设计用于宽带消色差微透镜阵列，以改善光场成像分辨率。"
+        },
+        {
+          "application": "bio",
+          "stage": "proposed",
+          "source": "lin_spdc_pmc_pdf_2025",
+          "location": "p.8 讨论段跨左右栏，near-IR biological window 至 larger-aperture biological imaging",
+          "need": "作者提出用更大口径的器件在近红外生物窗口内成像，文中实拍对象为分辨率靶。"
         }
       ]
     },
@@ -837,17 +852,19 @@
     },
     "wang2021": {
       "source": "wang2021_publication",
-      "record": "wang2021_usaf_650",
+      "record": "wang2021_exp24_summary",
       "metrics": [
-        "wavelength_nm",
-        "resolved_test_line_width_um"
+        "diameter_um",
+        "na",
+        "design_focal_um"
       ],
       "needs": [
         {
           "application": "bio",
-          "stage": "proposed",
-          "location": "摘要，Fig. 3g 及其成像实验",
-          "need": "以生物组织近红外透明窗口为目标；成像分辨力用 USAF 靶检验，未据此推定组织成像深度。"
+          "stage": "demonstrated",
+          "location": "主文 p.5 生物成像结果与 p.6 Fig. 5d–f，超透镜结果在 (e)",
+          "need": "同一 NA 0.24 超透镜用于上转换荧光激发和收集，作者展示含纳米晶的 HeLa 细胞扫描图。商用物镜对照见 Fig. 5f。组织成像深度待核。",
+          "source": "wang2021_pmc_article"
         },
         {
           "application": "micro",
