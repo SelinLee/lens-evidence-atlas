@@ -66,3 +66,16 @@ Strehl比较实测与理想Airy，主文图注明确峰值按Airy参考归一化
 实际交付：[PR #87](https://github.com/SelinLee/lens-evidence-atlas/pull/87)头`abc1b2e47b69dd04b5f9a66f187d526c673c7875`，PR CI43589250176成功；合并`64b7547f2979ba13640be98664e801fc3e68c609`，主线CI43589333431及[Pages43589333379](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/43589333379)成功。公开12文件与本地逐字节一致，devices-data.js SHA256=`1e711e7066695feb772594856eaa4bf88ae736c1690fea34663d052cdf9cc5cb`。线上独立无头Chrome重复本地上述全部检查，三焦差/九宽度/六Strehl/九效率有效点、投影读数、出处往返及实际原始链接、光源分条件、空态、分享/CSV、完整/可见光计数和六视口均通过；已查看线上桌面与320宽截图，无页面错误/页面横向溢出。只关闭001h本批纳入，原始证据缺口保留。
 
 接续已核去重：下一篇Richards2023不是全新论文，旧`app_14`已有`richards_main`/`richards_high`，待补SI与逐谱点；本轮取得正式11页主文和15页SI、视觉核SI p.9 Table S1，确认八配置/四波长表格和均值/单样品区别，尚未录入新数值。接续检查点见[RICHARDS_NEXT_CHECKPOINT_2026-11-14.md](RICHARDS_NEXT_CHECKPOINT_2026-11-14.md)。
+
+## 2026-11-30 · 标靶台、微显示面板与近眼动态实拍
+
+作为 Li 2021 的后续工作，本篇实制了厘米级消色差目镜，并将其与激光背照微型液晶面板组成近眼显示台。2026-11-30 按原作 DOI 核得 Crossref 270 次、OpenAlex 354 次，满足经典论文的引用门槛。沿用同一文献编号。[Crossref](https://api.crossref.org/works/10.1038/s41467-022-29973-3) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1038/s41467-022-29973-3)
+
+| 配置 | 原文支持的结果及适用条件 |
+| --- | --- |
+| 2 mm、NA 0.7，USAF 标靶 | 第 7 组第 5、6 元素，最细单线 2.2 μm，在 488、532、658 nm 下均清晰可辨。p.5 Fig. 3g–i 分别对应这三个谱点。Fig. 3j 为混合入射 RGB 光后拍摄的白光靶像。SI p.11 Fig. S11A–C 分别使用蓝绿、蓝红、绿红混光。SI p.6 Fig. S4 的照明路径有扩散片和 10× 聚光物镜，靶后由超透镜、筒镜和 CMOS 采集。逐色是否调焦、判据和场点的 MTF 未取得。[Fig. 3](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/PMC9064995.1.pdf#page=5) · [Fig. S11](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf#page=11) |
+| 1 cm、NA 0.3，独立目镜 | 488、532、658 nm 三色轴向峰位最大互差约 4.5 μm，作者未指定单参考波长。在各自焦面，作者给出 Strehl 0.90、0.92、0.84；Table S2 的聚焦效率为 16.1%、13.6%、15.8%。焦斑功率相对于入射功率，焦圈半径未明。作者报告 1 cm 口径照明不均。对实际显示系统的色边、入眼亮度或整机 MTF，以上测试均缺少相应的系统实测。[Fig. 5](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/PMC9064995.1.pdf#page=7) · [Fig. S17 与 Table S2](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf#page=15) |
+| 微型液晶 VR，静态 | Fig. 6c,d 的红色盾形放大图可辨单个面板像素，正文给面板像素尺寸约 8 μm。屏幕位于厘米级目镜焦面附近，装到可移动平台，筒镜与 CMOS 模拟眼。Fig. S18A 是实际背照光路，S18B 的紧凑波导照明板为作者提案。Fig. 7a–c、e–g 分别拍摄圆形和塔楼的三个颜色通道，d、h 为作者事后叠加生成的模拟全彩图。系统的逐色焦面、色边和曝光待核。[Fig. 6](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/PMC9064995.1.pdf#page=8) · [Fig. S18](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf#page=17) |
+| 微型液晶 VR，动态 | 红色跑猫的四幅实拍图由作者标为 0、180、460、600 ms。作者报告近眼显示器刷新率 60 Hz。公开 MP4 的视频流 0 为 H.264、1920 × 1080、25 帧/秒、250 帧、10.000 s，由本库 ffprobe 读取并抽帧核对内容。原文未给相机采样率、光电时序、运动到光子延迟或面板每眼分辨率。图示时刻按论文印字保存。[Fig. 7](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/PMC9064995.1.pdf#page=9) · [原始发布视频](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM2_ESM.mp4) |
+
+本机独立无头 Chrome 从 PMC 原刊对象取得主文、SI、视频和 XML。主文 5,138,064 字节，SHA-256 `2b334f70e30940e7e2ea5c795a6140846dd98aac48d8279cf9fbb3c4c3ba4f7a`；SI 1,992,395 字节，`4c8ccd55b05515fff4a32458a7120195ba4d7566e3072d307e4690b128ddab96`；视频 2,596,485 字节，`07f265f8411215c454ce585ec446fd2a251b5a893bf3f8371bd670ecdf7b3d74`。主文、补件和视频按同一研究归组。材料作为外部原文链接提供。

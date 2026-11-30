@@ -443,6 +443,33 @@
       "checked_on": "2026-11-14"
     },
     {
+      "id": "li_inverse_pmc_pdf_2022",
+      "title": "Li 等 2022 正式论文 PDF（PMC 原刊副本）",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/PMC9064995.1.pdf",
+      "kind": "peer_reviewed_paper",
+      "scope": "11 页，5,138,064 字节，SHA-256 2b334f70e30940e7e2ea5c795a6140846dd98aac48d8279cf9fbb3c4c3ba4f7a。核 pp.4–5 Fig. 3g–j、p.7 Fig. 5、pp.8–9 Figs. 6–7 与图注和正文。",
+      "checked_on": "2026-11-30",
+      "publication_source": "li_inverse_2022"
+    },
+    {
+      "id": "li_inverse_pmc_si_2022",
+      "title": "Li 等 2022 正式补件 PDF（PMC 原刊副本）",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf",
+      "kind": "supplementary_material",
+      "scope": "18 页，1,992,395 字节，SHA-256 4c8ccd55b05515fff4a32458a7120195ba4d7566e3072d307e4690b128ddab96。核 p.6 Fig. S4、p.11 Fig. S11、p.15 Fig. S17 和 Table S2、p.17 Fig. S18A,B。",
+      "checked_on": "2026-11-30",
+      "publication_source": "li_inverse_2022"
+    },
+    {
+      "id": "li_inverse_pmc_movie_2022",
+      "title": "Li 等 2022 Supplementary Movie，近眼显示的红色跑猫",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM2_ESM.mp4",
+      "kind": "supplementary_material",
+      "scope": "对应 Fig. 7i–l。2,596,485 字节，SHA-256 07f265f8411215c454ce585ec446fd2a251b5a893bf3f8371bd670ecdf7b3d74。本库用 ffprobe 读取视频流 0：1920 × 1080、25 帧/秒、250 帧、10.000 s。抽帧核红色跑猫。编码采样与显示刷新率分别取证。",
+      "checked_on": "2026-11-30",
+      "publication_source": "li_inverse_2022"
+    },
+    {
       "id": "li_inverse_si_2022",
       "publication_source": "li_inverse_2022",
       "title": "Li, Pestourie et al. (2022): Supplementary Information — polychromatic metalenses and measured efficiencies",
@@ -6416,6 +6443,22 @@
           "axis_bounds": {
             "min": 0
           }
+        },
+        {
+          "id": "display_pixel_size_um",
+          "label": "面板像素尺寸 (μm)",
+          "definition": "作者给出的显示面板单个像素的物理尺寸。",
+          "conditions": "面板类型、面板平面、作者对尺寸的定义及约值。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "p.8，Fig. 6 前 micro-LCD pixel size"
+            }
+          ]
         }
       ],
       "rows": [
@@ -8384,6 +8427,132 @@
                 "lee_ar_vor_2018",
                 "lee_ar_2018"
               ]
+            }
+          }
+        },
+        {
+          "id": "li2022_microdisplay_pixels",
+          "model": "Li 2022 · 微型液晶 VR · 静态面板像素",
+          "module": "",
+          "variant": "静态面板像素",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "micro_lcd_bench",
+          "measurement_scope": "1 cm RGB 消色差超透镜、激光背照微型液晶面板，筒镜与 CMOS 模拟眼。",
+          "values": {
+            "panel": {
+              "value": "三色激光背照微型液晶屏",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "p.17 Fig. S18A 与正文",
+              "note": "三路激光经共同光纤、反射准直镜和扩散片到面板。S18B 为作者提出的波导照明板方案。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30"
+            },
+            "display_pixel_size_um": {
+              "value": 8,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "p.8 Fig. 6c,d 及相邻正文 pixel size",
+              "note": "作者给出的面板像素尺寸。红色盾形局部可辨出像素，未给极限空间频率。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "approximate": true
+            },
+            "spatial_protocol": {
+              "value": "红色盾形放大图可辨单个面板像素",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "p.8 Fig. 6a–d，图注",
+              "note": "面板在目镜焦面附近，安装在可移动平台。图 d 放大 c 的虚线区域，CMOS 模拟视网膜。",
+              "basis": "measured",
+              "checked_on": "2026-11-30"
+            }
+          }
+        },
+        {
+          "id": "li2022_microdisplay_channels",
+          "model": "Li 2022 · 微型液晶 VR · 静态单色采集",
+          "module": "",
+          "variant": "静态单色采集",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "micro_lcd_bench",
+          "measurement_scope": "1 cm RGB 消色差超透镜、激光背照微型液晶面板，筒镜与 CMOS 模拟眼。",
+          "values": {
+            "spatial_protocol": {
+              "value": "圆形及灰度塔楼逐色实拍",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "p.9 Fig. 7a–c、e–g；p.8 右栏正文",
+              "note": "依次为红、绿、蓝通道的图像。逐色调焦、曝光、中心波长、场点及配准误差待核。",
+              "basis": "measured",
+              "checked_on": "2026-11-30"
+            }
+          }
+        },
+        {
+          "id": "li2022_microdisplay_composite",
+          "model": "Li 2022 · 微型液晶 VR · 作者合成全彩图",
+          "module": "",
+          "variant": "作者合成全彩图",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "micro_lcd_bench",
+          "measurement_scope": "1 cm RGB 消色差超透镜、激光背照微型液晶面板，筒镜与 CMOS 模拟眼。",
+          "values": {
+            "spatial_protocol": {
+              "value": "以实拍通道叠加模拟全彩图",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "p.9 Fig. 7d,h 及图注；p.8 右栏",
+              "note": "d 叠加 a–c 三个圆；h 叠加 e–g 的塔楼图像。作者标为 simulated；逐通道输入为实拍。",
+              "basis": "reconstruction",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "input_record": "li2022_microdisplay_channels"
+            }
+          }
+        },
+        {
+          "id": "li2022_microdisplay_movie",
+          "model": "Li 2022 · 微型液晶 VR · 红色跑猫动态演示",
+          "module": "",
+          "variant": "红色跑猫动态演示",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "micro_lcd_bench",
+          "measurement_scope": "1 cm RGB 消色差超透镜、激光背照微型液晶面板，筒镜与 CMOS 模拟眼。",
+          "values": {
+            "hz": {
+              "value": 60,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "p.9 Fig. 7i–l 图注和左栏首段",
+              "note": "作者报告近眼显示器刷新率。缺独立时域曲线、相机采样率和运动到光子延迟。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30"
+            },
+            "spatial_protocol": {
+              "value": "红色跑猫实拍，图示四个时刻",
+              "source": "li_inverse_pmc_movie_2022",
+              "location": "Supplementary Movie，视频流 0；主文 p.9 Fig. 7i–l",
+              "note": "图示四个时刻来自作者的图上印字。视频流元数据由本库读取，仅描述发布文件。",
+              "basis": "measured",
+              "checked_on": "2026-11-30",
+              "sourceIds": [
+                "li_inverse_pmc_movie_2022",
+                "li_inverse_pmc_pdf_2022"
+              ],
+              "figure_timestamps_ms": [
+                0,
+                180,
+                460,
+                600
+              ],
+              "file_metadata": {
+                "codec": "h264",
+                "width_px": 1920,
+                "height_px": 1080,
+                "frames": 250,
+                "average_fps": 25,
+                "duration_s": 10,
+                "origin": "atlas_ffprobe_stream_0"
+              }
             }
           }
         }
@@ -34072,6 +34241,506 @@
               "note": "不把主文概述约0.5/5nm变成逐波长精确线宽；窄线宽Strehl与宽光谱FWHM分行。",
               "basis": "reported_configuration",
               "checked_on": "2026-11-14"
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb2_na07_usaf_488",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm USAF 成像 · 488 nm",
+          "module": "",
+          "variant": "USAF 标靶 · 488 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb2_na07",
+          "illumination_id": "usaf_488",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. S4 成像台。扩散照明经 10× 物镜照射 USAF 靶，超透镜及筒镜将像投到 CMOS。同一 2 mm RGB 镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "illumination": {
+              "value": "488 nm",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.5 Fig. 3g 及图注，p.4 USAF 段",
+              "note": "记录用于拍摄这幅标靶的入射光。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sample_wavelengths_nm": [
+                488
+              ]
+            },
+            "wavelength_nm": {
+              "value": 488,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.5 Fig. 3g 及图注，p.4 USAF 段",
+              "note": "Fig. 3g–i 分别标记蓝、绿、红光。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30"
+            },
+            "resolved_test_line_width_um": {
+              "value": 2.2,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.5 Fig. 3g 及图注，p.4 USAF 段",
+              "note": "第 7 组第 5、6 元素中最细的单线宽，作者描述线条可辨。阈值与场点未定量。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "target_group": 7,
+              "target_element": 6
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb2_na07_usaf_532",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm USAF 成像 · 532 nm",
+          "module": "",
+          "variant": "USAF 标靶 · 532 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb2_na07",
+          "illumination_id": "usaf_532",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. S4 成像台。扩散照明经 10× 物镜照射 USAF 靶，超透镜及筒镜将像投到 CMOS。同一 2 mm RGB 镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "illumination": {
+              "value": "532 nm",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.5 Fig. 3h 及图注，p.4 USAF 段",
+              "note": "记录用于拍摄这幅标靶的入射光。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sample_wavelengths_nm": [
+                532
+              ]
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.5 Fig. 3h 及图注，p.4 USAF 段",
+              "note": "Fig. 3g–i 分别标记蓝、绿、红光。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30"
+            },
+            "resolved_test_line_width_um": {
+              "value": 2.2,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.5 Fig. 3h 及图注，p.4 USAF 段",
+              "note": "第 7 组第 5、6 元素中最细的单线宽，作者描述线条可辨。阈值与场点未定量。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "target_group": 7,
+              "target_element": 6
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb2_na07_usaf_658",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm USAF 成像 · 658 nm",
+          "module": "",
+          "variant": "USAF 标靶 · 658 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb2_na07",
+          "illumination_id": "usaf_658",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. S4 成像台。扩散照明经 10× 物镜照射 USAF 靶，超透镜及筒镜将像投到 CMOS。同一 2 mm RGB 镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "illumination": {
+              "value": "658 nm",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.5 Fig. 3i 及图注，p.4 USAF 段",
+              "note": "记录用于拍摄这幅标靶的入射光。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sample_wavelengths_nm": [
+                658
+              ]
+            },
+            "wavelength_nm": {
+              "value": 658,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.5 Fig. 3i 及图注，p.4 USAF 段",
+              "note": "Fig. 3g–i 分别标记蓝、绿、红光。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30"
+            },
+            "resolved_test_line_width_um": {
+              "value": 2.2,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.5 Fig. 3i 及图注，p.4 USAF 段",
+              "note": "第 7 组第 5、6 元素中最细的单线宽，作者描述线条可辨。阈值与场点未定量。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-11-30",
+              "calculation_origin": "authors",
+              "target_group": 7,
+              "target_element": 6
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb2_na07_usaf_bg",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm USAF 成像 · 蓝绿混光",
+          "module": "",
+          "variant": "USAF 标靶 · 蓝绿混光",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb2_na07",
+          "illumination_id": "usaf_bg",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. S4 成像台。扩散照明经 10× 物镜照射 USAF 靶，超透镜及筒镜将像投到 CMOS。同一 2 mm RGB 镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "illumination": {
+              "value": "蓝绿混光",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "p.11 Fig. S11A、其后混光顺序说明",
+              "note": "记录用于拍摄这幅标靶的入射光。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sample_wavelengths_nm": [
+                488,
+                532
+              ]
+            },
+            "chromatic": {
+              "value": "混光照明下实拍同一靶区",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "p.11 Fig. S11A、其后混光顺序说明",
+              "note": "作者以多色入射光照亮标靶。组元与 Fig. 3g–i 相同，各通道的定量配准、MTF 与混合比例待核。",
+              "basis": "measured",
+              "checked_on": "2026-11-30"
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb2_na07_usaf_br",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm USAF 成像 · 蓝红混光",
+          "module": "",
+          "variant": "USAF 标靶 · 蓝红混光",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb2_na07",
+          "illumination_id": "usaf_br",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. S4 成像台。扩散照明经 10× 物镜照射 USAF 靶，超透镜及筒镜将像投到 CMOS。同一 2 mm RGB 镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "illumination": {
+              "value": "蓝红混光",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "p.11 Fig. S11B、其后混光顺序说明",
+              "note": "记录用于拍摄这幅标靶的入射光。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sample_wavelengths_nm": [
+                488,
+                658
+              ]
+            },
+            "chromatic": {
+              "value": "混光照明下实拍同一靶区",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "p.11 Fig. S11B、其后混光顺序说明",
+              "note": "作者以多色入射光照亮标靶。组元与 Fig. 3g–i 相同，各通道的定量配准、MTF 与混合比例待核。",
+              "basis": "measured",
+              "checked_on": "2026-11-30"
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb2_na07_usaf_gr",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm USAF 成像 · 绿红混光",
+          "module": "",
+          "variant": "USAF 标靶 · 绿红混光",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb2_na07",
+          "illumination_id": "usaf_gr",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. S4 成像台。扩散照明经 10× 物镜照射 USAF 靶，超透镜及筒镜将像投到 CMOS。同一 2 mm RGB 镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "illumination": {
+              "value": "绿红混光",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "p.11 Fig. S11C、其后混光顺序说明",
+              "note": "记录用于拍摄这幅标靶的入射光。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sample_wavelengths_nm": [
+                532,
+                658
+              ]
+            },
+            "chromatic": {
+              "value": "混光照明下实拍同一靶区",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "p.11 Fig. S11C、其后混光顺序说明",
+              "note": "作者以多色入射光照亮标靶。组元与 Fig. 3g–i 相同，各通道的定量配准、MTF 与混合比例待核。",
+              "basis": "measured",
+              "checked_on": "2026-11-30"
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb2_na07_usaf_white",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm USAF 成像 · 三色合成白光",
+          "module": "",
+          "variant": "USAF 标靶 · 三色合成白光",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb2_na07",
+          "illumination_id": "usaf_white",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. S4 成像台。扩散照明经 10× 物镜照射 USAF 靶，超透镜及筒镜将像投到 CMOS。同一 2 mm RGB 镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "illumination": {
+              "value": "三色合成白光",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.5 Fig. 3j；p.4 USAF 段",
+              "note": "记录用于拍摄这幅标靶的入射光。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-30",
+              "sample_wavelengths_nm": [
+                488,
+                532,
+                658
+              ]
+            },
+            "chromatic": {
+              "value": "混光照明下实拍同一靶区",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.5 Fig. 3j；p.4 USAF 段",
+              "note": "作者以多色入射光照亮标靶。组元与 Fig. 3g–i 相同，各通道的定量配准、MTF 与混合比例待核。",
+              "basis": "measured",
+              "checked_on": "2026-11-30"
             }
           }
         },

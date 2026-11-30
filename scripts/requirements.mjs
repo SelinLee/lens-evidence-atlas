@@ -105,11 +105,11 @@ function readingLink(result) {
 }
 
 function metricCard(metric, taskId, citation) {
+  const readings = metric.results.map(r=>`<div class="reading"${r.overview?` id="sample-${taskId}"`:''}><div class="reading-head"><span>${escapeHtml(r.kind)}</span><strong>${escapeHtml(r.value)}</strong></div><p>${escapeHtml(r.conditions)}</p><small>${citation(r)}${readingLink(r)}</small></div>`).join('');
   return `<article class="metric-entry" id="${taskId}-${metric.id}"><div class="metric-head">${role(metric)}<h4>${escapeHtml(metric.name)}</h4></div>
     <p class="why">${escapeHtml(metric.why)}</p>
     <div class="requirement"><b>需求门槛</b><span>${escapeHtml(metric.requirement)}</span></div>
-    <details class="basis"><summary>重要性依据 · ${escapeHtml(metric.basis)}</summary><ul>${metric.basisRefs.map(ref=>'<li>'+citation(ref)+'</li>').join('')}</ul></details>
-    ${metric.results.map(r=>`<div class="reading"${r.overview?` id="sample-${taskId}"`:''}><div class="reading-head"><span>${escapeHtml(r.kind)}</span><strong>${escapeHtml(r.value)}</strong></div><p>${escapeHtml(r.conditions)}</p><small>${citation(r)}${readingLink(r)}</small></div>`).join('')}
+    <details class="basis"><summary>重要性依据 · ${escapeHtml(metric.basis)}</summary><ul>${metric.basisRefs.map(ref=>'<li>'+citation(ref)+'</li>').join('')}</ul></details>${readings ? '\n    ' + readings : ''}
     <p class="gap"><b>比较边界</b>　${escapeHtml(metric.gap)}</p></article>`;
 }
 function applicationPage(app, citation) {

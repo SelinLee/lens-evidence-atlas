@@ -141,3 +141,47 @@ test('Li target, mask and scanned-pattern readings retain their optical paths an
   assert.equal(rows[0].values.displayed_pattern_color_count,undefined);
   assert.equal(records.get('metalens/li2021_system_vr_scan_shield').values.scan_pattern_megapixels,undefined);
 });
+
+test('Li 2022 separates the USAF optical path, eyepiece measurements and micro-LCD demonstrations', () => {
+  const task = id => data.applications.flatMap(app => app.tasks).find(task => task.id === id);
+  const readings = (taskId, metricId) => task(taskId).metrics.find(m => m.id === metricId)
+    .results.filter(r => r.study_id === 'li2022');
+  const row = r => records.get((r.record_domain ?? 'metalens') + '/' + r.record_id);
+  const target = readings('rgb-target-detail','line-width');
+  assert.deepEqual(target.map(r => row(r).values.wavelength_nm.value), [488,532,658]);
+  for (const r of target) {
+    assert.equal(row(r).specimen_id,'rgb2_na07');
+    assert.equal(row(r).values.resolved_test_line_width_um.value,2.2);
+    assert.equal(parseFloat(r.value),2.2);
+  }
+  for (const suffix of ['bg','br','gr','white']) {
+    const v = records.get('metalens/li2022_rgb2_na07_usaf_' + suffix).values;
+    assert.equal(v.chromatic.basis,'measured');
+    assert.equal(v.wavelength_nm,undefined);
+    assert.equal(v.resolved_test_line_width_um,undefined);
+  }
+  for (const [metric,key,expected] of [
+    ['eyepiece-strehl','strehl',[0.90,0.92,0.84]],
+    ['eyepiece-efficiency','efficiency_at_lambda_pct',[16.1,13.6,15.8]]
+  ]) {
+    const results = readings('microdisplay-detail',metric);
+    assert.deepEqual(results.map(r => parseFloat(r.value)),expected);
+    assert.deepEqual(results.map(r => row(r).values[key].value),expected);
+    assert.deepEqual(results.map(r => row(r).values.wavelength_nm.value),[488,532,658]);
+    assert.ok(results.every(r => row(r).specimen_id === 'rgb10_na03' && r.anchor === '#page=15'));
+  }
+  const [pixels] = readings('microdisplay-detail','pixel-size');
+  const [motion] = readings('microdisplay-motion','display-refresh');
+  assert.equal(row(pixels).values.display_pixel_size_um.value,8);
+  assert.equal(row(pixels).values.display_pixel_size_um.approximate,true);
+  assert.equal(row(motion).values.hz.value,60);
+  assert.equal(row(motion).values.hz.basis,'reported_configuration');
+  const timing = row(motion).values.spatial_protocol;
+  assert.equal(timing.file_metadata.average_fps,25);
+  assert.deepEqual(timing.figure_timestamps_ms,[0,180,460,600]);
+  assert.equal(row(motion).values.latency,undefined);
+  const combined = records.get('xr/li2022_microdisplay_composite').values.spatial_protocol;
+  assert.equal(combined.basis,'reconstruction');
+  assert.equal(records.get('xr/' + combined.input_record).values.spatial_protocol.basis,'measured');
+  assert.deepEqual(readings('microdisplay-detail','channel-registration'),[]);
+});
