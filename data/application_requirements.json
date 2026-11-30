@@ -35,7 +35,12 @@
     "device-feng_doublet_sysu_figure_2022": "Feng 等，课题组第二幅原图",
     "device-feng_doublet_abstract_2022": "Feng 等，原论文摘要（Europe PMC）",
     "device-pan_multilayer_si_2023": "Pan 等，正式补充材料",
-    "device-pan_multilayer_vor_2023": "Pan 等，正式主文"
+    "device-pan_multilayer_vor_2023": "Pan 等，正式主文",
+    "device-lin_spdc_pmc_pdf_2025": "Lin 等 2025，正式主文",
+    "device-lin_spdc_pmc_supplement_2025": "Lin 等 2025，正式补件",
+    "device-lin_spdc_pmc_figure4_2025": "Lin 等 2025，Fig. 4 正式图版",
+    "device-wang2021_pmc_article": "Wang 等 2021，正式主文",
+    "device-wang2021_pmc_supplement": "Wang 等 2021，正式补件"
   },
   "applications": [
     {
@@ -2237,6 +2242,504 @@
               "requirement": "给出投影播放频率、相机采样率、曝光时间及二者的同步条件。",
               "gap": "实际采集帧率、曝光时间和图案更新频率待核。",
               "results": []
+            }
+          ]
+        },
+        {
+          "id": "broadband-target",
+          "title": "在宽带照明下分辨显微标靶条纹",
+          "goal": "核对同一物镜的宽带标靶分辨率、原始与增强图像，以及独立聚焦台的分色焦斑和效率。",
+          "metrics": [
+            {
+              "id": "line-width",
+              "name": "宽带标靶成像分辨率",
+              "importance": "验收项",
+              "why": "已知尺寸的标靶条纹可检验显微系统实际传递了多细的物方结构。",
+              "basis": "主文成像结果与区分两枚透镜的表格脚注",
+              "basisRefs": [
+                {
+                  "source_id": "device-lin_spdc_pmc_pdf_2025",
+                  "location": "Imaging performance，宽带标靶结果及 MSR 说明",
+                  "anchor": "#page=6"
+                },
+                {
+                  "source_id": "device-lin_spdc_pmc_pdf_2025",
+                  "location": "Table 1，This work 的 NA 0.7 行、Microscope Imaging Resolution 列与脚注 a",
+                  "anchor": "#page=8"
+                },
+                {
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S6 图注与 word/media/image56.png，原始标靶图"
+                }
+              ],
+              "requirement": "按任务规定物方线宽、照明、场点、像面、对比判据与图像处理阶段。作者未给出通用达标阈值。",
+              "gap": "650–1000 nm 跨可见红光和近红外。判读使用原始图还是 MSR 增强图、判读方向、对比阈值与测量误差待核。",
+              "results": [
+                {
+                  "kind": "作者据系统实拍报告",
+                  "value": "1.10 μm",
+                  "conditions": "口径 60 μm、NA 0.7，650–1000 nm 宽带照明下拍摄 USAF 1951 第 8 组第 6 元。",
+                  "source_id": "device-lin_spdc_pmc_pdf_2025",
+                  "location": "Table 1，This work 的 NA 0.7 行、Microscope Imaging Resolution 列与脚注 a",
+                  "anchor": "#page=8",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_usaf_broadband_summary",
+                  "overview": "Lin 2025，宽带照明的 USAF 显微成像"
+                }
+              ]
+            },
+            {
+              "id": "target-images",
+              "name": "照明与图像处理条件",
+              "importance": "条件项",
+              "why": "对照同一照明下的两版图像，可区分采集结果与增强的可见细节。",
+              "basis": "原始图、增强图及处理说明",
+              "basisRefs": [
+                {
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S4b，word/media/image54.png 的显微成像光路"
+                },
+                {
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S6 图注与 word/media/image56.png，原始标靶图"
+                },
+                {
+                  "source_id": "device-lin_spdc_pmc_pdf_2025",
+                  "location": "Imaging performance，宽带标靶结果及 MSR 说明",
+                  "anchor": "#page=6"
+                },
+                {
+                  "source_id": "device-lin_spdc_pmc_figure4_2025",
+                  "location": "Fig. 4，宽带和四个单色照明面板"
+                }
+              ],
+              "requirement": "注明光谱、采集焦面、原始传感器采样及处理算法，再比较各色可辨细节。",
+              "gap": "实际物像距离、CMOS 原始数组和各色调焦方式待核。各单色图只有图版，原文未分别给出最小可辨线宽。",
+              "results": [
+                {
+                  "kind": "系统实拍",
+                  "value": "650–1000 nm · 原始图版",
+                  "conditions": "同一 NA 0.7 标靶装置，G8E6，图中标尺 2 μm。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S6 / word/media/image56.png，左侧大图",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_usaf_captured_broadband"
+                },
+                {
+                  "kind": "作者图像处理",
+                  "value": "650–1000 nm · MSR 增强",
+                  "conditions": "同一 NA 0.7 标靶装置，G8E6，图中标尺 2 μm。",
+                  "source_id": "device-lin_spdc_pmc_figure4_2025",
+                  "location": "Fig. 4，左侧大图，处理说明见主文 p.6",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_usaf_retinex_broadband"
+                },
+                {
+                  "kind": "系统实拍",
+                  "value": "700 nm · 原始图版",
+                  "conditions": "同一 NA 0.7 标靶装置，G8E6，图中标尺 2 μm。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S6 / word/media/image56.png，右侧四格左上",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_usaf_captured_700"
+                },
+                {
+                  "kind": "作者图像处理",
+                  "value": "700 nm · MSR 增强",
+                  "conditions": "同一 NA 0.7 标靶装置，G8E6，图中标尺 2 μm。",
+                  "source_id": "device-lin_spdc_pmc_figure4_2025",
+                  "location": "Fig. 4，右侧四格左上，处理说明见主文 p.6",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_usaf_retinex_700"
+                },
+                {
+                  "kind": "系统实拍",
+                  "value": "800 nm · 原始图版",
+                  "conditions": "同一 NA 0.7 标靶装置，G8E6，图中标尺 2 μm。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S6 / word/media/image56.png，右侧四格右上",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_usaf_captured_800"
+                },
+                {
+                  "kind": "作者图像处理",
+                  "value": "800 nm · MSR 增强",
+                  "conditions": "同一 NA 0.7 标靶装置，G8E6，图中标尺 2 μm。",
+                  "source_id": "device-lin_spdc_pmc_figure4_2025",
+                  "location": "Fig. 4，右侧四格右上，处理说明见主文 p.6",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_usaf_retinex_800"
+                },
+                {
+                  "kind": "系统实拍",
+                  "value": "900 nm · 原始图版",
+                  "conditions": "同一 NA 0.7 标靶装置，G8E6，图中标尺 2 μm。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S6 / word/media/image56.png，右侧四格左下",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_usaf_captured_900"
+                },
+                {
+                  "kind": "作者图像处理",
+                  "value": "900 nm · MSR 增强",
+                  "conditions": "同一 NA 0.7 标靶装置，G8E6，图中标尺 2 μm。",
+                  "source_id": "device-lin_spdc_pmc_figure4_2025",
+                  "location": "Fig. 4，右侧四格左下，处理说明见主文 p.6",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_usaf_retinex_900"
+                },
+                {
+                  "kind": "系统实拍",
+                  "value": "1000 nm · 原始图版",
+                  "conditions": "同一 NA 0.7 标靶装置，G8E6，图中标尺 2 μm。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S6 / word/media/image56.png，右侧四格右下",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_usaf_captured_1000"
+                },
+                {
+                  "kind": "作者图像处理",
+                  "value": "1000 nm · MSR 增强",
+                  "conditions": "同一 NA 0.7 标靶装置，G8E6，图中标尺 2 μm。",
+                  "source_id": "device-lin_spdc_pmc_figure4_2025",
+                  "location": "Fig. 4，右侧四格右下，处理说明见主文 p.6",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_usaf_retinex_1000"
+                }
+              ]
+            },
+            {
+              "id": "spot-width",
+              "name": "同一镜片的两方向焦斑宽度",
+              "importance": "关键项",
+              "why": "焦斑宽度表征元件对点源的聚焦，支持逐谱点评估分辨能力。",
+              "basis": "独立聚焦台的双向焦斑剖面",
+              "basisRefs": [
+                {
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S5a–d，word/media/image55.png，NA 0.7 五波长焦斑及图注"
+                },
+                {
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S4b，word/media/image54.png 的显微成像光路"
+                }
+              ],
+              "requirement": "指定波长、偏振、焦面与方向后比较 FWHM，系统标靶线宽单独验收。",
+              "gap": "Fig. S5a 白线表示焦面；逐波长最佳焦位、共同参考面的残差和场点坐标待核。",
+              "results": [
+                {
+                  "kind": "元件实测 · x / y 截线",
+                  "value": "575 / 549 nm（650 nm）",
+                  "conditions": "NA 0.7 元件，x 线偏振入射，焦面归一化强度。前值沿 x，后值沿 y。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S5c,d 图注的 FWHM 列表，第 1 项（650 nm）",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_650"
+                },
+                {
+                  "kind": "元件实测 · x / y 截线",
+                  "value": "571 / 524 nm（700 nm）",
+                  "conditions": "NA 0.7 元件，x 线偏振入射，焦面归一化强度。前值沿 x，后值沿 y。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S5c,d 图注的 FWHM 列表，第 2 项（700 nm）",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_700"
+                },
+                {
+                  "kind": "元件实测 · x / y 截线",
+                  "value": "820 / 748 nm（800 nm）",
+                  "conditions": "NA 0.7 元件，x 线偏振入射，焦面归一化强度。前值沿 x，后值沿 y。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S5c,d 图注的 FWHM 列表，第 3 项（800 nm）",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_800"
+                },
+                {
+                  "kind": "元件实测 · x / y 截线",
+                  "value": "839 / 785 nm（900 nm）",
+                  "conditions": "NA 0.7 元件，x 线偏振入射，焦面归一化强度。前值沿 x，后值沿 y。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S5c,d 图注的 FWHM 列表，第 4 项（900 nm）",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_900"
+                },
+                {
+                  "kind": "元件实测 · x / y 截线",
+                  "value": "851 / 848 nm（1000 nm）",
+                  "conditions": "NA 0.7 元件，x 线偏振入射，焦面归一化强度。前值沿 x，后值沿 y。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S5c,d 图注的 FWHM 列表，第 5 项（1000 nm）",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_1000"
+                }
+              ]
+            },
+            {
+              "id": "focus-efficiency",
+              "name": "焦面圆内的聚焦效率",
+              "importance": "条件项",
+              "why": "进入焦斑的功率影响可用信号，需和显微系统的曝光、噪声分别表征。",
+              "basis": "作者给出圆孔积分定义和五个实测值",
+              "basisRefs": [
+                {
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Supplementary Discussion 3，圆孔功率定义及 NA 0.7 实测列表"
+                },
+                {
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S5a–d，word/media/image55.png，NA 0.7 五波长焦斑及图注"
+                }
+              ],
+              "requirement": "指定积分面、半径、入射功率分母与照明通道；系统信噪比另需曝光和噪声证据。",
+              "gap": "作者认为约 10% 已足以支持文中的演示。任务的最低效率、两向 FWHM 的取径规则、曝光与系统信噪比待核。",
+              "results": [
+                {
+                  "kind": "元件聚焦效率实测",
+                  "value": "7.1%（650 nm）",
+                  "conditions": "Fig. S4a 聚焦台。焦面圆内功率除以入射功率，圆半径取焦斑 FWHM 的三倍。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Supplementary Discussion 3，NA 0.7 measured focusing efficiencies 第 1 项（650 nm）",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_650"
+                },
+                {
+                  "kind": "元件聚焦效率实测",
+                  "value": "7.8%（700 nm）",
+                  "conditions": "Fig. S4a 聚焦台。焦面圆内功率除以入射功率，圆半径取焦斑 FWHM 的三倍。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Supplementary Discussion 3，NA 0.7 measured focusing efficiencies 第 2 项（700 nm）",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_700"
+                },
+                {
+                  "kind": "元件聚焦效率实测",
+                  "value": "9.2%（800 nm）",
+                  "conditions": "Fig. S4a 聚焦台。焦面圆内功率除以入射功率，圆半径取焦斑 FWHM 的三倍。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Supplementary Discussion 3，NA 0.7 measured focusing efficiencies 第 3 项（800 nm）",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_800"
+                },
+                {
+                  "kind": "元件聚焦效率实测",
+                  "value": "11.3%（900 nm）",
+                  "conditions": "Fig. S4a 聚焦台。焦面圆内功率除以入射功率，圆半径取焦斑 FWHM 的三倍。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Supplementary Discussion 3，NA 0.7 measured focusing efficiencies 第 4 项（900 nm）",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_900"
+                },
+                {
+                  "kind": "元件聚焦效率实测",
+                  "value": "10.4%（1000 nm）",
+                  "conditions": "Fig. S4a 聚焦台。焦面圆内功率除以入射功率，圆半径取焦斑 FWHM 的三倍。",
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Supplementary Discussion 3，NA 0.7 measured focusing efficiencies 第 5 项（1000 nm）",
+                  "study_id": "lin2025",
+                  "record_id": "lin2025_na07_1000"
+                }
+              ]
+            },
+            {
+              "id": "image-plane",
+              "name": "共同像面的残余色差",
+              "importance": "关键项",
+              "why": "各色在同一探测面上的焦移和横向偏移会影响多色标靶细节。",
+              "basis": "光路、作者对模糊的解释与轴向图",
+              "basisRefs": [
+                {
+                  "source_id": "device-lin_spdc_pmc_pdf_2025",
+                  "location": "Imaging performance，宽带标靶结果及 MSR 说明",
+                  "anchor": "#page=6"
+                },
+                {
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S4b，word/media/image54.png 的显微成像光路"
+                },
+                {
+                  "source_id": "device-lin_spdc_pmc_supplement_2025",
+                  "location": "Fig. S5a–d，word/media/image55.png，NA 0.7 五波长焦斑及图注"
+                }
+              ],
+              "requirement": "注明参考焦面或波长、逐色最佳焦位、是否重新调焦，并在指定场点测量横向配准。",
+              "gap": "作者将图中的条纹变形与模糊归于各色的单色像差。标靶系统逐色焦移、横向配准、系统 MTF 及定量像差分解均待核。",
+              "results": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bio",
+      "category_id": "bio",
+      "name": "生物医学成像",
+      "tasks": [
+        {
+          "id": "upconversion-scan",
+          "title": "用单枚物镜扫描上转换荧光样品",
+          "goal": "核对激发、荧光收集和扫描重建的证据，区分实际样品图与分辨率估计。",
+          "metrics": [
+            {
+              "id": "sample",
+              "name": "样品扫描成像",
+              "importance": "验收项",
+              "why": "需用目标样品确认同一镜片能激发并收集足以重建图像的信号。",
+              "basis": "作者报告的样品、扫描光路与对照",
+              "basisRefs": [
+                {
+                  "source_id": "device-wang2021_pmc_article",
+                  "location": "Fig. 5d–f，(e) 为细胞的超透镜扫描图",
+                  "anchor": "#page=6"
+                },
+                {
+                  "source_id": "device-wang2021_pmc_article",
+                  "location": "Fig. 5a–c，(b) 为微板的超透镜扫描图",
+                  "anchor": "#page=6"
+                }
+              ],
+              "requirement": "指定目标样品、待辨结构、对照和定量判据。",
+              "gap": "细胞图标尺为 10 μm。细胞内结构的定量线宽、组织穿透深度和系统信噪比均待核。",
+              "results": [
+                {
+                  "kind": "系统逐点扫描重建",
+                  "value": "取得 HeLa 细胞荧光图",
+                  "conditions": "含上转换纳米晶的细胞；(d) 为明场，(e) 为 NA 0.24 超透镜，(f) 为 NA 0.26 商用消色差物镜。",
+                  "source_id": "device-wang2021_pmc_article",
+                  "location": "Fig. 5d–f，(e) 为细胞的超透镜扫描图",
+                  "anchor": "#page=6",
+                  "record_domain": "app_04",
+                  "record_id": "wang_upconversion_scan_2021",
+                  "study_id": "wang2021",
+                  "overview": "Wang 2021，细胞样品上转换成像"
+                },
+                {
+                  "kind": "系统逐点扫描重建",
+                  "value": "取得微板边缘荧光图",
+                  "conditions": "聚苯乙烯微球覆盖纳米晶微板，移动三维台逐点采集。图 (c) 是同样品的商用物镜对照。",
+                  "source_id": "device-wang2021_pmc_article",
+                  "location": "Fig. 5a–c，(b) 为微板的超透镜扫描图",
+                  "anchor": "#page=6",
+                  "record_domain": "app_04",
+                  "record_id": "wang_upconversion_scan_2021",
+                  "study_id": "wang2021"
+                }
+              ]
+            },
+            {
+              "id": "excitation-emission",
+              "name": "激发和收集波段",
+              "importance": "条件项",
+              "why": "同一物镜须能聚焦入射光并收集不同波段的荧光，两个波长承担不同作用。",
+              "basis": "作者报告的样品、扫描光路与对照",
+              "basisRefs": [
+                {
+                  "source_id": "device-wang2021_pmc_article",
+                  "location": "p.5 右栏 Fig. 5 微板与细胞成像段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "source_id": "device-wang2021_pmc_supplement",
+                  "location": "Supplementary Note 7，Fig. 9a，探测模块 CCD-1 与虚拟针孔"
+                }
+              ],
+              "requirement": "分别指定激发波长、发射谱、收集通道及样品处焦面。",
+              "gap": "20 nm 沿用原文 linewidth，宽度判据、逐波长最佳像面与定量色差待核。",
+              "results": [
+                {
+                  "kind": "照明设置",
+                  "value": "980 nm",
+                  "conditions": "连续波（CW）激光；微板扫描实验的激发通道。",
+                  "source_id": "device-wang2021_pmc_article",
+                  "location": "Fig. 5 微板段，CW laser at 980 nm",
+                  "anchor": "#page=5",
+                  "record_domain": "app_04",
+                  "record_id": "wang_upconversion_scan_2021",
+                  "study_id": "wang2021"
+                },
+                {
+                  "kind": "作者报告的收集光谱",
+                  "value": "655 nm（发射中心）",
+                  "conditions": "微板纳米晶的上转换荧光由同一超透镜收集。",
+                  "source_id": "device-wang2021_pmc_article",
+                  "location": "Fig. 5 微板段，fluorescence centered at 655 nm",
+                  "anchor": "#page=5",
+                  "record_domain": "app_04",
+                  "record_id": "wang_upconversion_scan_2021",
+                  "study_id": "wang2021"
+                },
+                {
+                  "kind": "作者报告的收集光谱",
+                  "value": "20 nm（发射线宽）",
+                  "conditions": "紧随 655 nm 发射中心的谱宽说明。",
+                  "source_id": "device-wang2021_pmc_article",
+                  "location": "Fig. 5 微板段，linewidth of 20 nm",
+                  "anchor": "#page=5",
+                  "record_domain": "app_04",
+                  "record_id": "wang_upconversion_scan_2021",
+                  "study_id": "wang2021"
+                }
+              ]
+            },
+            {
+              "id": "resolution",
+              "name": "可辨细节的尺度",
+              "importance": "关键项",
+              "why": "分辨率的计量方法决定能否和实拍细胞细节作比较。",
+              "basis": "作者报告的样品、扫描光路与对照",
+              "basisRefs": [
+                {
+                  "source_id": "device-wang2021_pmc_article",
+                  "location": "p.5 右栏 Fig. 5 微板与细胞成像段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "source_id": "device-wang2021_pmc_article",
+                  "location": "Fig. 5d–f，(e) 为细胞的超透镜扫描图",
+                  "anchor": "#page=6"
+                }
+              ],
+              "requirement": "给出样品、分辨判据、空间采样、物方标定和误差。",
+              "gap": "作者在微板段按 PSF 与发射波长衍射极限估计分辨尺度。细胞及微板的独立标靶线宽判读、方向与误差待核。",
+              "results": [
+                {
+                  "kind": "作者估计 · 微板扫描",
+                  "value": "约 1.46 μm",
+                  "conditions": "作者依据 PSF 与发射波长的衍射极限；原作未给这项估计的完整计算与标靶判读。",
+                  "source_id": "device-wang2021_pmc_article",
+                  "location": "Fig. 5 微板段，resolution limit is around 1.46 µm",
+                  "anchor": "#page=5",
+                  "record_domain": "app_04",
+                  "record_id": "wang_upconversion_scan_2021",
+                  "study_id": "wang2021"
+                }
+              ]
+            },
+            {
+              "id": "detection",
+              "name": "虚拟共焦针孔",
+              "importance": "条件项",
+              "why": "计数区域影响扫描信号与背景，须知道探测面与焦面的共轭关系。",
+              "basis": "作者报告的样品、扫描光路与对照",
+              "basisRefs": [
+                {
+                  "source_id": "device-wang2021_pmc_supplement",
+                  "location": "Supplementary Note 7，Fig. 9a，探测模块 CCD-1 与虚拟针孔"
+                }
+              ],
+              "requirement": "指定针孔、探测面、扫描步长、曝光与信号统计口径。",
+              "gap": "Note 7 描述系统从监视模块切到共焦模块，细胞图逐轴扫描步长和每点驻留时间待核。",
+              "results": [
+                {
+                  "kind": "探测设置",
+                  "value": "1/3 Airy unit",
+                  "conditions": "CCD-1 与超透镜焦平面共轭，仅累加虚拟针孔内的数字计数。",
+                  "source_id": "device-wang2021_pmc_supplement",
+                  "location": "Supplementary Note 7，Fig. 9a，探测模块 CCD-1 与虚拟针孔",
+                  "record_domain": "app_04",
+                  "record_id": "wang_upconversion_scan_2021",
+                  "study_id": "wang2021"
+                }
+              ]
             }
           ]
         }

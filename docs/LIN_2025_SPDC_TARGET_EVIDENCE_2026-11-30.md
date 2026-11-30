@@ -35,3 +35,11 @@ Jingen Lin 等，*Light: Science & Applications* 14, 110，DOI `10.1038/s41377-0
 | 1000 | 25.9 | 15.18 | 10.4 |
 
 五个模拟值采自 Supplementary Discussion 3 同一明确列表。该段的计量为焦面半径 3×FWHM 圆内的功率除以入射光功率，进一步的参考光阑、椭圆斑宽度取向和统计误差未知。既有实测协议里误写的“设计焦面”已按作者原句改为“焦面”。[Supplementary Discussion 3](https://static-content.springer.com/esm/art%3A10.1038%2Fs41377-024-01731-8/MediaObjects/41377_2024_1731_MOESM1_ESM.docx)
+
+## 2026-12-01 · 显微任务、代表器件与图像判读
+
+p.8 Table 1 的「This work」有两行。NA 0.9 行的显微成像分辨率为 N/A，NA 0.7 行为 1.10 μm；脚注 a 说明该列记录原作对 USAF 靶报告的最高分辨率。p.6 实验段给出 650–1000 nm 宽带照明和 G8E6 标靶，接着将条纹的变形与模糊归于各波长的单色像差。该解释没有给出定量像差分解。应用表改连 60 μm、NA 0.7 的宽带成像记录；1.10 μm 的判读阶段、数值场点与阈值留空。p.8 的阵列光场和近红外生物成像另记为展望。[主文 p.6](https://pmc-oa-opendata.s3.amazonaws.com/PMC11880545.1/PMC11880545.1.pdf#page=6) · [Table 1 及脚注](https://pmc-oa-opendata.s3.amazonaws.com/PMC11880545.1/PMC11880545.1.pdf#page=8)
+
+Figs. S4–S6 的正式图版与主文 Fig. 4 逐面板复核。显微需求表可分别点开宽带及 700、800、900、1000 nm 的十个原始／增强图条件。650、700、800、900、1000 nm 的双向 FWHM 和聚焦效率来自同一 NA 0.7 镜片的独立聚焦台。S5a 白线与 30 μm 刻度对齐，逐色峰位和标靶采集的共同像面仍待核。各项数值及引用已连到对应的旧记录。独立无头 Chrome 下载 PMC 正式 PDF、DOCX 和 Fig. 4，均为 200，前两件的 SHA-256 与用户参考目录相同，图版与本文登记的指纹相同。[聚焦与原始标靶图](https://pmc-oa-opendata.s3.amazonaws.com/PMC11880545.1/41377_2024_1731_MOESM1_ESM.docx) · [Fig. 4](https://pmc-oa-opendata.s3.amazonaws.com/PMC11880545.1/41377_2024_1731_Fig4_HTML.jpg)
+
+沿本作 Ref. 30 核到 Wang 2021 的实际 HeLa 细胞与微板演示，已同批更新。另读 Ref. 46 McClung 2020 的原始全文；Fig. 3 为扭转双层镜模型，制造与实验验证的 Fig. 4–5 为偏折器，未取得透镜实测。Europe PMC 于 2026-12-01 的 DOI 查询记录 23 次引用，这一入口尚未达到经典文献门槛。[McClung 正文](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7253474/fullTextXML) · [题录与引用入口](https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1038%2Fs41377-020-0335-7&format=json)

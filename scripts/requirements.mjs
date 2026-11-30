@@ -6,10 +6,23 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
 const appFile = app => 'requirements-' + app.id + '.html';
 
-export function requirementStudyRecords(workspace) {
-  return new Map(workspace.domains.flatMap(domain => domain.rows
+export function requirementStudyRecords(workspace, comparisons = []) {
+  const records = new Map(workspace.domains.flatMap(domain => domain.rows
     .filter(row => row.study_id)
     .map(row => [domain.id + '/' + row.id, row])));
+  const papers = new Map(workspace.domains.find(domain => domain.id === 'metalens')?.rows
+    .filter(row => !row.comparison_exclusion).map(row => [row.study_id, row.paper]));
+  for (const comparison of comparisons) {
+    const domain = workspace.domains.find(domain => domain.id === comparison.application_id);
+    if (!domain?.app) continue;
+    for (const entry of comparison.entries) {
+      const row = domain.rows.find(row => row.id === entry.record_id);
+      if (row?.paper && papers.get(entry.study_id) === row.paper) {
+        records.set(domain.id + '/' + row.id, {...row, study_id:entry.study_id});
+      }
+    }
+  }
+  return records;
 }
 
 export function validateRequirements(data, applicationIds, sourceIds, categories = {}, records = new Map()) {
