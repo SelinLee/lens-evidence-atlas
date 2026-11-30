@@ -3,13 +3,18 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {createWorkspace} from '../web/workspace-data.js';
 import {load} from '../scripts/catalog.mjs';
 import {validateRequirements,writeRequirementPages} from '../scripts/requirements.mjs';
 
 const catalog = load();
 const data = catalog.applicationRequirements;
 const apps = new Set(catalog.applications.map(app=>app.id));
-const sources = new Set(catalog.sources.map(source=>source.id));
+const devices = JSON.parse(fs.readFileSync(new URL('../data/devices.json', import.meta.url)));
+const workspace = createWorkspace(catalog, devices);
+const sources = workspace.sources;
+const records = new Map(workspace.domains.find(domain => domain.id === 'metalens').rows.map(row => [row.id, row]));
+const validate = draft => validateRequirements(draft, apps, sources, catalog.achromaticApplications.categories, records);
 
 test('requirements reject missing evidence, unscoped numbers, and conflicting routes', () => {
   for (const edit of [
@@ -20,17 +25,17 @@ test('requirements reject missing evidence, unscoped numbers, and conflicting ro
   ]) {
     const draft=structuredClone(data);
     edit(draft.applications[0].tasks[0].metrics[0]);
-    assert.throws(()=>validateRequirements(draft,apps,sources), /application requirements/);
+    assert.throws(()=>validate(draft), /application requirements/);
   }
   const draft=structuredClone(data);
   draft.applications[0].tasks[1].id=draft.applications[0].tasks[0].id;
-  assert.throws(()=>validateRequirements(draft,apps,sources), /task anchor/);
+  assert.throws(()=>validate(draft), /task anchor/);
 });
 
 test('overview task, metric and reading links resolve in the generated app pages', t => {
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'atlas-demand-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
-  writeRequirementPages(dir,data,catalog.sources);
+  writeRequirementPages(dir,data,sources);
   const overview=fs.readFileSync(path.join(dir,'requirements.html'),'utf8');
   for(const app of data.applications) {
     const file='requirements-'+app.id+'.html';
@@ -45,4 +50,15 @@ test('overview task, metric and reading links resolve in the generated app pages
   const thermal=fs.readFileSync(path.join(dir,'requirements-app_10.html'),'utf8');
   assert.ok(thermal.includes('&lt;25 mK'));
   assert.ok(thermal.includes('https://support.flir.com/dsdownload/assets/85903-0102-en-us.html'));
+});
+
+
+test('category requirements link task readings to an active configuration of their publication', () => {
+  const draft = structuredClone(data);
+  const app = draft.applications.find(app => app.category_id === 'polarimetry');
+  const readings = app.tasks[0].metrics[0].results;
+  assert.deepEqual(readings.map(r => r.value), ['7.08%（9.3 μm）','8.62%（9.6 μm）','7.15%（10.3 μm）','7.59%（10.6 μm）']);
+  assert.doesNotThrow(() => validate(draft));
+  readings[0].source_id = 'richards';
+  assert.throws(() => validate(draft), /study record/);
 });

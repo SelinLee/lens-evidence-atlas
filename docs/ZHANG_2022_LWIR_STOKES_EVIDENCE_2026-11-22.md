@@ -24,3 +24,18 @@ Eqs. (4)、(6) 针对共同目标焦距匹配波长相关聚焦相位，并为�
 ## 原始数据入口
 
 用本机独立无头 Google Chrome 取到新版官网的 13 页正式主文及 7 页补件。主文 3258811 字节，SHA-256 `39ec74fe967d0020580d45de4cc7cfe743bc73d8df56ccac067e8e890c636813`，与公开的出版 PDF 副本一致。补件 2192107 字节，SHA-256 `d2d9de5571fb544169eaa96d43582cc7ae5c63cf03e9d1597e90b41902a8dc99`。视觉核 Fig. 5 与 S4 的实验／模拟标记和坐标轴。两份 PDF 的内嵌附件均为零。正式页面的补件清单列 PDF 和图形摘要，未列原始逐色焦位、强度阵列或 MTF 数表。主文 p.13 指向同 DOI 下的补件，未见单独的数据获取段。DataCite 关联 DOI、Zenodo 精确 DOI 与 GitHub 公开仓库题号加 polarimetry 搜索均无匹配。[DataCite](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.29026%2Foea.2022.220058%22) · [Zenodo](https://zenodo.org/api/records?q=%2210.29026%2Foea.2022.220058%22&size=8)
+
+## 2026-11-30 · 偏振通道与固定面偏振测量
+
+同一六通道偏振计在四个 CO₂ 激光波长分别测量八个已知入射态。每个子镜直径 1.7243 mm，设计焦距 10 mm。主文 p.6 将消光比定义为选定偏振相对于正交偏振的聚焦强度比。Fig. 5a,b 与 Fig. S4a,b 分别是在 X 或 L 入射下记录两枚子镜的焦场。作者未交代计算消光比时取峰值还是在窗口内积分。[主文 pp.6–9](https://www.oejournal.org/fileOEJ/journal/article/gdjz/2022/11/oea-2022-0058-Luoxiangang.pdf#page=7)
+
+| 激光波长 (μm) | X/Y 强度比 | X/Y 串扰 | L/R 强度比 | L/R 串扰 | 共同 1 cm 面整机八态平均误差 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 9.3 | 19.77 | 5.06% | 49.515 | 2.02% | 7.08% |
+| 9.6 | 24.19 | 4.13% | 34.0588 | 2.91% | 8.62% |
+| 10.3 | 43.799 | 2.28% | 40.799 | 2.45% | 7.15% |
+| 10.6 | 36.479 | 2.75% | 49.763 | 2.01% | 7.59% |
+
+X/Y 与 L/R 各列分别取主文 pp.7、8 正文，9.6 μm 的两项圆偏振印字无法通过取倒数精确互换。末列来自补件 p.S7 Tables S1–S4 的末行。补件表头明确区分理论和实测向量，左右旋 S₃ 符号与主文 Fig. 6 图注相反。四张表中 30° 线偏振的理论 S₂ 为正，实测 S′₂ 为负，逐态误差与这个符号差不自洽。本库保留作者报告的均值。另录主文 p.7 Tables 1、2 中优化与常规设计各六个波长、两种偏振对共 24 个模拟强度比。[补件 p.S7](https://www.oejournal.org/fileOEJ/article_attachments/oea/202293017917270.pdf#page=7)
+
+采集相机 Plug-612 的原厂规格为 640 × 512、像元 12 μm。实际焦面标尺、读出设置及轴扫步长待核。2026-11-30 查 Crossref 231 次、OpenAlex 236 次。本篇按经典文献条件收录，四个实测谱点均属长波红外。偏振成像任务页登记八态均值、两组消光比及串扰，遥感、光场成像、波前检测按摘要末句列为作者展望。[相机规格 p.2](https://www.guideir.cn/Public/Uploads/uploadfile/files/20220302/Plug612jieshaodanye.pdf#page=2) · [Crossref](https://api.crossref.org/works/10.29026/oea.2022.220058) · [OpenAlex](https://api.openalex.org/works/W4312256968)

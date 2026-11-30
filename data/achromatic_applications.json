@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-29",
+  "checked_on": "2026-11-30",
   "categories": {
     "camera": {
       "label": "彩色与宽带相机成像",
@@ -164,6 +164,10 @@
     },
     "chip": {
       "label": "芯片集成成像",
+      "domains": []
+    },
+    "wavefront": {
+      "label": "波前检测",
       "domains": []
     }
   },
@@ -1474,14 +1478,15 @@
       "metrics": [
         "lambda_min_nm",
         "lambda_max_nm",
+        "psf_protocol",
         "chromatic"
       ],
       "needs": [
         {
           "application": "polarimetry",
           "stage": "demonstrated",
-          "location": "摘要，Fig. 5 与六通道偏振成像实验",
-          "need": "在长波红外测量全斯托克斯参数，作者报告四个实测波长的平均相对误差分别为 7.08%、8.62%、7.15%、7.59%（9.3、9.6、10.3、10.6 μm）。"
+          "location": "主文 pp.9–11 Fig. 6a–d 及 Fig. 7；补件 p.S7 Tables S1–S4 末行",
+          "need": "六通道阵列在共同 1 cm 焦面测八种输入偏振态。9.3、9.6、10.3、10.6 μm 的作者平均 Stokes 相对误差依次为 7.08%、8.62%、7.15%、7.59%。另以 9–12 μm 宽带光源拍摄偏振掩模。"
         },
         {
           "application": "remote",
@@ -1494,6 +1499,12 @@
           "stage": "proposed",
           "location": "摘要末句",
           "need": "作者也列举光场成像作为后续方向。"
+        },
+        {
+          "application": "wavefront",
+          "stage": "proposed",
+          "location": "主文 p.1 摘要末句，wavefront detection",
+          "need": "作者将波前检测列为潜在用途。"
         }
       ]
     },
