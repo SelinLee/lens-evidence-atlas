@@ -185,3 +185,38 @@ test('Li 2022 separates the USAF optical path, eyepiece measurements and micro-L
   assert.equal(records.get('xr/' + combined.input_record).values.spatial_protocol.basis,'measured');
   assert.deepEqual(readings('microdisplay-detail','channel-registration'),[]);
 });
+
+test('Jeon OLED field measurements, geometrical calculations and laser bench readings keep their own conditions', () => {
+  const tasks = data.applications.flatMap(app => app.tasks);
+  const metric = (task, id) => tasks.find(t => t.id === task).metrics.find(m => m.id === id);
+  const results = (task,id) => metric(task,id).results.filter(r => r.study_id === 'jeon2026');
+  const values = id => records.get('metalens/jeon2026_oled_' + id).values;
+  const field = results('near-eye-field','field-angle');
+  assert.deepEqual(field.map(r => [r.value,r.record_id]), [
+    ['47°','jeon2026_oled_main'], ['45°','jeon2026_oled_geometry_model']
+  ]);
+  assert.equal(values('main').fov_deg.basis,'measured');
+  assert.equal(values('main').system_eye_relief_mm,undefined);
+  assert.equal(values('geometry').system_eye_relief_mm.value,2);
+  assert.equal(values('geometry').fov_deg,undefined);
+  assert.equal(values('geometry_model').system_eye_relief_mm.value,10);
+  assert.equal(values('geometry_model').calculated_system_fov_deg.basis,'model');
+  assert.equal(values('geometry_model').fov_deg,undefined);
+  assert.equal(values('main').wavelength_nm.value,null);
+  assert.equal(values('main').display_primary_fwhm_nm.value,40);
+  assert.ok(values('main').display_primary_fwhm_nm.approximate);
+  for (const id of ['source-bandwidth','pixel-size','spot-width','eyepiece-strehl','eyepiece-efficiency']) {
+    const r = results('microdisplay-detail',id);
+    const info = r.map(x => records.get('metalens/' + x.record_id));
+    if (id === 'source-bandwidth' || id === 'pixel-size') {
+      assert.deepEqual(info.map(row => row.specimen_id),['oled_main']);
+    } else {
+      assert.deepEqual(info.map(row => row.values.wavelength_nm.value),[450,532,635]);
+      assert.ok(info.every(row => row.specimen_id === 'characterization'));
+    }
+  }
+  const lines = results('rgb-target-detail','line-width');
+  assert.ok(lines.length === 3 && lines.every(r => r.kind.includes('本库')));
+  assert.deepEqual(results('microdisplay-motion','display-refresh'),[]);
+  assert.deepEqual(values('motion').chromatic.file_metadata.map(m => m.encoded_frame_count),[770,464]);
+});
