@@ -62,3 +62,17 @@ test('category requirements link task readings to an active configuration of the
   readings[0].source_id = 'richards';
   assert.throws(() => validate(draft), /study record/);
 });
+
+test('microlens application readings link each cohort average and single-sample Strehl to its matching wavelength', () => {
+  const task = data.applications.find(app => app.id === 'app_14').tasks.find(task => task.id === 'multicolor-focus');
+  for (const [id,field] of [['efficiency','efficiency_at_lambda_pct'],['strehl','strehl']]) {
+    const metric = task.metrics.find(metric => metric.id === id);
+    const results = metric.results.filter(result => result.source_id === 'device-richards_pmc_si_2023');
+    assert.deepEqual(results.map(result => {
+      const row = records.get(result.record_id);
+      assert.equal(row.study_id, result.study_id);
+      assert.equal(parseFloat(result.value), row.values[field].value);
+      return row.values.wavelength_nm.value;
+    }), [488,542,612,633]);
+  }
+});
