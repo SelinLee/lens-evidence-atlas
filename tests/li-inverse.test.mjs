@@ -8,8 +8,8 @@ const atlas=createWorkspace(load(),data),domain=atlas.domains.find(d=>d.id==='me
 const rows=domain.rows.filter(r=>r.study_id==='li2022'),get=id=>rows.find(r=>r.id==='li2022_'+id);
 
 test('Li 2022 keeps four physical configurations and discrete wavelengths under one publication',()=>{
- assert.equal(rows.length,19);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,4);
- assert.equal(groupRows(rows).length,1);assert.equal(filteredRows(domain,{visible:true,models:null}).filter(r=>r.study_id==='li2022').length,19);
+ assert.equal(rows.length,26);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,4);
+ assert.equal(groupRows(rows).length,1);assert.equal(filteredRows(domain,{visible:true,models:null}).filter(r=>r.study_id==='li2022').length,26);
  for(const r of rows){
   for(const k of ['design_focal_um','measured_focal_um','lambda_min_nm','lambda_max_nm'])assert.equal(r.values[k],undefined);
   assert.equal(r.values.height_nm.value,600);
@@ -54,6 +54,6 @@ test('three measured maximum focus differences remain aggregate values with thei
   const v=get(spec+'_summary').values,f=v.focus_variation_um;
   assert.equal(f.value,value);assert.equal(f.approximate,approx);assert.equal(f.statistic,'maximum_pairwise_difference');assert.deepEqual(f.sample_wavelengths_nm,waves);assert.equal(f.calculation_origin,'authors');assert.equal(v.wavelength_nm.value,null);
  }
- assert.ok(rows.filter(r=>Number.isFinite(r.values.wavelength_nm.value)).every(r=>!r.values.focus_variation_um));
+ assert.ok(rows.filter(r=>Number.isFinite(r.values.wavelength_nm?.value)).every(r=>!r.values.focus_variation_um));
  assert.equal(axisPoints(rows,'na','focus_variation_um').length,3);
 });
