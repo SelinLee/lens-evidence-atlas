@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {createWorkspace} from '../web/workspace-data.js';
 import {load} from '../scripts/catalog.mjs';
-import {validateRequirements,writeRequirementPages} from '../scripts/requirements.mjs';
+import {requirementStudyRecords,validateRequirements,writeRequirementPages} from '../scripts/requirements.mjs';
 
 const catalog = load();
 const data = catalog.applicationRequirements;
@@ -13,7 +13,7 @@ const apps = new Set(catalog.applications.map(app=>app.id));
 const devices = JSON.parse(fs.readFileSync(new URL('../data/devices.json', import.meta.url)));
 const workspace = createWorkspace(catalog, devices);
 const sources = workspace.sources;
-const records = new Map(workspace.domains.find(domain => domain.id === 'metalens').rows.map(row => [row.id, row]));
+const records = requirementStudyRecords(workspace);
 const validate = draft => validateRequirements(draft, apps, sources, catalog.achromaticApplications.categories, records);
 
 test('requirements reject missing evidence, unscoped numbers, and conflicting routes', () => {
@@ -69,10 +69,42 @@ test('microlens application readings link each cohort average and single-sample 
     const metric = task.metrics.find(metric => metric.id === id);
     const results = metric.results.filter(result => result.source_id === 'device-richards_pmc_si_2023');
     assert.deepEqual(results.map(result => {
-      const row = records.get(result.record_id);
+      const row = records.get('metalens/' + result.record_id);
       assert.equal(row.study_id, result.study_id);
       assert.equal(parseFloat(result.value), row.values[field].value);
       return row.values.wavelength_nm.value;
     }), [488,542,612,633]);
   }
+});
+
+test('the RGB target and holographic display link to measurements in their own domains', () => {
+  const task = data.applications.find(app => app.id === 'xr').tasks[0];
+  const camera = data.applications.find(app => app.id === 'camera').tasks[0];
+  const target = camera.metrics[0].results.map(result => records.get('metalens/' + result.record_id));
+  assert.deepEqual(target.map(r => r.values.wavelength_nm.value), [450,532,635]);
+  assert.deepEqual(target.map(r => r.values.resolved_test_line_width_um.value), [0.8625,0.96875,1.0875]);
+  for (const [id,key,expected] of [
+    ['scene-psnr','captured_psnr_reported',[14,15.2,15.8,14.2,15.2,15.8,12.4,14.6,15.5]],
+    ['speckle','speckle_contrast',[0.107,0.112,0.078,0.134,0.135,0.08,0.113,0.111,0.081]]
+  ]) {
+    const results = task.metrics.find(metric => metric.id === id).results;
+    assert.deepEqual(results.map(result => Number(result.value)), expected);
+    results.forEach((result,i) => {
+      const row = records.get('xr/' + result.record_id);
+      assert.equal(result.record_domain,'xr');
+      assert.equal(row.study_id,result.study_id);
+      assert.equal(row.specimen_id,'ned_benchtop');
+      assert.equal(row.values[key].value, expected[i]);
+      assert.equal(row.values.superposed_hologram_frames.value,[8,8,24][i%3]);
+      assert.equal(row.values[key].aberration_correction, i%3 !== 0);
+      assert.deepEqual(row.values[key].sample_wavelengths_nm,[450,520,638]);
+    });
+  }
+  const summary = records.get('xr/choi2025_holographic_ned');
+  assert.deepEqual(summary.values.mtf.frequencies_cycles_per_mm,[1,1.8,3.5,7,14,28]);
+  assert.equal(summary.values.mtf.value,null);
+  assert.deepEqual(task.metrics.find(m => m.id === 'stripe-contrast').results,[]);
+  const draft = structuredClone(data);
+  draft.applications.find(app => app.id === 'xr').tasks[0].metrics[0].results[0].record_domain='metalens';
+  assert.throws(() => validate(draft), /study record/);
 });
