@@ -17,6 +17,9 @@ test('Tang preserves two prototypes, a publication-level bound and the registere
  assert.deepEqual(report.candidate_specimen_ids, ['coherent_ryg','incoherent_rgb']);
  assert.deepEqual(report.values.focus_variation_um.reported_bound_um, {operator:'<',value:1,scope:'publication'});
  assert.equal(report.values.material.lattice_period_nm, 650);
+ assert.deepEqual(axisPoints(tang,'$model','lattice_period_nm').map(point=>point.y), [650]);
+ assert.equal(report.values.lattice_period_nm.reporting_scope, 'publication');
+ assert.deepEqual(tang.filter(row=>row!==report).map(row=>row.values.illumination.application_evidence), ['component_characterization','imaging_demonstration']);
  assert.deepEqual(tang.filter(row => row !== report).map(row => row.values.wavelength_nm.color_channels), [
   ['red','yellow','green'], ['red','green','blue'],
  ]);

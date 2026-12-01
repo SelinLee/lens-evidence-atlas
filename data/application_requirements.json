@@ -72,7 +72,10 @@
     "balli_3d_si_2021": "Balli 等 2021，期刊补件",
     "device-balli3d_fig2_2021": "Balli 等 2021，原论文 Fig. 2",
     "device-balli3d_fig3_2021": "Balli 等 2021，原论文 Fig. 3",
-    "device-balli3d_uky_2021": "Balli 等 2021，大学存档的作者摘要"
+    "device-balli3d_uky_2021": "Balli 等 2021，大学存档的作者摘要",
+    "device-tang_multifocal_author_abstract_2026": "Tang 等 2026，ACS Figshare 作者摘要",
+    "device-tang_multifocal_figshare_metadata_2026": "ACS Figshare，Tang 补件文件清单",
+    "device-wang_bilayer_pdf_2021": "Wang 等 2021，期刊排版 PDF"
   },
   "applications": [
     {
@@ -2682,6 +2685,70 @@
                   "record_id": "balli2021_d200_swir",
                   "source_id": "device-balli3d_fig3_2021",
                   "location": "印刷 p.1262，Fig. 3c，图注及 §3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "achromatic-multimagnification",
+          "title": "在多个倍率下进行离散三色消色差成像",
+          "goal": "核对每个倍率的照明、使用的焦点、实际放大率及三色图像质量。",
+          "metrics": [
+            {
+              "id": "channels",
+              "name": "彩色成像原型和照明",
+              "importance": "条件项",
+              "why": "相干表征与非相干宽场成像所用原型决定哪些结果可以比较。",
+              "basis": "作者明确区分两只原型",
+              "basisRefs": [
+                {
+                  "source_id": "device-tang_multifocal_author_abstract_2026",
+                  "location": "dc:description，末段两只原型的照明与用途"
+                }
+              ],
+              "requirement": "记录样品、光源相干性、颜色或波长、物距、物方采样和调焦方式。",
+              "gap": "三色中心波长、光源谱宽与相机通道响应未列。",
+              "results": [
+                {
+                  "kind": "作者的多倍率成像演示",
+                  "value": "非相干红／绿／蓝",
+                  "conditions": "独立于相干红黄绿表征原型。作者未在摘要给出每个倍率的数值、像面位置或视场。",
+                  "study_id": "tang2026multifocal",
+                  "record_id": "tang2026multifocal_incoherent_rgb_summary",
+                  "source_id": "device-tang_multifocal_author_abstract_2026",
+                  "location": "dc:description，末段两只原型的照明与用途",
+                  "overview": "Tang 2026 的非相干 RGB 多倍率成像原型"
+                }
+              ]
+            },
+            {
+              "id": "image-plane",
+              "name": "各倍率的成像焦面和可辨细节",
+              "importance": "关键项",
+              "why": "主焦点处的共焦关系需要与各倍率的焦面及空间频率相配，才可比较图像细节。",
+              "basis": "摘要的主焦点设计和补件目录",
+              "basisRefs": [
+                {
+                  "source_id": "device-tang_multifocal_author_abstract_2026",
+                  "location": "dc:description，三波长多焦设计与主焦点重合两句"
+                },
+                {
+                  "source_id": "device-tang_multifocal_figshare_metadata_2026",
+                  "location": "条目 32029879 v1，文件 63774052，ph6c00399_si_001.pdf 的登记"
+                }
+              ],
+              "requirement": "逐倍率报告光学倍率、参考面、固定或逐色取焦方式、场点、空间频率和可辨判据。",
+              "gap": "补件目录列有 MTF 与聚焦效率。曲线对应原型、倍率、方向、横轴和归一化均待附件原页。无焦斑或对比度数字可填。",
+              "results": [
+                {
+                  "kind": "作者的设计条件",
+                  "value": "三色共用主焦点",
+                  "conditions": "每个设计波长各有三个焦点，应用所用倍率与各伴随焦点的逐一对应关系尚缺。",
+                  "study_id": "tang2026multifocal",
+                  "record_id": "tang2026multifocal_incoherent_rgb_summary",
+                  "source_id": "device-tang_multifocal_author_abstract_2026",
+                  "location": "dc:description，三波长多焦设计与主焦点重合两句"
                 }
               ]
             }
@@ -5370,6 +5437,33 @@
                   "anchor": "#page=4",
                   "location": "主文 PDF p.4，右栏氙灯白光对照，Fig. 3b 见下页",
                   "overview": "Avayu 2017，三层透镜在氙灯白光下的焦点位置"
+                },
+                {
+                  "kind": "Tang · 相干光场表征",
+                  "value": "红／黄／绿",
+                  "conditions": "相干三色原型用于聚焦表征。摘要未列中心波长、谱宽、偏振设置和各焦点的扫描峰位。",
+                  "study_id": "tang2026multifocal",
+                  "record_id": "tang2026multifocal_coherent_ryg_summary",
+                  "source_id": "device-tang_multifocal_author_abstract_2026",
+                  "location": "dc:description，末段两只原型的照明与用途"
+                },
+                {
+                  "kind": "多焦设计 · 每个设计波长",
+                  "value": "3 个轴向焦点",
+                  "conditions": "三种颜色各有一处焦点在主焦点重合，并伴有其他焦点。作者未列逐色实测坐标或焦点间距。",
+                  "study_id": "tang2026multifocal",
+                  "record_id": "tang2026multifocal_coherent_ryg_summary",
+                  "source_id": "device-tang_multifocal_author_abstract_2026",
+                  "location": "dc:description，三波长多焦设计与主焦点重合两句"
+                },
+                {
+                  "kind": "作者报告的轴向色差上界",
+                  "value": "<1 μm",
+                  "conditions": "论文层级。摘要未说明对应相干 RYG 还是非相干 RGB 原型、参考焦面和最大互差定义。此为作者报告的性能界限。",
+                  "study_id": "tang2026multifocal",
+                  "record_id": "tang2026multifocal_reported_summary_summary",
+                  "source_id": "device-tang_multifocal_author_abstract_2026",
+                  "location": "dc:description，轴向色差界限一句，位于两只原型介绍之前"
                 }
               ]
             },
@@ -5526,6 +5620,41 @@
                   "location": "主文 PDF p.5，Fig. 3f–i 及下方两段，圆圈为三层透镜的实测焦位"
                 }
               ]
+            },
+            {
+              "id": "fabrication-sampling",
+              "name": "纳米结构对相位轮廓的空间采样",
+              "importance": "条件项",
+              "why": "作者将晶格周期和可制备的纵横比与相位采样和衍射损失联系起来。",
+              "basis": "作者摘要明确给出制备条件",
+              "basisRefs": [
+                {
+                  "source_id": "device-tang_multifocal_author_abstract_2026",
+                  "location": "ACS Figshare 作者摘要 dc:description，双光子聚合制备及相位采样一句"
+                }
+              ],
+              "requirement": "记录制备周期和纵横比，并核对它们对应的样品与工艺。",
+              "gap": "未列每只原型的周期统计、尺寸误差或对应的效率变化。",
+              "results": [
+                {
+                  "kind": "Tang · 制备晶格周期",
+                  "value": "650 nm",
+                  "conditions": "双光子聚合制备，作者按整项研究给数，未分别列出两只原型的形貌测量。 此数是相邻元胞的空间周期。",
+                  "study_id": "tang2026multifocal",
+                  "record_id": "tang2026multifocal_reported_summary_summary",
+                  "source_id": "device-tang_multifocal_author_abstract_2026",
+                  "location": "ACS Figshare 作者摘要 dc:description，双光子聚合制备及相位采样一句"
+                },
+                {
+                  "kind": "Tang · 所报结构纵横比",
+                  "value": "约 16",
+                  "conditions": "双光子聚合制备，作者按整项研究给数，未分别列出两只原型的形貌测量。 摘要未列所用横向尺寸及其测量误差。",
+                  "study_id": "tang2026multifocal",
+                  "record_id": "tang2026multifocal_reported_summary_summary",
+                  "source_id": "device-tang_multifocal_author_abstract_2026",
+                  "location": "ACS Figshare 作者摘要 dc:description，双光子聚合制备及相位采样一句"
+                }
+              ]
             }
           ]
         },
@@ -5621,6 +5750,26 @@
                   "source_id": "balli_3d_si_2021",
                   "location": "补件 p.3，§3 Optical Testing，针孔校准段",
                   "anchor": "#page=3"
+                },
+                {
+                  "kind": "Wang · 双层模型的几何",
+                  "value": "100 μm，NA 0.15，设计 f 340 μm",
+                  "conditions": "右旋圆偏振入射，Fig. 4a 为同口径同名义焦距的普通单层对照。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_aligned_summary",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.4，Fig. 3 上方的设计段与 Characterization 首段",
+                  "anchor": "#page=4"
+                },
+                {
+                  "kind": "对准模型的焦场波长",
+                  "value": "1000–1700 nm，每 100 nm 一点",
+                  "conditions": "共八列模拟场。Fig. 4b–d 分别给轴向场、焦面光斑和归一化剖面。精确峰位与 FWHM 原表待核。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_aligned_summary",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.5，Fig. 4b–d 和 Fig. 5a–b",
+                  "anchor": "#page=5"
                 }
               ]
             },
@@ -5710,6 +5859,16 @@
                   "record_id": "balli2021_d200_summary",
                   "source_id": "device-balli3d_fig2_2021",
                   "location": "印刷 p.1262，Fig. 2e 坐标与图例"
+                },
+                {
+                  "kind": "数值比较 · 焦距随波长的变化",
+                  "value": "双层焦距随波长变化较小",
+                  "conditions": "Fig. 5a 给双层与单层两条曲线。超过 100 μm 的焦移由作者归给普通单层对照。双层的数值极差未列。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_aligned_summary",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.5，Fig. 5a 和图下方左栏焦移段",
+                  "anchor": "#page=5"
                 }
               ]
             },
@@ -5949,6 +6108,184 @@
                   "record_id": "balli2021_d200_summary",
                   "source_id": "device-balli3d_fig2_2021",
                   "location": "印刷 p.1262，Fig. 2c 图例与有色数据点"
+                },
+                {
+                  "kind": "作者正文的模型带内平均值",
+                  "value": "聚焦约 64%，衍射约 81%",
+                  "conditions": "1000–1700 nm。Fig. 5c 的图例与正文在长波端描述的聚焦效率趋势有差异，未从图线转录逐点值。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_aligned_summary",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6 下方效率段；对照 p.5 Fig. 5c 图例",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "作者正文的模型峰值",
+                  "value": "78%（约 1300 nm）",
+                  "conditions": "正文同时描述超过 1400 nm 后聚焦效率下降。曲线身份的差异仍待作者原始数据。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_aligned_1300",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6 下方效率段；对照 p.5 Fig. 5c 图例",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "引言另报的模型中心波长",
+                  "value": "1350 nm 时达 75%",
+                  "conditions": "同一对准双层，作者在引言单独指明这个波长。Fig. 4 的 100 nm 间隔场图未包含 1350 nm。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_aligned_1350",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.2，左栏引言末段",
+                  "anchor": "#page=2"
+                },
+                {
+                  "kind": "作者的模型归一化",
+                  "value": "焦斑光强／入射光束光强",
+                  "conditions": "p.5 末至 p.6 首；未列焦圈大小、积分方式、功率校准或权重。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_aligned_summary",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.5，Fig. 5c 及文末的聚焦效率定义，续 p.6",
+                  "anchor": "#page=5"
+                }
+              ]
+            },
+            {
+              "id": "layer-offset",
+              "name": "上下层横向错位对聚焦的影响",
+              "importance": "条件项",
+              "why": "对同一设计分别改变对准误差，可检查不同波长的焦位对制备错位的敏感程度。",
+              "basis": "作者四个错位工况的模拟轴向场",
+              "basisRefs": [
+                {
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6a–d 与对准容差段",
+                  "anchor": "#page=6"
+                }
+              ],
+              "requirement": "给定层间位移及方向、光谱与焦位判据，再规定可接受的焦移与焦斑展宽。",
+              "gap": "文中没有由实物统计的装调公差或逐条件焦位原表。",
+              "results": [
+                {
+                  "kind": "层间偏移 0 nm · 第 1 列",
+                  "value": "1000 nm",
+                  "conditions": "Fig. 6a 的归一化轴向场，层间偏移 0 nm。作者定性报告焦位相近，未给该条件的精确轴移。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_aligned_1000",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6a 从左第 1 列上方波长与该面板偏移标记",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "层间偏移 0 nm · 第 2 列",
+                  "value": "1300 nm",
+                  "conditions": "Fig. 6a 的归一化轴向场，层间偏移 0 nm。作者定性报告焦位相近，未给该条件的精确轴移。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_aligned_1300",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6a 从左第 2 列上方波长与该面板偏移标记",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "层间偏移 0 nm · 第 3 列",
+                  "value": "1700 nm",
+                  "conditions": "Fig. 6a 的归一化轴向场，层间偏移 0 nm。作者定性报告焦位相近，未给该条件的精确轴移。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_aligned_1700",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6a 从左第 3 列上方波长与该面板偏移标记",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "层间偏移 500 nm · 第 1 列",
+                  "value": "1000 nm",
+                  "conditions": "Fig. 6b 的归一化轴向场，层间偏移 500 nm。作者定性报告焦位相近，未给该条件的精确轴移。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_offset500_1000",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6b 从左第 1 列上方波长与该面板偏移标记",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "层间偏移 500 nm · 第 2 列",
+                  "value": "1300 nm",
+                  "conditions": "Fig. 6b 的归一化轴向场，层间偏移 500 nm。作者定性报告焦位相近，未给该条件的精确轴移。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_offset500_1300",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6b 从左第 2 列上方波长与该面板偏移标记",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "层间偏移 500 nm · 第 3 列",
+                  "value": "1700 nm",
+                  "conditions": "Fig. 6b 的归一化轴向场，层间偏移 500 nm。作者定性报告焦位相近，未给该条件的精确轴移。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_offset500_1700",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6b 从左第 3 列上方波长与该面板偏移标记",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "层间偏移 1000 nm · 第 1 列",
+                  "value": "1000 nm",
+                  "conditions": "Fig. 6c 的归一化轴向场，层间偏移 1000 nm。作者定性报告焦位相近，未给该条件的精确轴移。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_offset1000_1000",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6c 从左第 1 列上方波长与该面板偏移标记",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "层间偏移 1000 nm · 第 2 列",
+                  "value": "1300 nm",
+                  "conditions": "Fig. 6c 的归一化轴向场，层间偏移 1000 nm。作者定性报告焦位相近，未给该条件的精确轴移。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_offset1000_1300",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6c 从左第 2 列上方波长与该面板偏移标记",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "层间偏移 1000 nm · 第 3 列",
+                  "value": "1700 nm",
+                  "conditions": "Fig. 6c 的归一化轴向场，层间偏移 1000 nm。作者定性报告焦位相近，未给该条件的精确轴移。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_offset1000_1700",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6c 从左第 3 列上方波长与该面板偏移标记",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "层间偏移 1500 nm · 第 1 列",
+                  "value": "1000 nm",
+                  "conditions": "Fig. 6d 的归一化轴向场，层间偏移 1500 nm。作者定性报告焦位相近，未给该条件的精确轴移。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_offset1500_1000",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6d 从左第 1 列上方波长与该面板偏移标记",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "层间偏移 1500 nm · 第 2 列",
+                  "value": "1300 nm",
+                  "conditions": "Fig. 6d 的归一化轴向场，层间偏移 1500 nm。作者定性报告焦位相近，未给该条件的精确轴移。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_offset1500_1300",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6d 从左第 2 列上方波长与该面板偏移标记",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "层间偏移 1500 nm · 第 3 列",
+                  "value": "1700 nm",
+                  "conditions": "Fig. 6d 的归一化轴向场，层间偏移 1500 nm。作者定性报告焦位相近，未给该条件的精确轴移。",
+                  "study_id": "wang2021bilayer",
+                  "record_id": "wang2021bilayer_offset1500_1700",
+                  "source_id": "device-wang_bilayer_pdf_2021",
+                  "location": "PDF p.6，Fig. 6d 从左第 3 列上方波长与该面板偏移标记",
+                  "anchor": "#page=6"
                 }
               ]
             }
