@@ -1099,16 +1099,27 @@
     },
     "zhang2025visiblehybrid": {
       "source": "zhang_visible_hybrid_2025",
-      "record": "zhang2025visiblehybrid_hybrid_usaf_white",
+      "record": "zhang2025visiblehybrid_hybrid_characterization",
       "metrics": [
-        "resolved_test_line_width_um"
+        "diameter_um",
+        "na",
+        "lambda_min_nm",
+        "lambda_max_nm"
       ],
       "needs": [
         {
           "application": "camera",
           "stage": "demonstrated",
-          "location": "摘要，Figs. 2–3 及白光 USAF 成像实验",
-          "need": "用大口径折超组合减小轴向色差并拍摄彩色图像和分辨率靶标。"
+          "source": "zhang_visible_hybrid_fig4_2025",
+          "location": "原刊 Fig. 4a–b 及图注；混合镜拍摄见 b",
+          "need": "白光及五个单色照明下，用同一 1951 USAF 标靶比较混合镜和单非球面。逐色调焦情况与最小可辨条纹待核。"
+        },
+        {
+          "application": "beam",
+          "stage": "component",
+          "source": "zhang_visible_hybrid_fig3_2025",
+          "location": "Fig. 3c–g；作者模型另见原刊 Fig. 2e、作者比较脚本",
+          "need": "用实物轴扫比较宽带焦移，在设计焦面记录焦斑，并报告 HEW。另有固定像面与逐色最佳几何面的模型复算。"
         }
       ]
     },
@@ -2123,6 +2134,24 @@
           "source": "hu_lattice_si_2016",
           "location": "pp.S7、S19–S23，Figs. S5c、S14–S17",
           "need": "设计三种形状的晶格在三个离散波长共焦，考察离设计点偏差及重复优化的表现。双波长实物观察另见 pp.S17–S18。"
+        }
+      ]
+    },
+    "aieta2015": {
+      "source": "aieta_achromat_2015",
+      "record": "aieta2015_summary",
+      "metrics": [
+        "cylindrical_aperture_width_um",
+        "na",
+        "design_focal_um"
+      ],
+      "needs": [
+        {
+          "application": "beam",
+          "stage": "modeled",
+          "source": "aieta_achromat_author_2015",
+          "location": "作者稿 p.7 Eq. 4 后；p.15 Fig. 4A–J",
+          "need": "设计三条近红外谱线共焦的柱面透镜，以 FDTD 验证线焦直径及离设计波长的色散。实测装置见 Fig. 3 的偏折器。"
         }
       ]
     }

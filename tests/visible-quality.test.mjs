@@ -78,7 +78,7 @@ test('Chen 2018 keeps axial scans, narrowband spots and fixed-distance target im
  assert.equal(row('chen2018_white').values.illumination_bandwidth_nm.value,200);
  const apps=JSON.parse(fs.readFileSync(new URL('../data/application_requirements.json',import.meta.url)));
  const task=apps.applications.find(a=>a.id==='camera').tasks.find(t=>t.id==='fixed-plane-visible');
- const results=task.metrics.flatMap(m=>m.results);
+ const results=task.metrics.flatMap(m=>m.results).filter(r=>r.study_id==='chen2018');
  assert.equal(results.length,12);
  assert.equal(results.find(r=>r.value==='15.6 / 14 μm').record_id,'chen2018_target_670');
  assert.equal(results.find(r=>r.value==='在 5% 以内').record_id,'chen2018_na02');

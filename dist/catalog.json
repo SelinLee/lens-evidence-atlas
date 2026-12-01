@@ -1193,6 +1193,16 @@
       "year": 2016,
       "volume": "10",
       "locator": "10275–10282"
+    },
+    "10.1126/science.aaa2494": {
+      "authors": "Aieta, F., Kats, M. A., Genevet, P. & Capasso, F.",
+      "title": "Multiwavelength achromatic metasurfaces by dispersive phase compensation",
+      "venue": "Science",
+      "short": "Science",
+      "year": 2015,
+      "volume": "347",
+      "issue": "6228",
+      "locator": "1342–1345"
     }
   },
   "achromaticApplications": {
@@ -2296,16 +2306,27 @@
       },
       "zhang2025visiblehybrid": {
         "source": "zhang_visible_hybrid_2025",
-        "record": "zhang2025visiblehybrid_hybrid_usaf_white",
+        "record": "zhang2025visiblehybrid_hybrid_characterization",
         "metrics": [
-          "resolved_test_line_width_um"
+          "diameter_um",
+          "na",
+          "lambda_min_nm",
+          "lambda_max_nm"
         ],
         "needs": [
           {
             "application": "camera",
             "stage": "demonstrated",
-            "location": "摘要，Figs. 2–3 及白光 USAF 成像实验",
-            "need": "用大口径折超组合减小轴向色差并拍摄彩色图像和分辨率靶标。"
+            "source": "zhang_visible_hybrid_fig4_2025",
+            "location": "原刊 Fig. 4a–b 及图注；混合镜拍摄见 b",
+            "need": "白光及五个单色照明下，用同一 1951 USAF 标靶比较混合镜和单非球面。逐色调焦情况与最小可辨条纹待核。"
+          },
+          {
+            "application": "beam",
+            "stage": "component",
+            "source": "zhang_visible_hybrid_fig3_2025",
+            "location": "Fig. 3c–g；作者模型另见原刊 Fig. 2e、作者比较脚本",
+            "need": "用实物轴扫比较宽带焦移，在设计焦面记录焦斑，并报告 HEW。另有固定像面与逐色最佳几何面的模型复算。"
           }
         ]
       },
@@ -3322,6 +3343,24 @@
             "need": "设计三种形状的晶格在三个离散波长共焦，考察离设计点偏差及重复优化的表现。双波长实物观察另见 pp.S17–S18。"
           }
         ]
+      },
+      "aieta2015": {
+        "source": "aieta_achromat_2015",
+        "record": "aieta2015_summary",
+        "metrics": [
+          "cylindrical_aperture_width_um",
+          "na",
+          "design_focal_um"
+        ],
+        "needs": [
+          {
+            "application": "beam",
+            "stage": "modeled",
+            "source": "aieta_achromat_author_2015",
+            "location": "作者稿 p.7 Eq. 4 后；p.15 Fig. 4A–J",
+            "need": "设计三条近红外谱线共焦的柱面透镜，以 FDTD 验证线焦直径及离设计波长的色散。实测装置见 Fig. 3 的偏折器。"
+          }
+        ]
       }
     }
   },
@@ -3427,7 +3466,13 @@
       "device-li_mosaic_si_2026": "Chi Li 等，期刊补充说明及表格",
       "device-li_mosaic_source_2026": "Chi Li 等，期刊 Source Data 工作簿",
       "device-ndao_fishnet_pdf_2020": "Ndao 等，Nature Communications 2020，原刊 PDF",
-      "device-ndao_fishnet_si_2020": "Ndao 等，原刊补充材料"
+      "device-ndao_fishnet_si_2020": "Ndao 等，原刊补充材料",
+      "device-zhang_visible_hybrid_fig3_2025": "Wiley 出版预览 · Fig. 3 实物与实验",
+      "device-zhang_visible_hybrid_fig4_2025": "Wiley 出版预览 · Fig. 4 USAF 1951 实拍",
+      "device-zhang_visible_hybrid_code_2025": "作者代码 · 8 mm 混合镜与非球面对照光线追迹",
+      "device-zhang_visible_hybrid_abstract_2025": "Wiley 登记作者摘要 · Zhang 2025 折超混合镜",
+      "device-zhang_visible_hybrid_rays_2025": "作者代码 · 最后一面出射光线与像面交点",
+      "device-aieta_achromat_author_2015": "Aieta 等 · arXiv:1411.3966v2 作者稿及原图"
     },
     "applications": [
       {
@@ -6181,6 +6226,15 @@
                     "source_id": "device-chen_visible_manuscript_2018",
                     "location": "PDF p.12 Fig. 3f 讨论，Strehl 与 FWHM 相对理论值",
                     "anchor": "#page=12"
+                  },
+                  {
+                    "kind": "Zhang · 混合镜实测焦斑",
+                    "value": "设计焦面的横向强度图",
+                    "conditions": "Fig. 3e 在设计焦面取横向强度。Fig. 3g 另列 HEW 曲线，待补逐点数值、取宽定义和场点。Fig. 4 拍靶时的像面设置仍待确认。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_characterization",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_fig3_2025",
+                    "location": "Fig. 3e、g 原刊图注，混合镜"
                   }
                 ],
                 "gap": "NA 0.2 的逐波长焦移、FWHM、Strehl 均缺原始表格。这组焦斑与 220 μm 成像实物分列。"
@@ -6325,6 +6379,60 @@
                     "record_id": "balli2021_d200_broad",
                     "source_id": "device-balli3d_fig3_2021",
                     "location": "印刷 p.1262，Fig. 3a 从左第 9 幅上方波段"
+                  },
+                  {
+                    "kind": "Zhang · 宽带白光 实物成像",
+                    "value": "宽带白光下的 1951 USAF 标靶照片",
+                    "conditions": "8 mm、NA 0.32 混合镜，Fig. 4b；Fig. 4a 为单非球面对照。尚缺最小可辨组／元、物距、相机设置和拍靶时是否逐色调焦。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_usaf_white",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_fig4_2025",
+                    "location": "Fig. 4b，宽带白光 对应图像与图注；Fig. 4a 同照明对照"
+                  },
+                  {
+                    "kind": "Zhang · 460 nm 实物成像",
+                    "value": "460 nm下的 1951 USAF 标靶照片",
+                    "conditions": "8 mm、NA 0.32 混合镜，Fig. 4b；Fig. 4a 为单非球面对照。尚缺最小可辨组／元、物距、相机设置和拍靶时是否逐色调焦。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_usaf_460",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_fig4_2025",
+                    "location": "Fig. 4b，460 nm 对应图像与图注；Fig. 4a 同照明对照"
+                  },
+                  {
+                    "kind": "Zhang · 500 nm 实物成像",
+                    "value": "500 nm下的 1951 USAF 标靶照片",
+                    "conditions": "8 mm、NA 0.32 混合镜，Fig. 4b；Fig. 4a 为单非球面对照。尚缺最小可辨组／元、物距、相机设置和拍靶时是否逐色调焦。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_usaf_500",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_fig4_2025",
+                    "location": "Fig. 4b，500 nm 对应图像与图注；Fig. 4a 同照明对照"
+                  },
+                  {
+                    "kind": "Zhang · 550 nm 实物成像",
+                    "value": "550 nm下的 1951 USAF 标靶照片",
+                    "conditions": "8 mm、NA 0.32 混合镜，Fig. 4b；Fig. 4a 为单非球面对照。尚缺最小可辨组／元、物距、相机设置和拍靶时是否逐色调焦。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_usaf_550",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_fig4_2025",
+                    "location": "Fig. 4b，550 nm 对应图像与图注；Fig. 4a 同照明对照"
+                  },
+                  {
+                    "kind": "Zhang · 600 nm 实物成像",
+                    "value": "600 nm下的 1951 USAF 标靶照片",
+                    "conditions": "8 mm、NA 0.32 混合镜，Fig. 4b；Fig. 4a 为单非球面对照。尚缺最小可辨组／元、物距、相机设置和拍靶时是否逐色调焦。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_usaf_600",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_fig4_2025",
+                    "location": "Fig. 4b，600 nm 对应图像与图注；Fig. 4a 同照明对照"
+                  },
+                  {
+                    "kind": "Zhang · 640 nm 实物成像",
+                    "value": "640 nm下的 1951 USAF 标靶照片",
+                    "conditions": "8 mm、NA 0.32 混合镜，Fig. 4b；Fig. 4a 为单非球面对照。尚缺最小可辨组／元、物距、相机设置和拍靶时是否逐色调焦。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_usaf_640",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_fig4_2025",
+                    "location": "Fig. 4b，640 nm 对应图像与图注；Fig. 4a 同照明对照"
                   }
                 ]
               },
@@ -12970,6 +13078,503 @@
                     "source_id": "device-li_mosaic_si_2026",
                     "location": "p.9 Fig. S6 自左第 9 列两行，p.8 Note 2D",
                     "anchor": "#page=9"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "visible-hybrid-focus",
+            "title": "比较可见光折超混合镜的固定面焦斑与逐色最佳焦位",
+            "goal": "在同一配置和轴上条件下，量化需要沿光轴移动像面多远才能让各色光斑最小，并核对相应的实物测量。",
+            "metrics": [
+              {
+                "id": "physical",
+                "name": "实物轴向色差与对照",
+                "importance": "关键项",
+                "why": "轴向扫描和相同条件下的对照决定了能否量化剩余色差。",
+                "basis": "原刊 Fig. 3d、f 以纵向强度和峰位比较混合镜与单非球面。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-zhang_visible_hybrid_fig3_2025",
+                    "location": "Fig. 3d–g 及原刊图注，混合镜与同文单非球面对照"
+                  }
+                ],
+                "requirement": "注明评价量、比较对象、波长及轴向零点。",
+                "gap": "作者未给可核的 83% 算式或逐谱点实测焦位表。",
+                "results": [
+                  {
+                    "kind": "Zhang · 实物焦位扫描",
+                    "value": "420–680 nm 的实测纵向强度与焦距曲线",
+                    "conditions": "Fig. 3d 白虚线为设计焦位，Fig. 3f 给出焦距随波长的曲线。缺完整谱点、轴向步长、各峰坐标和误差。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_characterization",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_fig3_2025",
+                    "location": "Fig. 3d–g 及原刊图注，混合镜与同文单非球面对照"
+                  },
+                  {
+                    "kind": "Zhang · 作者摘要的相对改进",
+                    "value": "作者报告色差降低 83%",
+                    "conditions": "参照组是单非球面，摘要未说明统计量、算式或输入数据。逐波长实测焦移和适用的验收阈值仍缺。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_characterization",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_abstract_2025",
+                    "location": "出版社提交的 message.abstract，83% 所在比较句"
+                  }
+                ]
+              },
+              {
+                "id": "geometry",
+                "name": "模型固定像面与瞳面采样",
+                "importance": "关键项",
+                "why": "同一参考面和瞳面采样才能比较模型在各色的几何焦斑。",
+                "basis": "作者脚本给出固定像面与采样网格，可独立复算。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-zhang_visible_hybrid_code_2025",
+                    "location": "作者比较脚本 L26–51、57–108，两个模型、采样及固定面半径"
+                  }
+                ],
+                "requirement": "注明参考面的坐标原点、瞳面、场角和有效射线规则。",
+                "gap": "实物安装的像面与模型坐标间缺少标定。",
+                "results": [
+                  {
+                    "kind": "Zhang · 作者几何模型",
+                    "value": "固定模型像面 z = 16 mm",
+                    "conditions": "轴上照明，201 × 201 方网格，采样半径 3.99 mm，每色 31,405 条有效射线。原点采用作者模型的全局坐标。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_summary",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_code_2025",
+                    "location": "作者比较脚本 L26–51、57–108，两个模型、采样及固定面半径"
+                  }
+                ]
+              },
+              {
+                "id": "spectral",
+                "name": "逐波长最佳焦面与几何 RMS 半径",
+                "importance": "关键项",
+                "why": "移动像面会改变几何焦斑，最佳面相对固定面的有符号位移反映轴向色散。",
+                "basis": "作者代码提供离开末面的光线和有效样本，可同条件计算给定波长的最小 RMS 面。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "diffoptics/optics.py L752–769，有效射线与最后一段传播"
+                  }
+                ],
+                "requirement": "在相同轴上入射光线中比较固定面和逐色最佳面的 RMS 半径。",
+                "gap": "衍射 PSF、实测 HEW 以及允许的失焦阈值都需要独立依据。",
+                "results": [
+                  {
+                    "kind": "Zhang · 420 nm 本库几何复算",
+                    "value": "最佳面偏移 -55.4133 μm，RMS 半径 13.6655 → 0.6964 μm",
+                    "conditions": "420 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_420",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=420，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 430 nm 本库几何复算",
+                    "value": "最佳面偏移 -42.6789 μm，RMS 半径 10.5158 → 0.6458 μm",
+                    "conditions": "430 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_430",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=430，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 440 nm 本库几何复算",
+                    "value": "最佳面偏移 -31.6221 μm，RMS 半径 7.7895 → 0.5978 μm",
+                    "conditions": "440 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_440",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=440，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 450 nm 本库几何复算",
+                    "value": "最佳面偏移 -22.1030 μm，RMS 半径 5.4502 → 0.5523 μm",
+                    "conditions": "450 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_450",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=450，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 460 nm 本库几何复算",
+                    "value": "最佳面偏移 -13.9953 μm，RMS 半径 3.4673 → 0.5095 μm",
+                    "conditions": "460 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_460",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=460，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 470 nm 本库几何复算",
+                    "value": "最佳面偏移 -7.1853 μm，RMS 半径 1.8208 → 0.4696 μm",
+                    "conditions": "470 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_470",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=470，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 480 nm 本库几何复算",
+                    "value": "最佳面偏移 -1.5722 μm，RMS 半径 0.5793 → 0.4331 μm",
+                    "conditions": "480 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_480",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=480，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 490 nm 本库几何复算",
+                    "value": "最佳面偏移 +2.9380 μm，RMS 半径 0.8223 → 0.4004 μm",
+                    "conditions": "490 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_490",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=490，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 500 nm 本库几何复算",
+                    "value": "最佳面偏移 +6.4289 μm，RMS 半径 1.6141 → 0.3721 μm",
+                    "conditions": "500 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_500",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=500，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 510 nm 本库几何复算",
+                    "value": "最佳面偏移 +8.9782 μm，RMS 半径 2.2199 → 0.3489 μm",
+                    "conditions": "510 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_510",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=510，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 520 nm 本库几何复算",
+                    "value": "最佳面偏移 +10.6571 μm，RMS 半径 2.6221 → 0.3313 μm",
+                    "conditions": "520 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_520",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=520，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 530 nm 本库几何复算",
+                    "value": "最佳面偏移 +11.5289 μm，RMS 半径 2.8310 → 0.3200 μm",
+                    "conditions": "530 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_530",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=530，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 540 nm 本库几何复算",
+                    "value": "最佳面偏移 +11.6508 μm，RMS 半径 2.8591 → 0.3154 μm",
+                    "conditions": "540 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_540",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=540，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 550 nm 本库几何复算",
+                    "value": "最佳面偏移 +11.0755 μm，RMS 半径 2.7193 → 0.3173 μm",
+                    "conditions": "550 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_550",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=550，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 560 nm 本库几何复算",
+                    "value": "最佳面偏移 +9.8506 μm，RMS 半径 2.4235 → 0.3254 μm",
+                    "conditions": "560 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_560",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=560，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 570 nm 本库几何复算",
+                    "value": "最佳面偏移 +8.0229 μm，RMS 半径 1.9849 → 0.3390 μm",
+                    "conditions": "570 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_570",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=570，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 580 nm 本库几何复算",
+                    "value": "最佳面偏移 +5.6351 μm，RMS 半径 1.4193 → 0.3573 μm",
+                    "conditions": "580 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_580",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=580，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 590 nm 本库几何复算",
+                    "value": "最佳面偏移 +2.7226 μm，RMS 半径 0.7643 → 0.3793 μm",
+                    "conditions": "590 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_590",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=590，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 600 nm 本库几何复算",
+                    "value": "最佳面偏移 -0.6770 μm，RMS 半径 0.4366 → 0.4043 μm",
+                    "conditions": "600 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_600",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=600，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 610 nm 本库几何复算",
+                    "value": "最佳面偏移 -4.5376 μm，RMS 半径 1.1873 → 0.4315 μm",
+                    "conditions": "610 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_610",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=610，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 620 nm 本库几何复算",
+                    "value": "最佳面偏移 -8.8247 μm，RMS 半径 2.2001 → 0.4605 μm",
+                    "conditions": "620 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_620",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=620，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 630 nm 本库几何复算",
+                    "value": "最佳面偏移 -13.5073 μm，RMS 半径 3.3298 → 0.4908 μm",
+                    "conditions": "630 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_630",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=630，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 640 nm 本库几何复算",
+                    "value": "最佳面偏移 -18.5697 μm，RMS 半径 4.5585 → 0.5221 μm",
+                    "conditions": "640 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_640",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=640，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 650 nm 本库几何复算",
+                    "value": "最佳面偏移 -23.9818 μm，RMS 半径 5.8757 → 0.5541 μm",
+                    "conditions": "650 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_650",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=650，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 660 nm 本库几何复算",
+                    "value": "最佳面偏移 -29.7234 μm，RMS 半径 7.2753 → 0.5866 μm",
+                    "conditions": "660 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_660",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=660，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 670 nm 本库几何复算",
+                    "value": "最佳面偏移 -35.7755 μm，RMS 半径 8.7524 → 0.6194 μm",
+                    "conditions": "670 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_670",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=670，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  },
+                  {
+                    "kind": "Zhang · 680 nm 本库几何复算",
+                    "value": "最佳面偏移 -42.1152 μm，RMS 半径 10.3013 → 0.6524 μm",
+                    "conditions": "680 nm，轴上，参考面 z = 16 mm，正号沿模型 z 增大方向。用相同有效光线比较固定面及逐色最小 RMS 面，半径相对光轴。缺少同条件的实测焦斑。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_680",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "optics.py L752–769；本库 zhang_hybrid_geometric_focus.py 的 CSV 行 model=hybrid、wavelength_nm=680，fixed_rms_um、best_plane_offset_um、minimum_rms_um"
+                  }
+                ]
+              },
+              {
+                "id": "spread",
+                "name": "各波长最佳几何焦面的峰峰差",
+                "importance": "关键项",
+                "why": "带内最前和最后的最佳面之间的距离给出同一模型需要的调焦行程。",
+                "basis": "两套公开处方可用同一对照定义在相同的 27 个波长计算峰峰差。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "diffoptics/optics.py L752–769，有效射线与最后一段传播"
+                  }
+                ],
+                "requirement": "报告波长采样、极值谱点和同条件对照。",
+                "gap": "任务容许的最大调焦行程待相机或接收器的判据。",
+                "results": [
+                  {
+                    "kind": "Zhang · 本库几何复算",
+                    "value": "混合镜 67.0641 μm，对照 358.8506 μm",
+                    "conditions": "420–680 nm 每 10 nm 一点。混合模型极值在 420 与 540 nm，单非球面在 420 与 680 nm。以对照跨度为分母，模型跨度缩小 81.31%。作者摘要的 83% 另有条目。",
+                    "record_id": "zhang2025visiblehybrid_hybrid_model_summary",
+                    "study_id": "zhang2025visiblehybrid",
+                    "source_id": "device-zhang_visible_hybrid_rays_2025",
+                    "location": "diffoptics/optics.py L752–769，有效射线与最后一段传播",
+                    "overview": "轴上 27 个波长的最小几何 RMS 焦面跨度，本库由作者处方复算。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "infrared-three-line-cylindrical-focus",
+            "title": "使三条指定近红外谱线在同一设计面形成线焦",
+            "goal": "核对柱面聚焦元件在三个设计波长的线焦宽度，以及其余测试波长的轴向色差。",
+            "metrics": [
+              {
+                "id": "geometry",
+                "name": "柱面元件的横向宽度和设计焦面",
+                "importance": "关键项",
+                "why": "柱面元件沿有光焦度的方向提供横向约束，设计面用于比较三条谱线。",
+                "basis": "作者给出柱面几何、设计焦距以及有光焦度方向的尺寸。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-aieta_achromat_author_2015",
+                    "location": "作者稿 p.7，Eq. 4 后的设计与三色焦斑比较",
+                    "anchor": "#page=7"
+                  }
+                ],
+                "requirement": "列出有光焦度方向的尺寸、NA 和设计焦面。",
+                "gap": "未获得实制透镜的装调与像面标定。",
+                "results": [
+                  {
+                    "kind": "Aieta · 作者 FDTD 设计",
+                    "value": "宽 600 μm，NA 0.05，设计焦距 7.5 mm",
+                    "conditions": "600 个单元沿聚焦方向排列。作者以三条指定近红外谱线设计同一焦面；同文实制测试的是 Fig. 3 的偏折器。",
+                    "record_id": "aieta2015_summary",
+                    "study_id": "aieta2015",
+                    "source_id": "device-aieta_achromat_author_2015",
+                    "location": "作者稿 p.7，Eq. 4 后的设计与三色焦斑比较",
+                    "anchor": "#page=7"
+                  }
+                ]
+              },
+              {
+                "id": "design",
+                "name": "设计波长的模拟焦斑与衍射参照",
+                "importance": "关键项",
+                "why": "同一波长同一评价面的衍射参考可用于判断模拟线焦的展宽。",
+                "basis": "作者在 Eq. 4 后逐色列出模拟直径和理想参照。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-aieta_achromat_author_2015",
+                    "location": "作者稿 p.7，Eq. 4 后的设计与三色焦斑比较",
+                    "anchor": "#page=7"
+                  }
+                ],
+                "requirement": "保留作者的取宽定义及同波长参照。",
+                "gap": "取径算法与用途中可容忍的展宽未给。",
+                "results": [
+                  {
+                    "kind": "Aieta · 1300 nm 作者模拟",
+                    "value": "焦斑直径 50 μm，理想参照 40 μm",
+                    "conditions": "1300 nm 设计通道，作者报告设计焦面的 Airy 斑直径，Fig. 4I 给出横向剖面。取径算法未说明，实测焦斑缺失。",
+                    "record_id": "aieta2015_1300",
+                    "study_id": "aieta2015",
+                    "source_id": "device-aieta_achromat_author_2015",
+                    "location": "作者稿 p.7，Eq. 4 后的设计与三色焦斑比较",
+                    "anchor": "#page=7",
+                    "overview": "1300 nm 同时有作者报告的模拟直径和衍射参照。"
+                  },
+                  {
+                    "kind": "Aieta · 1550 nm 作者模拟",
+                    "value": "焦斑直径 66 μm，理想参照 47 μm",
+                    "conditions": "1550 nm 设计通道，作者报告设计焦面的 Airy 斑直径，Fig. 4I 给出横向剖面。取径算法未说明，实测焦斑缺失。",
+                    "record_id": "aieta2015_1550",
+                    "study_id": "aieta2015",
+                    "source_id": "device-aieta_achromat_author_2015",
+                    "location": "作者稿 p.7，Eq. 4 后的设计与三色焦斑比较",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Aieta · 1800 nm 作者模拟",
+                    "value": "焦斑直径 59 μm，理想参照 55 μm",
+                    "conditions": "1800 nm 设计通道，作者报告设计焦面的 Airy 斑直径，Fig. 4I 给出横向剖面。取径算法未说明，实测焦斑缺失。",
+                    "record_id": "aieta2015_1800",
+                    "study_id": "aieta2015",
+                    "source_id": "device-aieta_achromat_author_2015",
+                    "location": "作者稿 p.7，Eq. 4 后的设计与三色焦斑比较",
+                    "anchor": "#page=7"
+                  }
+                ]
+              },
+              {
+                "id": "outside",
+                "name": "非设计波长的轴向场",
+                "importance": "关键项",
+                "why": "非设计波长的轴向强度分布可检验三线校正能覆盖哪些照明条件。",
+                "basis": "Fig. 4B–J 对照设计与非设计波长的场分布，并定义轴上峰位。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-aieta_achromat_author_2015",
+                    "location": "作者稿 p.15，Fig. 4B–J 的七个纵向场、横向剖面与峰位定义",
+                    "anchor": "#page=15"
+                  }
+                ],
+                "requirement": "标明评估波长、原文面板和轴向定位准则。",
+                "gap": "缺少峰位原表、容许轴向偏移及实物测量。",
+                "results": [
+                  {
+                    "kind": "Aieta · 1150 nm 离设计波长模拟",
+                    "value": "原图显示色散像差",
+                    "conditions": "1150 nm 的 x–z 面 FDTD 强度。Fig. 4J 将峰位定义为从透镜中心到轴上最大强度处的距离。逐点位置与有符号焦移待原表。",
+                    "record_id": "aieta2015_1150",
+                    "study_id": "aieta2015",
+                    "source_id": "device-aieta_achromat_author_2015",
+                    "location": "作者稿 p.15 Fig. 4B、J 及 p.7 正文",
+                    "anchor": "#page=15"
+                  },
+                  {
+                    "kind": "Aieta · 1410 nm 离设计波长模拟",
+                    "value": "原图显示色散像差",
+                    "conditions": "1410 nm 的 x–z 面 FDTD 强度。Fig. 4J 将峰位定义为从透镜中心到轴上最大强度处的距离。逐点位置与有符号焦移待原表。",
+                    "record_id": "aieta2015_1410",
+                    "study_id": "aieta2015",
+                    "source_id": "device-aieta_achromat_author_2015",
+                    "location": "作者稿 p.15 Fig. 4D、J 及 p.7 正文",
+                    "anchor": "#page=15"
+                  },
+                  {
+                    "kind": "Aieta · 1690 nm 离设计波长模拟",
+                    "value": "原图显示色散像差",
+                    "conditions": "1690 nm 的 x–z 面 FDTD 强度。Fig. 4J 将峰位定义为从透镜中心到轴上最大强度处的距离。逐点位置与有符号焦移待原表。",
+                    "record_id": "aieta2015_1690",
+                    "study_id": "aieta2015",
+                    "source_id": "device-aieta_achromat_author_2015",
+                    "location": "作者稿 p.15 Fig. 4F、J 及 p.7 正文",
+                    "anchor": "#page=15"
+                  },
+                  {
+                    "kind": "Aieta · 1940 nm 离设计波长模拟",
+                    "value": "原图显示色散像差",
+                    "conditions": "1940 nm 的 x–z 面 FDTD 强度。Fig. 4J 将峰位定义为从透镜中心到轴上最大强度处的距离。逐点位置与有符号焦移待原表。",
+                    "record_id": "aieta2015_1940",
+                    "study_id": "aieta2015",
+                    "source_id": "device-aieta_achromat_author_2015",
+                    "location": "作者稿 p.15 Fig. 4H、J 及 p.7 正文",
+                    "anchor": "#page=15"
                   }
                 ]
               }

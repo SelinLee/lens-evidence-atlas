@@ -225,6 +225,37 @@ export function validateDevices(d,catalog){
   geometricRms.statistic!=='rms_ray_intercept_radius'||r.values.wavelength_nm?.basis!=='model'||!(r.values.wavelength_nm.value>0)||
   !Number.isFinite(geometricRms.evaluation_plane_um)||r.values.psf_protocol?.simulation_kind!=='geometric_ray_trace'||
   geometricRms.evaluation_plane_um!==r.values.psf_protocol.evaluation_plane_um))errors.push('geometric ray spot RMS context');
+ const bestOffset=r.values.simulated_geometric_best_plane_offset_um;
+ const minimumRms=r.values.simulated_geometric_min_rms_radius_um;
+ const span=r.values.simulated_geometric_best_plane_span_um;
+ const modelPlane=r.values.psf_protocol?.evaluation_plane_um;
+ for(const cell of [bestOffset,minimumRms,span].filter(cell=>Number.isFinite(cell?.value))){
+  if(cell.basis!=='model'||cell.calculation_origin!=='atlas'||!Number.isFinite(modelPlane)||
+   cell.reference_plane_um!==modelPlane||cell.focus_criterion!=='minimum_rms_ray_radius_about_optical_axis')
+   errors.push('geometric best focus reference');
+ }
+ if(Number.isFinite(bestOffset?.value)||Number.isFinite(minimumRms?.value)){
+  if(!Number.isFinite(bestOffset?.value)||!Number.isFinite(minimumRms?.value)||!Number.isFinite(geometricRms?.value)||
+   minimumRms.value<0||minimumRms.value>geometricRms.value||minimumRms.best_plane_offset_um!==bestOffset.value||
+   !Number.isInteger(bestOffset.valid_ray_count)||bestOffset.valid_ray_count<=0||minimumRms.valid_ray_count!==bestOffset.valid_ray_count)
+   errors.push('geometric best focus pair');
+ }
+ if(Number.isFinite(span?.value)){
+  const samples=c.rows.filter(row=>row.study_id===r.study_id&&row.specimen_id===r.specimen_id&&
+   Number.isFinite(row.values.simulated_geometric_best_plane_offset_um?.value))
+   .map(row=>({wave:row.values.wavelength_nm?.value,offset:row.values.simulated_geometric_best_plane_offset_um.value}))
+   .sort((a,b)=>a.wave-b.wave);
+  const lo=Math.min(...samples.map(s=>s.offset)),hi=Math.max(...samples.map(s=>s.offset));
+  if(samples.length<2||JSON.stringify(samples.map(s=>s.wave))!==JSON.stringify(span.sample_wavelengths_nm)||
+   span.min_offset_um!==lo||span.max_offset_um!==hi||!samples.some(s=>s.wave===span.min_offset_wavelength_nm&&s.offset===lo)||
+   !samples.some(s=>s.wave===span.max_offset_wavelength_nm&&s.offset===hi)||Math.abs(span.value-(hi-lo))>.00011)
+   errors.push('geometric best focus spectral span');
+ }
+ for(const width of [r.values.simulated_airy_spot_diameter_um,r.values.ideal_airy_spot_diameter_um]){
+  if(Number.isFinite(width?.value)&&(width.value<=0||width.basis!=='model'||width.calculation_origin!=='authors'||
+   width.width_definition!=='author_reported_airy_diameter'||!(r.values.wavelength_nm?.value>0)||!r.values.psf_protocol?.value))
+   errors.push('modeled Airy diameter context');
+ }
  const mirrorReferencedMaximum=r.values.mirror_referenced_efficiency_max_pct;
  if(Number.isFinite(mirrorReferencedMaximum?.value)&&(
    mirrorReferencedMaximum.value<0||mirrorReferencedMaximum.basis!=='derived_from_measurement'||

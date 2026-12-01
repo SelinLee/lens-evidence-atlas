@@ -65,3 +65,35 @@ test('reproduced geometric RMS uses valid-ray spot radius in the model fixed pla
  const invalid={...data,domains:{...data.domains,metalens:{...data.domains.metalens,rows:original.with(index,changed)}}};
  assert.throws(()=>validateDevices(invalid,catalog),/geometric ray spot RMS context/);
 });
+
+test('minimum-RMS model planes keep signed offsets and reproduce the within-model spectral span',()=>{
+ const offset='simulated_geometric_best_plane_offset_um',minimum='simulated_geometric_min_rms_radius_um',span='simulated_geometric_best_plane_span_um';
+ for(const [spec,width,extrema] of [['hybrid_model',67.0641,[420,540]],['control_model',358.8506,[420,680]]]){
+  const summary=get(spec+'_summary')[span];
+  assert.deepEqual([summary.value,summary.min_offset_wavelength_nm,summary.max_offset_wavelength_nm],[width,...extrema]);
+  assert.equal(summary.sample_wavelengths_nm.length,27);
+  for(const wave of summary.sample_wavelengths_nm){
+   const v=get(spec+'_'+wave);
+   assert.ok(v[minimum].value<=v[metric].value);
+   assert.equal(v[minimum].valid_ray_count,31405);
+   assert.equal(v[minimum].best_plane_offset_um,v[offset].value);
+   assert.equal(v[offset].reference_plane_um,16000);
+  }
+ }
+ assert.deepEqual([get('hybrid_model_420')[offset].value,get('hybrid_model_420')[minimum].value],[-55.4133,.6964]);
+ assert.equal(get('hybrid_characterization')[span],undefined);
+ const original=data.domains.metalens.rows;
+ const index=original.findIndex(r=>r.id==='zhang2025visiblehybrid_hybrid_model_summary');
+ const changed=structuredClone(original[index]);changed.values[span].max_offset_wavelength_nm=550;
+ assert.throws(()=>validateDevices({...data,domains:{...data.domains,metalens:{...data.domains.metalens,rows:original.with(index,changed)}}},catalog),/spectral span/);
+});
+
+test('Aieta cylindrical lens has three modeled Airy diameters and four off-design field scans',()=>{
+ const sample=lens.rows.filter(r=>r.study_id==='aieta2015');
+ assert.equal(sample.length,8);
+ assert.ok(sample.every(r=>r.specimen_id==='cylindrical_model'&&!hasVisibleLight(lens,r)&&r.values.cylindrical_aperture_width_um.value===600));
+ const widths=sample.filter(r=>r.values.simulated_airy_spot_diameter_um);
+ assert.deepEqual(widths.map(({values:v})=>[v.wavelength_nm.value,v.simulated_airy_spot_diameter_um.value,v.ideal_airy_spot_diameter_um.value]),[[1300,50,40],[1550,66,47],[1800,59,55]]);
+ assert.equal(sample.filter(r=>r.values.wavelength_nm?.spectral_role==='off_design_evaluation').length,4);
+ for(const k of ['fwhm_um','measured_focal_um','efficiency_at_lambda_pct'])assert.equal(axisPoints(sample,'wavelength_nm',k).length,0);
+});
