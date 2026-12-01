@@ -457,3 +457,19 @@ test('Ndao aperture and polarization evidence links to the matching scans, while
  assert.deepEqual(uses.filter(n=>n.stage==='component').map(n=>n.application),['beam']);
  assert.ok(uses.filter(n=>n.application!=='beam').every(n=>n.stage==='proposed'));
 });
+
+test('Zhang target photos, ray-traced model and Aieta cylindrical simulation resolve to their actual configurations',()=>{
+ const studies=new Set(['zhang2025visiblehybrid','aieta2015']);
+ const results=(app,task)=>data.applications.find(a=>a.id===app).tasks.find(t=>t.id===task).metrics.flatMap(m=>m.results).filter(r=>studies.has(r.study_id));
+ const images=results('camera','visible-swir-target');
+ assert.deepEqual(images.map(r=>r.record_id.split('_').at(-1)),['white','460','500','550','600','640']);
+ assert.ok(images.every(r=>r.source_id==='device-zhang_visible_hybrid_fig4_2025'));
+ const hybrid=results('beam','visible-hybrid-focus');
+ assert.equal(hybrid.length,31);
+ assert.ok(hybrid.filter(r=>r.kind.includes('本库')).every(r=>records.get('metalens/'+r.record_id).specimen_id==='hybrid_model'));
+ assert.equal(hybrid.find(r=>r.value.includes('83%')).source_id,'device-zhang_visible_hybrid_abstract_2025');
+ const aieta=results('beam','infrared-three-line-cylindrical-focus');
+ assert.equal(aieta.length,8);
+ assert.ok(aieta.every(r=>r.source_id==='device-aieta_achromat_author_2015'&&['#page=7','#page=15'].includes(r.anchor)));
+ assert.deepEqual(catalog.achromaticApplications.studies.aieta2015.needs.map(n=>n.stage),['modeled']);
+});

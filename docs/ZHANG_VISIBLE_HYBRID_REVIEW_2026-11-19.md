@@ -25,3 +25,15 @@ Fig. 3d 的实验覆盖范围和 Fig. 4 的具体照明谱点各按其图注记�
 ## 原始数据入口
 
 Wiley 数据声明可向作者合理请求。检查了全文网页、PDF、1.8 MB 补件 `lpor70234-sup-0001-SuppMat.pdf` 的期刊入口和公开预览图版。前述期刊文件在独立无头 Chrome 返回 403，公开预览的索引可以读取原刊图注。作者仓库公开处方与模型输出图，DataCite 精确关联 DOI 返回零项。本批缺失逐波长焦距数表、可标定 PSF、实测 MTF、Strehl 和焦区功率记录。原始数组与实测数值未获，质量字段留空。[数据声明](https://onlinelibrary.wiley.com/doi/10.1002/lpor.202500448) · [期刊补件](https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1002%2Flpor.202500448&file=lpor70234-sup-0001-SuppMat.pdf) · [作者仓库](https://github.com/Qiangbo100/DeepHybridMetalens/tree/2a5d4ecb157af59e733b4d2e7660f95938a36cdf) · [DataCite](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1002%2Flpor.202500448%22&page%5Bsize%5D=25)
+
+## 2026-12-01 复核与应用表
+
+Wiley 登记的作者摘要确认相对单非球面色差降低 83%，摘要缺少该指标的计算定义。Fig. 4b 的混合镜在白光以及 460、500、550、600、640 nm 下实拍 USAF 1951。应用表按六个照明条件链接到六条实物记录，保留共同像面、最小可辨线组和相机设置的缺口。Fig. 3d、f 的轴扫和 Fig. 3e 设计焦面焦斑另列，3g 的 HEW 仍缺可标定原始数据。检索到的早期相关作者稿采用 1 cm 口径、440–700 nm 并模拟 USAF 图像，和期刊版的 8 mm 实物逐一核对。该稿的焦距、标靶与测试条件仅用于版本辨识。[Wiley 登记摘要](https://api.crossref.org/works/10.1002/lpor.202500448) · [早期稿](https://arxiv.org/abs/2404.03173)
+
+在上述固定提交的作者代码和处方上运行以下命令，使用 Python 3.11、CPU PyTorch 2.7.1 与 SciPy 1.15.3。输出依次为配置、波长、有效射线数、固定面 RMS 半径、最佳面有符号偏移及最小 RMS 半径。三个长度列均为 μm。该复算的输入、固定面参数与符号见[实现](../scripts/zhang_hybrid_geometric_focus.py)。
+
+```sh
+python scripts/zhang_hybrid_geometric_focus.py /path/to/DeepHybridMetalens > focus.csv
+```
+
+对每色的 31,405 条轴上有效射线，以模型全局 z = 16 mm 为参考面，p 为射线在该面相对光轴的横向坐标，s 为最后一段射线的横向斜率。沿 z 的位移 h = −Σ(p·s)/Σ|s|² 使平均平方半径最小；用作者函数在新像面重新追迹，逐点交叉检查。27 个波长中，混合模型最佳面偏移介于 −55.4133 μm（420 nm）和 +11.6508 μm（540 nm）之间，跨度 67.0641 μm。单非球面对照跨度 358.8506 μm（420 至 680 nm），按对照跨度归一降幅 81.31%。这项本库计算与作者摘要的 83% 各自保留统计口径。实物轴向残余色差仍缺原表。[应用任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#visible-hybrid-focus-spread)
