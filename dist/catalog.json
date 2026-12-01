@@ -1213,6 +1213,16 @@
       "volume": "131",
       "issue": "19",
       "locator": "193801"
+    },
+    "10.1021/acsphotonics.4c00989": {
+      "authors": "Chen, Q., Zhou, J., Pian, S., Xu, J., Li, X., Li, B., Lu, C., Wang, Z., Jiang, Q., Qin, S., Zhan, H., Zhang, B., Liu, X., Wang, K. & Ma, Y.",
+      "title": "Hybrid Meta-Optics Enabled Compact Augmented Reality Display with Computational Image Reinforcement",
+      "venue": "ACS Photonics",
+      "short": "ACS Photonics",
+      "year": 2024,
+      "volume": "11",
+      "issue": "9",
+      "locator": "3794–3803"
     }
   },
   "achromaticApplications": {
@@ -3411,6 +3421,30 @@
             "need": "作者展望医学检测，尚无样品与任务性能。"
           }
         ]
+      },
+      "chen2024arhybrid": {
+        "source": "chen_ar_mrl_2024",
+        "record": "chen2024arhybrid_summary",
+        "metrics": [
+          "entrance_pupil_diameter_mm",
+          "fov_deg"
+        ],
+        "needs": [
+          {
+            "application": "xr",
+            "stage": "demonstrated",
+            "source": "chen_ar_mrl_2024",
+            "location": "主文 Supporting Information，Fig. S9 的 AR 眼镜装置与实验结果",
+            "need": "以绿光 microLED 驱动折超混合 AR 投影，在眼镜原型上演示叠加图像。"
+          },
+          {
+            "application": "projection",
+            "stage": "demonstrated",
+            "source": "chen_ar_mrl_2024",
+            "location": "主文 Abstract 末三句，光源预解卷积与实验；Supporting Information，Figs. S11–S14",
+            "need": "比较直接投影与在光源端预解卷积后的重投影图像。"
+          }
+        ]
       }
     }
   },
@@ -3527,7 +3561,10 @@
       "device-chen_qaml_author_2023": "共同作者 Yubin Gao · 研究摘要",
       "device-chen_qaml_group_2023": "课题组供稿 · 设计条件、效率说明与成像图 5",
       "device-chen_qaml_figure_2023": "课题组性能图 · Fig. 5a–e 公开图版",
-      "device-chen_qaml_group_copy_2023": "课题组供稿同文公开版 · 设计频率效率及成像说明"
+      "device-chen_qaml_group_copy_2023": "课题组供稿同文公开版 · 设计频率效率及成像说明",
+      "device-chen_ar_mrl_2024": "Chen 等 2024 · 折超混合绿光 AR 投影",
+      "device-chen_ar_mrl_si_2024": "Chen 等 2024 · 原刊补充材料 ph4c00989_si_001.pdf",
+      "device-chen_ar_mrl_acs_news_2024": "美国化学会 · 投影与预处理重投影演示说明"
     },
     "applications": [
       {
@@ -7866,6 +7903,172 @@
                     "anchor": "#page=34",
                     "record_id": "jeon2026_oled_geometry",
                     "study_id": "jeon2026"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "green-ar-projection",
+            "title": "将绿光 microLED 图像投进 AR 眼镜",
+            "goal": "比较折超投影镜组的通光与覆盖范围、滤片实验，以及眼镜实拍和光源预处理重投影的结果。",
+            "metrics": [
+              {
+                "id": "optical-envelope",
+                "name": "投影镜组入瞳与总长",
+                "importance": "条件项",
+                "why": "入瞳决定光束进入投影镜组的范围，总长约束模组占用的空间。",
+                "basis": "论文分别报告入瞳直径和系统总长上界。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chen_ar_mrl_2024",
+                    "location": "主文 Abstract，entrance pupil diameter 起至 30° field of view，印刷 p.3794"
+                  }
+                ],
+                "requirement": "注明入瞳所在光路与 TTL 定义；任务允许的装配空间另须有依据。",
+                "gap": "缺眼位的出瞳尺寸和具体产品的外形验收阈值。",
+                "results": [
+                  {
+                    "kind": "作者报告的系统入瞳",
+                    "value": "3.2 mm",
+                    "conditions": "投影镜组的 entrance pupil diameter。单片清孔径和眼位出瞳待核。",
+                    "study_id": "chen2024arhybrid",
+                    "record_id": "chen2024arhybrid_summary",
+                    "source_id": "device-chen_ar_mrl_2024",
+                    "location": "主文 Abstract，entrance pupil diameter 起至 30° field of view，印刷 p.3794",
+                    "overview": "折超混合投影镜组的入瞳直径。"
+                  },
+                  {
+                    "kind": "作者报告的系统总长",
+                    "value": "< 7.7 mm",
+                    "conditions": "同一投影系统的 total track length，上界沿用原文。",
+                    "study_id": "chen2024arhybrid",
+                    "record_id": "chen2024arhybrid_summary",
+                    "source_id": "device-chen_ar_mrl_2024",
+                    "location": "主文 Abstract，entrance pupil diameter 起至 30° field of view，印刷 p.3794"
+                  }
+                ]
+              },
+              {
+                "id": "field",
+                "name": "投影视场和几何畸变",
+                "importance": "关键项",
+                "why": "视场决定图像覆盖角，畸变影响边缘图案的几何配准。",
+                "basis": "摘要给出投影视场及该视场内的畸变上界。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chen_ar_mrl_2024",
+                    "location": "主文 Abstract，entrance pupil diameter 起至 30° field of view，印刷 p.3794"
+                  }
+                ],
+                "requirement": "需规定方向、适用视场、眼位与畸变的定义。",
+                "gap": "缺逐场实测表、眼位边界与任务允许的畸变门限。",
+                "results": [
+                  {
+                    "kind": "作者报告的投影视场",
+                    "value": "30°",
+                    "conditions": "摘要的全视场，未说明方向或从眼位测得可用范围的判据。",
+                    "study_id": "chen2024arhybrid",
+                    "record_id": "chen2024arhybrid_summary",
+                    "source_id": "device-chen_ar_mrl_2024",
+                    "location": "主文 Abstract，entrance pupil diameter 起至 30° field of view，印刷 p.3794"
+                  },
+                  {
+                    "kind": "作者报告的视场内畸变",
+                    "value": "< 2%",
+                    "conditions": "对应 30° 视场；摘要未交代独立实测方法，补图 S3b 为理想设计。",
+                    "study_id": "chen2024arhybrid",
+                    "record_id": "chen2024arhybrid_summary",
+                    "source_id": "device-chen_ar_mrl_2024",
+                    "location": "主文 Abstract，entrance pupil diameter 起至 30° field of view，印刷 p.3794"
+                  }
+                ]
+              },
+              {
+                "id": "spectral-focus",
+                "name": "绿光发光带内的消色差和清晰度",
+                "importance": "关键项",
+                "why": "需要区分设计参考波长和滤片实测波长，才能判断是否在同一像面维持清晰度。",
+                "basis": "作者用相反色散作光学校正，补件分别列理想设计与滤片实验。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chen_ar_mrl_si_2024",
+                    "location": "ph4c00989_si_001.pdf p.2，Fig. S1、S2a,b 及 Fig. S3a 图注"
+                  }
+                ],
+                "requirement": "记录实际滤片通带、评价面、场角及调焦条件。",
+                "gap": "S10 的完整页、逐色残余焦移、PSF 数组及 MTF 表待核。",
+                "results": [
+                  {
+                    "kind": "理想相位设计",
+                    "value": "525 nm",
+                    "conditions": "图 S2a 的设计中心波长，S2b 给出对应折超镜组。",
+                    "study_id": "chen2024arhybrid",
+                    "record_id": "chen2024arhybrid_ideal",
+                    "source_id": "device-chen_ar_mrl_si_2024",
+                    "location": "ph4c00989_si_001.pdf p.2，Fig. S1、S2a,b 及 Fig. S3a 图注"
+                  },
+                  {
+                    "kind": "理想设计的 MTF",
+                    "value": "12 个场点，0–15°",
+                    "conditions": "Fig. S3a 的半场角范围，作者与衍射极限比较。具体频率、方向与 MTF 数表待核。",
+                    "study_id": "chen2024arhybrid",
+                    "record_id": "chen2024arhybrid_ideal",
+                    "source_id": "device-chen_ar_mrl_si_2024",
+                    "location": "补件 p.2，Fig. S3a 图注"
+                  },
+                  {
+                    "kind": "滤片消色差对照",
+                    "value": "作者列有滤片比较实验",
+                    "conditions": "目前仅核到 S10 目录，滤片带宽、实际波长与是否逐色重新调焦均待核。",
+                    "study_id": "chen2024arhybrid",
+                    "record_id": "chen2024arhybrid_filters",
+                    "source_id": "device-chen_ar_mrl_2024",
+                    "location": "主文 Supporting Information，Fig. S10 的滤片消色差对照条目"
+                  },
+                  {
+                    "kind": "直接投影表征",
+                    "value": "PSF、MTF 与投影实验",
+                    "conditions": "原刊目录列 S4、S5 和 S6–S8。原始光场、采样和曲线数表待核。",
+                    "study_id": "chen2024arhybrid",
+                    "record_id": "chen2024arhybrid_bench",
+                    "source_id": "device-chen_ar_mrl_2024",
+                    "location": "主文 Supporting Information，Figs. S4–S8"
+                  }
+                ]
+              },
+              {
+                "id": "image-path",
+                "name": "眼镜成像与预处理重投影",
+                "importance": "关键项",
+                "why": "眼镜端可见的场景和重投影图各自回答不同的画质问题。",
+                "basis": "补件分别列 AR 眼镜实验与原图、投影、重投影比较。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chen_ar_mrl_2024",
+                    "location": "主文 Abstract 末三句，光源预解卷积与实验；Supporting Information，Figs. S11–S14"
+                  }
+                ],
+                "requirement": "需明确图像输入、采集光路和参考图；定量门限需对应同一场景与处理阶段。",
+                "gap": "缺眼位原始帧以及同一场景处理前后的原文分数和评价协议。",
+                "results": [
+                  {
+                    "kind": "眼镜原型实拍",
+                    "value": "绿光 AR 眼镜成像演示",
+                    "conditions": "原刊列装置及 AR 眼镜实验结果。眼位处的逐场对比度和环境亮度待核。",
+                    "study_id": "chen2024arhybrid",
+                    "record_id": "chen2024arhybrid_glasses",
+                    "source_id": "device-chen_ar_mrl_2024",
+                    "location": "主文 Supporting Information，Fig. S9 的 AR 眼镜装置与实验结果"
+                  },
+                  {
+                    "kind": "光源预处理后重投影",
+                    "value": "作者报告与输入图像的相似度提高",
+                    "conditions": "先预解卷积再重投影。原刊列三种图像的比较，单帧指标与光路仍待原图定位。",
+                    "study_id": "chen2024arhybrid",
+                    "record_id": "chen2024arhybrid_reproject",
+                    "source_id": "device-chen_ar_mrl_2024",
+                    "location": "主文 Abstract 末三句，光源预解卷积与实验；Supporting Information，Figs. S11–S14"
                   }
                 ]
               }

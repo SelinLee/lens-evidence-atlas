@@ -5052,6 +5052,34 @@
       "scope": "与署名课题组供稿的对应段落及图 5 比对。此入口本机可直读，研究亮点 c 给出设计频率平均 65% 以上的模拟聚焦效率。",
       "publication_source": "chen_qaml_2023",
       "checked_on": "2026-12-01"
+    },
+    {
+      "id": "chen_ar_mrl_2024",
+      "title": "Chen 等 2024 · 折超混合绿光 AR 投影",
+      "doi": "10.1021/acsphotonics.4c00989",
+      "url": "https://pubs.acs.org/doi/abs/10.1021/acsphotonics.4c00989",
+      "kind": "peer_reviewed_paper",
+      "scope": "ACS Photonics 11(9), 3794–3803。读取原刊摘要和补件目录，核对 Crossref 正式在线日期 2024-09-06。正文受限。本篇按滚动三年及 2025 年升级版大类物理与天体物理一区纳入，分区入口见本批日志。",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "chen_ar_mrl_si_2024",
+      "title": "Chen 等 2024 · 原刊补充材料 ph4c00989_si_001.pdf",
+      "doi": "10.1021/acsphotonics.4c00989.s001",
+      "url": "https://pubs.acs.org/doi/suppl/10.1021/acsphotonics.4c00989/suppl_file/ph4c00989_si_001.pdf",
+      "kind": "supporting_information",
+      "scope": "从原刊公开预览核到 pp.1–2 至 S3 图注，另查主文所列 S4–S14 目录。未取到 S10 完整图页或独立数据附件。Crossref 登记本文件属于原作。",
+      "checked_on": "2026-12-01",
+      "publication_source": "chen_ar_mrl_2024"
+    },
+    {
+      "id": "chen_ar_mrl_acs_news_2024",
+      "title": "美国化学会 · 投影与预处理重投影演示说明",
+      "url": "https://www.eurekalert.org/news-releases/1059095",
+      "kind": "publisher_news_release",
+      "scope": "ACS Newsroom 2024-09-25 供稿，含原论文改编图及图注。三幅图依次为输入、第一次投影和预处理后重投影。报道中的单图相似度仍待原论文图版核对。",
+      "publication_source": "chen_ar_mrl_2024",
+      "checked_on": "2026-12-01"
     }
   ],
   "domains": {
@@ -11508,6 +11536,35 @@
             {
               "source": "chen_qaml_figure_2023",
               "location": "供稿 Fig. 5e 下排 Solar、LED、Comb 三组 MTF 及对应光谱"
+            }
+          ]
+        },
+        {
+          "id": "entrance_pupil_diameter_mm",
+          "label": "系统入瞳直径 (mm)",
+          "numeric": true,
+          "definition": "从物方看见的孔径光阑的像的直径。",
+          "conditions": "记录对应光路、光阑与作者报告的配置。单片清孔径另需器件图纸或计量数据。",
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Abstract，entrance pupil diameter 起至 30° field of view，印刷 p.3794"
+            }
+          ]
+        },
+        {
+          "id": "distortion_protocol",
+          "label": "系统畸变及视场条件",
+          "numeric": false,
+          "definition": "作者对指定视场范围内几何畸变的表述和验证条件。",
+          "conditions": "保留视场范围、比较符、参考理想像高、测试或模型来源。",
+          "definition_refs": [
+            {
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Abstract，distortion 与 field of view 同句"
             }
           ]
         }
@@ -230333,6 +230390,252 @@
                 "full_mtf_table": null,
                 "raw_psf": null
               }
+            }
+          }
+        },
+        {
+          "id": "chen2024arhybrid_summary",
+          "study_id": "chen2024arhybrid",
+          "specimen_id": "mrl_projector",
+          "achromatic_type": "continuous",
+          "model": "Chen 2024 · 投影系统参数",
+          "evidence_type": "study",
+          "variant": "绿光 microLED 折超混合投影",
+          "module": "",
+          "visible_light_use": true,
+          "measurement_scope": "作者报告的投影镜组配置。绿光发光带内的光学补偿，波段边界和实测残余焦差待核。",
+          "values": {
+            "entrance_pupil_diameter_mm": {
+              "value": 3.2,
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Abstract，entrance pupil diameter 起至 30° field of view，印刷 p.3794",
+              "note": "摘要明确标为 entrance pupil diameter。整组投影光路的入瞳。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01"
+            },
+            "fov_deg": {
+              "value": 30,
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Abstract，entrance pupil diameter 起至 30° field of view，印刷 p.3794",
+              "note": "投影系统报告的全视场。摘要未明确水平、垂直或对角方向及眼位处实测边界。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01"
+            },
+            "material": {
+              "value": "折射非球面与超表面联合成像；系统总长 < 7.7 mm",
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Abstract，entrance pupil diameter 起至 30° field of view，印刷 p.3794",
+              "note": "保留作者原始 TTL 上界，缺少单片外径、清孔径、NA 和实测总长。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "total_track_length_mm": {
+                "operator": "<",
+                "limit": 7.7
+              }
+            },
+            "chromatic": {
+              "value": "在绿光 microLED 发光带内利用折射与超表面的相反色散校正",
+              "source": "chen_ar_mrl_si_2024",
+              "location": "ph4c00989_si_001.pdf p.2，Fig. S1、S2a,b 及 Fig. S3a 图注；主文补件目录 S10",
+              "note": "图 S1 分列两部分的色散，S2 给出理想相位设计。S10 列滤片比较。工作带端点及逐波长焦移待核。",
+              "basis": "model",
+              "checked_on": "2026-12-01",
+              "sourceIds": [
+                "chen_ar_mrl_2024",
+                "chen_ar_mrl_si_2024"
+              ]
+            },
+            "distortion_protocol": {
+              "value": "全视场内作者报告畸变 < 2%",
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Abstract，entrance pupil diameter 起至 30° field of view，印刷 p.3794；补件 Fig. S3b",
+              "note": "摘要未说明该上界的测量方法；S3b 为理想设计畸变图。逐场测量表及测量不确定度待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "distortion_pct": {
+                "operator": "<",
+                "limit": 2
+              },
+              "measurement_method": null
+            }
+          }
+        },
+        {
+          "id": "chen2024arhybrid_ideal",
+          "study_id": "chen2024arhybrid",
+          "specimen_id": "ideal_mrl_model",
+          "achromatic_type": "continuous",
+          "model": "Chen 2024 · 理想相位模型",
+          "evidence_type": "study",
+          "variant": "绿光 microLED 折超混合投影",
+          "module": "",
+          "visible_light_use": true,
+          "measurement_scope": "非球面高阶相位板代替超表面的设计模型，进入 FDTD 之前。",
+          "values": {
+            "wavelength_nm": {
+              "value": 525,
+              "source": "chen_ar_mrl_si_2024",
+              "location": "ph4c00989_si_001.pdf p.2，Fig. S1、S2a,b 及 Fig. S3a 图注",
+              "note": "Fig. S2 是中心波长下的理想相位和结构。",
+              "basis": "model",
+              "checked_on": "2026-12-01",
+              "spectral_role": "design_center"
+            },
+            "mtf_curve": {
+              "value": "12 个模型场点（0–15°）的 MTF 与衍射极限比较",
+              "source": "chen_ar_mrl_si_2024",
+              "location": "补件 p.2，Fig. S3a 图注",
+              "note": "预览图注明确场点数与半场范围。逐场角表、采样频率、方向、归一化及原始曲线待核。",
+              "basis": "model",
+              "checked_on": "2026-12-01",
+              "field_count": 12,
+              "field_range_deg": [
+                0,
+                15
+              ],
+              "direction": null,
+              "frequency_unit": null,
+              "normalization": null
+            },
+            "material": {
+              "value": "高阶非球面相位板表示理想超表面",
+              "source": "chen_ar_mrl_si_2024",
+              "location": "补件 p.2，Fig. S1 至 S2 之间 Optical design 正文",
+              "note": "理想相位模型与实物台架分开登记。",
+              "basis": "model",
+              "checked_on": "2026-12-01"
+            }
+          }
+        },
+        {
+          "id": "chen2024arhybrid_filters",
+          "study_id": "chen2024arhybrid",
+          "specimen_id": "mrl_projector",
+          "achromatic_type": "continuous",
+          "model": "Chen 2024 · 滤片消色差对照",
+          "evidence_type": "study",
+          "variant": "绿光 microLED 折超混合投影",
+          "module": "",
+          "visible_light_use": true,
+          "measurement_scope": "仅核到 S10 实验目录，滤片通带、光源与取像条件仍待完整补件。",
+          "values": {
+            "chromatic": {
+              "value": "作者报告采用滤片比较消色差表现",
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Supporting Information，Fig. S10 的滤片消色差对照条目",
+              "note": "本次核到目录，滤片中心波长、带宽、场点、固定像面或逐色调焦、焦位差均待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "filter_wavelengths_nm": null,
+              "refocus": null
+            },
+            "focus_variation_protocol": {
+              "value": "滤片前后的焦位与参照面待核",
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Supporting Information，Fig. S10 的滤片消色差对照条目",
+              "note": "缺同一器件的轴向扫描、逐波长峰位及像面说明。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-01"
+            }
+          }
+        },
+        {
+          "id": "chen2024arhybrid_bench",
+          "study_id": "chen2024arhybrid",
+          "specimen_id": "mrl_projector",
+          "achromatic_type": "continuous",
+          "model": "Chen 2024 · 直接投影表征",
+          "evidence_type": "study",
+          "variant": "绿光 microLED 折超混合投影",
+          "module": "",
+          "visible_light_use": true,
+          "measurement_scope": "直接投影光路的 PSF、MTF 及图案演示。",
+          "values": {
+            "psf_protocol": {
+              "value": "补件列系统、PSF、MTF 和直接投影实验",
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Supporting Information，Figs. S4、S5 和 S6–S8",
+              "note": "目录确认项目，待逐图核实各场点、评价面、强度标尺与焦斑矩阵。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01"
+            },
+            "mtf_curve": {
+              "value": "PSF/MTF 图项有出处，数表待核",
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Supporting Information，Figs. S4 和 S5",
+              "note": "未核到该配置逐频点数表、方向、原始 PSF、采样和归一化。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-01",
+              "frequency_unit": null,
+              "raw_psf": null
+            }
+          }
+        },
+        {
+          "id": "chen2024arhybrid_glasses",
+          "study_id": "chen2024arhybrid",
+          "specimen_id": "mrl_waveguide",
+          "achromatic_type": "continuous",
+          "model": "Chen 2024 · 眼镜装置与成像演示",
+          "evidence_type": "study",
+          "variant": "绿光 microLED 折超混合投影",
+          "module": "",
+          "visible_light_use": true,
+          "measurement_scope": "AR 眼镜原型的透视显示，与直接投影和模型分列。",
+          "values": {
+            "illumination": {
+              "value": "绿光 microLED",
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Abstract 第二句及补件 S9；ACS 供稿绿色 microLED 段",
+              "note": "原作报告 MicroLED，供稿说明为绿色。眼镜实验的实际光谱和逐色通道尚缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "sourceIds": [
+                "chen_ar_mrl_2024",
+                "chen_ar_mrl_acs_news_2024"
+              ]
+            },
+            "psf_protocol": {
+              "value": "AR 眼镜装置及成像实验",
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Supporting Information，Fig. S9 的 AR 眼镜装置与实验结果",
+              "note": "已展示整机图像。定量眼箱、逐场实测清晰度、外界场景亮度与贡献分解待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-01"
+            }
+          }
+        },
+        {
+          "id": "chen2024arhybrid_reproject",
+          "study_id": "chen2024arhybrid",
+          "specimen_id": "mrl_reprojection",
+          "achromatic_type": "continuous",
+          "model": "Chen 2024 · 预处理后重投影",
+          "evidence_type": "study",
+          "variant": "绿光 microLED 折超混合投影",
+          "module": "",
+          "visible_light_use": true,
+          "measurement_scope": "先在光源端施加预解卷积，再投影并与输入图像比较。",
+          "values": {
+            "ssim": {
+              "value": null,
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Abstract 末三句，光源预解卷积与实验；Supporting Information，Figs. S11–S14",
+              "note": "需原论文图版确认同一帧、光路及评价协议，留空。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-01"
+            },
+            "psf_protocol": {
+              "value": "利用硬件 PSF 特征在光源端预解卷积，再投影比较",
+              "source": "chen_ar_mrl_2024",
+              "location": "主文 Abstract 末三句，光源预解卷积与实验；Supporting Information，Figs. S11–S14",
+              "note": "作者报告实验相似度提高。ACS 供稿图注说明三种图像；逐图分数与取样位置待原论文核实。 实验 PSF 矩阵和用于预处理的采样尺度待核。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-01",
+              "sourceIds": [
+                "chen_ar_mrl_2024",
+                "chen_ar_mrl_acs_news_2024"
+              ]
             }
           }
         }
