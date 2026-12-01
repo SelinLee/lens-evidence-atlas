@@ -89,3 +89,36 @@ test('a spectral peak-to-peak result rejects a wrong value or a different specim
   metric.measurement_record_ids[1] = 'kang_zro2_375';
   assert.throws(() => validateDevices(edited), /focal variation context/);
 });
+
+test('Kang task readings retain each sample, focus plane and measurement provenance', () => {
+  const tasks = JSON.parse(readFileSync(new URL('../data/application_requirements.json', import.meta.url)));
+  const task = tasks.applications.find(app => app.id === 'beam').tasks.find(entry => entry.id === 'uv-visible-axial-focus');
+  const results = Object.fromEntries(task.metrics.map(metric => [metric.id, metric.results]));
+  const card = JSON.parse(readFileSync(new URL('../data/achromatic_applications.json', import.meta.url))).studies.kang2026;
+  assert.deepEqual(Object.fromEntries(card.needs.map(need => [need.application, need.stage])),
+    {beam:'component', camera:'proposed', auth:'proposed'});
+  for (const row of rows.filter(row => row.values.fwhm_um)) {
+    const v = row.values;
+    const sinx = row.specimen_id === 'kang_sinx';
+    const wavelength = v.wavelength_nm.value;
+    const focus = v.measured_focal_um.value;
+    const design = v.design_focal_um.value;
+    const offset = focus - design;
+    assert.equal(v.axial_scan_step_um.value, sinx ? 8 : 30);
+    assert.equal(v.axial_scan_step_um.moving_part, sinx ? 'collection_optics_and_camera' : undefined);
+    const axial = results.axial.filter(result => result.record_id === row.id);
+    assert.deepEqual(axial.map(result => result.value), [
+      `${wavelength} nm：${focus} μm`, `${wavelength} nm：${offset > 0 ? '+' : ''}${offset} μm`
+    ]);
+    assert.ok(axial[1].kind.includes('本库复算'));
+    for (const [metric, value] of [['width', `${v.fwhm_um.value.toFixed(sinx ? 4 : 1)} μm`], ['strehl', v.strehl.value.toFixed(2)]]) {
+      const result = results[metric].find(result => result.record_id === row.id);
+      assert.equal(result.value, `${wavelength} nm：${value}`);
+      assert.ok(result.conditions.includes(`最佳焦面 z = ${focus} μm`));
+      assert.equal(result.anchor, sinx ? '#page=7' : '#page=8');
+    }
+  }
+  assert.deepEqual([...results.mtf, ...results.power].map(result => result.record_id), Array(2).fill('kang_sinx_residual_summary'));
+  assert.equal(results.mtf[0].anchor, '#page=6');
+  assert.ok(results.power[0].conditions.includes('原始光阑尺寸'));
+});
