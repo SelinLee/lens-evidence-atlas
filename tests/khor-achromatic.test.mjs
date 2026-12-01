@@ -8,7 +8,7 @@ const data=JSON.parse(fs.readFileSync(new URL('../data/devices.json',import.meta
 const lens=atlas.domains.find(d=>d.id==='metalens'),rows=lens.rows.filter(r=>r.study_id==='khor2017'),get=id=>rows.find(r=>r.id==='khor2017_'+id).values;
 
 test('Khorasaninejad 2017 keeps one publication across a measured AML, measured GML and simulated reverse design',()=>{
- assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,13);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,3);assert.equal(groupRows(rows).length,1);
+ assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,20);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,4);assert.equal(groupRows(rows).length,1);
  assert.ok(rows.every(r=>r.paper==='device-khor_achromatic_2017'&&hasVisibleLight(lens,r)));
  for(const id of ['khor_achromatic_arxiv_2017','khor_achromatic_si_2017','khor_achromatic_original_si_2017'])assert.equal(atlas.sources.get('device-'+id).publication_source,'device-khor_achromatic_2017');
  assert.equal(atlas.sources.get('device-khor_achromatic_2017').bibliography.locator,'1819–1824');
@@ -94,4 +94,17 @@ test('the application task traces fixed-plane PSFs and best-focus widths to thei
  assert.deepEqual(offsets.filter(r=>r.kind.includes('本库计算')).map(r=>r.value),['+6 μm（490 nm）','−2 μm（520 nm）','0 μm（550 nm）']);
  const map=JSON.parse(fs.readFileSync(new URL('../data/achromatic_applications.json',import.meta.url)));
  assert.deepEqual(Object.fromEntries(map.studies.khor2017.needs.map(n=>[n.application,n.stage])),{beam:'component',camera:'proposed',spectroscopy:'proposed'});
+});
+
+test('the +10 nm fabrication scenario keeps its seven model panels separate from the measured reflective lens',()=>{
+ const perturbed=rows.filter(row=>row.specimen_id==='aml_width_plus10_model');
+ assert.deepEqual(perturbed.map(row=>row.values.wavelength_nm.value),[490,500,510,520,530,540,550]);
+ assert.ok(perturbed.every(row=>row.values.psf_protocol.pillar_width_offset_nm===10 &&
+  row.values.chromatic.basis==='model' && !row.values.measured_focal_um && !row.values.simulated_focal_um));
+ assert.match(perturbed[0].values.chromatic.value,/副峰.*成为主峰/);
+ const task=JSON.parse(fs.readFileSync(new URL('../data/application_requirements.json',import.meta.url)))
+  .applications.flatMap(a=>a.tasks).find(t=>t.id==='reflective-visible-focus');
+ const results=task.metrics.find(m=>m.id==='secondary-peaks').results;
+ assert.deepEqual(results.slice(1).map(r=>r.record_id),perturbed.map(r=>r.id));
+ assert.equal(results[0].record_id,'khor2017_aml_summary');
 });
