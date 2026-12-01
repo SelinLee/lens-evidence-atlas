@@ -2010,14 +2010,31 @@
         "record": "hasegawa2026_lcd_usaf",
         "metrics": [
           "fov_deg",
-          "diameter_um"
+          "diameter_um",
+          "imaging_object_distance_mm",
+          "imaging_magnification_abs"
         ],
         "needs": [
           {
             "application": "camera",
             "stage": "demonstrated",
-            "location": "摘要，§2.4，有限共轭 CMOS 成像",
-            "need": "用商用 CMOS 记录全彩标靶和图案，检验毫米级镜片的数字成像能力。"
+            "source": "hasegawa_tsf_pdf_2026",
+            "location": "§2.5 pp.9–10，Fig. 6a–h；作者机构 Fig. 4",
+            "need": "1 mm 镜装在商用彩色 CMOS 前，于 20 mm 物距拍摄 USAF 标靶及 LCD 显示的彩色方块。作者在 LCD 伪白光下给出条纹判据。机构公告另提出手机相机应用。"
+          },
+          {
+            "application": "beam",
+            "stage": "component",
+            "source": "hasegawa_tsf_pdf_2026",
+            "location": "§2.4 pp.7–8，Figs. 4c–e、5a–g；p.12 §4.3",
+            "need": "分别以准直 RGB 激光和有限物距针孔加滤色卤素灯检验离散三色焦位；轴上焦斑和 x 向 MTF 来自激光光路。"
+          },
+          {
+            "application": "xr",
+            "stage": "proposed",
+            "source": "hasegawa_tsf_tuat_2026",
+            "location": "机构公告 p.1 研究要点，轻量 AR 眼镜的展望",
+            "need": "作者机构提出将毫米级单层消色差镜用于轻量 AR 眼镜。公开实验验证的是独立聚焦元件和彩色相机，近眼显示工况仍缺。"
           }
         ]
       },
@@ -3207,7 +3224,11 @@
       "device-tang_multifocal_author_abstract_2026": "Tang 等 2026，ACS Figshare 作者摘要",
       "device-tang_multifocal_figshare_metadata_2026": "ACS Figshare，Tang 补件文件清单",
       "device-wang_bilayer_pdf_2021": "Wang 等 2021，期刊排版 PDF",
-      "device-baek_sim_rgb_pdf_2022": "Baek 等 2022，正式期刊 PDF"
+      "device-baek_sim_rgb_pdf_2022": "Baek 等 2022，正式期刊 PDF",
+      "device-hasegawa_tsf_pdf_2026": "Hasegawa 等 2026，期刊正式版",
+      "device-hasegawa_tsf_tuat_2026": "东京农工大学与作者团队，研究公告",
+      "device-hasegawa_tsf_tuat_figure_2026": "作者机构 Fig. 3，激光焦斑及 MTF",
+      "device-hasegawa_tsf_tuat_camera_figure_2026": "作者机构 Fig. 4，标靶和 LCD 图案"
     },
     "applications": [
       {
@@ -4836,6 +4857,46 @@
                     "source_id": "device-baek_sim_rgb_pdf_2022",
                     "location": "B34 Fig. 6b，参考数字右侧第 3 个单色面板",
                     "anchor": "#page=5"
+                  },
+                  {
+                    "kind": "USAF 实拍 · LCD 三色伪白光",
+                    "value": "G3E2 与 G3E3（局部图）",
+                    "conditions": "LCD 三色伪白光 照明，20 mm 物距。图注说明插图组元。各色光源实测中心波长、单色分辨限和换色时传感器位置未详。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_lcd_usaf",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.10 Fig. 6c，Fig. 6c–f 插图说明",
+                    "anchor": "#page=10"
+                  },
+                  {
+                    "kind": "USAF 实拍 · 蓝光",
+                    "value": "G3E2 与 G3E3（局部图）",
+                    "conditions": "蓝光 照明，20 mm 物距。图注说明插图组元。各色光源实测中心波长、单色分辨限和换色时传感器位置未详。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_blue_usaf",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.10 Fig. 6d，Fig. 6c–f 插图说明",
+                    "anchor": "#page=10"
+                  },
+                  {
+                    "kind": "USAF 实拍 · 绿光",
+                    "value": "G3E2 与 G3E3（局部图）",
+                    "conditions": "绿光 照明，20 mm 物距。图注说明插图组元。各色光源实测中心波长、单色分辨限和换色时传感器位置未详。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_green_usaf",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.10 Fig. 6e，Fig. 6c–f 插图说明",
+                    "anchor": "#page=10"
+                  },
+                  {
+                    "kind": "USAF 实拍 · 红光",
+                    "value": "G3E2 与 G3E3（局部图）",
+                    "conditions": "红光 照明，20 mm 物距。图注说明插图组元。各色光源实测中心波长、单色分辨限和换色时传感器位置未详。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_red_usaf",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.10 Fig. 6f，Fig. 6c–f 插图说明",
+                    "anchor": "#page=10"
                   }
                 ]
               },
@@ -4874,6 +4935,36 @@
                     "source_id": "device-baek_sim_rgb_pdf_2022",
                     "location": "B34 Fig. 6a–b 与跨栏的斜拍屏幕实验段",
                     "anchor": "#page=5"
+                  },
+                  {
+                    "kind": "USAF 四种照明的共用光路",
+                    "value": "物距 20 mm，放大率 0.38",
+                    "conditions": "1 mm 镜配 3D 打印支架、光阑和 Basler 彩色 CMOS。光路用于伪白／蓝／绿／红四次拍靶，未报告逐色独立标定或固定面协议。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_lcd_usaf",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.9 §2.5，Fig. 6a–f",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "kind": "标靶图注的物像标尺",
+                    "value": "像方 10 μm，物方 26 μm",
+                    "conditions": "Fig. 6c–f 的图注对标尺作物像换算。该标注不提供接收相机的有效像素间距。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_lcd_usaf",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.10 Fig. 6c–f 图注末段",
+                    "anchor": "#page=10"
+                  },
+                  {
+                    "kind": "作者报告的有效成像视场",
+                    "value": "9.8°（±4.9°）",
+                    "conditions": "作者据 CMOS 上直径约 1.2 mm 的有效像圈报告；物距 20 mm。未列视场方向、各场点 MTF 或通道配准误差。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_lcd_usaf",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.9 §2.5，USAF 成像和像圈段",
+                    "anchor": "#page=9"
                   }
                 ]
               }
@@ -5181,6 +5272,26 @@
                     "anchor": "#page=5",
                     "study_id": "chang2024",
                     "record_id": "chang2024_d400_usaf_white"
+                  },
+                  {
+                    "kind": "LCD 伪白光 · 作者条纹判据",
+                    "value": "10 lp/mm（G3E3）",
+                    "conditions": "作者以亮条与暗条强度差高于最大值的 15% 判读，原文没有给最大值的具体定义或 G3E3 处精确对比度。只据本次伪白光靶图评价。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_lcd_usaf",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.9 §2.5，USAF 亮暗强度差段；p.10 Fig. 6c",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "kind": "本库换算 · 标靶物方单线宽",
+                    "value": "约 49.606 μm",
+                    "conditions": "由作者指出的 USAF 1951 第三组第三元，按标准组元公式换算名义单线宽。论文的白光判据为亮暗强度差高于最大值的 15%，未逐线测量实物靶宽。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_lcd_usaf",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.9 §2.5 的 G3E3 与 p.10 Fig. 6c；组元换算见关联记录",
+                    "anchor": "#page=9"
                   }
                 ]
               },
@@ -5449,6 +5560,15 @@
                     "record_id": "balli2021_d200_rgb",
                     "source_id": "device-balli3d_fig3_2021",
                     "location": "印刷 p.1262，Fig. 3d、e、f；相机型号见 SI §3"
+                  },
+                  {
+                    "kind": "全彩图案实拍 · LCD 发光物体",
+                    "value": "彩色方块及可见的显示像素",
+                    "conditions": "LCD 在距镜 20 mm 处显示图案，由同一镜头相机拍摄。作者展示输入和输出，未给此图的独立倍率、色差或 SNR。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_lcd_graphic",
+                    "source_id": "device-hasegawa_tsf_tuat_camera_figure_2026",
+                    "location": "机构 Fig. 4g、h；对应主文 Fig. 6g、h"
                   }
                 ]
               }
@@ -8724,6 +8844,126 @@
                     "source_id": "device-baek_sim_rgb_pdf_2022",
                     "location": "B36 Appendix C 开头；对照 B33 Fig. 3d 下行",
                     "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 450 nm · 准直激光实测焦距",
+                    "value": "5.07 mm",
+                    "conditions": "物距为无穷远，ND 滤片、20× 接收物镜与 CMOS 随手动移台采集。按作者报告的焦斑面取值，寻峰规则与重复误差未给。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_450",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4c 对应焦距段（450 nm）",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 450 nm · 激光焦位对设计面的偏差",
+                    "value": "+20 μm",
+                    "conditions": "本库按原文 5.07 mm 减 5.05 mm 设计焦距换算；正号表示比参考距离更远。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_450",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4c 对应焦距段（450 nm）",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 450 nm · 有限物距实测强度峰",
+                    "value": "5.08 mm",
+                    "conditions": "卤素灯加滤片，针孔距镜 500 mm。该数为 x–z 场中最大强度的 z 坐标。滤片实测带宽与轴向零点误差待核。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_halogen_450",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.8 Fig. 5b 及 3 个轴向最大强度位置的正文",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "Hasegawa · 450 nm · 有限物距峰对图中虚线的偏差",
+                    "value": "+30 μm",
+                    "conditions": "本库用 5.08 mm 减图中 5.05 mm 标称设计焦面换算。作者未给有限共轭设计像距。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_halogen_450",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.8 Fig. 5b 及 3 个轴向最大强度位置的正文",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "Hasegawa · 532 nm · 准直激光实测焦距",
+                    "value": "5.03 mm",
+                    "conditions": "物距为无穷远，ND 滤片、20× 接收物镜与 CMOS 随手动移台采集。按作者报告的焦斑面取值，寻峰规则与重复误差未给。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_532",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4c 对应焦距段（532 nm）",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 532 nm · 激光焦位对设计面的偏差",
+                    "value": "−20 μm",
+                    "conditions": "本库按原文 5.03 mm 减 5.05 mm 设计焦距换算；正号表示比参考距离更远。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_532",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4c 对应焦距段（532 nm）",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 532 nm · 有限物距实测强度峰",
+                    "value": "5.10 mm",
+                    "conditions": "卤素灯加滤片，针孔距镜 500 mm。该数为 x–z 场中最大强度的 z 坐标。滤片实测带宽与轴向零点误差待核。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_halogen_532",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.8 Fig. 5d 及 3 个轴向最大强度位置的正文",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "Hasegawa · 532 nm · 有限物距峰对图中虚线的偏差",
+                    "value": "+50 μm",
+                    "conditions": "本库用 5.10 mm 减图中 5.05 mm 标称设计焦面换算。作者未给有限共轭设计像距。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_halogen_532",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.8 Fig. 5d 及 3 个轴向最大强度位置的正文",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "Hasegawa · 633 nm · 准直激光实测焦距",
+                    "value": "4.98 mm",
+                    "conditions": "物距为无穷远，ND 滤片、20× 接收物镜与 CMOS 随手动移台采集。按作者报告的焦斑面取值，寻峰规则与重复误差未给。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_633",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4c 对应焦距段（633 nm）",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 633 nm · 激光焦位对设计面的偏差",
+                    "value": "−70 μm",
+                    "conditions": "本库按原文 4.98 mm 减 5.05 mm 设计焦距换算；正号表示比参考距离更远。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_633",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4c 对应焦距段（633 nm）",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 633 nm · 有限物距实测强度峰",
+                    "value": "5.11 mm",
+                    "conditions": "卤素灯加滤片，针孔距镜 500 mm。该数为 x–z 场中最大强度的 z 坐标。滤片实测带宽与轴向零点误差待核。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_halogen_633",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.8 Fig. 5f 及 3 个轴向最大强度位置的正文",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "Hasegawa · 633 nm · 有限物距峰对图中虚线的偏差",
+                    "value": "+60 μm",
+                    "conditions": "本库用 5.11 mm 减图中 5.05 mm 标称设计焦面换算。作者未给有限共轭设计像距。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_halogen_633",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.8 Fig. 5f 及 3 个轴向最大强度位置的正文",
+                    "anchor": "#page=8"
                   }
                 ]
               },
@@ -8832,6 +9072,36 @@
                     "source_id": "device-baek_sim_rgb_pdf_2022",
                     "location": "B33 Fig. 4f 与 FWHM 正文",
                     "anchor": "#page=4"
+                  },
+                  {
+                    "kind": "Hasegawa · 450 nm · 实测 x 向 FWHM",
+                    "value": "2.75 μm",
+                    "conditions": "激光在各色独立焦斑面取 x 向截线，扣背景。作者给出的同色理论参考为 2.25 μm。共同固定面的实测焦宽未列。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_450",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4d 的焦斑横向剖面和 FWHM 正文",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 532 nm · 实测 x 向 FWHM",
+                    "value": "2.65 μm",
+                    "conditions": "激光在各色独立焦斑面取 x 向截线，扣背景。作者给出的同色理论参考为 2.64 μm。共同固定面的实测焦宽未列。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_532",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4d 的焦斑横向剖面和 FWHM 正文",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 633 nm · 实测 x 向 FWHM",
+                    "value": "3.39 μm",
+                    "conditions": "激光在各色独立焦斑面取 x 向截线，扣背景。作者给出的同色理论参考为 3.05 μm。共同固定面的实测焦宽未列。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_633",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4d 的焦斑横向剖面和 FWHM 正文",
+                    "anchor": "#page=7"
                   }
                 ]
               },
@@ -8945,6 +9215,96 @@
                     "source_id": "device-baek_sim_rgb_pdf_2022",
                     "location": "B36 Fig. 9a–b，Appendix D 末段",
                     "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 450 nm · 作者实测透过率",
+                    "value": "55%",
+                    "conditions": "Pout/Pin，器件透过总功率与直径 1 mm 口径内入射功率之比。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_450",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "pp.7–8 §2.4 跨页功率比定义与三色百分比",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 450 nm · 作者聚焦效率",
+                    "value": "8%",
+                    "conditions": "Pfocus/Pout，焦区内功率对器件透过功率。作者称焦区在 3×FWHM 内，未指明半径、直径或形状。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_450",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "pp.7–8 §2.4 跨页功率比定义与三色百分比",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "Hasegawa · 450 nm · 本库换算入射功率效率",
+                    "value": "约 4.4%",
+                    "conditions": "Pfocus/Pin。两项作者印字功率比相乘，55% × 8%。焦区沿用 3×FWHM，未取得原始功率序列或误差。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_450",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "pp.7–8 §2.4 跨页功率比定义与三色百分比",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "Hasegawa · 532 nm · 作者实测透过率",
+                    "value": "80%",
+                    "conditions": "Pout/Pin，器件透过总功率与直径 1 mm 口径内入射功率之比。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_532",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "pp.7–8 §2.4 跨页功率比定义与三色百分比",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 532 nm · 作者聚焦效率",
+                    "value": "26%",
+                    "conditions": "Pfocus/Pout，焦区内功率对器件透过功率。作者称焦区在 3×FWHM 内，未指明半径、直径或形状。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_532",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "pp.7–8 §2.4 跨页功率比定义与三色百分比",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "Hasegawa · 532 nm · 本库换算入射功率效率",
+                    "value": "约 20.8%",
+                    "conditions": "Pfocus/Pin。两项作者印字功率比相乘，80% × 26%。焦区沿用 3×FWHM，未取得原始功率序列或误差。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_532",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "pp.7–8 §2.4 跨页功率比定义与三色百分比",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "Hasegawa · 633 nm · 作者实测透过率",
+                    "value": "82%",
+                    "conditions": "Pout/Pin，器件透过总功率与直径 1 mm 口径内入射功率之比。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_633",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "pp.7–8 §2.4 跨页功率比定义与三色百分比",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 633 nm · 作者聚焦效率",
+                    "value": "23%",
+                    "conditions": "Pfocus/Pout，焦区内功率对器件透过功率。作者称焦区在 3×FWHM 内，未指明半径、直径或形状。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_633",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "pp.7–8 §2.4 跨页功率比定义与三色百分比",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "Hasegawa · 633 nm · 本库换算入射功率效率",
+                    "value": "约 18.9%",
+                    "conditions": "Pfocus/Pin。两项作者印字功率比相乘，82% × 23%。焦区沿用 3×FWHM，未取得原始功率序列或误差。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_633",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "pp.7–8 §2.4 跨页功率比定义与三色百分比",
+                    "anchor": "#page=8"
                   }
                 ]
               },
@@ -9043,6 +9403,16 @@
                     "source_id": "device-baek_sim_rgb_pdf_2022",
                     "location": "B32 第一段及 Fig. 2a",
                     "anchor": "#page=3"
+                  },
+                  {
+                    "kind": "1 mm 单层器件 · 元胞间距",
+                    "value": "340 nm",
+                    "conditions": "十字形 SiN 纳米柱的方格设计周期，作者讨论周期接近蓝光波长时可能激发高阶模式。实物的逐柱周期误差未给。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_rgb_span",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.3 §2.2 的结构参数，p.11 §2.6 对蓝光的讨论",
+                    "anchor": "#page=3"
                   }
                 ]
               },
@@ -9091,6 +9461,36 @@
                     "source_id": "device-baek_sim_rgb_pdf_2022",
                     "location": "B34 左栏首段，按 700 nm 列出的 Strehl",
                     "anchor": "#page=5"
+                  },
+                  {
+                    "kind": "Hasegawa · 450 nm · 作者从实测剖面计算",
+                    "value": "0.80",
+                    "conditions": "在 50 μm 窗内将实测与理论线剖面的积分功率分别归一为 1，再比较峰强。蓝光保留正文所列的 0.80，两位小数。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_450",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4d 后 Strehl 段及 p.10 Table 1",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 532 nm · 作者从实测剖面计算",
+                    "value": "0.97",
+                    "conditions": "在 50 μm 窗内将实测与理论线剖面的积分功率分别归一为 1，再比较峰强。轴上激光焦点，逐色取焦。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_532",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4d 后 Strehl 段及 p.10 Table 1",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 633 nm · 作者从实测剖面计算",
+                    "value": "0.95",
+                    "conditions": "在 50 μm 窗内将实测与理论线剖面的积分功率分别归一为 1，再比较峰强。轴上激光焦点，逐色取焦。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_633",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4d 后 Strehl 段及 p.10 Table 1",
+                    "anchor": "#page=7"
                   }
                 ]
               },
@@ -9144,6 +9544,91 @@
                     "source_id": "device-baek_sim_rgb_pdf_2022",
                     "location": "B33 Fig. 4i；B34 Eq. (3)，B37 Data Availability",
                     "anchor": "#page=4"
+                  },
+                  {
+                    "kind": "Hasegawa · 450 nm · 作者计算的轴上 x 向 MTF",
+                    "value": "已发表曲线，0–200 cycles/mm",
+                    "conditions": "各色焦面实测 x 向线剖面的傅里叶变换。图中零频为 1；S/T 映射、逐频表、有效横向采样及 FFT 窗未给。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_450",
+                    "source_id": "device-hasegawa_tsf_tuat_figure_2026",
+                    "location": "Fig. 3g（主文 Fig. 4e）；对应 Fig. 3d 的截线"
+                  },
+                  {
+                    "kind": "Hasegawa · 532 nm · 作者计算的轴上 x 向 MTF",
+                    "value": "已发表曲线，0–200 cycles/mm",
+                    "conditions": "各色焦面实测 x 向线剖面的傅里叶变换。图中零频为 1；S/T 映射、逐频表、有效横向采样及 FFT 窗未给。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_532",
+                    "source_id": "device-hasegawa_tsf_tuat_figure_2026",
+                    "location": "Fig. 3h（主文 Fig. 4e）；对应 Fig. 3e 的截线"
+                  },
+                  {
+                    "kind": "Hasegawa · 633 nm · 作者计算的轴上 x 向 MTF",
+                    "value": "已发表曲线，0–200 cycles/mm",
+                    "conditions": "各色焦面实测 x 向线剖面的傅里叶变换。图中零频为 1；S/T 映射、逐频表、有效横向采样及 FFT 窗未给。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_633",
+                    "source_id": "device-hasegawa_tsf_tuat_figure_2026",
+                    "location": "Fig. 3i（主文 Fig. 4e）；对应 Fig. 3f 的截线"
+                  }
+                ]
+              },
+              {
+                "id": "within-setup-span",
+                "name": "同一照明和物距下的三色最大焦位差",
+                "importance": "关键项",
+                "why": "一套光路内的最大位置减最小位置给出三色间实际轴向分离。对不同共轭条件分别计算，读者才能解释同一镜片的两组跨度。",
+                "basis": "作者在准直激光与有限物距针孔下分别报告三个轴向位置",
+                "basisRefs": [
+                  {
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，激光焦距",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.8 Fig. 5b、d、f 与相邻正文",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.12 §4.3，两套实验光路",
+                    "anchor": "#page=12"
+                  }
+                ],
+                "requirement": "指定测试波长、光源、物距与峰位定义，在该工况下给出可容许的焦位跨度。另记录各色相对设计焦面的偏差。",
+                "gap": "本研究未报告可通用于两套光路的验收上限，亦未给扫描步长及重复性。",
+                "results": [
+                  {
+                    "kind": "Hasegawa · 准直激光 · 本库复算",
+                    "value": "90 μm",
+                    "conditions": "450、532、633 nm 实测焦距取最大减最小，5.07 − 4.98 = 0.09 mm。位置按 0.01 mm 印字。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_laser_rgb_span",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.7 §2.4，Fig. 4c 对应的 3 个焦距",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Hasegawa · 滤色卤素灯 · 本库复算",
+                    "value": "30 μm",
+                    "conditions": "直径 1 mm 针孔距镜 500 mm，三个设计色的实测强度峰 z 取最大减最小，5.11 − 5.08 = 0.03 mm。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_halogen_rgb_span",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.8 Fig. 5b、d、f 与正文，p.12 §4.3",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "非设计滤片波长 · 作者实测",
+                    "value": "400、490、580、680 nm 的焦位偏离设计面",
+                    "conditions": "Fig. 5a、c、e、g 为场图。490、580 nm 另有副焦点，四个非设计色的逐色实测峰位原值待补。上述 30 μm 的计算仅涵盖设计三色。",
+                    "study_id": "hasegawa2026",
+                    "record_id": "hasegawa2026_halogen_rgb_span",
+                    "source_id": "device-hasegawa_tsf_pdf_2026",
+                    "location": "p.8 Fig. 5a–g 与图下正文，p.9 关于 Fig. 5i 模拟的说明",
+                    "anchor": "#page=8"
                   }
                 ]
               }

@@ -37,6 +37,11 @@ export function validateDevices(d,catalog){
   if(v.reported_error&&(!['SD','SE','not_specified'].includes(v.reported_error.type)||!Number.isFinite(v.reported_error.value)||v.reported_error.value<0||
    (v.reported_error.sample_size!==null&&(!Number.isInteger(v.reported_error.sample_size)||v.reported_error.sample_size<2))))errors.push('reported error context');
   if(v.uncertainty&&(!['SD','SEM'].includes(v.uncertainty.type)||!Number.isFinite(v.uncertainty.value)||v.uncertainty.value<0||!Number.isInteger(v.uncertainty.n)||v.uncertainty.n<2||v.statistic!=='mean'))errors.push('reported uncertainty');
+  if(k==='imaging_object_distance_mm' && Number.isFinite(v.value) &&
+    (v.value<0 || !v.target || !v.reference))errors.push('imaging object distance context');
+  if(k==='imaging_magnification_abs' && Number.isFinite(v.value) &&
+    (!(v.value>0) || !v.target || (v.object_distance_mm!==undefined &&
+      v.object_distance_mm!==r.values.imaging_object_distance_mm?.value)))errors.push('imaging magnification context');
   if(k==='axial_scan_step_um' && Number.isFinite(v.value) &&
     (!(v.value>0) || v.axis!=='z' || !['reported_configuration','measured','model','modeled'].includes(v.basis) ||
      (r.values.psf_protocol?.axial_step_um!==undefined && r.values.psf_protocol.axial_step_um!==v.value)))errors.push('axial scan sampling context');
