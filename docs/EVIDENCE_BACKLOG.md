@@ -896,3 +896,5 @@ Liu 等 2025 已纳入一篇、一件实物、六条记录。核实四个轴向�
 2026-12-01 已复核 Chen 2018，两枚主要样品的 11 点轴扫、11 点固定面焦斑、11 点固定物距拍靶及白光成像已对应到器件；180／160 μm 效率样品单列。待补逐色峰位、PSF 阵列与标尺、离轴色差及 MTF 原表。[本次核查](VISIBLE_ACHROMATIC_REVIEW_2026-11-14.md)
 
 下篇沿 Chen 参考 24 接续 Khorasaninejad 等 2017 的可见光反射式消色差透镜。该研究已有器件与部分实测数据，优先对照正式版和作者稿的固定面、最佳焦位及反射式光路，补应用任务与原文页码。[既有记录](KHORASANINEJAD_2017_REVIEW_2026-11-14.md) · [原作](https://doi.org/10.1021/acs.nanolett.6b05137)
+
+接续入口已核。2026-12-01 Crossref 对参考 24 登记引用 620 次。本机独立无头 Chrome 取得 arXiv v1 和 ACS Figshare 正式补件 PDF，作者课题组的正式主文入口本次返回 HTTP 403。后续按实际读取版本标定位，优先核对 LED 成像属于实验还是展望。[Crossref](https://api.crossref.org/works/10.1021/acs.nanolett.6b05137) · [作者稿](https://arxiv.org/pdf/1701.06696v1) · [正式补件](https://pstorage-acs-6854636.s3.amazonaws.com/7521934/nl6b05137_si_001.pdf)

@@ -1892,4 +1892,4 @@ v0.3.124 校验、420 项测试、构建与差异检查通过。合并与发布�
 
 Chen 2018 沿用同一文献号，为原有四种配置标明实物归属，补充 34 条测试记录。NA 0.2 样品有 11 个波长的轴扫，220 μm、NA 0.02 样品有 11 个波长的固定面焦斑、11 个波长的固定物距标靶图及一次同时白光成像。同步更新成像用途与应用表「一次对焦后在多个可见波长上拍清标靶」，五项指标、12 条条件或结果。逐色峰位、PSF 阵列和 MTF 数表留待取得原始文件。[证据与测量条件](VISIBLE_ACHROMATIC_REVIEW_2026-11-14.md) · [应用任务](https://selinlee.github.io/lens-evidence-atlas/requirements-camera.html#fixed-plane-visible)
 
-v0.3.125 通过校验、421 项测试与构建。下篇接续 Khorasaninejad 2017 的反射式消色差实测及其应用证据。[参考文献 24](https://doi.org/10.1021/acs.nanolett.6b05137)
+v0.3.125 通过校验、421 项测试与构建，本地独立无头 Chrome 核过 12 条任务读数、34 个散点、两个原始文件及六档屏宽。合并、部署和线上复验凭据见 [PR #299](https://github.com/SelinLee/lens-evidence-atlas/pull/299)。下篇接续 Khorasaninejad 2017 的反射式消色差实测及其应用证据。[参考文献 24](https://doi.org/10.1021/acs.nanolett.6b05137)
