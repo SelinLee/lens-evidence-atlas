@@ -76,3 +76,30 @@ test('Zhang retains optical capture and processing stages at their published fig
   assert.equal(axisPoints([...charts,...imagePairs],'diameter_um',metric).length,0);
  }
 });
+
+test('Zhang application readings link the target width, optical curves and restored images to their own stages',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../data/application_requirements.json',import.meta.url)));
+ const tasks=data.applications.flatMap(app=>app.tasks);
+ function results(taskId,metricId){
+  const task=tasks.find(item=>item.id===taskId);
+  return task.metrics.find(metric=>metric.id===metricId).results.filter(r=>r.study_id==='zhang2025rgbimaging');
+ }
+ const rowFor=result=>studyRows.find(row=>row.id===result.record_id);
+ const [width]=results('rgb-target-detail','line-width');
+ assert.equal(rowFor(width).values.resolved_test_line_width_um.target_group,9);
+ assert.match(width.value,/0\.775 μm/);
+ for(const r of results('rgb-target-detail','target-elements')){
+  const row=rowFor(r);
+  assert.equal(row.values.chromatic.processing_stage,r.kind.includes('增强')?'contrast_enhanced':'captured');
+  assert.ok(r.value.includes(row.values.wavelength_nm.value+' nm'));
+ }
+ for(const r of results('three-color-common-focus','psf-mtf')){
+  assert.deepEqual(rowFor(r).values.mtf_curve.directions,['x','y']);
+  assert.match(r.value,/曲线/);
+ }
+ for(const [metric,stage] of [['capture','captured'],['restoration','neural_network_restoration']]){
+  const readings=results('rgb-image-restoration',metric);
+  assert.deepEqual(readings.map(r=>rowFor(r).values.chromatic.color_channel),['red','green','blue','rgb']);
+  assert.ok(readings.every(r=>rowFor(r).values.chromatic.processing_stage===stage));
+ }
+});
