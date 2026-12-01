@@ -1389,15 +1389,18 @@
         "source": "chen_visible_manuscript_2018",
         "record": "chen2018_na002",
         "metrics": [
+          "diameter_um",
+          "na",
           "fov_deg",
-          "na"
+          "chromatic"
         ],
         "needs": [
           {
             "application": "camera",
             "stage": "demonstrated",
-            "location": "摘要，宽带成像实验",
-            "need": "在同一镜片上实现 470–670 nm 的聚焦与成像，面向紧凑彩色光学系统。"
+            "source": "chen_visible_manuscript_2018",
+            "location": "作者稿 PDF pp.12–13、27–28 Fig. 4b–d；补件 S6b、S11",
+            "need": "用 220 μm、NA 0.02 器件在 470 nm 调焦后保持物距，实拍 11 个中心波长下的 USAF 靶，并用 470–670 nm 白光拍摄 USAF 靶和 Siemens 星。"
           }
         ]
       },
@@ -3005,7 +3008,9 @@
       "device-liu_plasmonic_fig2_2025": "Liu 等 2025，模拟轴向图注",
       "device-liu_plasmonic_fig3_2025": "Liu 等 2025，实测轴向图注",
       "device-liu_plasmonic_fig4_2025": "Liu 等 2025，横向焦斑图注",
-      "device-liu_plasmonic_fig5_2025": "Liu 等 2025，效率与 NA 图注"
+      "device-liu_plasmonic_fig5_2025": "Liu 等 2025，效率与 NA 图注",
+      "device-chen_visible_manuscript_2018": "Chen 等 2018，Harvard DASH 作者稿",
+      "device-chen_visible_si_2018": "Chen 等 2018，期刊补充材料"
     },
     "applications": [
       {
@@ -5097,6 +5102,249 @@
                     "record_id": "chang2024_d400_lcd"
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "id": "fixed-plane-visible",
+            "title": "一次对焦后在多个可见波长上拍清标靶",
+            "goal": "用窄带焦斑、逐色拍靶和同时白光成像检验固定设置下的清晰度，再核验视场与颜色表现。",
+            "metrics": [
+              {
+                "id": "sampling",
+                "name": "参考焦面与测量波长",
+                "importance": "条件项",
+                "why": "固定标靶或检测面才能判断换色后成像是否保持清晰。光源带宽影响每张图实际包含的光谱。",
+                "basis": "正式补件的成对拍摄与光路说明",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chen_visible_si_2018",
+                    "location": "PDF p.8 Fig. S6a/b，第 1 至 11 列及图注",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "source_id": "device-chen_visible_si_2018",
+                    "location": "PDF p.15 S11 第 184–192 行，固定物距与激光参数",
+                    "anchor": "#page=15"
+                  }
+                ],
+                "requirement": "约定允许的调焦方式、参考波长及工作带。文中给出的数值描述测试条件。",
+                "results": [
+                  {
+                    "kind": "拍靶参考波长",
+                    "value": "470 nm",
+                    "conditions": "220 μm、NA 0.02。先将屏上图像调清晰，之后改变照明中心波长并保持靶镜距离。",
+                    "study_id": "chen2018",
+                    "record_id": "chen2018_target_470",
+                    "source_id": "device-chen_visible_si_2018",
+                    "location": "PDF p.15 S11 第 184–192 行，固定物距与激光参数",
+                    "anchor": "#page=15"
+                  },
+                  {
+                    "kind": "实测中心波长",
+                    "value": "470–670 nm，每 20 nm 一点",
+                    "conditions": "S6a 为焦斑，S6b 为同一消色差器件的标靶图，两排各 11 列。",
+                    "study_id": "chen2018",
+                    "record_id": "chen2018_target_670",
+                    "source_id": "device-chen_visible_si_2018",
+                    "location": "PDF p.8 Fig. S6a/b，第 1 至 11 列及图注",
+                    "anchor": "#page=8",
+                    "overview": "Chen 2018，固定靶镜距离下拍摄 11 个中心波长"
+                  },
+                  {
+                    "kind": "焦斑测量的照明带宽",
+                    "value": "约 5 nm",
+                    "conditions": "固定检测面，记录焦斑及经过其中心的水平强度剖面。",
+                    "study_id": "chen2018",
+                    "record_id": "chen2018_psf_470",
+                    "source_id": "device-chen_visible_si_2018",
+                    "location": "PDF p.8 Fig. S6a/b，第 1 至 11 列及图注",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "标靶拍摄的照明带宽",
+                    "value": "40 nm",
+                    "conditions": "同一块 USAF 1951 靶，交叉圆偏振，Fujifilm X-T10 拍摄屏上图像。",
+                    "study_id": "chen2018",
+                    "record_id": "chen2018_target_470",
+                    "source_id": "device-chen_visible_si_2018",
+                    "location": "PDF p.15 S11 第 184–192 行，固定物距与激光参数",
+                    "anchor": "#page=15"
+                  }
+                ],
+                "gap": "220 μm 器件逐波长最佳焦距及轴向偏差没有数表。S6a 单独说明固定检测面，未标出其绝对轴向位置。"
+              },
+              {
+                "id": "target",
+                "name": "条纹尺寸与白光成像范围",
+                "importance": "关键项",
+                "why": "已知靶条的线宽可定位同一细节，白光同时照明检验各波长叠加后的画面。",
+                "basis": "主文 Fig. 4b–d 图注",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.28 Fig. 4b 续注，上下行靶条线宽",
+                    "anchor": "#page=28"
+                  },
+                  {
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.28 Fig. 4c/d 续注，白光中心与带宽",
+                    "anchor": "#page=28"
+                  }
+                ],
+                "requirement": "选择所需最细条纹，并约定方向与最低对比度。本文给出靶条尺寸。",
+                "results": [
+                  {
+                    "kind": "测试靶上行／下行线宽",
+                    "value": "15.6 / 14 μm",
+                    "conditions": "Fig. 4b 所示条纹，两数表示物方线宽。作者讨论红端接近衍射极限、效率亦下降。",
+                    "study_id": "chen2018",
+                    "record_id": "chen2018_target_670",
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.28 Fig. 4b 续注，上下行靶条线宽",
+                    "anchor": "#page=28"
+                  },
+                  {
+                    "kind": "白光照明",
+                    "value": "中心 570 nm，带宽 200 nm",
+                    "conditions": "同一宽带源照明 USAF 靶与 Siemens 星。S11 记载去掉管镜以便拍全视场。",
+                    "study_id": "chen2018",
+                    "record_id": "chen2018_white",
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.28 Fig. 4c/d 续注，白光中心与带宽",
+                    "anchor": "#page=28"
+                  }
+                ],
+                "gap": "作者观察到红端对比度略降，未提供逐波长条纹调制度、MTF50 或分辨率判定阈值。"
+              },
+              {
+                "id": "field",
+                "name": "白光视场与离轴焦斑",
+                "importance": "关键项",
+                "why": "实拍视场和斜入射焦斑能分别回答覆盖范围与场边聚焦质量。",
+                "basis": "作者正文与三波长角扫",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.13 Fig. 4c/d、S7 的正文",
+                    "anchor": "#page=13"
+                  },
+                  {
+                    "source_id": "device-chen_visible_si_2018",
+                    "location": "PDF p.9 Fig. S7a/b，470、530、670 nm 的角度测试",
+                    "anchor": "#page=9"
+                  }
+                ],
+                "requirement": "S7 以 Strehl 大于 0.8 说明衍射受限。任务容许的场边横向色差仍需单独约定。",
+                "results": [
+                  {
+                    "kind": "作者报告白光视场",
+                    "value": "30°",
+                    "conditions": "220 μm、NA 0.02，白光 USAF 与 Siemens 星的成像范围。",
+                    "study_id": "chen2018",
+                    "record_id": "chen2018_white",
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.13 Fig. 4c/d、S7 的正文",
+                    "anchor": "#page=13"
+                  },
+                  {
+                    "kind": "作者报告的离轴聚焦范围",
+                    "value": "约 15° 入射角以内，Strehl > 0.8",
+                    "conditions": "对应 S7 的 470、530、670 nm。作者给出总体角度界限，逐角度点仅有曲线。",
+                    "study_id": "chen2018",
+                    "record_id": "chen2018_na002",
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.13 Fig. 4c/d、S7 的正文",
+                    "anchor": "#page=13"
+                  }
+                ],
+                "gap": "缺少共面逐通道像高、横向色差及弧矢／切向 MTF。"
+              },
+              {
+                "id": "spot",
+                "name": "同一焦面的焦斑相对理论值",
+                "importance": "关键项",
+                "why": "比较固定面焦斑与 Airy 参考，可检验轴向色散是否已损害该面的聚焦质量。",
+                "basis": "独立 NA 0.2 聚焦样品的 Fig. 3f 与 S4",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.25 Fig. 3a/b/f 及次页图注",
+                    "anchor": "#page=25"
+                  },
+                  {
+                    "source_id": "device-chen_visible_si_2018",
+                    "location": "PDF p.6 Fig. S4a/b，NA 0.2 焦斑统计",
+                    "anchor": "#page=6"
+                  }
+                ],
+                "requirement": "按系统工作波段及允许焦斑尺寸设定要求。本文给出聚焦样品实测结果相对理论值的范围。",
+                "results": [
+                  {
+                    "kind": "轴向扫描步长",
+                    "value": "1 μm",
+                    "conditions": "NA 0.2，逐波长沿 z 取最大强度所在位置。63 μm 是 530 nm 设计焦距。",
+                    "study_id": "chen2018",
+                    "record_id": "chen2018_axial_470",
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.11 Fig. 3b 讨论，轴向步进与峰强度焦位",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "固定在 470 nm 焦面的 Strehl",
+                    "value": "> 0.8",
+                    "conditions": "NA 0.2，作者依据 Fig. 3f、S4 总结的范围；单波长精确值未列表。",
+                    "study_id": "chen2018",
+                    "record_id": "chen2018_na02",
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.12 Fig. 3f 讨论，Strehl 与 FWHM 相对理论值",
+                    "anchor": "#page=12"
+                  },
+                  {
+                    "kind": "实测 FWHM 相对理论的偏差",
+                    "value": "在 5% 以内",
+                    "conditions": "同一 NA 0.2 样品的横向半高全宽与理论 Airy 斑比较。该百分比描述宽度。",
+                    "study_id": "chen2018",
+                    "record_id": "chen2018_na02",
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.12 Fig. 3f 讨论，Strehl 与 FWHM 相对理论值",
+                    "anchor": "#page=12"
+                  }
+                ],
+                "gap": "NA 0.2 的逐波长焦移、FWHM、Strehl 均缺原始表格。这组焦斑与 220 μm 成像实物分列。"
+              },
+              {
+                "id": "throughput",
+                "name": "颜色亮度与聚焦效率",
+                "importance": "关键项",
+                "why": "不同波长的效率改变白光图像的颜色平衡。",
+                "basis": "正文成像讨论及效率测量图注",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.13 Fig. 4c/d、S7 的正文",
+                    "anchor": "#page=13"
+                  },
+                  {
+                    "source_id": "device-chen_visible_si_2018",
+                    "location": "PDF p.10 Fig. S8a 图注，实测曲线及功率积分",
+                    "anchor": "#page=10"
+                  }
+                ],
+                "requirement": "按照明光谱与接收器响应约定通光要求。原文给出特定波长附近的近似效率。",
+                "results": [
+                  {
+                    "kind": "聚焦效率",
+                    "value": "约 20%（约 500 nm）",
+                    "conditions": "按成像正文和 S8a 归属 220 μm 样品。分子用约一个 Airy 盘直径的光阑取焦斑功率，分母为同口径圆偏振入射功率。白光图像偏蓝为作者观察。",
+                    "study_id": "chen2018",
+                    "record_id": "chen2018_na002",
+                    "source_id": "device-chen_visible_manuscript_2018",
+                    "location": "PDF p.13 Fig. 4c/d、S7 的正文",
+                    "anchor": "#page=13"
+                  }
+                ],
+                "gap": "未取得通道色度、三色信噪比、逐波长功率表及校准文件。"
               }
             ]
           }
