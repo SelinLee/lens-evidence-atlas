@@ -120,7 +120,10 @@
     "device-liu_thermal_figshare_file_2024": "ACS Figshare · Liu 2024 正式补件文件清单",
     "device-sawant_hybrid_pdf_2021": "Sawant 等 2021，Chalmers 馆藏正式论文",
     "device-chen_metacorrector_pdf_2018": "Chen 2018 · Nano Letters 正文",
-    "device-chen_metacorrector_si_2018": "Chen 2018 · 作者补件"
+    "device-chen_metacorrector_si_2018": "Chen 2018 · 作者补件",
+    "device-chen_polarization_pdf_2019": "Chen 2019 · 正式正文",
+    "device-chen_polarization_si_2019": "Chen 2019 · 作者补件",
+    "device-ji_achromatic_microwave_2022": "Ji · TU Delft 原刊 PDF"
   },
   "applications": [
     {
@@ -1579,14 +1582,14 @@
       "tasks": [
         {
           "id": "rgb-target-detail",
-          "title": "在三色照明下分辨物方标靶细节",
-          "goal": "对同一成像光路逐色测量可辨认的最小条纹，保留标靶尺度和采集条件。",
+          "title": "在不同颜色照明下分辨物方标靶细节",
+          "goal": "在同一成像光路逐色核对靶纹、照明与调焦条件，按作者给出的判据记录最小可辨线宽。",
           "metrics": [
             {
               "id": "line-width",
               "name": "物方可辨单线宽",
               "importance": "验收项",
-              "why": "三色照明各自能分辨多细的靶纹，直接决定该光路可辨的物方细节。",
+              "why": "各照明通道能分辨多细的靶纹，直接决定该光路可辨的物方细节。",
               "basis": "根据原文的实验任务和测量方法判断",
               "basisRefs": [
                 {
@@ -1629,7 +1632,7 @@
                   "location": "Fig. 3a–c，图注的三列定义及 G9E3 单线宽"
                 }
               ],
-              "requirement": "按任务指定三色最小线宽、对比阈值、物距、场点及是否共用像面。作者未给统一验收阈值。",
+              "requirement": "按任务指定各照明通道的最小线宽、对比阈值、物距、场点及是否共用像面。作者未给统一验收阈值。",
               "gap": "Choi 的前置物镜 NA 0.30 限制输入，Fig. S10 图注与 p.22 的组元对应存在歧义。Li 2021 的成像台拍到了靶件上最细的线条。Li 2022 报告第 7 组内的最细线宽，两色及合成白光另有靶像。各实验的场点、统一对比阈值及逐色调焦条件待核。 Jeon 给出可辨组元，单线宽为本库按标准靶换算；白光阈值待核。 Zhang 2025 的 0.775 μm 对应标靶名义线宽。采集和增强两列均有展示，作者未指明以哪一列、哪个对比度判据判读。",
               "results": [
                 {
@@ -1982,6 +1985,96 @@
                   "location": "Fig. 3c 第 3 列左、右两幅与图注",
                   "study_id": "zhang2025rgbimaging",
                   "record_id": "zhang2025rgbimaging_usaf_contrast_enhanced_488"
+                },
+                {
+                  "kind": "Chen 2019 · 带通靶照",
+                  "value": "470 nm 中心，40 nm 带宽",
+                  "conditions": "第 1 幅图。120 μm 口径、NA 0.05，使用起偏器及检偏器，作者调整颜色、亮度和对比度。靶照换色是否调焦未交代。",
+                  "record_id": "chen2019_imaging_chart_470",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3c 从左第 1 幅及图注",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 带通靶照",
+                  "value": "500 nm 中心，40 nm 带宽",
+                  "conditions": "第 2 幅图。120 μm 口径、NA 0.05，使用起偏器及检偏器，作者调整颜色、亮度和对比度。靶照换色是否调焦未交代。",
+                  "record_id": "chen2019_imaging_chart_500",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3c 从左第 2 幅及图注",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 带通靶照",
+                  "value": "530 nm 中心，40 nm 带宽",
+                  "conditions": "第 3 幅图。120 μm 口径、NA 0.05，使用起偏器及检偏器，作者调整颜色、亮度和对比度。靶照换色是否调焦未交代。",
+                  "record_id": "chen2019_imaging_chart_530",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3c 从左第 3 幅及图注",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 带通靶照",
+                  "value": "560 nm 中心，40 nm 带宽",
+                  "conditions": "第 4 幅图。120 μm 口径、NA 0.05，使用起偏器及检偏器，作者调整颜色、亮度和对比度。靶照换色是否调焦未交代。",
+                  "record_id": "chen2019_imaging_chart_560",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3c 从左第 4 幅及图注",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 带通靶照",
+                  "value": "590 nm 中心，40 nm 带宽",
+                  "conditions": "第 5 幅图。120 μm 口径、NA 0.05，使用起偏器及检偏器，作者调整颜色、亮度和对比度。靶照换色是否调焦未交代。",
+                  "record_id": "chen2019_imaging_chart_590",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3c 从左第 5 幅及图注",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 带通靶照",
+                  "value": "620 nm 中心，40 nm 带宽",
+                  "conditions": "第 6 幅图。120 μm 口径、NA 0.05，使用起偏器及检偏器，作者调整颜色、亮度和对比度。靶照换色是否调焦未交代。",
+                  "record_id": "chen2019_imaging_chart_620",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3c 从左第 6 幅及图注",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 带通靶照",
+                  "value": "650 nm 中心，40 nm 带宽",
+                  "conditions": "第 7 幅图。120 μm 口径、NA 0.05，使用起偏器及检偏器，作者调整颜色、亮度和对比度。靶照换色是否调焦未交代。",
+                  "record_id": "chen2019_imaging_chart_650",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3c 从左第 7 幅及图注",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 带通靶照",
+                  "value": "680 nm 中心，40 nm 带宽",
+                  "conditions": "第 8 幅图。120 μm 口径、NA 0.05，使用起偏器及检偏器，作者调整颜色、亮度和对比度。靶照换色是否调焦未交代。",
+                  "record_id": "chen2019_imaging_chart_680",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3c 从左第 8 幅及图注",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 被摄图案的尺寸",
+                  "value": "8.77 μm 单线宽",
+                  "conditions": "USAF 靶编号 6，Fig. 3c 标尺 40 μm。原文未将这一线宽指定为逐色极限分辨率。",
+                  "record_id": "chen2019_imaging120",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3c，编号 6 的线宽和标尺",
+                  "anchor": "#page=5"
                 }
               ]
             },
@@ -2749,6 +2842,16 @@
                   "location": "p.230 Fig. 4i 与 p.231 校色段",
                   "study_id": "wang2018",
                   "record_id": "wang2018_bird_i"
+                },
+                {
+                  "kind": "Chen 2019 · 显示图案实拍",
+                  "value": "图案先缩小 100 倍",
+                  "conditions": "手机显示彩环与 RGB 字母，显微物镜缩小图案，120 μm 实物超透镜直接成像到 Point Gray 彩色相机。标尺 3 mm，图中没有通道位移或逐色调焦数据。",
+                  "record_id": "chen2019_imaging_color_objects",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_si_2019",
+                  "location": "补件 p.4 Fig. S4a 彩环、b 字母及图注",
+                  "anchor": "#page=4"
                 }
               ]
             },
@@ -6117,7 +6220,7 @@
               "name": "共同焦面与逐频轴向焦位",
               "importance": "关键项",
               "why": "参考面确定后，只有测得各频点的轴向峰位，才能据此比较残余色差。",
-              "basis": "作者用同一标记对照四条实测轴向曲线",
+              "basis": "Liu 的图注用共同焦面对照四条实测轴向曲线。Ji 给出模拟焦距偏差判据，并与近场实测比较。",
               "basisRefs": [
                 {
                   "source_id": "device-liu_plasmonic_fig3_2025",
@@ -6126,9 +6229,14 @@
                 {
                   "source_id": "device-liu_plasmonic_fig2_2025",
                   "location": "模拟纵向图 a–g，误差曲线 h，理想焦面标线"
+                },
+                {
+                  "source_id": "device-ji_achromatic_microwave_2022",
+                  "location": "机构 PDF p.12（原刊 11/13）左栏，Fig. 7d 模拟段",
+                  "anchor": "#page=12"
                 }
               ],
-              "requirement": "按实际接收面与允许的轴向偏差设定阈值。文中公开图注给出共同参考面。",
+              "requirement": "按接收面约定允许轴向偏差。Ji 的设计以 180 mm 为目标，允许模拟焦距偏差 5 mm；该判据仅用于该一维线焦镜。",
               "results": [
                 {
                   "kind": "作者共同焦面 · 实验图标记",
@@ -6175,6 +6283,46 @@
                   "record_id": "liu2025plasmonic_10p5ghz",
                   "source_id": "device-liu_plasmonic_fig3_2025",
                   "location": "轴向实验图注 f，频率与共同焦面"
+                },
+                {
+                  "kind": "Ji · 模拟设计判据",
+                  "value": "180 mm ± 5 mm",
+                  "conditions": "作者接受 5 mm 焦距误差，给出的 175–185 mm 属于模拟焦距范围。实验全带逐频数值与最大残差待补。",
+                  "study_id": "ji2022microwave",
+                  "record_id": "ji2022microwave_band",
+                  "source_id": "device-ji_achromatic_microwave_2022",
+                  "location": "机构 PDF p.12（原刊 11/13） 左栏 Fig. 7d 对应模拟段",
+                  "anchor": "#page=12"
+                },
+                {
+                  "kind": "Ji · 轴向实测",
+                  "value": "9.8 GHz",
+                  "conditions": "暗室测 x–z 面近场，取轴上 |Ey|² 最大值。作者将三个谱点的能量峰描述为约 180 mm，精确的单点峰坐标待补。",
+                  "study_id": "ji2022microwave",
+                  "record_id": "ji2022microwave_near_9p8",
+                  "source_id": "device-ji_achromatic_microwave_2022",
+                  "location": "机构 PDF p.11（原刊 10/13）Fig. 7h、k 的实验近场和轴向归一化能量",
+                  "anchor": "#page=11"
+                },
+                {
+                  "kind": "Ji · 轴向实测",
+                  "value": "11 GHz",
+                  "conditions": "暗室测 x–z 面近场，取轴上 |Ey|² 最大值。作者将三个谱点的能量峰描述为约 180 mm，精确的单点峰坐标待补。",
+                  "study_id": "ji2022microwave",
+                  "record_id": "ji2022microwave_near_11",
+                  "source_id": "device-ji_achromatic_microwave_2022",
+                  "location": "机构 PDF p.11（原刊 10/13）Fig. 7i、l 的实验近场和轴向归一化能量",
+                  "anchor": "#page=11"
+                },
+                {
+                  "kind": "Ji · 轴向实测",
+                  "value": "12.2 GHz",
+                  "conditions": "暗室测 x–z 面近场，取轴上 |Ey|² 最大值。作者将三个谱点的能量峰描述为约 180 mm，精确的单点峰坐标待补。",
+                  "study_id": "ji2022microwave",
+                  "record_id": "ji2022microwave_near_12p2",
+                  "source_id": "device-ji_achromatic_microwave_2022",
+                  "location": "机构 PDF p.11（原刊 10/13）Fig. 7j、m 的实验近场和轴向归一化能量",
+                  "anchor": "#page=11"
                 }
               ],
               "gap": "未取得逐频峰位表、峰位误差及最大残余焦移。"
@@ -6249,6 +6397,36 @@
                   "record_id": "liu2025plasmonic_efficiency",
                   "source_id": "device-liu_plasmonic_crossref_2025",
                   "location": "message.abstract，工作带、模拟 NA 及实验平均与最大效率"
+                },
+                {
+                  "kind": "Ji · 带内实测平均",
+                  "value": "78.9%",
+                  "conditions": "9.8–12.2 GHz。作者由实验计算；积分范围、功率分母及带内权重待补件 Part B 核实。",
+                  "study_id": "ji2022microwave",
+                  "record_id": "ji2022microwave_band",
+                  "source_id": "device-ji_achromatic_microwave_2022",
+                  "location": "机构 PDF p.12（原刊 11/13） Table 1 最后一行 Our work",
+                  "anchor": "#page=12"
+                },
+                {
+                  "kind": "Ji · 实测效率下界",
+                  "value": ">80%（10.3–11.8 GHz）",
+                  "conditions": "作者给线焦镜的子带界限，Fig. 7n 中红点表示实验。",
+                  "study_id": "ji2022microwave",
+                  "record_id": "ji2022microwave_band",
+                  "source_id": "device-ji_achromatic_microwave_2022",
+                  "location": "机构 PDF p.12（原刊 11/13） 左栏末段及 Fig. 7n",
+                  "anchor": "#page=12"
+                },
+                {
+                  "kind": "Ji · 单频实测峰值",
+                  "value": "82.3%（11.2 GHz）",
+                  "conditions": "透射线焦镜的作者计算值，取自正文明确给出的峰值及频率。",
+                  "study_id": "ji2022microwave",
+                  "record_id": "ji2022microwave_eff_peak",
+                  "source_id": "device-ji_achromatic_microwave_2022",
+                  "location": "机构 PDF p.12（原刊 11/13） 左栏末段及 Fig. 7n",
+                  "anchor": "#page=12"
                 }
               ],
               "gap": "未明确平均覆盖的频点、权重、峰值频率及功率分母。"
@@ -6288,6 +6466,16 @@
                   "record_id": "liu2025plasmonic_band",
                   "source_id": "device-liu_plasmonic_crossref_2025",
                   "location": "message.abstract，工作带、模拟 NA 及实验平均与最大效率"
+                },
+                {
+                  "kind": "Ji · 实测工作带",
+                  "value": "9.8–12.2 GHz",
+                  "conditions": "作者列出的相对带宽 21.8%。线焦镜样品为 27 × 25 个单元，沿 x 和 y 分别为 324、300 mm，设计焦距 180 mm。",
+                  "study_id": "ji2022microwave",
+                  "record_id": "ji2022microwave_band",
+                  "source_id": "device-ji_achromatic_microwave_2022",
+                  "location": "机构 PDF p.12（原刊 11/13） Table 1 最后一行 Our work 及其下样品尺寸段",
+                  "anchor": "#page=12"
                 }
               ],
               "gap": "仍缺逐频实测 NA 数表和有效通光口径。"
@@ -9722,6 +9910,106 @@
                   "source_id": "device-ndao_fishnet_pdf_2020",
                   "location": "p.4 Fig. 3a–c 自左第 2 列，700 nm；p.5 Optical measurements",
                   "anchor": "#page=4"
+                },
+                {
+                  "kind": "Chen 2019 · 带内实测比较",
+                  "value": "约 6 μm，对照镜 30 μm",
+                  "conditions": "26.4 μm 口径、NA 0.2，设计焦距 67 μm（560 nm）。作者由轴向 PSF 总结 460–700 nm 内的焦距变化；原文未给计算极值的完整定义。",
+                  "record_id": "chen2019_achromatic_na02",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.3 Results 聚焦段，和 p.5 Fig. 3a 左右列",
+                  "anchor": "#page=3"
+                },
+                {
+                  "kind": "Chen 2019 · 轴扫谱点",
+                  "value": "460 nm",
+                  "conditions": "Fig. 3a 左列自上而下第 1 行。沿传播方向以 1 μm 轴向分辨率测 PSF；未公开本谱点数值焦位。",
+                  "record_id": "chen2019_ach_axial_460",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3a 左列第 1 行及 p.3 方法段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 轴扫谱点",
+                  "value": "490 nm",
+                  "conditions": "Fig. 3a 左列自上而下第 2 行。沿传播方向以 1 μm 轴向分辨率测 PSF；未公开本谱点数值焦位。",
+                  "record_id": "chen2019_ach_axial_490",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3a 左列第 2 行及 p.3 方法段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 轴扫谱点",
+                  "value": "520 nm",
+                  "conditions": "Fig. 3a 左列自上而下第 3 行。沿传播方向以 1 μm 轴向分辨率测 PSF；未公开本谱点数值焦位。",
+                  "record_id": "chen2019_ach_axial_520",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3a 左列第 3 行及 p.3 方法段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 轴扫谱点",
+                  "value": "550 nm",
+                  "conditions": "Fig. 3a 左列自上而下第 4 行。沿传播方向以 1 μm 轴向分辨率测 PSF；未公开本谱点数值焦位。",
+                  "record_id": "chen2019_ach_axial_550",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3a 左列第 4 行及 p.3 方法段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 轴扫谱点",
+                  "value": "580 nm",
+                  "conditions": "Fig. 3a 左列自上而下第 5 行。沿传播方向以 1 μm 轴向分辨率测 PSF；未公开本谱点数值焦位。",
+                  "record_id": "chen2019_ach_axial_580",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3a 左列第 5 行及 p.3 方法段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 轴扫谱点",
+                  "value": "610 nm",
+                  "conditions": "Fig. 3a 左列自上而下第 6 行。沿传播方向以 1 μm 轴向分辨率测 PSF；未公开本谱点数值焦位。",
+                  "record_id": "chen2019_ach_axial_610",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3a 左列第 6 行及 p.3 方法段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 轴扫谱点",
+                  "value": "640 nm",
+                  "conditions": "Fig. 3a 左列自上而下第 7 行。沿传播方向以 1 μm 轴向分辨率测 PSF；未公开本谱点数值焦位。",
+                  "record_id": "chen2019_ach_axial_640",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3a 左列第 7 行及 p.3 方法段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 轴扫谱点",
+                  "value": "670 nm",
+                  "conditions": "Fig. 3a 左列自上而下第 8 行。沿传播方向以 1 μm 轴向分辨率测 PSF；未公开本谱点数值焦位。",
+                  "record_id": "chen2019_ach_axial_670",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3a 左列第 8 行及 p.3 方法段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 轴扫谱点",
+                  "value": "700 nm",
+                  "conditions": "Fig. 3a 左列自上而下第 9 行。沿传播方向以 1 μm 轴向分辨率测 PSF；未公开本谱点数值焦位。",
+                  "record_id": "chen2019_ach_axial_700",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3a 左列第 9 行及 p.3 方法段",
+                  "anchor": "#page=5"
                 }
               ]
             },
@@ -9810,6 +10098,86 @@
                   "source_id": "device-ndao_fishnet_si_2020",
                   "location": "补件 p.6 Fig. S7 上排第 2 列，700 nm；主文 p.5 Fig. 4f",
                   "anchor": "#page=6"
+                },
+                {
+                  "kind": "Chen 2019 · 共同面实测焦斑",
+                  "value": "460 nm",
+                  "conditions": "Fig. 3b 从左第 1 列，采用 460 nm 的焦面；剖面为归一化强度。此图未印单点 FWHM 数值。",
+                  "record_id": "chen2019_ach_spot_460",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3b 第 1 列，虚线取面见 Fig. 3a",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 共同面实测焦斑",
+                  "value": "500 nm",
+                  "conditions": "Fig. 3b 从左第 2 列，采用 460 nm 的焦面；剖面为归一化强度。此图未印单点 FWHM 数值。",
+                  "record_id": "chen2019_ach_spot_500",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3b 第 2 列，虚线取面见 Fig. 3a",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 共同面实测焦斑",
+                  "value": "540 nm",
+                  "conditions": "Fig. 3b 从左第 3 列，采用 460 nm 的焦面；剖面为归一化强度。此图未印单点 FWHM 数值。",
+                  "record_id": "chen2019_ach_spot_540",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3b 第 3 列，虚线取面见 Fig. 3a",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 共同面实测焦斑",
+                  "value": "580 nm",
+                  "conditions": "Fig. 3b 从左第 4 列，采用 460 nm 的焦面；剖面为归一化强度。此图未印单点 FWHM 数值。",
+                  "record_id": "chen2019_ach_spot_580",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3b 第 4 列，虚线取面见 Fig. 3a",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 共同面实测焦斑",
+                  "value": "620 nm",
+                  "conditions": "Fig. 3b 从左第 5 列，采用 460 nm 的焦面；剖面为归一化强度。此图未印单点 FWHM 数值。",
+                  "record_id": "chen2019_ach_spot_620",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3b 第 5 列，虚线取面见 Fig. 3a",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 共同面实测焦斑",
+                  "value": "660 nm",
+                  "conditions": "Fig. 3b 从左第 6 列，采用 460 nm 的焦面；剖面为归一化强度。此图未印单点 FWHM 数值。",
+                  "record_id": "chen2019_ach_spot_660",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3b 第 6 列，虚线取面见 Fig. 3a",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 共同面实测焦斑",
+                  "value": "700 nm",
+                  "conditions": "Fig. 3b 从左第 7 列，采用 460 nm 的焦面；剖面为归一化强度。此图未印单点 FWHM 数值。",
+                  "record_id": "chen2019_ach_spot_700",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3b 第 7 列，虚线取面见 Fig. 3a",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 作者焦斑分析",
+                  "value": "FWHM 与 Strehl 光谱曲线",
+                  "conditions": "S3a 的 Strehl 将实测及理想 Airy 焦斑积分至第二瓣并令功率相等，再比较峰值。S3b 用 0.514λ/NA 作理论线，NA 0.2。图注未指定逐色调焦方式；缺数值表。",
+                  "record_id": "chen2019_achromatic_na02",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_si_2019",
+                  "location": "补件 p.3 Fig. S3a、b 和图注",
+                  "anchor": "#page=3"
                 }
               ]
             },
@@ -9858,6 +10226,26 @@
                   "location": "p.230 Fig. 3b，NA 0.15 图例与图注",
                   "study_id": "wang2018",
                   "record_id": "wang2018_na015"
+                },
+                {
+                  "kind": "Chen 2019 · 单色偏振扫描",
+                  "value": "532 nm 单色",
+                  "conditions": "线偏振角每 4° 采样，误差条总跨度为 2 个标准差。分母是同直径圆孔的透过功率，焦区积分尺寸及逐角效率表待补。",
+                  "record_id": "chen2019_ach_power_532",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3d，绿圆点为单色、蓝三角为宽带；分母见 p.3",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Chen 2019 · 宽带偏振扫描",
+                  "value": "中心 570 nm，带宽 200 nm",
+                  "conditions": "线偏振角每 4° 采样，误差条总跨度为 2 个标准差。分母是同直径圆孔的透过功率，焦区积分尺寸及逐角效率表待补。",
+                  "record_id": "chen2019_ach_power_broadband",
+                  "study_id": "chen2019",
+                  "source_id": "device-chen_polarization_pdf_2019",
+                  "location": "正式正文 p.5 Fig. 3d，绿圆点为单色、蓝三角为宽带；分母见 p.3",
+                  "anchor": "#page=5"
                 }
               ]
             }

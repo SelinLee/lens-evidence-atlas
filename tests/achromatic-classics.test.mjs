@@ -75,3 +75,29 @@ test('visible-only summary records retain one publication while known infrared w
  assert.equal(axisPoints(domain.rows,'wavelength_nm','measured_focal_um').length,57);
  assert.equal(axisPoints(domain.rows.filter(r=>r.study_id==='li2021'),'wavelength_nm','fwhm_x_um').length,5);
 });
+
+test('Chen spectral rows keep the axial scan, fixed-plane spot, target and broadband efficiency protocols distinct',()=>{
+ const spectral = stem => rows.filter(r => r.id.startsWith('chen2019_'+stem));
+ const centers = list => list.map(r => r.values.wavelength_nm.value);
+ assert.deepEqual(centers(spectral('ach_axial_')), [460,490,520,550,580,610,640,670,700]);
+ assert.deepEqual(centers(spectral('ach_spot_')), [460,500,540,580,620,660,700]);
+ const images = spectral('imaging_chart_');
+ assert.deepEqual(centers(images), [470,500,530,560,590,620,650,680]);
+ assert.ok(images.every(r => r.specimen_id === 'imaging120' && r.values.illumination_bandwidth_nm.value === 40 &&
+   r.values.illumination.refocus_between_wavelengths === null));
+ assert.equal(get('chen2019_ach_power_broadband').values.wavelength_nm, undefined);
+ assert.equal(get('chen2019_control_fixed_profiles').values.psf_protocol.individual_panel_wavelengths_nm, null);
+});
+
+test('Ji microwave lens preserves band mean and single-frequency peak without assigning an exact measured focus',()=>{
+ const selected=rows.filter(r => r.study_id === 'ji2022microwave');
+ assert.equal(groupRows(selected).length,1);
+ assert.equal(new Set(selected.map(r => r.specimen_id)).size,1);
+ assert.ok(selected.every(r => r.visible_light_use === false && !r.values.measured_focal_um));
+ const band=get('ji2022microwave_band').values, peak=get('ji2022microwave_eff_peak').values;
+ assert.equal(band.efficiency_band_mean_pct.value,78.9);
+ assert.equal(band.cylindrical_aperture_width_um.value,324000);
+ assert.equal(band.diameter_um,undefined);
+ assert.equal(peak.efficiency_at_lambda_pct.value,82.3);
+ assert.equal(peak.frequency_thz.original_frequency_ghz,11.2);
+});

@@ -69,3 +69,11 @@ Li的整镜是离散RGB消色差。每个分区设计470–670nm，不等于整�
 [PR #84](https://github.com/SelinLee/lens-evidence-atlas/pull/84)最终头`01afe6f26016cf488d1c73ac3b396e95b4cea036`，PR CI43586946960成功；合并`edbf81f7663990cbadf7d25008bec3ff75358c93`。主线CI43587422204和[Pages43587422182](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/43587422182)成功。公开12文件与本地逐字节一致，devices-data.js SHA256=`e5f8e7e8d4ebf56fc43f0211df6a687c841aa0f667afed2af837c160a23e0ba5`。线上Chrome重复上述全部新样本和Chang/Lin回归、1440/1024/768/390/375/320六视口、分享/CSV与引用返回，全部通过；已查看线上两张桌面散点与320宽表格截图，无页面错误或页面横向溢出。
 
 仅完成001f/001g本批纳入与发布；逐波长绝对焦距、原始PSF和定量MTF等缺口仍在数据中。用户已将会话目标改为长期表述并恢复active，长期目标文件不再保留具名论文专项。后续具体论文只在待办/日志安排。接续001h已取得正式主文/SI并开始核验，尚未录新数值。
+
+## 2026-12-01 · Chen 2019 实测光路与应用复核
+
+Crossref 本日记录 456 引，正式在线日 2019-01-21，符合经典原作门槛。就原三配置补 37 条协议或谱点记录。NA 0.2 消色差镜与普通色散镜各有九条实测轴扫（460 至 700 nm，间隔 30 nm），正文称轴向分辨率 1 μm。由实测比较的带内焦距变化为约 6 μm 和 30 μm，缺单点峰坐标、误差与完整极差定义。消色差镜 Fig. 3b 的共同面 PSF 有七个明印谱点，均取在 460 nm 焦面。S2 普通镜七个剖面无逐列谱点标签，保留一条组图记录。S3 焦斑 FWHM 与 Strehl 只有图。Fig. 3d 的 532 nm 单色与中心 570 nm、带宽 200 nm 的宽带效率测量分开，带宽定义、积分圈和逐角数表待补。答审文档中约 4% 的描述来自审稿人。[正式正文 Fig. 3](https://www.nature.com/articles/s41467-019-08305-y.pdf#page=5) · [S2 和 S3](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-019-08305-y/MediaObjects/41467_2019_8305_MOESM2_ESM.pdf#page=3)
+
+NA 0.05 成像镜的 8 次带通拍靶为 470、500、530、560、590、620、650、680 nm，各带宽 40 nm，颜色、亮度和对比度经过调整。作者给的是编号 6 的靶纹线宽 8.77 μm，逐色限分辨率和换光时的调焦情况待补。S4 用物镜先将手机屏图案缩小 100 倍，随后由同一成像镜在彩色相机上直接记录。实物任务为成像、聚焦器件验证，XR 为作者展望。[补件 S4](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-019-08305-y/MediaObjects/41467_2019_8305_MOESM2_ESM.pdf#page=4)
+
+作者称数据可向通讯作者合理请求。期刊全文 XML 的材料清单列模拟视频、补件、附加文件说明和审稿档案；说明文档将视频指认为 7.5 μm、NA 0.6 的 FDTD 模拟。DataCite 关联主文 DOI 仅返回 arXiv 论文版本，Figshare 查询返回 403。此次未取得作者实测 PSF 或数值 MTF。[期刊及数据获取说明](https://www.nature.com/articles/s41467-019-08305-y) · [Crossref](https://api.crossref.org/works/10.1038/s41467-019-08305-y)
