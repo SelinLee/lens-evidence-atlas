@@ -1893,3 +1893,11 @@ v0.3.124 校验、420 项测试、构建与差异检查通过。合并与发布�
 Chen 2018 沿用同一文献号，为原有四种配置标明实物归属，补充 34 条测试记录。NA 0.2 样品有 11 个波长的轴扫，220 μm、NA 0.02 样品有 11 个波长的固定面焦斑、11 个波长的固定物距标靶图及一次同时白光成像。同步更新成像用途与应用表「一次对焦后在多个可见波长上拍清标靶」，五项指标、12 条条件或结果。逐色峰位、PSF 阵列和 MTF 数表留待取得原始文件。[证据与测量条件](VISIBLE_ACHROMATIC_REVIEW_2026-11-14.md) · [应用任务](https://selinlee.github.io/lens-evidence-atlas/requirements-camera.html#fixed-plane-visible)
 
 v0.3.125 通过校验、421 项测试与构建，本地独立无头 Chrome 核过 12 条任务读数、34 个散点、两个原始文件及六档屏宽。合并、部署和线上复验凭据见 [PR #299](https://github.com/SelinLee/lens-evidence-atlas/pull/299)。下篇接续 Khorasaninejad 2017 的反射式消色差实测及其应用证据。[参考文献 24](https://doi.org/10.1021/acs.nanolett.6b05137)
+
+## 2026-12-01 · Khorasaninejad 2017 反射式可见光聚焦
+
+上批 [PR #299](https://github.com/SelinLee/lens-evidence-atlas/pull/299) 已合并至 `3b6d499`，[主线 CI](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46611165336) 与 [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46611165372) 通过。独立无头 Chrome 在公开站核过 Chen 的 12 条应用读数、34 个散点、两份 PDF 与 290 份发布文件。
+
+沿用 Khorasaninejad 的同一文献编号，补齐反射式 AML 的采样、评价面坐标和应用证据。新增光束聚焦任务的六项指标及 18 条结果或条件，三波长各自最佳焦距为 491、483、485 μm，相对共同接收面 485 μm 的偏移为本库计算的 +6、−2、0 μm。用途表将实物聚焦列为元件验证，LED 成像与荧光／光致发光光谱列为展望。固定面 FWHM、剩余四个波长的绝对焦距及逐点效率仍缺。[原始记录与版本](KHORASANINEJAD_2017_REVIEW_2026-11-14.md) · [应用需求表](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#reflective-visible-focus)
+
+v0.3.126 的校验、422 项测试、构建与差异检查通过。本地独立无头 Chrome 核过 18 条任务读数、7 个器件记录落点、16 个散点及两份 PDF。发布与公开站验收凭据见 [PR #300](https://github.com/SelinLee/lens-evidence-atlas/pull/300)。下一篇新候选已取得 Chung 与 Miller 的期刊 PDF，将按模拟证据核对高 NA 下的可见光消色差聚焦。[期刊 PDF](https://millergroup.yale.edu/sites/default/files/files/2020_2-Chung.pdf)

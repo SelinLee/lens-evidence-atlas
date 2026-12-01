@@ -67,3 +67,31 @@ test('atlas offset validation rejects wrong signs, invented inputs, author attri
   const d=structuredClone(data);change(d.domains.metalens.rows.find(r=>r.id==='khor2017_aml_490'));assert.throws(()=>validateDevices(d,catalog),/atlas axial offset reference\/input/);
  }
 });
+
+test('the application task traces fixed-plane PSFs and best-focus widths to their distinct records',()=>{
+ const requirements=JSON.parse(fs.readFileSync(new URL('../data/application_requirements.json',import.meta.url)));
+ const task=requirements.applications.find(a=>a.id==='beam').tasks.find(t=>t.id==='reflective-visible-focus');
+ const results=id=>task.metrics.find(m=>m.id===id).results;
+ const fixed=results('fixed'),widths=results('width'),offsets=results('offset');
+ assert.deepEqual(fixed.map(r=>r.record_id),[490,520,550].map(w=>'khor2017_fixed_'+w));
+ for(const r of fixed){
+  const v=rows.find(row=>row.id===r.record_id).values;
+  assert.equal(v.fixed_psf_plane_um.value,485);
+  assert.equal(v.fixed_psf_plane_um.coordinate_origin,'metalens');
+  assert.equal(v.psf_protocol.evaluation_plane_um,485);
+  assert.equal(v.fwhm_x_um.value,null);
+ }
+ const wrongPlane=structuredClone(data);
+ const profile=wrongPlane.domains.metalens.rows.find(r=>r.id==='khor2017_fixed_490').values;
+ profile.fixed_psf_plane_um.value=491;
+ assert.throws(()=>validateDevices(wrongPlane,catalog),/fixed PSF plane context/);
+ for(const r of widths){
+  const v=rows.find(row=>row.id===r.record_id).values;
+  assert.equal(r.value,v.fwhm_x_um.value.toFixed(2)+' / '+v.fwhm_y_um.value.toFixed(2)+' μm');
+  assert.equal(v.psf_protocol.evaluation_plane_um,v.measured_focal_um.value);
+  assert.equal(v.fixed_psf_plane_um,undefined);
+ }
+ assert.deepEqual(offsets.filter(r=>r.kind.includes('本库计算')).map(r=>r.value),['+6 μm（490 nm）','−2 μm（520 nm）','0 μm（550 nm）']);
+ const map=JSON.parse(fs.readFileSync(new URL('../data/achromatic_applications.json',import.meta.url)));
+ assert.deepEqual(Object.fromEntries(map.studies.khor2017.needs.map(n=>[n.application,n.stage])),{beam:'component',camera:'proposed',spectroscopy:'proposed'});
+});

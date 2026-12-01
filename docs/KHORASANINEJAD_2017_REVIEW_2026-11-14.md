@@ -72,3 +72,19 @@ v0.3.11候选：**19研究/70配置/675行**，可见光16研究/622行；3材�
 ACS Figshare 条目 4622527 v1、文件 7521934 的 `nl6b05137_si_001.pdf` 为 373906 字节，MD5 `a2bc86e669d2544db43c3e2aaadb7beb` 与公开文件登记一致。p.7 Fig. S9 纵轴 Focusing efficiency (%)，横轴 Wavelength (nm)，在 490、500、510、520、530、540、550 nm 有七个实测曲线标记。逐点纵值未印字，积分焦圈、功率分母、效率测试的偏振和误差未报告。按现有 AML 谱点链接曲线，效率数值留空。[原始补件 Fig. S9](https://pstorage-acs-6854636.s3.amazonaws.com/7521934/nl6b05137_si_001.pdf#page=7) · [ACS 文件登记](https://widgets.figshare.com/public/articles/4622527/versions/1/files)
 
 p.6 Fig. S7 给六个相位设计波长 490、505、520、535、550、565 nm。Fig. S8 用全部柱宽增加 10 nm 模拟次峰增强。实测逐色焦位的版本和原值范围沿用上文，原始 PSF、频率表和空间采样仍待核。[原始补件 Figs. S7–S8](https://pstorage-acs-6854636.s3.amazonaws.com/7521934/nl6b05137_si_001.pdf#page=6)
+
+## 2026-12-01　固定接收面的可见光聚焦任务
+
+沿 Chen 2018 参考文献 24 复核。Crossref 当日登记引用 620 次，符合经典研究条件。实测来自直径 200 μm、NA 0.2 的反射式 AML。束经 50:50 分束器，反射光由串联物镜以 40 倍倍率继像至 sCMOS。平台沿 z 实际步进 2 μm。作者在 490 到 550 nm 每隔 10 nm 记录一个轴向分布。Fig. 2 报告带内实测焦距变化率 1.5%、模型 1.2%，Fig. 4a 给出实测焦距的跨波长标准差 2.7 μm。[Crossref](https://api.crossref.org/works/10.1021/acs.nanolett.6b05137) · [作者稿 Fig. 2](https://arxiv.org/pdf/1701.06696v1#page=15) · [Fig. 4a](https://arxiv.org/pdf/1701.06696v1#page=17)
+
+| 波长 | 共同检测面 z | 作者稿图内最佳焦距 f | 本库计算 f − z | 最佳焦面水平／垂直 FWHM |
+| --- | --- | --- | --- | --- |
+| 490 nm | 485 μm，图 5a | 491 μm，图 5d | +6 μm | 1.29／1.27 μm |
+| 520 nm | 485 μm，图 5b | 483 μm，图 5e | −2 μm | 1.45／1.52 μm |
+| 550 nm | 485 μm，图 5c | 485 μm，图 5f | 0 μm | 1.59／1.68 μm |
+
+轴向坐标沿反射光路从透镜量起。固定面的三个强度图有 2 μm 标尺，上排没有逐色 FWHM 数表。最佳焦距来自作者稿下排面板的印字，宽度来自图注。仅这三个波长可用明确数值计算相对固定面的偏移。1.5% 的统计覆盖整个工作带，缺实测平均和完整七点表，三个整数印字不能重现作者统计。[作者稿 Fig. 5](https://arxiv.org/pdf/1701.06696v1#page=18) · [作者存档的期刊图注，印刷 p.1822](https://capasso.seas.harvard.edu/sites/g/files/omnuum6306/files/capasso/files/acs.nanolett.6b05137.pdf#page=4)
+
+原始补件 Fig. S9 明确横轴为波长 (nm)、纵轴为聚焦效率 (%)，七个实测标记没有标示各自的效率值、积分光阑或功率分母，本库保留空值。以主 DOI 精确查 DataCite 关联记录仅返回 arXiv 作者稿，Zenodo 精确搜索为 0。ACS 期刊页和作者网站的成刊 PDF 在本机独立 Chrome 返回 403。期刊图注的公开文本、作者稿 PDF 和 ACS 补件分别核验。未取得原始 PSF 阵列、物方采样尺度、MTF 或 Strehl 数表。[ACS Fig. S9](https://pstorage-acs-6854636.s3.amazonaws.com/7521934/nl6b05137_si_001.pdf#page=7)
+
+应用需求表新增反射可见光聚焦的接收面任务，涵盖采样、带内散布、固定面焦斑、最佳焦位及相对偏移、方向宽度、效率。用途表将实物聚焦登记为元件验证。LED 成像与荧光／光致发光光谱来自摘要的用途展望，未找到相应的实拍标靶、发射光谱或系统门槛。[作者摘要](https://arxiv.org/pdf/1701.06696v1#page=1) · [应用需求表](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#reflective-visible-focus)
