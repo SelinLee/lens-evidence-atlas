@@ -1393,8 +1393,8 @@
       "title": "arXiv · 作者稿 v2（正文及补充）",
       "url": "https://arxiv.org/pdf/1903.03930v2",
       "kind": "author_manuscript",
-      "checked_on": "2026-11-18",
-      "scope": "作者稿 v2，21 页，主文 pp1–9、补充 pp10–21。4504445 字节，SHA256 6b37a93e070c4fec985297e6bc5b8504a9152d7f6f157f43ee2f8d8e45c91975。",
+      "checked_on": "2026-12-02",
+      "scope": "作者稿 v2，21 页，主文 pp1–9、补充 pp10–21。4504445 字节，SHA256 6b37a93e070c4fec985297e6bc5b8504a9152d7f6f157f43ee2f8d8e45c91975。 复核 pp.3–7 Figs. 2–5 的实际口径、校正扫描和两组标靶图；附录 S8/S9 图号与期刊补件分别保留。",
       "publication_source": "aiello_varifocal_2019"
     },
     {
@@ -1402,8 +1402,8 @@
       "title": "arXiv · 作者提交的源码与图版",
       "url": "https://arxiv.org/e-print/1903.03930v2",
       "kind": "repository",
-      "checked_on": "2026-11-18",
-      "scope": "17 个条目含 main.tex、两个参考文献文件及 PDF 图版。fig3_cbar1.pdf、fig4_cbar.pdf 是图版，归档未发现原始 PSF、逐点数据或 LabVIEW 源码。3982169 字节，SHA256 816da975f86ff50fb98b2d9a19f9884b5ad086467f3583ad4610e12a2f891239。",
+      "checked_on": "2026-12-02",
+      "scope": "归档含 18 个普通文件，其中 main.tex 一份、参考文献文件两份、PDF 图版 15 份。main.tex 第 193–195 行给出焦距区间。fig3_cbar1.pdf、fig4_cbar.pdf 是图版，归档未发现原始 PSF、逐点数据或 LabVIEW 源码。3982169 字节，SHA256 816da975f86ff50fb98b2d9a19f9884b5ad086467f3583ad4610e12a2f891239。",
       "publication_source": "aiello_varifocal_2019"
     },
     {
@@ -1420,8 +1420,8 @@
       "title": "Aiello 2019 · ACS 原始补件 · ph9b00523_si_001.pdf",
       "url": "https://pstorage-acs-6854636.s3.amazonaws.com/17687645/ph9b00523_si_001.pdf",
       "kind": "supplementary_material",
-      "scope": "ACS Figshare 条目 9863732，文件 17687645，2856671 字节，公开文件 MD5 0a1894e517a3a0623f851f8a202a16b4 已核对。PDF p.5（印刷 S4）Fig. S2 图注给实测重复标准差，PDF p.16（印刷 S15）§SIV E、Eq. (S20)、Fig. S14 给 581 nm 光路与功率协议。",
-      "checked_on": "2026-11-23",
+      "scope": "ACS Figshare 条目 9863732，文件 17687645，2856671 字节，公开文件 MD5 0a1894e517a3a0623f851f8a202a16b4 已核对。PDF p.5（印刷 S4）Fig. S2 图注给实测重复标准差，PDF p.16（印刷 S15）§SIV E、Eq. (S20)、Fig. S14 给 581 nm 光路与功率协议。 本轮复核 pp.11–16 Figs. S8、S10–S14。单靶倍率、双靶切焦、背景扣除及灯谱加权逐项核对。",
+      "checked_on": "2026-12-02",
       "publication_source": "aiello_varifocal_2019",
       "doi": "10.1021/acsphotonics.9b00523.s001"
     },
@@ -1430,7 +1430,7 @@
       "title": "DataCite · 按论文 DOI 检索关联资料",
       "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1021%2Facsphotonics.9b00523%22&page%5Bsize%5D=25",
       "kind": "repository",
-      "checked_on": "2026-11-18",
+      "checked_on": "2026-12-02",
       "scope": "精确关联检索只有 10.48550/arxiv.1903.03930，关系 IsVersionOf。",
       "publication_source": "aiello_varifocal_2019"
     },
@@ -1439,8 +1439,8 @@
       "title": "Crossref · 发表信息及引用查询",
       "url": "https://api.crossref.org/works/10.1021/acsphotonics.9b00523",
       "kind": "repository",
-      "checked_on": "2026-11-18",
-      "scope": "2026-11-18 读取 is-referenced-by-count = 86。随索引更新。",
+      "checked_on": "2026-12-02",
+      "scope": "2026-11-18 读取 is-referenced-by-count = 86。随索引更新。 本轮 Crossref 86 引。",
       "publication_source": "aiello_varifocal_2019"
     },
     {
@@ -11700,6 +11700,38 @@
           "axis_bounds": {
             "min": 0
           }
+        },
+        {
+          "id": "nominal_focus_setting_um",
+          "label": "变焦光路的标称焦距设置 (μm)",
+          "numeric": true,
+          "definition": "可调光路的一档目标焦距。",
+          "conditions": "绑定输入与控制状态。各波长测得的焦距及变化另列。",
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，两个 WDPR 焦距设置"
+            }
+          ]
+        },
+        {
+          "id": "object_plane_separation_mm",
+          "label": "两个物平面间的轴向距离 (mm)",
+          "numeric": true,
+          "definition": "同一实验中两个物靶沿轴向的间隔。",
+          "conditions": "注明两物靶、介质与光路。合焦范围或物方绝对距离需要各自依据。",
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.15（S14）§SIV C，双正片靶"
+            }
+          ]
         }
       ],
       "rows": [
@@ -110560,6 +110592,16 @@
               "illumination_bandwidth_nm": 5,
               "position_definition": "maximum_fitted_transverse_gaussian_amplitude",
               "output_polarization_angle_deg": 45
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
             }
           }
         },
@@ -110631,6 +110673,16 @@
               "basis": "unresolved",
               "checked_on": "2026-11-18",
               "display": "仅曲线 / 截面"
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
             }
           }
         },
@@ -110702,6 +110754,16 @@
               "basis": "unresolved",
               "checked_on": "2026-11-18",
               "display": "仅曲线 / 截面"
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
             }
           }
         },
@@ -110773,6 +110835,16 @@
               "basis": "unresolved",
               "checked_on": "2026-11-18",
               "display": "仅曲线 / 截面"
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
             }
           }
         },
@@ -110844,6 +110916,16 @@
               "basis": "unresolved",
               "checked_on": "2026-11-18",
               "display": "仅曲线 / 截面"
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
             }
           }
         },
@@ -110915,6 +110997,16 @@
               "basis": "unresolved",
               "checked_on": "2026-11-18",
               "display": "仅曲线 / 截面"
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
             }
           }
         },
@@ -110986,6 +111078,16 @@
               "basis": "unresolved",
               "checked_on": "2026-11-18",
               "display": "仅曲线 / 截面"
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
             }
           }
         },
@@ -111095,6 +111197,25 @@
               "illumination_bandwidth_nm": 5,
               "position_definition": "maximum_fitted_transverse_gaussian_amplitude",
               "output_polarization_angle_deg": 45
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
+            },
+            "nominal_focus_setting_um": {
+              "value": 278,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fA"
             }
           }
         },
@@ -111166,6 +111287,25 @@
               "basis": "unresolved",
               "checked_on": "2026-11-18",
               "display": "仅曲线 / 截面"
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
+            },
+            "nominal_focus_setting_um": {
+              "value": 278,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fA"
             }
           }
         },
@@ -111237,6 +111377,25 @@
               "basis": "unresolved",
               "checked_on": "2026-11-18",
               "display": "仅曲线 / 截面"
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
+            },
+            "nominal_focus_setting_um": {
+              "value": 278,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fA"
             }
           }
         },
@@ -111308,6 +111467,25 @@
               "basis": "unresolved",
               "checked_on": "2026-11-18",
               "display": "仅曲线 / 截面"
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
+            },
+            "nominal_focus_setting_um": {
+              "value": 278,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fA"
             }
           }
         },
@@ -111379,6 +111557,25 @@
               "basis": "unresolved",
               "checked_on": "2026-11-18",
               "display": "仅曲线 / 截面"
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
+            },
+            "nominal_focus_setting_um": {
+              "value": 278,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fA"
             }
           }
         },
@@ -111450,6 +111647,25 @@
               "basis": "unresolved",
               "checked_on": "2026-11-18",
               "display": "仅曲线 / 截面"
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
+            },
+            "nominal_focus_setting_um": {
+              "value": 278,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fA"
             }
           }
         },
@@ -111521,6 +111737,25 @@
               "basis": "unresolved",
               "checked_on": "2026-11-18",
               "display": "仅曲线 / 截面"
+            },
+            "axial_scan_step_um": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 pp.11–12（S10–S11）Fig. S8a–b、§SIV A",
+              "note": "相机接收 XY 面，平移样片取轴向堆栈。原文同时给 0–900 μm 和 90 帧，实际端点待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "moving_element": "metalens"
+            },
+            "nominal_focus_setting_um": {
+              "value": 278,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fA"
             }
           }
         },
@@ -111734,6 +111969,42 @@
               "target_element": 4,
               "author_reported_half_pitch_um": 11,
               "nominal_focus_setting_um": 278
+            },
+            "nominal_focus_setting_um": {
+              "value": 278,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fA"
+            },
+            "resolved_test_line_width_um": {
+              "value": 11,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 pp.6–7 §VI、Fig. 5b–c，Fig. 5 图注 G5E4 与 §VI 两档均可辨",
+              "note": "作者报告两设置均辨出此靶元；数值是条纹半周期。未给极限线宽、MTF 或数值对比度门槛。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "target": "USAF_1951",
+              "target_group": 5,
+              "target_element": 4,
+              "feature": "half_pitch",
+              "field_point": null,
+              "contrast_threshold": null,
+              "minimum_resolved_verified": null
+            },
+            "imaging_object_distance_mm": {
+              "value": null,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.6 左栏 §VI，负版靶实验开头",
+              "note": "作者仅给约 1 mm 的布置量级。两焦距设置分别调整共轭以保持倍率，各档精确物距未知。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02",
+              "display": "负版靶实验布置约 1 mm，各档物距未列",
+              "target": "R1L1S1N",
+              "reference": "object_to_metalens_aperture",
+              "approximate": true
             }
           }
         },
@@ -111779,6 +112050,40 @@
               "checked_on": "2026-11-18",
               "demagnification": 1.9,
               "nominal_focus_setting_um": 278
+            },
+            "nominal_focus_setting_um": {
+              "value": 278,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fA"
+            },
+            "object_plane_separation_mm": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.15（S14）§SIV C 首段；主文 Fig. 5d",
+              "note": "两块正片靶用涂折射率匹配油的玻璃片隔开，并作横向错位。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "target_pair": [
+                "R1L3S2P",
+                "R1L3S3P"
+              ],
+              "axis": "z"
+            },
+            "imaging_magnification_abs": {
+              "value": 0.53,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.6 §VI 右栏；Fig. 5d–e",
+              "note": "本库由作者所给缩小倍数 1.9 取倒数并按原有效位数圆整。装置另报告 12× 继像，正文未给这两个缩小倍数的标定过程。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "author_reported_demagnification": 1.9,
+              "target": "RT2 (near)",
+              "statistic": "reciprocal_of_reported_demagnification"
             }
           }
         },
@@ -111826,6 +112131,42 @@
               "target_element": 4,
               "author_reported_half_pitch_um": 11,
               "nominal_focus_setting_um": 375
+            },
+            "nominal_focus_setting_um": {
+              "value": 375,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fB"
+            },
+            "resolved_test_line_width_um": {
+              "value": 11,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 pp.6–7 §VI、Fig. 5b–c，Fig. 5 图注 G5E4 与 §VI 两档均可辨",
+              "note": "作者报告两设置均辨出此靶元；数值是条纹半周期。未给极限线宽、MTF 或数值对比度门槛。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "target": "USAF_1951",
+              "target_group": 5,
+              "target_element": 4,
+              "feature": "half_pitch",
+              "field_point": null,
+              "contrast_threshold": null,
+              "minimum_resolved_verified": null
+            },
+            "imaging_object_distance_mm": {
+              "value": null,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.6 左栏 §VI，负版靶实验开头",
+              "note": "作者仅给约 1 mm 的布置量级。两焦距设置分别调整共轭以保持倍率，各档精确物距未知。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02",
+              "display": "负版靶实验布置约 1 mm，各档物距未列",
+              "target": "R1L1S1N",
+              "reference": "object_to_metalens_aperture",
+              "approximate": true
             }
           }
         },
@@ -111864,15 +112205,471 @@
             },
             "chromatic": {
               "value": "远靶清晰，做背景减除",
-              "source": "aiello_varifocal_arxiv_2019",
-              "location": "作者稿 v2 主文 PDF pp6–7 Fig.5e；补充 Fig.S9（PDF p20）",
-              "note": "作者报告远靶缩小 13.2×，图像使用背景减除提高对比度。保留原始和处理后对照出处。",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.14（S13）Fig. S12、p.15（S14）第 2 段",
+              "note": "Fig. S12 右图为扣背景后的远靶，主文 Fig. 5e 右下复用同图。左图另有原采集展示，缺背景帧、扣除算法与数值增益。",
               "basis": "reconstruction",
-              "checked_on": "2026-11-18",
+              "checked_on": "2026-12-02",
               "demagnification": 13.2,
               "nominal_focus_setting_um": 375
+            },
+            "nominal_focus_setting_um": {
+              "value": 375,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fB"
+            },
+            "object_plane_separation_mm": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.15（S14）§SIV C 首段；主文 Fig. 5d",
+              "note": "两块正片靶用涂折射率匹配油的玻璃片隔开，并作横向错位。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "target_pair": [
+                "R1L3S2P",
+                "R1L3S3P"
+              ],
+              "axis": "z"
+            },
+            "imaging_magnification_abs": {
+              "value": 0.0758,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.6 §VI 右栏；Fig. 5d–e",
+              "note": "本库由作者所给缩小倍数 13.2 取倒数并按原有效位数圆整。装置另报告 12× 继像，正文未给这两个缩小倍数的标定过程。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "author_reported_demagnification": 13.2,
+              "target": "RT1 (far)",
+              "statistic": "reciprocal_of_reported_demagnification"
             }
           }
+        },
+        {
+          "id": "aiello2019_corrected_b",
+          "achromatic_type": "continuous",
+          "model": "Aiello 2019 · WDPR 标称 fB",
+          "study_id": "aiello2019",
+          "specimen_id": "corrected_b",
+          "module": "",
+          "variant": "TiO₂ 双折射单镜与偏振调焦",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "图 3b 在测得的 f(λ,θ) 分布上叠加旋转器输出偏振；此档的独立逐色轴扫范围待补。",
+          "values": {
+            "diameter_um": {
+              "value": 40,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 v2 主文 PDF p1 摘要、p3 Fig.2c；期刊摘要",
+              "note": "同一只 TiO₂ 实制圆形口径，偏振与成像光路按测量配置分组。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-18",
+              "sourceIds": [
+                "aiello_varifocal_arxiv_2019",
+                "aiello_varifocal_2019"
+              ]
+            },
+            "nominal_focus_setting_um": {
+              "value": 375,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fB"
+            },
+            "polarization": {
+              "value": "各波长的输出偏振由偏振仪测得",
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 pp.4–5 Fig. 3b 及 §V 前两段",
+              "note": "fA、fB 的偏振轨迹对应不同等焦距线。各角度的数表待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 pp.5–6 §V 与 Fig. 4b–c",
+              "note": "校正后的实测焦距对照明确针对 fA；fB 的逐色焦位独立实测仍缺。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02",
+              "display": "fB 逐色轴扫数表待核"
+            }
+          }
+        },
+        {
+          "id": "aiello2019_switch_b_raw",
+          "achromatic_type": "continuous",
+          "model": "Aiello 2019 · fB 双靶原采集图",
+          "study_id": "aiello2019",
+          "specimen_id": "chart_switch",
+          "module": "",
+          "variant": "TiO₂ 双折射单镜与偏振调焦",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "S12 左图为扣背景前的宽带远靶图，右图为相同实验扣背景后的展示。",
+          "values": {
+            "diameter_um": {
+              "value": 40,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 v2 主文 PDF p1 摘要、p3 Fig.2c；期刊摘要",
+              "note": "同一只 TiO₂ 实制圆形口径，偏振与成像光路按测量配置分组。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-18",
+              "sourceIds": [
+                "aiello_varifocal_arxiv_2019",
+                "aiello_varifocal_2019"
+              ]
+            },
+            "illumination": {
+              "value": "卤素白光经 WDPR",
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 v2 主文 PDF p7 Fig.5d–e；补充 SIV C（PDF pp19–20）",
+              "note": "两正片靶相隔 10 mm，固定几何，电控液晶设置切换焦点。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-18",
+              "target_separation_mm": 10
+            },
+            "chromatic": {
+              "value": "远靶 fB 原采集帧的图版",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.14（S13）Fig. S12、p.15（S14）第 2 段 左图 Raw image",
+              "note": "原图按本状态显示的背景保留；原始传感器数组、位深、背景参考帧和配准参数未取得。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "processing_stage": "captured"
+            },
+            "nominal_focus_setting_um": {
+              "value": 375,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fB"
+            },
+            "object_plane_separation_mm": {
+              "value": 10,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.15（S14）§SIV C 首段；主文 Fig. 5d",
+              "note": "两块正片靶用涂折射率匹配油的玻璃片隔开，并作横向错位。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "target_pair": [
+                "R1L3S2P",
+                "R1L3S3P"
+              ],
+              "axis": "z"
+            },
+            "imaging_magnification_abs": {
+              "value": 0.0758,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.6 §VI 右栏；Fig. 5d–e",
+              "note": "本库由作者所给缩小倍数 13.2 取倒数并按原有效位数圆整。装置另报告 12× 继像，正文未给这两个缩小倍数的标定过程。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "author_reported_demagnification": 13.2,
+              "target": "RT1 (far)",
+              "statistic": "reciprocal_of_reported_demagnification"
+            }
+          }
+        },
+        {
+          "id": "aiello2019_spectrum_a",
+          "achromatic_type": "continuous",
+          "model": "Aiello 2019 · fA 灯谱加权效率",
+          "study_id": "aiello2019",
+          "specimen_id": "chart_a",
+          "module": "",
+          "variant": "TiO₂ 双折射单镜与偏振调焦",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "S13 为对应设置下的光源加权计算，独立于单谱点绝对效率。",
+          "values": {
+            "diameter_um": {
+              "value": 40,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 v2 主文 PDF p1 摘要、p3 Fig.2c；期刊摘要",
+              "note": "同一只 TiO₂ 实制圆形口径，偏振与成像光路按测量配置分组。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-18",
+              "sourceIds": [
+                "aiello_varifocal_arxiv_2019",
+                "aiello_varifocal_2019"
+              ]
+            },
+            "nominal_focus_setting_um": {
+              "value": 278,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fA"
+            },
+            "illumination": {
+              "value": "OSL2 卤素灯和 650 nm 短通滤片",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.15（S14）Fig. S13a–b、§SIV D 图 a",
+              "note": "图 a 展示归一化灯谱。截止波长来自滤片说明。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "归一化灯谱加权的组合效率曲线",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.15（S14）Fig. S13a–b、§SIV D 图 b",
+              "note": "作者从实测 581 nm 偏振效率与各波长所需偏振估计相对响应，乘入灯谱并再归一化。缺绝对逐谱点功率。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "processing_stage": "spectrally_weighted_model"
+            }
+          }
+        },
+        {
+          "id": "aiello2019_spectrum_b",
+          "achromatic_type": "continuous",
+          "model": "Aiello 2019 · fB 灯谱加权效率",
+          "study_id": "aiello2019",
+          "specimen_id": "chart_b",
+          "module": "",
+          "variant": "TiO₂ 双折射单镜与偏振调焦",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "S13 为对应设置下的光源加权计算，独立于单谱点绝对效率。",
+          "values": {
+            "diameter_um": {
+              "value": 40,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 v2 主文 PDF p1 摘要、p3 Fig.2c；期刊摘要",
+              "note": "同一只 TiO₂ 实制圆形口径，偏振与成像光路按测量配置分组。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-18",
+              "sourceIds": [
+                "aiello_varifocal_arxiv_2019",
+                "aiello_varifocal_2019"
+              ]
+            },
+            "nominal_focus_setting_um": {
+              "value": 375,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 p.5 §V，fA 与 fB 两档设定",
+              "note": "输入偏振与液晶延迟器共同选择此焦距。逐谱点实测焦距另列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "setting": "fB"
+            },
+            "illumination": {
+              "value": "OSL2 卤素灯和 650 nm 短通滤片",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.15（S14）Fig. S13a–b、§SIV D 图 a",
+              "note": "图 a 展示归一化灯谱。截止波长来自滤片说明。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "归一化灯谱加权的组合效率曲线",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.15（S14）Fig. S13a–b、§SIV D 图 b",
+              "note": "作者从实测 581 nm 偏振效率与各波长所需偏振估计相对响应，乘入灯谱并再归一化。缺绝对逐谱点功率。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "processing_stage": "spectrally_weighted_model"
+            }
+          }
+        },
+        {
+          "id": "aiello2019_chart_control_0",
+          "model": "Aiello 2019 · 单靶定偏振 0°",
+          "study_id": "aiello2019",
+          "specimen_id": "chart_control",
+          "module": "",
+          "variant": "TiO₂ 双折射单镜与偏振调焦",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "S11 中无 WDPR 的对照图。",
+          "values": {
+            "diameter_um": {
+              "value": 40,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 v2 主文 PDF p1 摘要、p3 Fig.2c；期刊摘要",
+              "note": "同一只 TiO₂ 实制圆形口径，偏振与成像光路按测量配置分组。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-18",
+              "sourceIds": [
+                "aiello_varifocal_arxiv_2019",
+                "aiello_varifocal_2019"
+              ]
+            },
+            "illumination": {
+              "value": "负版靶、卤素白光",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.14（S13）Fig. S11",
+              "note": "同一区域的 G5E4–6 同时与校正状态对照。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "polarization": {
+              "value": "0° 固定线偏振",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.14（S13）Fig. S11，第三图",
+              "note": "不同波长维持相同入射线偏振。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "无 WDPR 的实拍对照",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.14（S13）Fig. S11",
+              "note": "原始帧与定量对比度数表缺。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "comparison_exclusion": "同一实验的固定偏振无 WDPR 对照，保留作校正参考。"
+        },
+        {
+          "id": "aiello2019_chart_control_90",
+          "model": "Aiello 2019 · 单靶定偏振 90°",
+          "study_id": "aiello2019",
+          "specimen_id": "chart_control",
+          "module": "",
+          "variant": "TiO₂ 双折射单镜与偏振调焦",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "S11 中无 WDPR 的对照图。",
+          "values": {
+            "diameter_um": {
+              "value": 40,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 v2 主文 PDF p1 摘要、p3 Fig.2c；期刊摘要",
+              "note": "同一只 TiO₂ 实制圆形口径，偏振与成像光路按测量配置分组。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-18",
+              "sourceIds": [
+                "aiello_varifocal_arxiv_2019",
+                "aiello_varifocal_2019"
+              ]
+            },
+            "illumination": {
+              "value": "负版靶、卤素白光",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.14（S13）Fig. S11",
+              "note": "同一区域的 G5E4–6 同时与校正状态对照。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "polarization": {
+              "value": "90° 固定线偏振",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.14（S13）Fig. S11，第四图",
+              "note": "不同波长维持相同入射线偏振。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "无 WDPR 的实拍对照",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.14（S13）Fig. S11",
+              "note": "原始帧与定量对比度数表缺。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "comparison_exclusion": "同一实验的固定偏振无 WDPR 对照，保留作校正参考。"
+        },
+        {
+          "id": "aiello2019_grid_left",
+          "model": "Aiello 2019 · 50 μm 网格倍率 0.97",
+          "study_id": "aiello2019",
+          "specimen_id": "grid_relay",
+          "module": "",
+          "variant": "TiO₂ 双折射单镜与偏振调焦",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "S10 单独拍摄 50 μm 网格，改变物距和中间像位置。",
+          "values": {
+            "diameter_um": {
+              "value": 40,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 v2 主文 PDF p1 摘要、p3 Fig.2c；期刊摘要",
+              "note": "同一只 TiO₂ 实制圆形口径，偏振与成像光路按测量配置分组。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-18",
+              "sourceIds": [
+                "aiello_varifocal_arxiv_2019",
+                "aiello_varifocal_2019"
+              ]
+            },
+            "imaging_magnification_abs": {
+              "value": 0.97,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.13（S12）Fig. S10 及 §SIV C 左图",
+              "note": "图内标示为超透镜形成的中间像倍率，后续 12× 继像另计。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "target": "50 μm grid",
+              "magnification_plane": "metalens_intermediate_image"
+            },
+            "illumination": {
+              "value": "网格成像倍率说明图",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.13（S12）Fig. S10 及 §SIV C",
+              "note": "此图没有分别标明 WDPR 设置或精确物距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "comparison_exclusion": "倍率说明图未注明各自的消色差设置。"
+        },
+        {
+          "id": "aiello2019_grid_right",
+          "model": "Aiello 2019 · 50 μm 网格倍率 0.54",
+          "study_id": "aiello2019",
+          "specimen_id": "grid_relay",
+          "module": "",
+          "variant": "TiO₂ 双折射单镜与偏振调焦",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "S10 单独拍摄 50 μm 网格，改变物距和中间像位置。",
+          "values": {
+            "diameter_um": {
+              "value": 40,
+              "source": "aiello_varifocal_arxiv_2019",
+              "location": "作者稿 v2 主文 PDF p1 摘要、p3 Fig.2c；期刊摘要",
+              "note": "同一只 TiO₂ 实制圆形口径，偏振与成像光路按测量配置分组。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-18",
+              "sourceIds": [
+                "aiello_varifocal_arxiv_2019",
+                "aiello_varifocal_2019"
+              ]
+            },
+            "imaging_magnification_abs": {
+              "value": 0.54,
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.13（S12）Fig. S10 及 §SIV C 右图",
+              "note": "图内标示为超透镜形成的中间像倍率，后续 12× 继像另计。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "target": "50 μm grid",
+              "magnification_plane": "metalens_intermediate_image"
+            },
+            "illumination": {
+              "value": "网格成像倍率说明图",
+              "source": "aiello_varifocal_original_si_2019",
+              "location": "正式补件 p.13（S12）Fig. S10 及 §SIV C",
+              "note": "此图没有分别标明 WDPR 设置或精确物距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "comparison_exclusion": "倍率说明图未注明各自的消色差设置。"
         },
         {
           "id": "li2026mosaic_main",

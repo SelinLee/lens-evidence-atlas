@@ -492,7 +492,7 @@ test('green AR projection keeps design wavelengths, filter experiments and image
 
 test('Wang target frequencies link both the reported target and the independent manufacturer specification', () => {
   const task = data.applications.find(app => app.id === 'camera').tasks.find(task => task.id === 'broadband-chart-features');
-  const inputs = task.metrics.find(metric => metric.id === 'input-frequency').results;
+  const inputs = task.metrics.find(metric => metric.id === 'input-frequency').results.filter(result => result.study_id === 'wang2022ann');
   assert.deepEqual(inputs.map(result => parseFloat(result.value)), [32, 36, 40.3, 45.3, 50.8, 57]);
   for (const [i, result] of inputs.entries()) {
     const row = records.get('metalens/' + result.record_id);
@@ -505,5 +505,5 @@ test('Wang target frequencies link both the reported target and the independent 
     assert.equal(row.values.resolved_test_frequency_lpmm, undefined);
     assert.equal(row.values.resolved_test_line_width_um, undefined);
   }
-  assert.deepEqual(task.metrics.find(metric => metric.id === 'resolution').results, []);
+  assert.ok(!task.metrics.find(metric => metric.id === 'resolution').results.some(result => result.study_id === 'wang2022ann'));
 });

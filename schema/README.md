@@ -201,3 +201,5 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 阵列安装工况可记录 `array_sensor_spacing_mm`（阵列与传感器间距）及 `subimage_extent_um`（作者标示的单个子图覆盖尺度）。视场和分辨线宽分别注明直接采集或重建阶段及光阑状态。图像 SNR 的背景噪声采用对应论文的定义。同一研究给出的传感器本底遮挡参照在协议中另存，实采帧的散点只连到其自身读数。
 
 研究器件使用的标靶或附件可有独立的厂家规格。以 `basis: manufacturer_claim` 记录原厂材料实际印出的值。标靶物方频率保留型号、组元及论文确认该靶件的第二出处，进入 `test_pattern_frequency_lpmm`。实测可辨频率及 MTF 另需实验判据。应用结果的主出处仍指向该论文，选填 `supportingRefs` 可逐项附上独立原厂参数表或同篇其他图注，每个来源保留自己的位置。
+
+`nominal_focus_setting_um` 用于可调光路的一档标称焦距。实测单谱点焦距和带内跨度存入各自的实测或复算字段。`object_plane_separation_mm` 描述两物平面沿轴向的间距，并在出处中保留两靶的布置和介质。物面间隔与切焦时间、像面偏移分别取证。
