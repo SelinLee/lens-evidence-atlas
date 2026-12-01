@@ -5,7 +5,7 @@ const data=JSON.parse(fs.readFileSync(new URL('../data/devices.json',import.meta
 const waves=[640,700,800,900,1000,1100,1200];
 
 test('one classic publication owns three fabricated diameters, separately unassigned figure sets and a square design, not thirty new lenses',()=>{
- assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,30);assert.equal(groupRows(rows).length,1);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,8);assert.equal(rows.filter(r=>/^d(10|15|20)$/.test(r.specimen_id)).length,24);
+ assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,37);assert.equal(groupRows(rows).length,1);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,8);assert.equal(rows.filter(r=>/^d(10|15|20)$/.test(r.specimen_id)).length,24);
  for(const id of ['pdf','si','cloud','kante','lab'])assert.equal(atlas.sources.get('device-ndao_fishnet_'+id+'_2020').publication_source,'device-ndao_fishnet_2020');assert.equal(atlas.sources.get('device-ndao_fishnet_2020').bibliography.locator,'3205');assert.equal(atlas.sources.get('device-ndao_fishnet_2020').bibliography.authors,'Ndao, A. et al.');
  for(const r of rows)for(const v of Object.values(r.values))for(const s of valueSources(v))assert.ok(atlas.sources.has(s));
 });
@@ -15,7 +15,7 @@ test('explicit SI NA values remain attached to D15 and D20 while main Figure 3 N
 });
 test('actual 640 and 700 nm spectral rows are visible while 800 through 1200 nm cannot inherit visibility from the broad work band',()=>{
  for(const d of [10,15,20]){const rs=rows.filter(r=>r.specimen_id==='d'+d&&Number.isFinite(r.values.wavelength_nm?.value));assert.deepEqual(rs.map(r=>r.values.wavelength_nm.value),waves);assert.deepEqual(rs.filter(r=>hasVisibleLight(lens,r)).map(r=>r.values.wavelength_nm.value),[640,700]);}
- assert.equal(rows.filter(r=>hasVisibleLight(lens,r)).length,15);
+ assert.equal(rows.filter(r=>hasVisibleLight(lens,r)).length,17);
 });
 test('focal length, scalar residual, width and Strehl curves never turn into guessed points, geometric inversions or zero aberration',()=>{
  for(const d of [10,15,20])for(const tag of ['summary',...waves]){const v=get('d'+d+'_'+tag);assert.equal(v.design_focal_um.value,null);assert.equal(v.measured_focal_um.value,null);assert.equal(v.fwhm_um.value,null);assert.equal(v.strehl.value,null);assert.deepEqual(v.strehl.bound,{relation:'>',value:.8});assert.match(v.strehl.note,/第二暗环.*未知/);assert.equal(v.psf_protocol.axial_step_um,null);assert.equal(v.psf_protocol.measurement_repeat_count,null);assert.equal(v.focus_variation_um,undefined);assert.equal(v.axial_focus_offset_um,undefined);}
@@ -40,4 +40,25 @@ test('current official files, methods and bounded author-repository searches ret
 });
 test('an unassigned publication mean cannot gain a diameter, NA, single wavelength or atlas calculation attribution without failing validation',()=>{
  for(const change of [v=>v.diameter_um.value=15,v=>v.na.value=.1,v=>v.wavelength_nm.value=640,v=>v.efficiency_protocol.device_assignment='d15',v=>v.efficiency_band_mean_pct.calculation_origin='atlas']){const bad=structuredClone(data);change(bad.domains.metalens.rows.find(r=>r.id==='ndao2020_efficiency_aggregate').values);assert.throws(()=>validateDevices(bad,catalog),/publication efficiency assignment/);}
+});
+
+test('seven Figure 3 scans share one unassigned specimen and a reported illumination bandwidth',()=>{
+ const samples=rows.filter(row=>row.id.startsWith('ndao2020_fig3_'));
+ assert.deepEqual(samples.map(r=>r.values.wavelength_nm.value),waves);
+ assert.ok(samples.every(r=>r.specimen_id==='main_psf_unassigned'&&r.configuration_role==='unassigned_measurement_set'&&r.values.diameter_um.value===null));
+ for(const {values} of samples){
+  assert.equal(values.illumination_bandwidth_nm.value,10);
+  assert.ok(values.illumination_bandwidth_nm.approximate);
+  assert.equal(values.illumination_bandwidth_nm.source,'device-ndao_fishnet_si_2020');
+  assert.deepEqual(values.psf_protocol.planes,['xy','xz']);
+ }
+ const v=get('efficiency_aggregate');
+ assert.equal(v.fractional_wavelength_bandwidth_pct.value,61);
+ assert.equal(v.fractional_wavelength_bandwidth_pct.normalization_wavelength_nm,920);
+ assert.deepEqual(v.strehl.bound,{relation:'>',value:.8});
+ assert.equal(v.strehl.value,null);
+ const invalid=structuredClone(data);
+ const band=invalid.domains.metalens.rows.find(r=>r.id==='ndao2020_efficiency_aggregate').values.fractional_wavelength_bandwidth_pct;
+ band.normalization_wavelength_nm=640;
+ assert.throws(()=>validateDevices(invalid,catalog),/fractional wavelength bandwidth/);
 });

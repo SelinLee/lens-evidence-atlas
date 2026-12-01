@@ -763,11 +763,19 @@
       "source": "ndao_fishnet_2020",
       "record": "ndao2020_efficiency_aggregate",
       "metrics": [
-        "efficiency_band_mean_pct",
         "lambda_min_nm",
-        "lambda_max_nm"
+        "lambda_max_nm",
+        "fractional_wavelength_bandwidth_pct",
+        "efficiency_band_mean_pct"
       ],
       "needs": [
+        {
+          "application": "beam",
+          "stage": "component",
+          "source": "ndao_fishnet_pdf_2020",
+          "location": "pp.2、4–5，Figs. 3–4；补件 Figs. S5–S8",
+          "need": "在 640–1200 nm 扫描 TiO₂ 鱼网透镜的焦场，比较三种口径的焦距、FWHM、Strehl 和聚焦效率；另比较两种入射线偏振。"
+        },
         {
           "application": "xr",
           "stage": "proposed",

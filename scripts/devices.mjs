@@ -37,6 +37,13 @@ export function validateDevices(d,catalog){
   if(v.reported_error&&(!['SD','SE','not_specified'].includes(v.reported_error.type)||!Number.isFinite(v.reported_error.value)||v.reported_error.value<0||
    (v.reported_error.sample_size!==null&&(!Number.isInteger(v.reported_error.sample_size)||v.reported_error.sample_size<2))))errors.push('reported error context');
   if(v.uncertainty&&(!['SD','SEM'].includes(v.uncertainty.type)||!Number.isFinite(v.uncertainty.value)||v.uncertainty.value<0||!Number.isInteger(v.uncertainty.n)||v.uncertainty.n<2||v.statistic!=='mean'))errors.push('reported uncertainty');
+  if(k==='fractional_wavelength_bandwidth_pct' && v.value!==null){
+   const lo=r.values.lambda_min_nm?.value,hi=r.values.lambda_max_nm?.value;
+   const center=(lo+hi)/2,places=v.reported_decimal_places;
+   if(!(lo>0&&hi>lo)||!Number.isInteger(places)||places<0||places>12||v.value<=0||
+    v.normalization!=='arithmetic_mean_of_band_edges'||v.normalization_wavelength_nm!==center||
+    v.value!==Number((100*(hi-lo)/center).toFixed(places)))errors.push('fractional wavelength bandwidth context');
+  }
   if(k==='spectral_focusing_channel_count' && v.value!==null && (!Number.isInteger(v.value)||v.value<1))errors.push('spectral focusing channel count');
   if(k==='focus_shift_ratio_to_control' && v.value!==null){
    const isSpectrum=waves=>Array.isArray(waves)&&waves.length>=2&&waves.every((n,i)=>Number.isFinite(n)&&n>0&&(i===0||waves[i-1]<n));
