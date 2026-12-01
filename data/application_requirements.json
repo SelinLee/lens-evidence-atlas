@@ -75,7 +75,8 @@
     "device-balli3d_uky_2021": "Balli 等 2021，大学存档的作者摘要",
     "device-tang_multifocal_author_abstract_2026": "Tang 等 2026，ACS Figshare 作者摘要",
     "device-tang_multifocal_figshare_metadata_2026": "ACS Figshare，Tang 补件文件清单",
-    "device-wang_bilayer_pdf_2021": "Wang 等 2021，期刊排版 PDF"
+    "device-wang_bilayer_pdf_2021": "Wang 等 2021，期刊排版 PDF",
+    "device-baek_sim_rgb_pdf_2022": "Baek 等 2022，正式期刊 PDF"
   },
   "applications": [
     {
@@ -1644,6 +1645,104 @@
                   "anchor": "#page=11",
                   "study_id": "pan2023",
                   "record_id": "pan2023_imaging_s9_white"
+                },
+                {
+                  "kind": "Baek · 450 nm · 直接相机",
+                  "value": "未取得蓝光标靶图",
+                  "conditions": "作者归因于蓝光成像效率较低。正文同时提及 CCD 与 sCMOS；缺曝光、增益和 SNR。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_ccd_450",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 Fig. 5a–b 与左栏标靶实验段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Baek · 450 nm · 斜拍屏幕",
+                  "value": "拍到同一靶上数字“5”",
+                  "conditions": "对应 450 nm 照明，单独拍摄反射屏。斜视造成畸变，各色图未经报告的配准标定，未公布可辨线宽。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_screen_450",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 Fig. 6b，参考数字右侧第 1 个单色面板",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Baek · 532 nm · 直接相机",
+                  "value": "拍到绿光负型 USAF 标靶",
+                  "conditions": "Fig. 5b 给出绿色靶图以及原靶示意。没有逐组条纹对比度、分辨率判据或数值极限。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_ccd_532",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 Fig. 5a–b 与左栏标靶实验段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Baek · 532 nm · 斜拍屏幕",
+                  "value": "拍到同一靶上数字“5”",
+                  "conditions": "对应 532 nm 照明，单独拍摄反射屏。斜视造成畸变，各色图未经报告的配准标定，未公布可辨线宽。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_screen_532",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 Fig. 6b，参考数字右侧第 2 个单色面板",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Baek · 700 nm · 直接相机",
+                  "value": "未取得红光标靶图",
+                  "conditions": "作者说明红光超连续光源强度弱。正文同时提及 CCD 与 sCMOS；缺样品入射功率和曝光参数。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_ccd_700",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 Fig. 5a–b 与左栏标靶实验段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Baek · 700 nm · 斜拍屏幕",
+                  "value": "拍到同一靶上数字“5”",
+                  "conditions": "对应 700 nm 照明，单独拍摄反射屏。斜视造成畸变，各色图未经报告的配准标定，未公布可辨线宽。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_screen_700",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 Fig. 6b，参考数字右侧第 3 个单色面板",
+                  "anchor": "#page=5"
+                }
+              ]
+            },
+            {
+              "id": "capture-geometry",
+              "name": "成像光路与换色时的像面",
+              "importance": "条件项",
+              "why": "同一物体经相机直接成像和通过反射屏摄，曝光、畸变与放大率会影响可辨细节。",
+              "basis": "作者两套标靶光路",
+              "basisRefs": [
+                {
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 Fig. 5a、6a 及成像段",
+                  "anchor": "#page=5"
+                }
+              ],
+              "requirement": "注明接收器、物像共轭、逐色调焦或固定面、观察方向和几何标定。",
+              "gap": "本研究未给各色调焦记录、屏距、观察角、定量放大率或配准误差。",
+              "results": [
+                {
+                  "kind": "直接成像光路 · 绿光",
+                  "value": "负型 1951 USAF 靶，CCD 直接采图",
+                  "conditions": "针孔限制光束，Olympus PLN10X 物镜将靶光场送入 450 μm 透镜。图注没有规定可辨线对阈值或换色时像面位置。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_ccd_532",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 Fig. 5a–b 与左栏标靶实验段",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "斜拍屏幕光路 · 绿光",
+                  "value": "反射屏上放大图像的相机照片",
+                  "conditions": "NA 约 0.87；作者说明屏需靠近器件，图像放大至数厘米量级。斜拍引入畸变，实际屏距、放大率及逐色调焦状态未给。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_screen_532",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 Fig. 6a–b 与跨栏的斜拍屏幕实验段",
+                  "anchor": "#page=5"
                 }
               ]
             }
@@ -5464,6 +5563,36 @@
                   "record_id": "tang2026multifocal_reported_summary_summary",
                   "source_id": "device-tang_multifocal_author_abstract_2026",
                   "location": "dc:description，轴向色差界限一句，位于两只原型介绍之前"
+                },
+                {
+                  "kind": "Baek · 450 nm · 轴向取样",
+                  "value": "0.5 μm 步长",
+                  "conditions": "450 μm 实物，50× 物镜与 CCD 随电动台沿 z 扫描，实测峰靠近 125 μm 标称焦面。精确峰位及逐色互差留空。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_450",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B36 Appendix C 开头；对照 B33 Fig. 3d 上行",
+                  "anchor": "#page=7"
+                },
+                {
+                  "kind": "Baek · 532 nm · 轴向取样",
+                  "value": "0.5 μm 步长",
+                  "conditions": "450 μm 实物，50× 物镜与 CCD 随电动台沿 z 扫描，实测峰靠近 125 μm 标称焦面。精确峰位及逐色互差留空。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_532",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B36 Appendix C 开头；对照 B33 Fig. 3d 中行",
+                  "anchor": "#page=7"
+                },
+                {
+                  "kind": "Baek · 700 nm · 轴向取样",
+                  "value": "0.5 μm 步长",
+                  "conditions": "450 μm 实物，50× 物镜与 CCD 随电动台沿 z 扫描，实测峰靠近 125 μm 标称焦面。精确峰位及逐色互差留空。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_700",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B36 Appendix C 开头；对照 B33 Fig. 3d 下行",
+                  "anchor": "#page=7"
                 }
               ]
             },
@@ -5542,6 +5671,36 @@
                   "source_id": "device-avayu_composite_si_2017",
                   "anchor": "#page=4",
                   "location": "补件 PDF p.4，Fig. S4a/b 图注，轴扫宽度与计算焦点"
+                },
+                {
+                  "kind": "Baek · 450 nm · 实测焦斑半高全宽",
+                  "value": "298.5 nm",
+                  "conditions": "作者在该波长的焦斑处取横向剖面，方位未注明。Airy 参考宽度 264.6 nm；共同固定面上的 FWHM 未列。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_450",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B33 Fig. 4d 与 FWHM 正文",
+                  "anchor": "#page=4"
+                },
+                {
+                  "kind": "Baek · 532 nm · 实测焦斑半高全宽",
+                  "value": "323.4 nm",
+                  "conditions": "作者在该波长的焦斑处取横向剖面，方位未注明。Airy 参考宽度 312.8 nm；共同固定面上的 FWHM 未列。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_532",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B33 Fig. 4e 与 FWHM 正文",
+                  "anchor": "#page=4"
+                },
+                {
+                  "kind": "Baek · 700 nm · 实测焦斑半高全宽",
+                  "value": "457.1 nm",
+                  "conditions": "作者在该波长的焦斑处取横向剖面，方位未注明。Airy 参考宽度 411.6 nm；共同固定面上的 FWHM 未列。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_700",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B33 Fig. 4f 与 FWHM 正文",
+                  "anchor": "#page=4"
                 }
               ]
             },
@@ -5585,6 +5744,76 @@
                   "source_id": "device-avayu_composite_si_2017",
                   "anchor": "#page=10",
                   "location": "补件 PDF p.10，Lens efficiency calculation，校准 CMOS 测两个功率"
+                },
+                {
+                  "kind": "Baek · 450 nm · 实物聚焦效率",
+                  "value": "5.9%",
+                  "conditions": "积分半径为本色焦斑 FWHM 的四倍，功率分母为入射光功率。数值对应主聚焦实验。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_450",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B32 右栏实物效率段；定义续见 B36 Appendix C",
+                  "anchor": "#page=3"
+                },
+                {
+                  "kind": "Baek · 450 nm · 20 μm 模型聚焦效率",
+                  "value": "25.2%",
+                  "conditions": "独立的 D 20 μm、NA 0.87、设计焦距 5.5 μm 的 3D FDTD 模型。分母为入射到透镜的功率，模拟焦圈半径未列。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d20_450",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B32 §2 右栏 Fig. 2 的模型效率段，B36 Appendix E",
+                  "anchor": "#page=3"
+                },
+                {
+                  "kind": "Baek · 532 nm · 实物聚焦效率",
+                  "value": "11.3%",
+                  "conditions": "积分半径为本色焦斑 FWHM 的四倍，功率分母为入射光功率。数值对应主聚焦实验。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_532",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B32 右栏实物效率段；定义续见 B36 Appendix C",
+                  "anchor": "#page=3"
+                },
+                {
+                  "kind": "Baek · 532 nm · 20 μm 模型聚焦效率",
+                  "value": "58.7%",
+                  "conditions": "独立的 D 20 μm、NA 0.87、设计焦距 5.5 μm 的 3D FDTD 模型。分母为入射到透镜的功率，模拟焦圈半径未列。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d20_532",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B32 §2 右栏 Fig. 2 的模型效率段，B36 Appendix E",
+                  "anchor": "#page=3"
+                },
+                {
+                  "kind": "Baek · 700 nm · 实物聚焦效率",
+                  "value": "13.6%",
+                  "conditions": "积分半径为本色焦斑 FWHM 的四倍，功率分母为入射光功率。数值对应主聚焦实验。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_700",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B32 右栏实物效率段；定义续见 B36 Appendix C",
+                  "anchor": "#page=3"
+                },
+                {
+                  "kind": "Baek · 700 nm · 20 μm 模型聚焦效率",
+                  "value": "66.4%",
+                  "conditions": "独立的 D 20 μm、NA 0.87、设计焦距 5.5 μm 的 3D FDTD 模型。分母为入射到透镜的功率，模拟焦圈半径未列。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d20_700",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B32 §2 右栏 Fig. 2 的模型效率段，B36 Appendix E",
+                  "anchor": "#page=3"
+                },
+                {
+                  "kind": "另一次蓝光偏振扫描 · 作者统计",
+                  "value": "约 5.94%，SD 约 0.07 个百分点",
+                  "conditions": "450 nm，五个线偏振状态与一个圆偏振状态。重复数、逐柱原值及这套装置的功率分母待核。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_polarization_450",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B36 Fig. 9a–b，Appendix D 末段",
+                  "anchor": "#page=7"
                 }
               ]
             },
@@ -5653,6 +5882,137 @@
                   "record_id": "tang2026multifocal_reported_summary_summary",
                   "source_id": "device-tang_multifocal_author_abstract_2026",
                   "location": "ACS Figshare 作者摘要 dc:description，双光子聚合制备及相位采样一句"
+                },
+                {
+                  "kind": "Baek · 450 nm · 子阵列设计周期",
+                  "value": "230 nm",
+                  "conditions": "三个纳米柱子阵列共存于同一镜片。这里给出对应设计色的子阵列名义周期。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_450",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B32 第一段及 Fig. 2a",
+                  "anchor": "#page=3"
+                },
+                {
+                  "kind": "Baek · 532 nm · 子阵列设计周期",
+                  "value": "460 nm",
+                  "conditions": "三个纳米柱子阵列共存于同一镜片。这里给出对应设计色的子阵列名义周期。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_532",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B32 第一段及 Fig. 2a",
+                  "anchor": "#page=3"
+                },
+                {
+                  "kind": "Baek · 700 nm · 子阵列设计周期",
+                  "value": "460 nm",
+                  "conditions": "三个纳米柱子阵列共存于同一镜片。这里给出对应设计色的子阵列名义周期。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_700",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B32 第一段及 Fig. 2a",
+                  "anchor": "#page=3"
+                }
+              ]
+            },
+            {
+              "id": "strehl",
+              "name": "实测焦斑相对理想参考的 Strehl 比",
+              "importance": "关键项",
+              "why": "Strehl 比给出焦斑中心相对参考模型的强度，用于逐色评价接近衍射极限的程度。",
+              "basis": "作者用等积分剖面比较中心强度",
+              "basisRefs": [
+                {
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 左栏首段，Figs. 4d–f 的相关文字",
+                  "anchor": "#page=5"
+                }
+              ],
+              "requirement": "说明参考模型、功率归一方法、采样面、波长及偏振。按具体任务另定验收值。",
+              "gap": "原始剖面、积分窗及背景扣除设置未提供。",
+              "results": [
+                {
+                  "kind": "Baek · 450 nm · 作者由实测剖面计算",
+                  "value": "0.89",
+                  "conditions": "作者将该色实测剖面和理想 Airy 剖面的积分功率配平，再由中心强度求 Strehl。焦斑取该波长的焦点。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_450",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 左栏首段，按 450 nm 列出的 Strehl",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Baek · 532 nm · 作者由实测剖面计算",
+                  "value": "0.88",
+                  "conditions": "作者将该色实测剖面和理想 Airy 剖面的积分功率配平，再由中心强度求 Strehl。焦斑取该波长的焦点。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_532",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 左栏首段，按 532 nm 列出的 Strehl",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Baek · 700 nm · 作者由实测剖面计算",
+                  "value": "0.82",
+                  "conditions": "作者将该色实测剖面和理想 Airy 剖面的积分功率配平，再由中心强度求 Strehl。焦斑取该波长的焦点。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_700",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 左栏首段，按 700 nm 列出的 Strehl",
+                  "anchor": "#page=5"
+                }
+              ]
+            },
+            {
+              "id": "psf-mtf",
+              "name": "实测焦斑计算的空间频率响应",
+              "importance": "关键项",
+              "why": "每色 MTF 描述该测试条件下不同空间频率的对比度传递。比较须知道方向、参考面与频率尺度。",
+              "basis": "作者的三条 MTF 及零频归一公式",
+              "basisRefs": [
+                {
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B33 Figs. 4g–i",
+                  "anchor": "#page=4"
+                },
+                {
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B34 Eq. (3)",
+                  "anchor": "#page=5"
+                }
+              ],
+              "requirement": "给出指定频率、方向、场点、焦面及指定频率处的对比度判据。",
+              "gap": "仅有曲线。原始 PSF、有效横向采样和方向提取方式待补。",
+              "results": [
+                {
+                  "kind": "Baek · 450 nm · 作者从实测焦斑计算",
+                  "value": "已发表 MTF 曲线",
+                  "conditions": "横轴 0–10 cycles/μm，纵轴 0–1；Eq. (3) 除以强度积分，零频归一。未列单频 MTF、截止频率、弧矢／切向、场角或横向像素标尺。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_450",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B33 Fig. 4g；B34 Eq. (3)，B37 Data Availability",
+                  "anchor": "#page=4"
+                },
+                {
+                  "kind": "Baek · 532 nm · 作者从实测焦斑计算",
+                  "value": "已发表 MTF 曲线",
+                  "conditions": "横轴 0–10 cycles/μm，纵轴 0–1；Eq. (3) 除以强度积分，零频归一。未列单频 MTF、截止频率、弧矢／切向、场角或横向像素标尺。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_532",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B33 Fig. 4h；B34 Eq. (3)，B37 Data Availability",
+                  "anchor": "#page=4"
+                },
+                {
+                  "kind": "Baek · 700 nm · 作者从实测焦斑计算",
+                  "value": "已发表 MTF 曲线",
+                  "conditions": "横轴 0–10 cycles/μm，纵轴 0–1；Eq. (3) 除以强度积分，零频归一。未列单频 MTF、截止频率、弧矢／切向、场角或横向像素标尺。",
+                  "study_id": "baek2022",
+                  "record_id": "baek2022_d450_700",
+                  "source_id": "device-baek_sim_rgb_pdf_2022",
+                  "location": "B33 Fig. 4i；B34 Eq. (3)，B37 Data Availability",
+                  "anchor": "#page=4"
                 }
               ]
             }

@@ -1284,18 +1284,33 @@
     },
     "baek2022": {
       "source": "baek_sim_rgb_2022",
-      "record": "baek2022_d450_450",
+      "record": "baek2022_d450_ccd_532",
       "metrics": [
-        "wavelength_nm",
-        "strehl",
-        "efficiency_at_lambda_pct"
+        "diameter_um",
+        "na",
+        "wavelength_nm"
       ],
       "needs": [
         {
+          "application": "camera",
+          "stage": "demonstrated",
+          "source": "baek_sim_rgb_pdf_2022",
+          "location": "B34 Fig. 5a–b、Fig. 6a–b 及相邻两栏",
+          "need": "532 nm 在 CCD 光路取得负型 USAF 靶图。另一个斜拍屏幕的光路在 450、532、700 nm 分别拍到同一数字“5”，图像有畸变。"
+        },
+        {
+          "application": "beam",
+          "stage": "component",
+          "source": "baek_sim_rgb_pdf_2022",
+          "location": "B32–B34，Figs. 3d、4a–i 与 Eq. (3)；B35–B36 Appendix C",
+          "need": "450 μm 实物的三色轴扫支持共同标称面附近聚焦，逐色焦斑、聚焦效率、作者计算的 Strehl 与 MTF 另按各自测量条件登记。"
+        },
+        {
           "application": "chip",
           "stage": "proposed",
-          "location": "Conclusion 末段，Fig. 3",
-          "need": "作者提出对接 CMOS 图像传感器，目标是服务下一代显示器件；实验表征三色裸镜。"
+          "source": "baek_sim_rgb_pdf_2022",
+          "location": "B35 §3 Conclusion 末段的 CMOS image sensors",
+          "need": "作者展望将离散三色透镜用于 CMOS 图像传感器及显示。文中演示独立透镜和外部成像光路。"
         }
       ]
     },
