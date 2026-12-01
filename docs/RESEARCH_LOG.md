@@ -1943,3 +1943,13 @@ v0.3.130 通过校验、427 项测试、构建及差异检查。本机独立无�
 应用表在多倍率成像、离散三色共焦和近红外消色差聚焦三项任务共补 26 条结果或条件，Tang 7 条、Wang 19 条。新增用途和任务数按论文归组，逐项链接具体样品或明确标注的论文级结果。下一篇沿参考 28 复核 Baek 2022 的 450 μm／NA 0.87 可见光实物，核对 CCD 标靶、三色屏摄和实测焦斑计算的 MTF 归属。[Baek 原作](https://www.researching.cn/ArticlePdf/m00072/2022/10/12/B30.pdf)
 
 v0.3.131 通过校验、428 项测试、构建和差异检查。本机独立无头 Chrome 从三个任务逐项核对 26 条结果、17 个记录落点、24 次散点读数、两份原文文件与 6 种屏宽。已复验可见光筛选、重合坐标、出处往返、分享、CSV/SVG 导出和本地 293 个发布文件。
+
+## 2026-12-01 · Baek 三色聚焦、直接相机标靶与屏摄
+
+上一批 [PR #305](https://github.com/SelinLee/lens-evidence-atlas/pull/305) 的主线校验及 Pages 部署成功。部署提交 `02b68c3d`，公开站复验 26 条应用读数、17 个器件落点、24 次散点读数与 293 个发布文件。[主线校验](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46629948622) · [Pages 部署](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46629948554)
+
+Baek 2022 为已有经典可见光研究。本批补同一 D 450 μm、NA 0.87、设计焦距 125 μm 实物的 6 条成像配置／波长记录。直接相机只在 532 nm 取得标靶图，另一路斜拍屏幕在 450、532、700 nm 分别取得同一数字。逐谱点补三色子阵列周期与 0.5 μm 轴扫步长。Fig. 4 与焦斑重算所需原始数组之间的缺口保留。核读的 POSTECH 机构记录只给论文入口。[本批原件](BAEK_2022_RGB_REVIEW_2026-11-19.md#2026-12-01-直接相机屏摄和焦斑的归属)
+
+应用表在「三色标靶细节」下补 8 条读数／条件，在「三色共焦」下补 22 条。器件宽度、Strehl、MTF、实测效率、偏振扫描与另一口径模型的效率各有原文落点；CMOS 集成仅作展望。通过项目校验、429 项测试、构建和差异检查。本机独立无头 Chrome 在本地对照 30 条结果、13 个器件记录、44 次散点读数、6 种屏宽和 293 个发布文件。已验引用往返、可见光筛选、分享及 CSV/SVG。重新获取的正式 PDF 与原 SHA-256 一致。
+
+沿 Semantic Scholar 的 Baek 后续引用检索选 Hasegawa 2026 作下一篇。该研究已核近三年大类一区，有可见光 1 mm 镜的实测焦距与成像。下一批把两套照明的焦位与偏差，以及 USAF、LCD 的读数接到应用需求表。本次已取到作者机构两份独立图版。另检出 Wei 等 2025 的近红外实制研究；Crossref 13 次（2026-12-01），武汉大学馆藏条目显示综合性期刊二区。2025 年版大类一区未获证实，暂留选文记录。[Hasegawa 机构成像图](https://www.tuat.ac.jp/images/tuat/outline/disclosure/pressrelease/2026/20261111_01_04.png) · [Wei 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12152600/) · [Crossref](https://api.crossref.org/works/10.1016/j.isci.2025.112628) · [馆藏分区](https://topj.lib.whu.edu.cn/show.asp?cat=zk&id=13095)

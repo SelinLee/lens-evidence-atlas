@@ -29,3 +29,17 @@ B37 Data Availability 说明原始数据当时未公开，合理请求可向作�
 ## 同文 20 μm 作者模拟
 
 B32 Fig. 2b–e、B35 §3 和 Appendix A 给 D 20 μm、设计 f_d 5.5 μm、NA 0.87、FDTD 网格 20 nm，三个模拟效率为 25.2%／58.7%／66.4%。效率分母为到达透镜的总入射功率，模拟积分半径未知。B32 正文将横向分布写作 f = 5 μm，Fig. 2b 的横向坐标原点与 5.5 μm 设计焦距未能对读，逐色数值峰位留空。[模型主文](https://www.researching.cn/ArticlePdf/m00072/2022/10/12/B30.pdf#page=3)
+
+## 2026-12-01 直接相机、屏摄和焦斑的归属
+
+沿 Tang 2026 参考文献 28 复核同一 DOI。Crossref 64 次、OpenAlex 70 次（2026-12-01）。指定本地参考目录文件名未匹配 Baek 或原 DOI；从 Chinese Laser Press 用独立无头 Chrome 重取 2,233,039 字节，SHA-256 与前次正式 PDF 完全一致。重新对照 B32–B37、Figs. 3–6、9 与 Eq. (3)。[期刊 PDF](https://www.researching.cn/ArticlePdf/m00072/2022/10/12/B30.pdf) · [Crossref](https://api.crossref.org/works/10.1364/prj.470004) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1364/prj.470004)
+
+| 450 μm 实物的光路 | 450 nm | 532 nm | 700 nm | 证据边界 |
+| --- | --- | --- | --- | --- |
+| B34 Fig. 5a–b，针孔、负型 1951 USAF 靶、PLN10X 物镜、超透镜及相机 | 作者报告蓝光成像效率低，未取得图像 | CCD 拍到标靶局部 | 作者报告超连续红光强度弱，未取得图像 | 正文提及 CCD 和 sCMOS 对红、蓝的采集限制。未给逐条纹对比度、固定面条件、曝光或最低可辨线宽。 |
+| B34 Fig. 6a–b，相机拍摄反射屏上放大的靶像 | 蓝光数字“5” | 绿光数字“5” | 红光数字“5” | 同一靶件逐色拍摄，作者说明斜视带来畸变。图中数字是靶上字符。未给 RGB 配准误差、逐色调焦记录或分辨率判据。 |
+| B32–B33 Figs. 3d、4，B36 Appendix C，移台携 50× 物镜和 CCD 轴扫 | 蓝色子阵列设计周期 230 nm | 绿色子阵列设计周期 460 nm | 红色子阵列设计周期 460 nm | 三色子阵列共存。轴向步长均为 0.5 μm，Fig. 3d 展示 90–160 μm，虚线对应 125 μm 标称面。逐色残差需绝对峰位与标定。Fig. 4 宽度和 MTF 取各色焦斑。 |
+
+两条成像光路各建三个照明记录，沿用同一实物编号；每个尝试关联原文所示结果。用途表登记彩色成像演示、聚焦元件验证和 CMOS 集成展望。三色聚焦任务逐项关联实测宽度、效率、作者由实测剖面计算的 Strehl 及 MTF。20 μm FDTD 模型的三色效率另连模型记录。蓝色偏振扫描的效率均值留在独立测量下。[实物和模型](https://www.researching.cn/ArticlePdf/m00072/2022/10/12/B30.pdf#page=3) · [三色焦斑及 MTF](https://www.researching.cn/ArticlePdf/m00072/2022/10/12/B30.pdf#page=4) · [两套成像光路、Strehl、Eq. (3)](https://www.researching.cn/ArticlePdf/m00072/2022/10/12/B30.pdf#page=5)
+
+PDF 第 4 页的 Fig. 4 是整幅 2162 × 1977 像素的 8 位 RGB JPEG（PDF 对象 54），同时包含三张着色焦斑、三张横向剖面和三张 MTF 图。该排版尺寸仅描述图版。频率轴上限 10 cycles/μm，零频归一，未给曲线采样表、弧矢／切向及原始焦斑的有效横向 μm/px。POSTECH OASIS 记录已在本机正常加载，与课题组清单均回指期刊；按 DOI 查 DataCite 关联与 Zenodo 均为零项。B37 数据声明指向向作者合理请求，现有材料不足以独立复算 MTF。[原始数据声明](https://www.researching.cn/ArticlePdf/m00072/2022/10/12/B30.pdf#page=8) · [机构记录](https://oasis.postech.ac.kr/handle/2014.oak/116081) · [课题组清单](https://photonics.postech.ac.kr/publications)

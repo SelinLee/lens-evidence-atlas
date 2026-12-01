@@ -240,16 +240,18 @@ test('Feng microscopy distinguishes the demonstrated task from the design NA and
 });
 
 test('Pan experimental test elements keep the blue discrepancy at its own configuration', () => {
-  const task = data.applications.find(app => app.id === 'camera').tasks[0];
+  const task = data.applications.find(app => app.id === 'camera').tasks.find(task=>task.id==='rgb-target-detail');
   const metric = task.metrics.find(m => m.id === 'target-elements');
-  for (const r of metric.results) {
+  const pan = metric.results.filter(r => r.study_id === 'pan2023');
+  assert.equal(pan.length, 4);
+  for (const r of pan) {
     const row = records.get('metalens/' + r.record_id);
     assert.equal(row.study_id, 'pan2023');
     assert.equal(r.anchor, '#page=11');
     assert.match(r.value, /G6E5、G6E6/);
   }
-  assert.match(metric.results[0].conditions, /450 nm.*458 nm/);
-  assert.equal(records.get('metalens/' + metric.results[0].record_id).values.wavelength_nm.value, null);
+  assert.match(pan[0].conditions, /450 nm.*458 nm/);
+  assert.equal(records.get('metalens/' + pan[0].record_id).values.wavelength_nm.value, null);
 });
 
 test('Lin broadband microscopy keeps the reported resolution on the NA 0.7 imaging system and its unknown processing stage', () => {

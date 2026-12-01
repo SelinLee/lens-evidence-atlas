@@ -2730,10 +2730,19 @@
       "id": "baek_sim_rgb_pdf_2022",
       "title": "Chinese Laser Press 正式主文 PDF · Baek 2022",
       "url": "https://www.researching.cn/ArticlePdf/m00072/2022/10/12/B30.pdf",
-      "scope": "10 页正式主文。视觉核对 B32–B34 Figs. 2–6，B36 Fig. 9、B37 Table 1；Appendices A–F 与 Data Availability 对读。逐色轴扫、PSF／MTF 数表与采样尺度待补。",
-      "checked_on": "2026-11-19",
+      "scope": "10 页正式主文。视觉核对 B32–B34 Figs. 2–6，B36 Fig. 9、B37 Table 1；Appendices A–F 与 Data Availability 对读。逐色轴扫、PSF／MTF 数表与采样尺度待补。 2026-12-01 重取同一 SHA-256 的全文，复核 B32–B37 及 Figs. 3–6、9。B33 Fig. 4 是 RGB JPEG 排版合成图，方向 MTF 数表及原始 PSF 数组缺。",
+      "checked_on": "2026-12-01",
       "publication_source": "baek_sim_rgb_2022",
       "kind": "peer_reviewed_paper"
+    },
+    {
+      "id": "baek_postech_repository_2022",
+      "title": "POSTECH OASIS · Baek 三色超透镜论文存档题录",
+      "url": "https://oasis.postech.ac.kr/handle/2014.oak/116081",
+      "publication_source": "baek_sim_rgb_2022",
+      "kind": "repository_metadata",
+      "checked_on": "2026-12-01",
+      "scope": "已在无头 Chrome 加载机构记录，题名与 DOI 一致，页面列出正式 DOI，未见 PSF、独立 MTF 表或可下载附件。"
     },
     {
       "id": "chen_atom_tweezer_2024",
@@ -10974,6 +10983,22 @@
             {
               "source": "tang_multifocal_author_abstract_2026",
               "location": "dc:description，双光子纳米打印的晶格周期"
+            }
+          ]
+        },
+        {
+          "id": "axial_scan_step_um",
+          "label": "轴向扫描步长 (μm)",
+          "numeric": true,
+          "definition": "轴向强度扫描相邻采样面的名义距离。",
+          "conditions": "注明扫描的器件、光路和取样轴；残余焦移、绝对焦位及估计误差需要各自证据。",
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B36 Appendix C 续段首句及显微接收光路"
             }
           ]
         }
@@ -163100,7 +163125,7 @@
               "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d；印刷 pp.B35–B36 Appendix C",
               "note": "实物离散测量波长。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "spectral_sampling": "discrete_rgb"
             },
             "illumination": {
@@ -163117,7 +163142,7 @@
               "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
               "note": "归一化轴向实测图和正文给出三色同一设计焦距附近的聚焦。缺少逐色峰位表、校准及残余焦移的不确定度。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "correction": "longitudinal_chromatic_aberration",
               "design_reference_plane_um": 125,
               "sample_wavelengths_nm": [
@@ -163149,13 +163174,18 @@
               "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d；印刷 p.B33 Fig. 4a–Fig. 4d；印刷 pp.B35–B36 Appendix C",
               "note": "电动台按 0.5 μm 采集 x–y 强度图，50× Olympus LMPLFLN 和 Lumenera INFINITY2-2 继像。图 4 用各波长焦斑，未给焦面精确 z、横向有效采样、截线方向或去背景条件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "axial_step_um": 0.5,
               "evaluation_plane_um": null,
               "transverse_profile_direction": null,
               "object_plane_pixel_size_um": null,
               "field_angle_deg": null,
-              "focal_plane_selection": "author_reported_per_wavelength_focus"
+              "focal_plane_selection": "author_reported_per_wavelength_focus",
+              "axial_plot_extent_um": [
+                90,
+                160
+              ],
+              "axial_plot_reference_um": 125
             },
             "fwhm_um": {
               "value": 0.2985,
@@ -163163,7 +163193,7 @@
               "location": "印刷 p.B33 §2 FWHM 段；Fig. 4d，450 nm",
               "note": "原文实测 298.5 nm。剖面方位未指明。Table 1 的 This work 0.265 μm 对应正文 Airy 参考的舍入值。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "display": "0.2985",
               "original_value": 298.5,
               "original_unit": "nm",
@@ -163175,7 +163205,7 @@
               "location": "印刷 p.B33 §2 Airy 参考宽度段；Fig. 4d；p.B37 Table 1, This work",
               "note": "正文 Airy 理论参考 264.6 nm，Table 1 对应舍入值 0.265 μm。保留作者印字和公式，精确计算所用的未舍入 NA 未给。",
               "basis": "model",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "display": "0.2646",
               "original_value": 264.6,
               "original_unit": "nm",
@@ -163190,7 +163220,7 @@
               "location": "印刷 p.B34 §2 首段；p.B33 Fig. 4d；p.B37 Table 1, This work",
               "note": "作者将实测剖面和理想 Airy 剖面等积分归一，再比较中心强度。原始强度、积分窗和背景处理未知。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "calculation_origin": "authors",
               "reference_model": "ideal_airy_function",
               "normalization": "equal_integrated_profile_power"
@@ -163201,7 +163231,7 @@
               "location": "印刷 p.B32 §2 实测效率段；印刷 pp.B35–B36 Appendix C",
               "note": "作者由该波长焦区实测功率对总入射功率求比。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "calculation_origin": "authors",
               "denominator": "total_incident_power"
             },
@@ -163219,7 +163249,7 @@
               "location": "印刷 pp.B35–B36 Appendix C",
               "note": "功率计为 Thorlabs PM120VA。主文基线入射偏振和光阑计量的详细归一范围未说明。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "aperture_shape": "circle",
               "radius_fwhm_multiple": 4,
               "denominator": "total_incident_power"
@@ -163230,7 +163260,7 @@
               "location": "印刷 p.B33 Fig. 4g；p.B34 Eq. (3)；p.B37 Data Availability",
               "note": "作者对二维实测焦斑强度作傅里叶变换并除以其总积分，令零频为 1。纵轴 0–1，未说明绘图所用的一维方向、场角标定、重采样、积分窗和有效像素尺寸。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "calculation_origin": "authors",
               "mtf_kind": "measured_psf_fourier",
               "frequency_unit": "cycles/μm",
@@ -163255,8 +163285,33 @@
                 "author_numeric_mtf": null,
                 "raw_psf": null,
                 "independently_recomputed_mtf": null,
-                "object_plane_pixel_size_um": null
-              }
+                "object_plane_pixel_size_um": null,
+                "repository_check": "2026-12-01 POSTECH OASIS 题录及课题组目录回指正式论文；DataCite 和 Zenodo 按 DOI 查无匹配原始数组。"
+              },
+              "sourceIds": [
+                "baek_sim_rgb_pdf_2022",
+                "baek_postech_repository_2022"
+              ]
+            },
+            "axial_scan_step_um": {
+              "value": 0.5,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B36 Appendix C 续段首句及显微接收光路",
+              "note": "电动移台随 50× 物镜及 CCD 沿 z 轴扫描。Fig. 3d 的绘图区间为 90–160 μm，实际逐帧峰位和不确定度未列表。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "axis": "z",
+              "sampling": "motorized_axial_intensity_stack"
+            },
+            "lattice_period_nm": {
+              "value": 230,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B32 §2 第一段及 Fig. 2a，B36 Fig. 8",
+              "note": "该设计色的纳米柱子阵列周期。三色子阵列共存于一只实物；文中未分色测量实际周期。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "subarray_design_wavelength_nm": 450,
+              "lattice_scope": "color_subarray"
             }
           }
         },
@@ -163317,7 +163372,7 @@
               "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d；印刷 pp.B35–B36 Appendix C",
               "note": "实物离散测量波长。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "spectral_sampling": "discrete_rgb"
             },
             "illumination": {
@@ -163334,7 +163389,7 @@
               "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
               "note": "归一化轴向实测图和正文给出三色同一设计焦距附近的聚焦。缺少逐色峰位表、校准及残余焦移的不确定度。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "correction": "longitudinal_chromatic_aberration",
               "design_reference_plane_um": 125,
               "sample_wavelengths_nm": [
@@ -163366,13 +163421,18 @@
               "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d；印刷 p.B33 Fig. 4b–Fig. 4e；印刷 pp.B35–B36 Appendix C",
               "note": "电动台按 0.5 μm 采集 x–y 强度图，50× Olympus LMPLFLN 和 Lumenera INFINITY2-2 继像。图 4 用各波长焦斑，未给焦面精确 z、横向有效采样、截线方向或去背景条件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "axial_step_um": 0.5,
               "evaluation_plane_um": null,
               "transverse_profile_direction": null,
               "object_plane_pixel_size_um": null,
               "field_angle_deg": null,
-              "focal_plane_selection": "author_reported_per_wavelength_focus"
+              "focal_plane_selection": "author_reported_per_wavelength_focus",
+              "axial_plot_extent_um": [
+                90,
+                160
+              ],
+              "axial_plot_reference_um": 125
             },
             "fwhm_um": {
               "value": 0.3234,
@@ -163380,7 +163440,7 @@
               "location": "印刷 p.B33 §2 FWHM 段；Fig. 4e，532 nm",
               "note": "原文实测 323.4 nm。剖面方位未指明。Table 1 的 This work 0.313 μm 对应正文 Airy 参考的舍入值。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "display": "0.3234",
               "original_value": 323.4,
               "original_unit": "nm",
@@ -163392,7 +163452,7 @@
               "location": "印刷 p.B33 §2 Airy 参考宽度段；Fig. 4e；p.B37 Table 1, This work",
               "note": "正文 Airy 理论参考 312.8 nm，Table 1 对应舍入值 0.313 μm。保留作者印字和公式，精确计算所用的未舍入 NA 未给。",
               "basis": "model",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "display": "0.3128",
               "original_value": 312.8,
               "original_unit": "nm",
@@ -163407,7 +163467,7 @@
               "location": "印刷 p.B34 §2 首段；p.B33 Fig. 4e；p.B37 Table 1, This work",
               "note": "作者将实测剖面和理想 Airy 剖面等积分归一，再比较中心强度。原始强度、积分窗和背景处理未知。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "calculation_origin": "authors",
               "reference_model": "ideal_airy_function",
               "normalization": "equal_integrated_profile_power"
@@ -163418,7 +163478,7 @@
               "location": "印刷 p.B32 §2 实测效率段；印刷 pp.B35–B36 Appendix C",
               "note": "作者由该波长焦区实测功率对总入射功率求比。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "calculation_origin": "authors",
               "denominator": "total_incident_power"
             },
@@ -163436,7 +163496,7 @@
               "location": "印刷 pp.B35–B36 Appendix C",
               "note": "功率计为 Thorlabs PM120VA。主文基线入射偏振和光阑计量的详细归一范围未说明。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "aperture_shape": "circle",
               "radius_fwhm_multiple": 4,
               "denominator": "total_incident_power"
@@ -163447,7 +163507,7 @@
               "location": "印刷 p.B33 Fig. 4h；p.B34 Eq. (3)；p.B37 Data Availability",
               "note": "作者对二维实测焦斑强度作傅里叶变换并除以其总积分，令零频为 1。纵轴 0–1，未说明绘图所用的一维方向、场角标定、重采样、积分窗和有效像素尺寸。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "calculation_origin": "authors",
               "mtf_kind": "measured_psf_fourier",
               "frequency_unit": "cycles/μm",
@@ -163472,8 +163532,33 @@
                 "author_numeric_mtf": null,
                 "raw_psf": null,
                 "independently_recomputed_mtf": null,
-                "object_plane_pixel_size_um": null
-              }
+                "object_plane_pixel_size_um": null,
+                "repository_check": "2026-12-01 POSTECH OASIS 题录及课题组目录回指正式论文；DataCite 和 Zenodo 按 DOI 查无匹配原始数组。"
+              },
+              "sourceIds": [
+                "baek_sim_rgb_pdf_2022",
+                "baek_postech_repository_2022"
+              ]
+            },
+            "axial_scan_step_um": {
+              "value": 0.5,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B36 Appendix C 续段首句及显微接收光路",
+              "note": "电动移台随 50× 物镜及 CCD 沿 z 轴扫描。Fig. 3d 的绘图区间为 90–160 μm，实际逐帧峰位和不确定度未列表。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "axis": "z",
+              "sampling": "motorized_axial_intensity_stack"
+            },
+            "lattice_period_nm": {
+              "value": 460,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B32 §2 第一段及 Fig. 2a，B36 Fig. 8",
+              "note": "该设计色的纳米柱子阵列周期。三色子阵列共存于一只实物；文中未分色测量实际周期。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "subarray_design_wavelength_nm": 532,
+              "lattice_scope": "color_subarray"
             }
           }
         },
@@ -163534,7 +163619,7 @@
               "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d；印刷 pp.B35–B36 Appendix C",
               "note": "实物离散测量波长。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "spectral_sampling": "discrete_rgb"
             },
             "illumination": {
@@ -163551,7 +163636,7 @@
               "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
               "note": "归一化轴向实测图和正文给出三色同一设计焦距附近的聚焦。缺少逐色峰位表、校准及残余焦移的不确定度。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "correction": "longitudinal_chromatic_aberration",
               "design_reference_plane_um": 125,
               "sample_wavelengths_nm": [
@@ -163583,13 +163668,18 @@
               "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d；印刷 p.B33 Fig. 4c–Fig. 4f；印刷 pp.B35–B36 Appendix C",
               "note": "电动台按 0.5 μm 采集 x–y 强度图，50× Olympus LMPLFLN 和 Lumenera INFINITY2-2 继像。图 4 用各波长焦斑，未给焦面精确 z、横向有效采样、截线方向或去背景条件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "axial_step_um": 0.5,
               "evaluation_plane_um": null,
               "transverse_profile_direction": null,
               "object_plane_pixel_size_um": null,
               "field_angle_deg": null,
-              "focal_plane_selection": "author_reported_per_wavelength_focus"
+              "focal_plane_selection": "author_reported_per_wavelength_focus",
+              "axial_plot_extent_um": [
+                90,
+                160
+              ],
+              "axial_plot_reference_um": 125
             },
             "fwhm_um": {
               "value": 0.4571,
@@ -163597,7 +163687,7 @@
               "location": "印刷 p.B33 §2 FWHM 段；Fig. 4f，700 nm",
               "note": "原文实测 457.1 nm。剖面方位未指明。Table 1 的 This work 0.412 μm 对应正文 Airy 参考的舍入值。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "display": "0.4571",
               "original_value": 457.1,
               "original_unit": "nm",
@@ -163609,7 +163699,7 @@
               "location": "印刷 p.B33 §2 Airy 参考宽度段；Fig. 4f；p.B37 Table 1, This work",
               "note": "正文 Airy 理论参考 411.6 nm，Table 1 对应舍入值 0.412 μm。保留作者印字和公式，精确计算所用的未舍入 NA 未给。",
               "basis": "model",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "display": "0.4116",
               "original_value": 411.6,
               "original_unit": "nm",
@@ -163624,7 +163714,7 @@
               "location": "印刷 p.B34 §2 首段；p.B33 Fig. 4f；p.B37 Table 1, This work",
               "note": "作者将实测剖面和理想 Airy 剖面等积分归一，再比较中心强度。原始强度、积分窗和背景处理未知。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "calculation_origin": "authors",
               "reference_model": "ideal_airy_function",
               "normalization": "equal_integrated_profile_power"
@@ -163635,7 +163725,7 @@
               "location": "印刷 p.B32 §2 实测效率段；印刷 pp.B35–B36 Appendix C",
               "note": "作者由该波长焦区实测功率对总入射功率求比。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "calculation_origin": "authors",
               "denominator": "total_incident_power"
             },
@@ -163653,7 +163743,7 @@
               "location": "印刷 pp.B35–B36 Appendix C",
               "note": "功率计为 Thorlabs PM120VA。主文基线入射偏振和光阑计量的详细归一范围未说明。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "aperture_shape": "circle",
               "radius_fwhm_multiple": 4,
               "denominator": "total_incident_power"
@@ -163664,7 +163754,7 @@
               "location": "印刷 p.B33 Fig. 4i；p.B34 Eq. (3)；p.B37 Data Availability",
               "note": "作者对二维实测焦斑强度作傅里叶变换并除以其总积分，令零频为 1。纵轴 0–1，未说明绘图所用的一维方向、场角标定、重采样、积分窗和有效像素尺寸。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "calculation_origin": "authors",
               "mtf_kind": "measured_psf_fourier",
               "frequency_unit": "cycles/μm",
@@ -163689,8 +163779,33 @@
                 "author_numeric_mtf": null,
                 "raw_psf": null,
                 "independently_recomputed_mtf": null,
-                "object_plane_pixel_size_um": null
-              }
+                "object_plane_pixel_size_um": null,
+                "repository_check": "2026-12-01 POSTECH OASIS 题录及课题组目录回指正式论文；DataCite 和 Zenodo 按 DOI 查无匹配原始数组。"
+              },
+              "sourceIds": [
+                "baek_sim_rgb_pdf_2022",
+                "baek_postech_repository_2022"
+              ]
+            },
+            "axial_scan_step_um": {
+              "value": 0.5,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B36 Appendix C 续段首句及显微接收光路",
+              "note": "电动移台随 50× 物镜及 CCD 沿 z 轴扫描。Fig. 3d 的绘图区间为 90–160 μm，实际逐帧峰位和不确定度未列表。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "axis": "z",
+              "sampling": "motorized_axial_intensity_stack"
+            },
+            "lattice_period_nm": {
+              "value": 460,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B32 §2 第一段及 Fig. 2a，B36 Fig. 8",
+              "note": "该设计色的纳米柱子阵列周期。三色子阵列共存于一只实物；文中未分色测量实际周期。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "subarray_design_wavelength_nm": 700,
+              "lattice_scope": "color_subarray"
             }
           }
         },
@@ -163801,6 +163916,414 @@
               "note": "Appendix D 未重述该装置的焦圈与入射参照。主测量协议见 Appendix C，不直接套用。",
               "basis": "reported_configuration",
               "checked_on": "2026-11-19"
+            }
+          }
+        },
+        {
+          "study_id": "baek2022",
+          "specimen_id": "sim_d450",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "module": "",
+          "id": "baek2022_d450_ccd_450",
+          "model": "Baek 2022 · 直接相机标靶 · 450 nm",
+          "variant": "450 μm 空间交错实物的成像光路",
+          "measurement_scope": "直接相机未取得图像；作者归因于蓝光成像效率低。图中有 532 nm 的直接 CCD 图。作者对 450、700 nm 描述了 CCD 和 sCMOS 未取得图像的原因。",
+          "values": {
+            "diameter_um": {
+              "value": 450,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "该节直接给出制造器件直径，与同文 20 μm FDTD 模型分别记录。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "na": {
+              "value": 0.87,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "作者报告的标称数值孔径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "design_focal_um": {
+              "value": 125,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "作者设计的 f_d。图示共用参考面并未提供逐色精确的实测峰位。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "wavelength_nm": {
+              "value": 450,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 5a–b 与左栏标靶成像段",
+              "note": "此条为成像实验的照明条件。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "measurement_channel": "imaging"
+            },
+            "illumination": {
+              "value": "450 nm · 直接相机标靶尝试",
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 5a–b 与左栏标靶成像段",
+              "note": "图中有 532 nm 的直接 CCD 图。作者对 450、700 nm 描述了 CCD 和 sCMOS 未取得图像的原因。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "acquisition_path": "ccd",
+              "capture_status": "no_image_obtained",
+              "target": "negative 1951 USAF, Thorlabs R3L1S4N",
+              "image_plane_across_channels": null
+            },
+            "chromatic": {
+              "value": "直接相机未取得图像；作者归因于蓝光成像效率低",
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 5a–b 与左栏标靶成像段",
+              "note": "图中有 532 nm 的直接 CCD 图。作者对 450、700 nm 描述了 CCD 和 sCMOS 未取得图像的原因。 物方分辨限、逐色位移、MTF 与 SNR 均未从靶图取值。",
+              "basis": "measured",
+              "checked_on": "2026-12-01",
+              "acquisition_path": "ccd",
+              "capture_status": "no_image_obtained"
+            }
+          }
+        },
+        {
+          "study_id": "baek2022",
+          "specimen_id": "sim_d450",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "module": "",
+          "id": "baek2022_d450_screen_450",
+          "model": "Baek 2022 · 斜拍屏幕数字 · 450 nm",
+          "variant": "450 μm 空间交错实物的成像光路",
+          "measurement_scope": "相机斜拍屏幕，展示同一靶上数字“5”。每色分别拍摄屏幕上放大的同一数字，作者注明斜拍带来畸变。未报告同时三色曝光、换色时焦面是否固定或几何配准精度。",
+          "values": {
+            "diameter_um": {
+              "value": 450,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "该节直接给出制造器件直径，与同文 20 μm FDTD 模型分别记录。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "na": {
+              "value": 0.87,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "作者报告的标称数值孔径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "design_focal_um": {
+              "value": 125,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "作者设计的 f_d。图示共用参考面并未提供逐色精确的实测峰位。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "wavelength_nm": {
+              "value": 450,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 6a–b 与跨栏的屏摄段",
+              "note": "此条为成像实验的照明条件。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "measurement_channel": "imaging"
+            },
+            "illumination": {
+              "value": "450 nm · 分色照明与屏摄",
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 6a–b 与跨栏的屏摄段",
+              "note": "每色分别拍摄屏幕上放大的同一数字，作者注明斜拍带来畸变。未报告同时三色曝光、换色时焦面是否固定或几何配准精度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "acquisition_path": "screen",
+              "capture_status": "captured",
+              "target": "negative 1951 USAF, Thorlabs R3L1S4N",
+              "image_plane_across_channels": null
+            },
+            "chromatic": {
+              "value": "相机斜拍屏幕，展示同一靶上数字“5”",
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 6a–b 与跨栏的屏摄段",
+              "note": "每色分别拍摄屏幕上放大的同一数字，作者注明斜拍带来畸变。未报告同时三色曝光、换色时焦面是否固定或几何配准精度。 物方分辨限、逐色位移、MTF 与 SNR 均未从靶图取值。",
+              "basis": "measured",
+              "checked_on": "2026-12-01",
+              "acquisition_path": "screen",
+              "capture_status": "captured"
+            }
+          }
+        },
+        {
+          "study_id": "baek2022",
+          "specimen_id": "sim_d450",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "module": "",
+          "id": "baek2022_d450_ccd_532",
+          "model": "Baek 2022 · 直接相机标靶 · 532 nm",
+          "variant": "450 μm 空间交错实物的成像光路",
+          "measurement_scope": "CCD 实拍 1951 USAF 负靶。图中有 532 nm 的直接 CCD 图。作者对 450、700 nm 描述了 CCD 和 sCMOS 未取得图像的原因。",
+          "values": {
+            "diameter_um": {
+              "value": 450,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "该节直接给出制造器件直径，与同文 20 μm FDTD 模型分别记录。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "na": {
+              "value": 0.87,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "作者报告的标称数值孔径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "design_focal_um": {
+              "value": 125,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "作者设计的 f_d。图示共用参考面并未提供逐色精确的实测峰位。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 5a–b 与左栏标靶成像段",
+              "note": "此条为成像实验的照明条件。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "measurement_channel": "imaging"
+            },
+            "illumination": {
+              "value": "532 nm · 直接相机标靶尝试",
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 5a–b 与左栏标靶成像段",
+              "note": "图中有 532 nm 的直接 CCD 图。作者对 450、700 nm 描述了 CCD 和 sCMOS 未取得图像的原因。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "acquisition_path": "ccd",
+              "capture_status": "captured",
+              "target": "negative 1951 USAF, Thorlabs R3L1S4N",
+              "image_plane_across_channels": null
+            },
+            "chromatic": {
+              "value": "CCD 实拍 1951 USAF 负靶",
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 5a–b 与左栏标靶成像段",
+              "note": "图中有 532 nm 的直接 CCD 图。作者对 450、700 nm 描述了 CCD 和 sCMOS 未取得图像的原因。 物方分辨限、逐色位移、MTF 与 SNR 均未从靶图取值。",
+              "basis": "measured",
+              "checked_on": "2026-12-01",
+              "acquisition_path": "ccd",
+              "capture_status": "captured"
+            }
+          }
+        },
+        {
+          "study_id": "baek2022",
+          "specimen_id": "sim_d450",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "module": "",
+          "id": "baek2022_d450_screen_532",
+          "model": "Baek 2022 · 斜拍屏幕数字 · 532 nm",
+          "variant": "450 μm 空间交错实物的成像光路",
+          "measurement_scope": "相机斜拍屏幕，展示同一靶上数字“5”。每色分别拍摄屏幕上放大的同一数字，作者注明斜拍带来畸变。未报告同时三色曝光、换色时焦面是否固定或几何配准精度。",
+          "values": {
+            "diameter_um": {
+              "value": 450,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "该节直接给出制造器件直径，与同文 20 μm FDTD 模型分别记录。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "na": {
+              "value": 0.87,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "作者报告的标称数值孔径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "design_focal_um": {
+              "value": 125,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "作者设计的 f_d。图示共用参考面并未提供逐色精确的实测峰位。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 6a–b 与跨栏的屏摄段",
+              "note": "此条为成像实验的照明条件。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "measurement_channel": "imaging"
+            },
+            "illumination": {
+              "value": "532 nm · 分色照明与屏摄",
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 6a–b 与跨栏的屏摄段",
+              "note": "每色分别拍摄屏幕上放大的同一数字，作者注明斜拍带来畸变。未报告同时三色曝光、换色时焦面是否固定或几何配准精度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "acquisition_path": "screen",
+              "capture_status": "captured",
+              "target": "negative 1951 USAF, Thorlabs R3L1S4N",
+              "image_plane_across_channels": null
+            },
+            "chromatic": {
+              "value": "相机斜拍屏幕，展示同一靶上数字“5”",
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 6a–b 与跨栏的屏摄段",
+              "note": "每色分别拍摄屏幕上放大的同一数字，作者注明斜拍带来畸变。未报告同时三色曝光、换色时焦面是否固定或几何配准精度。 物方分辨限、逐色位移、MTF 与 SNR 均未从靶图取值。",
+              "basis": "measured",
+              "checked_on": "2026-12-01",
+              "acquisition_path": "screen",
+              "capture_status": "captured"
+            }
+          }
+        },
+        {
+          "study_id": "baek2022",
+          "specimen_id": "sim_d450",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "module": "",
+          "id": "baek2022_d450_ccd_700",
+          "model": "Baek 2022 · 直接相机标靶 · 700 nm",
+          "variant": "450 μm 空间交错实物的成像光路",
+          "measurement_scope": "直接相机未取得图像；作者说明红光超连续光源强度弱。图中有 532 nm 的直接 CCD 图。作者对 450、700 nm 描述了 CCD 和 sCMOS 未取得图像的原因。",
+          "values": {
+            "diameter_um": {
+              "value": 450,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "该节直接给出制造器件直径，与同文 20 μm FDTD 模型分别记录。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "na": {
+              "value": 0.87,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "作者报告的标称数值孔径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "design_focal_um": {
+              "value": 125,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "作者设计的 f_d。图示共用参考面并未提供逐色精确的实测峰位。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "wavelength_nm": {
+              "value": 700,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 5a–b 与左栏标靶成像段",
+              "note": "此条为成像实验的照明条件。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "measurement_channel": "imaging"
+            },
+            "illumination": {
+              "value": "700 nm · 直接相机标靶尝试",
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 5a–b 与左栏标靶成像段",
+              "note": "图中有 532 nm 的直接 CCD 图。作者对 450、700 nm 描述了 CCD 和 sCMOS 未取得图像的原因。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "acquisition_path": "ccd",
+              "capture_status": "no_image_obtained",
+              "target": "negative 1951 USAF, Thorlabs R3L1S4N",
+              "image_plane_across_channels": null
+            },
+            "chromatic": {
+              "value": "直接相机未取得图像；作者说明红光超连续光源强度弱",
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 5a–b 与左栏标靶成像段",
+              "note": "图中有 532 nm 的直接 CCD 图。作者对 450、700 nm 描述了 CCD 和 sCMOS 未取得图像的原因。 物方分辨限、逐色位移、MTF 与 SNR 均未从靶图取值。",
+              "basis": "measured",
+              "checked_on": "2026-12-01",
+              "acquisition_path": "ccd",
+              "capture_status": "no_image_obtained"
+            }
+          }
+        },
+        {
+          "study_id": "baek2022",
+          "specimen_id": "sim_d450",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "module": "",
+          "id": "baek2022_d450_screen_700",
+          "model": "Baek 2022 · 斜拍屏幕数字 · 700 nm",
+          "variant": "450 μm 空间交错实物的成像光路",
+          "measurement_scope": "相机斜拍屏幕，展示同一靶上数字“5”。每色分别拍摄屏幕上放大的同一数字，作者注明斜拍带来畸变。未报告同时三色曝光、换色时焦面是否固定或几何配准精度。",
+          "values": {
+            "diameter_um": {
+              "value": 450,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "该节直接给出制造器件直径，与同文 20 μm FDTD 模型分别记录。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "na": {
+              "value": 0.87,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "作者报告的标称数值孔径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "design_focal_um": {
+              "value": 125,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 p.B32 §2 实物表征段；p.B33 Fig. 3c–d",
+              "note": "作者设计的 f_d。图示共用参考面并未提供逐色精确的实测峰位。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "wavelength_nm": {
+              "value": 700,
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 6a–b 与跨栏的屏摄段",
+              "note": "此条为成像实验的照明条件。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "measurement_channel": "imaging"
+            },
+            "illumination": {
+              "value": "700 nm · 分色照明与屏摄",
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 6a–b 与跨栏的屏摄段",
+              "note": "每色分别拍摄屏幕上放大的同一数字，作者注明斜拍带来畸变。未报告同时三色曝光、换色时焦面是否固定或几何配准精度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "acquisition_path": "screen",
+              "capture_status": "captured",
+              "target": "negative 1951 USAF, Thorlabs R3L1S4N",
+              "image_plane_across_channels": null
+            },
+            "chromatic": {
+              "value": "相机斜拍屏幕，展示同一靶上数字“5”",
+              "source": "baek_sim_rgb_pdf_2022",
+              "location": "印刷 B34 Fig. 6a–b 与跨栏的屏摄段",
+              "note": "每色分别拍摄屏幕上放大的同一数字，作者注明斜拍带来畸变。未报告同时三色曝光、换色时焦面是否固定或几何配准精度。 物方分辨限、逐色位移、MTF 与 SNR 均未从靶图取值。",
+              "basis": "measured",
+              "checked_on": "2026-12-01",
+              "acquisition_path": "screen",
+              "capture_status": "captured"
             }
           }
         },
