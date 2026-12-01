@@ -69,3 +69,20 @@ QUALITY-001e已接着核查[Lin正式主文](https://www.nature.com/articles/s41
 线上独立无头Google Chrome复验：Chang散点横轴400μm/纵轴12500μm及双轴投影读数，四份同文材料共用一个编号，MTF单元格到原始材料再返回原单元格，分享重载，可见光前后10篇/82行→7篇/29行，Lin可见光四谱点及CSV保留模拟/实测说明。1440/1024/768/390/375/320六视口无页面错误或页面横向溢出；桌面散点和320宽表格截图已查看，表格内部滚动保留。原始主文/SI/审稿/作者条目链接均与实际读到的来源一致，未将链接可点击等同数据公开。
 
 仅关闭QUALITY-001d的有范围公开性核查；原始数据缺口保留。QUALITY-001e的本批证据边界已发布，逐波长焦距补证仍开放。持续目标保持active。接续Chen2019主文/SI已合法取得并提取文本，尚未录入数值；分别SHA256=`536b806b00025967b76630b79f6f16f2be4432fb899fdc6508edb18cc6ad44ea`与`24f5ac948f366fbab5d140532bc12436df0166377887f06d8a62950d936b3d54`。
+
+## 2026-12-01 白光标靶分色与公开原始数据复查
+
+同一枚 400 μm、名义 NA 0.02 透镜有三种实验条件。主文 Fig. 3D–G 与补件 Fig. S6 对应单色焦场表征。Fig. 4A–D 对应准直白光照明的 USAF 1951 标靶。Fig. 4E、G、I 则是从全高清 LCD 经 15 倍缩小投到物面的三幅图案的实拍结果，F、H、J 为参考图。后三组六幅图共用一个图案中继配置。作者指出选镜针孔限制了场边光线。论文末段提出显微及多光谱成像用途。[主文 pp.5–8](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/PMC11544246.1.pdf#page=5)
+
+标靶光路以 0.5 mm 针孔选择镜片，配 30 mm 消色差双胶合管镜组成 2f–2f 中继。作者指出白光整幅图最细可辨组元是 G5E6，对应物方 57 lp/mm、线宽 8.77 μm。量纲复核为 1000/(2 × 8.77) ≈ 57.0 lp/mm。S9 说明三色来自同一次彩色 CCD 采集，S12a–c 分别平均九条相邻截线，横轴为像素，纵轴为任意单位的强度。G5E6 在蓝通道可辨、绿通道可辨但对比较低、红通道不可辨。S12d 使用 MATLAB rgb2gray，作者称剖面接近绿通道。各通道的独立极限、对应的中心波长及定量对比阈值待核。[白光整图及分色图](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/PMC11544246.1.pdf#page=7) · [补件 S9](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM1_ESM.pdf#page=9) · [Fig. S12](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM1_ESM.pdf#page=23)
+
+单色记录分别定位至 S6 的 400、450、500、550、600、650、700 nm 七面板。按作者的实测 PSF 作二维傅里叶变换并取模，标记为作者由实测计算。S5 以 450、550、600 nm 定性讨论 57 lp/mm 的传递，分别指出对比清楚、接近截止、超出截止。公开审稿 PDF p.20 的回复正文提到 650 nm；p.21 引用拟增补的文字时又使用 600 nm。数据库保留各自原述。MTF 数值、截止频率及每个谱点的实测焦距留空。主文给 12.5 mm 设计焦面并概述带内焦点稳定；篇级最佳焦距偏差 1.61% 的器件归属与详细统计口径仍待核。[补件 S5](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM1_ESM.pdf#page=6) · [Fig. S6](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM1_ESM.pdf#page=17) · [审稿回复](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM2_ESM.pdf#page=20)
+
+| 当日复查入口 | 结果 |
+| --- | --- |
+| [期刊页](https://www.nature.com/articles/s41467-024-53701-8#data-availability)及[实验室条目](https://nanolight.psu.edu/publications/) | 期刊给出补件和审稿回应两份 PDF，数据声明为向通讯作者合理请求。实验室在该论文条目下仅列出版链接与 SOM。 |
+| [PMC 完整对象清单](https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC11544246.1%2F) | 返回 10 项，未截断。包含四张排版图、两份附件，以及四种主文格式。三份 PDF 均无嵌入附件。 |
+| [DataCite 关联 DOI](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1038%2Fs41467-024-53701-8%22)、[Zenodo DOI 后缀](https://zenodo.org/api/records?q=%22s41467-024-53701-8%22)、[GitHub 题名片段](https://api.github.com/search/repositories?q=%22Achromatic%20metalenses%20for%20full%20visible%20spectrum%22) | 查询均返回 0。GitHub 检索限公开仓库元数据。Figshare API 按资源 DOI 的请求返回 HTTP 403，该入口此次未能核实。 |
+| [主文 PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/PMC11544246.1.pdf)、[补件 PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM1_ESM.pdf)、[审稿 PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM2_ESM.pdf) | 当日重取的 SHA-256 依次为 `d0e68a3ab84bb6c78cf843981f2980b0be952916c16478e845d71a8e0de238b1`、`ffd9cd70b5cce3039855dd285bcc51036ff133273a593c5de54bf3cefec328c0`、`3e0e223c5ce5fb30ea765e507fc836ab4fd2019130b90830e1c5284ed1aeb12d`。前两份与用户指定目录中的 PDF 字节一致。 |
+
+此次核查仍缺作者的 S/T 数表或原始二维 PSF、物方像素尺度、场点与焦面选择、校正和归一化条件。本库复算栏为空。

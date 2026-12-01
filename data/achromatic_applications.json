@@ -173,6 +173,10 @@
     "wireless_power": {
       "label": "无线能量传输",
       "domains": []
+    },
+    "multispectral": {
+      "label": "多光谱成像",
+      "domains": []
     }
   },
   "studies": {
@@ -304,17 +308,34 @@
     },
     "chang2024": {
       "source": "chang_dispersion_2024",
-      "record": "chang2024_d400",
+      "record": "chang2024_d400_usaf_white",
       "metrics": [
         "diameter_um",
-        "na"
+        "na",
+        "resolved_test_frequency_lpmm",
+        "resolved_test_line_width_um"
       ],
       "needs": [
         {
           "application": "camera",
           "stage": "demonstrated",
-          "location": "摘要及 400 μm 镜全彩成像实验",
-          "need": "用 400 μm、NA 0.02 的镜片验证全可见光彩色图像再现。"
+          "source": "chang_dispersion_pmc_pdf_2024",
+          "location": "主文 p.5 成像段、p.6 彩色图案段、p.7 Fig. 4A–J 与 p.8 光路",
+          "need": "同片白光实拍 G5E6（57 lp/mm、8.77 μm），蓝绿可辨、红不可辨；另拍三幅 LCD 全彩图案。"
+        },
+        {
+          "application": "micro",
+          "stage": "proposed",
+          "source": "chang_dispersion_pmc_pdf_2024",
+          "location": "主文 p.7 Discussion 末段，broadband achromatic objective lenses for microscopy",
+          "need": "作者展望宽带消色差显微物镜。所展示的两组目标为 USAF 靶与 LCD 图案。"
+        },
+        {
+          "application": "multispectral",
+          "stage": "proposed",
+          "source": "chang_dispersion_pmc_pdf_2024",
+          "location": "主文 p.7 Discussion 末段，imaging lenses in multi-spectral imaging systems",
+          "need": "作者提出将这类透镜用于多光谱成像系统。相机演示只给白光标靶与全彩图案。"
         }
       ]
     },
