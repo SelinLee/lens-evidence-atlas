@@ -80,3 +80,34 @@ test('Verification preserves normalization uncertainty and a matching single-wav
  values('bench_450').focus_error_pct.sample_wavelengths_nm=[532];
  assert.throws(()=>validateDevices(changed,catalog),/focal error context/);
 });
+
+test('Jeon application evidence stays with each optical setup and its primary sources', () => {
+  const requirements = JSON.parse(readFileSync(new URL('../data/application_requirements.json', import.meta.url)));
+  const results = requirements.applications.flatMap(app => app.tasks.flatMap(task =>
+    task.metrics.flatMap(metric => metric.results.filter(r => r.study_id === 'jeon2026grayscale'))));
+  const eligible = rows.filter(row => !row.comparison_exclusion);
+  assert.deepEqual(new Set(results.map(r => r.record_id)), new Set(eligible.map(row => row.id)));
+
+  for (let i = 0; i < 6; i++) {
+    const target = cell('usaf_' + i);
+    const frequency = target.test_pattern_frequency_lpmm;
+    assert.equal(frequency.value, 114);
+    assert.equal(frequency.basis, 'manufacturer_claim');
+    assert.equal(frequency.target_model, 'R3L1S4N');
+    assert.equal(target.resolved_test_frequency_lpmm, undefined);
+    assert.equal(target.mtf_curve, undefined);
+    if (i >= 3) assert.equal(target.wavelength_nm, undefined);
+  }
+  for (const n of [5, 10, 20]) assert.equal(cell('imprint_' + n).imprint_cycle_number.value, n);
+
+  const display = cell('oled_achromat').illumination;
+  assert.equal(display.reported_emitter, 'OLED');
+  assert.equal(display.verified_emitter, null);
+  const panel = results.find(r => r.record_id.endsWith('_oled_achromat') &&
+    r.supportingRefs?.some(ref => ref.source_id.startsWith('device-apple_')));
+  assert.deepEqual(panel.supportingRefs.map(ref => ref.source_id), [
+    'device-apple_ipad_pro_11_gen3_specs', 'device-apple_ipad_pro_129_gen3_specs',
+  ]);
+  assert.equal(cell('oled_achromat').strehl, undefined);
+  assert.equal(cell('bench_532').strehl.assessment_threshold, 0.8);
+});
