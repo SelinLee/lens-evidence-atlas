@@ -47,3 +47,25 @@ test('Chen 2018 reports one spectral peak relative to the bare lens with paralle
   stored.values.efficiency_protocol.reference_polarizers = 'crossed';
   assert.throws(() => validateDevices(invalid, catalog), /reference-lens efficiency peak context/);
 });
+
+test('Chen application results use the physical camera and the modeled immersion objective separately', () => {
+  const purposes = JSON.parse(readFileSync(new URL('../data/achromatic_applications.json', import.meta.url)));
+  const requirements = JSON.parse(readFileSync(new URL('../data/application_requirements.json', import.meta.url)));
+  const card = purposes.studies.chen2018metacorrector;
+  assert.equal(card.record, 'chen2018metacorrector_hybrid_overview');
+  assert.deepEqual(Object.fromEntries(card.needs.map(n => [n.application, n.stage])), {
+    camera: 'demonstrated', beam: 'component', micro: 'modeled'
+  });
+  function readingsFor(application) {
+    const tasks = requirements.applications.find(app => app.id === application).tasks;
+    return tasks.flatMap(task => task.metrics).flatMap(metric => metric.results)
+      .filter(r => r.study_id === 'chen2018metacorrector');
+  }
+  assert.ok(readingsFor('camera').some(r => r.record_id.endsWith('_hybrid_white') && r.anchor === '#page=13'));
+  const microscopy = readingsFor('micro');
+  assert.ok(microscopy.length > 0 && microscopy.every(r => r.record_id.endsWith('_zeiss_gdd')));
+  const modeled = rows.find(r => r.id.endsWith('_zeiss_gdd')).values.chromatic;
+  assert.deepEqual(modeled.wavefront_field_angles_deg, [0, 0.75, 1.5]);
+  assert.equal(modeled.rms_criterion_operator, '<');
+  assert.equal(rows.find(r => r.id.endsWith('_hybrid_white')).values.chromatic.lateral_shift_um, null);
+});

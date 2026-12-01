@@ -19,3 +19,9 @@ p7805 报告 Fig. 3a 的测量峰值约 35%。图注将分母写为入射光束�
 ## 来源边界
 
 两个 NUS PDF 用独立无头 Google Chrome 取得。正式正文为 8 页、3638839 字节，SHA256 `355745544c71ba2c10dd2dabb4b5f38870f43da587c9374185ec2d0e9a4cbf96`。补件为 14 页、886840 字节，SHA256 `31a0d7f2401f8ea063c4352a092ad8119d02640dea263b61076af7745ffd70d1`。两份 PDF 无嵌入附件，视觉复核主文 Figs. 1、3、4 与补件 S4–S6。ACS 补件下载及 Figshare 的公开 DOI／题名检索返回 403。DataCite 的精确关联 DOI 及相同论文题名检索均为零。逐波长焦位、原始二维 PSF、物方采样和 MTF 数列仍缺。库中新增 43 条、7 个配置，其中有无校正片的实测配置为两组。[NUS 正文](https://www.ece.nus.edu.sg/stfpage/eleqc/Weiting-NL2018.pdf) · [NUS 补件](https://www.ece.nus.edu.sg/stfpage/eleqc/Weiting-NL2018-SI.pdf) · [ACS 补件入口](https://pubs.acs.org/doi/suppl/10.1021/acs.nanolett.8b03567/suppl_file/nl8b03567_si_001.pdf)
+
+## 2026-12-01 应用任务复核
+
+本次 Crossref 引用计数为 239。同一文献分别支持常规相机标靶实拍、混合镜聚焦表征和油浸显微物镜设计。实物线宽 3.91 μm 是靶标几何，Fig. 3c 的七个轴扫波长、3e 的六个焦斑波长及 4a 的六个滤片中心分别录入。S8 上排面板标为裸镜，下排标为带校正片，图注首句写成相反顺序。以主文 Fig. 4a 和面板的镜组标签核对。作者给 Fig. 4a 的固定参考面在主文写 460 nm，在补件写 458 nm。[正文 Figs. 3–4](https://www.ece.nus.edu.sg/stfpage/eleqc/Weiting-NL2018.pdf#page=4) · [补件 S8](https://www.ece.nus.edu.sg/stfpage/eleqc/Weiting-NL2018-SI.pdf#page=12)
+
+补件 S9 白光未裁彩图以 25 μm 为标尺，光轴中心约在第 7 组首个图案。作者明确说明校正后仍见弱横向色移，并归于残余色差和其他离轴像差。缺比较通道、场角及位移数值。Fig. 5 的 NA 1.45 油浸物镜则是专利处方的模型，作者报告二阶校正后 475–700 nm 形成衍射受限焦斑，5c 展示 475、560、700 nm 三个模拟剖面。S10 比较 0°、0.75°、1.5° 的 RMS 波前误差；作者的衍射限判据为 < 0.075λ。缺逐场角波前数表和显微实测。[白光对照 S9](https://www.ece.nus.edu.sg/stfpage/eleqc/Weiting-NL2018-SI.pdf#page=13) · [物镜模型 Fig. 5](https://www.ece.nus.edu.sg/stfpage/eleqc/Weiting-NL2018.pdf#page=6) · [模型场角 S10](https://www.ece.nus.edu.sg/stfpage/eleqc/Weiting-NL2018-SI.pdf#page=14)
