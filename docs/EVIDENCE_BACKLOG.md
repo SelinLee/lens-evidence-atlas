@@ -912,3 +912,7 @@ Liu 等 2025 已纳入一篇、一件实物、六条记录。核实四个轴向�
 下一篇回到指定本地文献库中的 Balli 2020。已重取官方 14 表 Source Data 工作簿和补件，Crossref 221 引（2026-12-01）。主文 Fig. 1 图注注明成像图均经盲去卷积。优先把 300 μm、f/20 实物的标靶读数归到相应处理阶段，核查处理前图像是否公开，并关联不同口径小透镜各自的焦差与效率。[原作](https://doi.org/10.1038/s41467-020-17646-y) · [Source Data](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17646-y/MediaObjects/41467_2020_17646_MOESM3_ESM.xlsx)
 
 同期筛到 2026-11-24 正式上线的 RGB 消色差双层透镜（DOI 10.1002/adom.72066），Crossref 当日 0 引。武汉大学高影响力期刊指南列 Advanced Optical Materials 为中科院大类材料科学二区，页面未标明分区表版本；本次没有支持大类一区的证据，保留检索记录。[Crossref](https://api.crossref.org/works/10.1002/adom.72066) · [武汉大学期刊指南](https://topj.lib.whu.edu.cn/show.asp?cat=sci&id=12564)
+
+2026-12-01 已复核 Balli 2020。300 μm 的标靶成像结果及小口径实物的逐波长结果分别进入两项应用任务。当前查过的公开附件未提供盲去卷积前的标靶帧。对比度取样阶段、逐色绝对焦位、原始 PSF 仍待补证。[核查记录](BALLI_2020_AIR_SPACED_REVIEW_2026-11-19.md#2026-12-01-宽谱标靶成像与逐波长聚焦在应用表中的归属)
+
+下一篇沿后续引用复核 Balli 等 2021 的三维纳米孔透镜。独立 DOI 10.1515/nanoph-2020-0550，OpenAlex 在 2026-12-01 列 94 引，并列出本批 2020 论文。优先核对 450–1700 nm 的成像和聚焦证据，查明文中 100 与 200 μm 配置的用途、42% 效率归属与评价面，复用既有文献号。[机构原作入口](https://uknowledge.uky.edu/ece_facpub/43/) · [OpenAlex](https://openalex.org/W3130820442) · [已有核查](BALLI_2021_REVIEW_2026-11-18.md)

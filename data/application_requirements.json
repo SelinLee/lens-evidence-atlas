@@ -64,7 +64,10 @@
     "device-khor_achromatic_original_si_2017": "Khorasaninejad 等 2017，ACS 原始补件",
     "device-chung_inverse_pdf_2020": "Chung 与 Miller 2020，耶鲁作者组存档的正式期刊 PDF",
     "device-avayu_composite_pdf_2017": "Avayu 等 2017，期刊正式主文 PDF",
-    "device-avayu_composite_si_2017": "Avayu 等 2017，期刊补充材料"
+    "device-avayu_composite_si_2017": "Avayu 等 2017，期刊补充材料",
+    "device-balli_haml_pdf_2020": "Balli 等 2020，期刊主文",
+    "device-balli_haml_source_2020": "Balli 等 2020，期刊 Source Data 工作簿",
+    "device-balli_haml_si_2020": "Balli 等 2020，期刊补件"
   },
   "applications": [
     {
@@ -5284,6 +5287,540 @@
                   "source_id": "device-avayu_composite_pdf_2017",
                   "anchor": "#page=5",
                   "location": "主文 PDF p.5，Fig. 3f–i 及下方两段，圆圈为三层透镜的实测焦位"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "near-ir-achromatic-focus",
+          "title": "比较近红外宽带聚焦的残余色差、焦斑与收光效率",
+          "goal": "在同一器件和同一波长上比较焦位误差、焦斑大小和功率，再检查不同口径及空气间隔设计的带内变化。",
+          "metrics": [
+            {
+              "id": "scan",
+              "name": "焦面、轴向采样与参考",
+              "importance": "条件项",
+              "why": "同一波长的最佳焦位需要足够的轴向采样和继像光路色差标定。",
+              "basis": "九个谱点与针孔标定",
+              "basisRefs": [
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，Fig. 4 图注及 Experimental results"
+                },
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=7",
+                  "location": "主文 PDF p.7，Optical testing，轴扫标定与焦区积分"
+                }
+              ],
+              "requirement": "需报告轴向参考、扫描步长和探测光路校正。各波长的绝对焦位待取得作者数表。",
+              "gap": "20 μm 样片的图注焦面与逐色强度峰位采用不同取值方式。工作簿在 1400 nm 印零，精确归一化分母及绝对参考面仍缺。",
+              "results": [
+                {
+                  "kind": "实测波长 · 五种聚焦样品",
+                  "value": "1000–1800 nm，每 100 nm 一点",
+                  "conditions": "共九点。20、40、80 μm 一体式及 40 μm 空气间隔见 Fig. 4，100 μm 空气间隔见 Fig. S4。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged20_band_focus_summary",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，Fig. 4 图注及 Experimental results"
+                },
+                {
+                  "kind": "一般扫描／焦距误差扫描",
+                  "value": "2 μm / 0.5 μm",
+                  "conditions": "以针孔逐波长拟合 Airy 图样标定继像光路色差，校正焦距误差。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged20_band_focus_summary",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=7",
+                  "location": "主文 PDF p.7，Optical testing，轴扫标定与焦区积分"
+                },
+                {
+                  "kind": "一体式 20 μm · 图注焦面",
+                  "value": "34.5 μm",
+                  "conditions": "Fig. 4a 明示透镜在 z = 0；各波长独立绝对峰位未列表。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged20_band_focus_summary",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，Fig. 4 图注及 Experimental results"
+                }
+              ]
+            },
+            {
+              "id": "spread",
+              "name": "带内焦距变化与百分数定义",
+              "importance": "关键项",
+              "why": "应区分作者概述、单波长的有符号百分数和本库根据原表计算的极差。",
+              "basis": "正文及 Fig. 4e 工作表",
+              "basisRefs": [
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，Fig. 4 图注及 Experimental results"
+                },
+                {
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!D6:L10"
+                }
+              ],
+              "requirement": "先约定比较器件、谱点、分母和参考焦面，再设定容许焦移。",
+              "gap": "正文最大焦距变化的公式和归一化分母待核。百分数极差以百分点表示，无法换算为实际轴移 μm。",
+              "results": [
+                {
+                  "kind": "一体式 20 μm，NA 0.27 · 正文最大焦距变化",
+                  "value": "8.6%",
+                  "conditions": "按正文标注次序和样品对应，1000–1800 nm。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged20_band_focus_summary",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，Fig. 4 图注及 Experimental results"
+                },
+                {
+                  "kind": "一体式 40 μm，NA 0.11 · 正文最大焦距变化",
+                  "value": "8.2%",
+                  "conditions": "按正文标注次序和样品对应，1000–1800 nm。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged40_band_focus_summary",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，Fig. 4 图注及 Experimental results"
+                },
+                {
+                  "kind": "一体式 80 μm，NA 0.06 · 正文最大焦距变化",
+                  "value": "5.4%",
+                  "conditions": "按正文标注次序和样品对应，1000–1800 nm。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged80_band_focus_summary",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，Fig. 4 图注及 Experimental results"
+                },
+                {
+                  "kind": "空气间隔 40 μm，NA 0.32 · 正文最大焦距变化",
+                  "value": "8.1%",
+                  "conditions": "按正文标注次序和样品对应，1000–1800 nm。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_air40_band_focus_summary",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，Fig. 4 图注及 Experimental results"
+                },
+                {
+                  "kind": "本库计算 · 一体式 20 μm 原表极差",
+                  "value": "10.20 个百分点",
+                  "conditions": "取有符号原表最大值 +3.42% 减最小值 −6.78%。作者正文另报 8.6%，两者统计定义未统一。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged20_band_focus_summary",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!D7:L7，波长 D6:L6"
+                }
+              ]
+            },
+            {
+              "id": "paired",
+              "name": "同一谱点的焦差、FWHM、效率与 Strehl",
+              "importance": "关键项",
+              "why": "把同一波长的读数放在一起，可检验焦位误差是否伴随焦斑展宽或收光下降。",
+              "basis": "五种样品的作者工作表",
+              "basisRefs": [
+                {
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4c–f"
+                },
+                {
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Supplementary Figure 4-a、4-b、4-c"
+                }
+              ],
+              "requirement": "按器件、谱点、焦面及分母配对。以下列出每种样品两端和中间谱点，九点记录均在器件库。",
+              "gap": "缺少隔离残余色差、制程和测试光路影响的单因子实验。此处的并列读数无法量化色差单独导致的效率损失。",
+              "results": [
+                {
+                  "kind": "一体式 20 μm，NA 0.27 · 1000 nm",
+                  "value": "+3.42% / 2.2 μm / 39% / 0.84",
+                  "conditions": "1000 nm，一体式 20 μm，NA 0.27。依次为作者有符号焦距误差、实测 FWHM、聚焦效率及 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged20_1000",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!D7、Figure 4c!C6、Figure 4d!C4、Figure 4f!D8；波长见 Figure 4e!D6"
+                },
+                {
+                  "kind": "一体式 20 μm，NA 0.27 · 1400 nm",
+                  "value": "0% / 3.3 μm / 72% / 0.78",
+                  "conditions": "1400 nm，一体式 20 μm，NA 0.27。依次为作者有符号焦距误差、实测 FWHM、聚焦效率及 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged20_1400",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!H7、Figure 4c!G6、Figure 4d!G4、Figure 4f!H8；波长见 Figure 4e!H6"
+                },
+                {
+                  "kind": "一体式 20 μm，NA 0.27 · 1800 nm",
+                  "value": "−6.78% / 4.3 μm / 78% / 0.85",
+                  "conditions": "1800 nm，一体式 20 μm，NA 0.27。依次为作者有符号焦距误差、实测 FWHM、聚焦效率及 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged20_1800",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!L7、Figure 4c!K6、Figure 4d!K4、Figure 4f!L8；波长见 Figure 4e!L6"
+                },
+                {
+                  "kind": "一体式 40 μm，NA 0.11 · 1000 nm",
+                  "value": "+3.76% / 4.4 μm / 40% / 0.82",
+                  "conditions": "1000 nm，一体式 40 μm，NA 0.11。依次为作者有符号焦距误差、实测 FWHM、聚焦效率及 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged40_1000",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!D8、Figure 4c!C7、Figure 4d!C5、Figure 4f!D9；波长见 Figure 4e!D6"
+                },
+                {
+                  "kind": "一体式 40 μm，NA 0.11 · 1400 nm",
+                  "value": "0% / 6.1 μm / 73% / 0.88",
+                  "conditions": "1400 nm，一体式 40 μm，NA 0.11。依次为作者有符号焦距误差、实测 FWHM、聚焦效率及 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged40_1400",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!H8、Figure 4c!G7、Figure 4d!G5、Figure 4f!H9；波长见 Figure 4e!H6"
+                },
+                {
+                  "kind": "一体式 40 μm，NA 0.11 · 1800 nm",
+                  "value": "−4.51% / 7.6 μm / 83% / 0.86",
+                  "conditions": "1800 nm，一体式 40 μm，NA 0.11。依次为作者有符号焦距误差、实测 FWHM、聚焦效率及 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged40_1800",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!L8、Figure 4c!K7、Figure 4d!K5、Figure 4f!L9；波长见 Figure 4e!L6"
+                },
+                {
+                  "kind": "一体式 80 μm，NA 0.06 · 1000 nm",
+                  "value": "+3.37% / 8.7 μm / 48% / 0.87",
+                  "conditions": "1000 nm，一体式 80 μm，NA 0.06。依次为作者有符号焦距误差、实测 FWHM、聚焦效率及 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged80_1000",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!D9、Figure 4c!C8、Figure 4d!C6、Figure 4f!D10；波长见 Figure 4e!D6"
+                },
+                {
+                  "kind": "一体式 80 μm，NA 0.06 · 1400 nm",
+                  "value": "0% / 12 μm / 70% / 0.83",
+                  "conditions": "1400 nm，一体式 80 μm，NA 0.06。依次为作者有符号焦距误差、实测 FWHM、聚焦效率及 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged80_1400",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!H9、Figure 4c!G8、Figure 4d!G6、Figure 4f!H10；波长见 Figure 4e!H6"
+                },
+                {
+                  "kind": "一体式 80 μm，NA 0.06 · 1800 nm",
+                  "value": "−2.06% / 13.8 μm / 75% / 0.87",
+                  "conditions": "1800 nm，一体式 80 μm，NA 0.06。依次为作者有符号焦距误差、实测 FWHM、聚焦效率及 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged80_1800",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!L9、Figure 4c!K8、Figure 4d!K6、Figure 4f!L10；波长见 Figure 4e!L6"
+                },
+                {
+                  "kind": "空气间隔 40 μm，NA 0.32 · 1000 nm",
+                  "value": "+5.41% / 2 μm / 23% / 0.82",
+                  "conditions": "1000 nm，空气间隔 40 μm，NA 0.32。依次为作者有符号焦距误差、实测 FWHM、聚焦效率及 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_air40_1000",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!D10、Figure 4c!C9、Figure 4d!C7、Figure 4f!D11；波长见 Figure 4e!D6"
+                },
+                {
+                  "kind": "空气间隔 40 μm，NA 0.32 · 1400 nm",
+                  "value": "0% / 2.2 μm / 32% / 0.9",
+                  "conditions": "1400 nm，空气间隔 40 μm，NA 0.32。依次为作者有符号焦距误差、实测 FWHM、聚焦效率及 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_air40_1400",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!H10、Figure 4c!G9、Figure 4d!G7、Figure 4f!H11；波长见 Figure 4e!H6"
+                },
+                {
+                  "kind": "空气间隔 40 μm，NA 0.32 · 1800 nm",
+                  "value": "−2.78% / 2.9 μm / 26% / 0.76",
+                  "conditions": "1800 nm，空气间隔 40 μm，NA 0.32。依次为作者有符号焦距误差、实测 FWHM、聚焦效率及 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_air40_1800",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4e!L10、Figure 4c!K9、Figure 4d!K7、Figure 4f!L11；波长见 Figure 4e!L6"
+                },
+                {
+                  "kind": "空气间隔 100 μm，NA 0.24 · 1000 nm",
+                  "value": "+4.79% / 3.09 μm / 15.12%",
+                  "conditions": "1000 nm，空气间隔 100 μm，NA 0.24。依次为作者有符号焦距误差、实测 FWHM、聚焦效率。该样品的表中未列 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_air100_1000",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Supplementary Figure 4-c!D6、Supplementary Figure 4-a!D6、Supplementary Figure 4-b!D7；波长见 Supplementary Figure 4-c!D5"
+                },
+                {
+                  "kind": "空气间隔 100 μm，NA 0.24 · 1400 nm",
+                  "value": "0% / 3.27 μm / 19.26%",
+                  "conditions": "1400 nm，空气间隔 100 μm，NA 0.24。依次为作者有符号焦距误差、实测 FWHM、聚焦效率。该样品的表中未列 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_air100_1400",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Supplementary Figure 4-c!H6、Supplementary Figure 4-a!H6、Supplementary Figure 4-b!H7；波长见 Supplementary Figure 4-c!H5"
+                },
+                {
+                  "kind": "空气间隔 100 μm，NA 0.24 · 1800 nm",
+                  "value": "−4.77% / 4.48 μm / 21.55%",
+                  "conditions": "1800 nm，空气间隔 100 μm，NA 0.24。依次为作者有符号焦距误差、实测 FWHM、聚焦效率。该样品的表中未列 Strehl。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_air100_1800",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Supplementary Figure 4-c!L6、Supplementary Figure 4-a!L6、Supplementary Figure 4-b!L7；波长见 Supplementary Figure 4-c!L5"
+                }
+              ]
+            },
+            {
+              "id": "power",
+              "name": "功率积分范围和光谱统计",
+              "importance": "关键项",
+              "why": "功率分母、焦圈和跨谱统计会影响效率读数。",
+              "basis": "轴上焦区积分、Fig. 4d 工作表与补图 S4b",
+              "basisRefs": [
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=7",
+                  "location": "主文 PDF p.7，Optical testing，轴扫标定与焦区积分"
+                },
+                {
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4d!C3:M7"
+                },
+                {
+                  "source_id": "device-balli_haml_si_2020",
+                  "location": "补件 PDF p.5，Note 3 与 Fig. S4a–c"
+                }
+              ],
+              "requirement": "比较时声明焦圈半径、功率参考面、光谱采样和聚合规则。作者没有给特定产品的合格门槛。",
+              "gap": "20 μm 一体镜的工作簿与讨论段归属有差异。100 μm 空气间隔镜的 19% 是补件报告均值，九点等权均值约 18.25%。",
+              "results": [
+                {
+                  "kind": "焦面功率积分半径",
+                  "value": "1.5 × FWHM",
+                  "conditions": "分子为轴上焦点附近圆内功率，分母为同孔径面积内入射到熔石英表面的总功率。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged20_band_focus_summary",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=7",
+                  "location": "主文 PDF p.7，Optical testing，轴扫标定与焦区积分",
+                  "overview": "Balli 2020，焦区积分与入射功率的定义"
+                },
+                {
+                  "kind": "一体式 20 μm · 工作表平均／最高",
+                  "value": "61% / 78%",
+                  "conditions": "专属 20 μm 行。正文讨论另将 67% / 83% 写在该器件语境，专表把后一组对应到 40 μm 一体镜。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_merged20_band_focus_summary",
+                  "source_id": "device-balli_haml_source_2020",
+                  "location": "Figure 4d!C4:K4、M4；波长 C3:K3"
+                },
+                {
+                  "kind": "空气间隔 100 μm · 作者报告均值",
+                  "value": "19%",
+                  "conditions": "NA 0.24，元件间隔 7 μm。补件 Note 3 直接报告该平均效率。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_air100_summary",
+                  "source_id": "device-balli_haml_si_2020",
+                  "location": "补件 PDF p.5，Note 3 与 Fig. S4a–c"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swir",
+      "category_id": "swir",
+      "name": "短波红外成像",
+      "tasks": [
+        {
+          "id": "broadband-chart-resolution",
+          "title": "在宽谱近红外照明下分辨标靶条纹",
+          "goal": "用同一成像系统核对照明和探测器共同限定的波段、可辨线对及其对比度，并追溯图像处理流程。",
+          "metrics": [
+            {
+              "id": "geometry",
+              "name": "样品与继像物镜",
+              "importance": "条件项",
+              "why": "入瞳和光阑数影响成像光束，收集物镜的参数决定测试路的条件。",
+              "basis": "300 μm 样片与专用继像光路",
+              "basisRefs": [
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=2",
+                  "location": "主文 PDF p.2，Fig. 1g–i 图注"
+                },
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，右栏末段"
+                },
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=7",
+                  "location": "主文 PDF p.7，Imaging，照明、收集光路、探测器与处理"
+                }
+              ],
+              "requirement": "说明被测透镜、光阑、继像物镜和探测器。按具体任务另定通光要求。",
+              "gap": "未列独立实测焦距、全视场或物方放大率。",
+              "results": [
+                {
+                  "kind": "成像样品的口径和名义 NA",
+                  "value": "300 μm，NA 0.02",
+                  "conditions": "Fig. 1g–i 用这件较大口径 HAML 成像。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_imaging",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=2",
+                  "location": "主文 PDF p.2，Fig. 1g–i 图注"
+                },
+                {
+                  "kind": "样品光阑数",
+                  "value": "f/20",
+                  "conditions": "主文成像段直接报告；未给此镜单独测得的焦距。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_imaging",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，右栏末段，Imaging performance"
+                },
+                {
+                  "kind": "继像物镜",
+                  "value": "10×，NA 0.25",
+                  "conditions": "Newport M-10X 把 HAML 所成的像送至 NINOX-VS-CL-640 相机。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_imaging",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=7",
+                  "location": "主文 PDF p.7，Imaging，照明、收集光路、探测器与处理"
+                }
+              ]
+            },
+            {
+              "id": "band",
+              "name": "有效成像波段与谱权重",
+              "importance": "关键项",
+              "why": "同一条纹在不同波长下的衍射表现不同，宽谱对比度取决于整条测试光路。",
+              "basis": "长通滤片与探测器响应",
+              "basisRefs": [
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=2",
+                  "location": "主文 PDF p.2，Fig. 1g–i 图注"
+                },
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=7",
+                  "location": "主文 PDF p.7，Imaging，照明、收集光路、探测器与处理"
+                }
+              ],
+              "requirement": "报告照明光谱、滤光与探测响应，以及是否逐色重新调焦。",
+              "gap": "逐波长权重、曝光和逐色调焦情况待核。",
+              "results": [
+                {
+                  "kind": "系统实拍的有效范围",
+                  "value": "1000–1700 nm",
+                  "conditions": "钨卤灯经 FEL1000 长通滤片。相机在约 1000–1650 nm 响应较平坦，接近 1700 nm 时快速下降。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_imaging",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=7",
+                  "location": "主文 PDF p.7，Imaging，照明、收集光路、探测器与处理"
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "name": "标靶的最高可辨空间频率",
+              "importance": "关键项",
+              "why": "在指定照明和处理下，可辨组元给出系统辨认条纹的能力。",
+              "basis": "USAF 1951 标靶、图注和成像段",
+              "basisRefs": [
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=2",
+                  "location": "主文 PDF p.2，Fig. 1g–i 图注"
+                },
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=6",
+                  "location": "主文 PDF p.6，左栏首段，接 p.5 右栏 300 μm 实物成像结果"
+                }
+              ],
+              "requirement": "需给定靶型、判读标准、测试波段、场点和处理状态。作者给最高可辨组元，未给通用判读阈值。",
+              "gap": "图中条纹可辨性与成像处理有关。处理前探测器帧、固定场角和方向独立的极限均待补。",
+              "results": [
+                {
+                  "kind": "作者判读 · USAF 组 5 元 3",
+                  "value": "40.3 lp/mm",
+                  "conditions": "Fig. 1i 为近红外相机标靶图。Fig. 1 图注称所有成像图均经盲去卷积，Methods 指明使用 MATLAB。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_imaging",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=6",
+                  "location": "主文 PDF p.6，左栏首段，接 p.5 右栏 300 μm 实物成像结果",
+                  "overview": "Balli 2020，宽谱近红外标靶经盲去卷积后的可辨组元"
+                },
+                {
+                  "kind": "单色理论截止频率",
+                  "value": "50 lp/mm",
+                  "conditions": "作者以 1000 nm 为衍射参考。长波截止更低，实际成像为宽谱照明。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_imaging",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，右栏末两行及下页首行，衍射参照"
+                }
+              ]
+            },
+            {
+              "id": "contrast",
+              "name": "指定条纹频率的图像对比度",
+              "importance": "关键项",
+              "why": "报告同一组元的对比度可区分条纹是否可见与其调制度大小。",
+              "basis": "正文在可辨组元处比较实验与理论",
+              "basisRefs": [
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=6",
+                  "location": "主文 PDF p.6，左栏首段，接 p.5 右栏 300 μm 实物成像结果"
+                },
+                {
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=2",
+                  "location": "主文 PDF p.2，Fig. 1g–i 图注"
+                }
+              ],
+              "requirement": "给出条纹空间频率、方向、计算公式、处理阶段及验收阈值的独立依据。",
+              "gap": "正文未单列 0.089 取自处理前还是处理后的图像、剖面方向和对比度公式。原生 MTF 与盲去卷积带来的增益均待补。",
+              "results": [
+                {
+                  "kind": "宽谱实测图像的作者报告值",
+                  "value": "0.089",
+                  "conditions": "40.3 lp/mm，USAF 组 5 元 3。论文展示图已去卷积，未另标此数对应的取样图。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_imaging",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=6",
+                  "location": "主文 PDF p.6，左栏首段，接 p.5 右栏 300 μm 实物成像结果"
+                },
+                {
+                  "kind": "单色衍射理论参照",
+                  "value": "0.104",
+                  "conditions": "同一空间频率 40.3 lp/mm，理论参考波长 1000 nm。作者没有将其设为应用验收阈值。",
+                  "study_id": "balli2020",
+                  "record_id": "balli2020_imaging",
+                  "source_id": "device-balli_haml_pdf_2020",
+                  "anchor": "#page=6",
+                  "location": "主文 PDF p.6，左栏首段，接 p.5 右栏 300 μm 实物成像结果"
                 }
               ]
             }

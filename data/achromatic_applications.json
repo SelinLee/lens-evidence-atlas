@@ -277,15 +277,24 @@
       "source": "balli_haml_2020",
       "record": "balli2020_imaging",
       "metrics": [
-        "fnumber",
-        "mtf_curve"
+        "diameter_um",
+        "resolved_test_frequency_lpmm",
+        "reported_chart_contrast"
       ],
       "needs": [
         {
           "application": "swir",
           "stage": "demonstrated",
-          "location": "Results，300 μm HAML 成像实验",
-          "need": "用较大口径样片进行近红外成像，另用不同口径样片测量聚焦效率。"
+          "location": "主文 PDF p.2 Fig. 1g–i、pp.5–6 成像结果、p.7 Imaging",
+          "need": "300 μm HAML 在 1000–1700 nm 光路中实拍目标，由近红外相机采集并经盲去卷积显示。USAF 组 5 元 3 对应 40.3 lp/mm。",
+          "source": "balli_haml_pdf_2020"
+        },
+        {
+          "application": "beam",
+          "stage": "component",
+          "source": "balli_haml_pdf_2020",
+          "location": "主文 PDF p.5 Fig. 4、p.7 Optical testing；空气间隔 100 μm 样品见补图 S4",
+          "need": "独立小口径实物在每 100 nm 的九个波长进行焦斑、效率和轴向扫描，作者另提出准直用途。"
         }
       ]
     },

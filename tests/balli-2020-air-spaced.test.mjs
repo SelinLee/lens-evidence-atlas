@@ -144,3 +144,26 @@ test('a simulated signed focal error requires a model wavelength and protocol', 
     assert.throws(() => validateDevices(bad, catalog), /simulated signed normalized focal error context/);
   }
 });
+
+test('Balli ties resolved target detail to the deconvolved chart and keeps the contrast evaluation stage open', () => {
+  const cell = data.domains.metalens.rows.find(row => row.id === 'balli2020_imaging').values;
+  const frequency = cell.resolved_test_frequency_lpmm;
+  assert.deepEqual([frequency.value, frequency.target_group, frequency.target_element, frequency.basis], [40.3, 5, 3, 'reconstruction']);
+  const contrast = cell.reported_chart_contrast;
+  assert.equal(contrast.value, .089);
+  assert.equal(contrast.frequency_lpmm, frequency.value);
+  assert.equal(contrast.contrast_evaluation_stage, 'not_separately_reported');
+  assert.equal(cell.mtf_curve.theoretical_reference_wavelength_nm, 1000);
+  assert.equal(cell.mtf_curve.theoretical_contrast_at_target_frequency, .104);
+  assert.equal(cell.mtf_curve.raw_target_frame, null);
+  assert.equal(cell.mtf_spatial_frequency_lpmm, undefined);
+  for (const [change, error] of [
+    [v => { v.reported_chart_contrast.frequency_lpmm = 50; }, /reported chart contrast context/],
+    [v => { v.reported_chart_contrast.basis = 'model'; }, /reported chart contrast context/],
+    [v => { v.resolved_test_frequency_lpmm.processing_stage = 'captured'; }, /resolved chart frequency context/],
+  ]) {
+    const copy = structuredClone(data);
+    change(copy.domains.metalens.rows.find(row => row.id === 'balli2020_imaging').values);
+    assert.throws(() => validateDevices(copy), error);
+  }
+});

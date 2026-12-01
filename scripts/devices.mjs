@@ -424,9 +424,19 @@ export function validateDevices(d,catalog){
   !r.values.psf_protocol?.value))errors.push('PSF incidence angle context');
  const chartFrequency=r.values.resolved_test_frequency_lpmm;
  if(Number.isFinite(chartFrequency?.value) && (
-  chartFrequency.value<=0 || !['measured','derived_from_measurement'].includes(chartFrequency.basis) ||
+  chartFrequency.value<=0 || !(['measured','derived_from_measurement'].includes(chartFrequency.basis) ||
+   (chartFrequency.basis==='reconstruction'&&chartFrequency.processing_stage==='blind_deconvolution'&&
+    r.values.mtf_curve?.processing_stage===chartFrequency.processing_stage)) ||
   !chartFrequency.target || !chartFrequency.processing_stage
  ))errors.push('resolved chart frequency context');
+ const chartContrast=r.values.reported_chart_contrast;
+ if(Number.isFinite(chartContrast?.value) && (
+  chartContrast.value<0 || chartContrast.value>1 || chartContrast.basis!=='derived_from_measurement' ||
+  chartContrast.calculation_origin!=='authors' || !(chartContrast.frequency_lpmm>0) ||
+  chartContrast.frequency_lpmm!==chartFrequency?.value || !chartContrast.target || chartContrast.target!==chartFrequency.target ||
+  !chartContrast.shown_image_stage || chartContrast.shown_image_stage!==chartFrequency.processing_stage ||
+  !chartContrast.contrast_evaluation_stage
+ ))errors.push('reported chart contrast context');
  const contrast=r.values.system_contrast_protocol;
  if(contrast){
   const waves=contrast.sample_wavelengths_nm,lambda=r.values.wavelength_nm?.value;
