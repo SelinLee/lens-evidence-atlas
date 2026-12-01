@@ -1901,3 +1901,11 @@ v0.3.125 通过校验、421 项测试与构建，本地独立无头 Chrome 核�
 沿用 Khorasaninejad 的同一文献编号，补齐反射式 AML 的采样、评价面坐标和应用证据。新增光束聚焦任务的六项指标及 18 条结果或条件，三波长各自最佳焦距为 491、483、485 μm，相对共同接收面 485 μm 的偏移为本库计算的 +6、−2、0 μm。用途表将实物聚焦列为元件验证，LED 成像与荧光／光致发光光谱列为展望。固定面 FWHM、剩余四个波长的绝对焦距及逐点效率仍缺。[原始记录与版本](KHORASANINEJAD_2017_REVIEW_2026-11-14.md) · [应用需求表](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#reflective-visible-focus)
 
 v0.3.126 的校验、422 项测试、构建与差异检查通过。本地独立无头 Chrome 核过 18 条任务读数、7 个器件记录落点、16 个散点及两份 PDF。发布与公开站验收凭据见 [PR #300](https://github.com/SelinLee/lens-evidence-atlas/pull/300)。下一篇新候选已取得 Chung 与 Miller 的期刊 PDF，将按模拟证据核对高 NA 下的可见光消色差聚焦。[期刊 PDF](https://millergroup.yale.edu/sites/default/files/files/2020_2-Chung.pdf)
+
+## 2026-12-01 · 可见光消色差逆设计的模型焦位与应用任务
+
+上一批 [PR #300](https://github.com/SelinLee/lens-evidence-atlas/pull/300) 已经合并发布。独立无头 Chrome 在公开站核过 18 条应用读数、7 个器件记录落点、16 个散点和两份 PDF，290 份发布文件逐一相符。[主线检查](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46613864640) · [Pages 部署](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46613864666)
+
+新增 Chung 与 Miller 2020 一个文献编号、25 组模型配置与 64 条记录。NA 0.9 常截面模型在 450 nm 的轴向主、副焦点分别为 3.0 和 1.9 μm。应用需求表新增可见光聚焦任务的五项指标、18 条结果或条件，涵盖几何、焦位、带内效率、光谱采样、网格收敛。显微、集成和可穿戴均保留作者展望层级。NA 0.1 的两处焦距表述有差异，精确单值留空；逐色实验焦移、MTF 和效率仍缺。[原始记录与版本](CHUNG_2020_VISIBLE_INVERSE_DESIGN_2026-12-01.md) · [应用任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#visible-focus-inverse-design)
+
+v0.3.127 通过项目校验、425 项测试、构建和差异检查。独立无头 Chrome 的本地验收包括 18 条应用读数、13 个记录落点、55 次散点读数、6 种屏宽和正式 PDF 校验值。沿本文参考 4 重新取得 Avayu 2017 期刊原文与补件，下一批核对三色实物的焦斑和成像任务。[Avayu 原作](https://www.nature.com/articles/ncomms14992)

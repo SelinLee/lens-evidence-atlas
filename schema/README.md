@@ -163,3 +163,7 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 逐篇用途表的 `studies[study_id].needs[].source` 可填写同一研究下支持该用途的原始材料 ID，并在 `location` 给出具体位置。省略时沿用该论文主文。
 
 应用需求数据可使用已有应用领域，或以同名 `category_id` 关联消色差论文用途分类。任务结果的 `study_id`、`record_id` 同时指向该来源所属论文的公开器件记录。可用 `record_domain` 指定该记录所在领域（如 `xr`），旧记录默认使用 `metalens`，原始补件和主文可共用一个文献编号。已有应用基准记录也可作为任务结果的目标。使用比较表中的具体记录和研究编号，并核对该记录与超透镜研究的主文归属。偏振子镜焦点强度消光比和串扰需注明波长、偏振对及实测或模型依据。整机 Stokes 平均相对误差需注明评价面、输入态和统计口径。
+
+`simulated_secondary_axial_peak_um` 记录作者在同一模拟波长下另行辨认的轴向副焦点。该行同时记录模拟主焦点、波长和场分布方法，两个焦点使用同一位置坐标。跨波长轴向焦移另行取证。
+
+`simulated_spectral_efficiency_mean_pct`、`simulated_spectral_efficiency_min_pct` 和 `simulated_spectral_efficiency_max_pct` 分别保存作者对一组模拟波长报告的聚焦效率均值、最小值、最大值。保留统计范围、可得的评估点数及积分区域和功率分母，逐波长行使用单点效率字段。
