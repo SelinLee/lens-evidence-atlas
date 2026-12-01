@@ -348,7 +348,7 @@ test('Balli low-NA imaging retains the relay, limited reading scope and disputed
  assert.ok(r.parameters.find(p=>p.name==='成像物距').value.includes('约30 mm'));
  assert.ok(!r.parameters.some(p=>p.metric_id==='focus_efficiency'||p.metric_id==='resolution'));
  assert.ok(r.unreported_or_not_verified.includes('42%归属有冲突'));
- assert.ok(d.sources.find(s=>s.id==='balli_3d_2021').evidence_scope.includes('未取得可视觉查看'));
+ assert.ok(d.sources.find(s=>s.id==='balli_3d_2021').evidence_scope.includes('Fig. 2c 蓝叉明确标 200 μm'));
  assert.ok(d.sources.find(s=>s.id==='balli_3d_si_2021').evidence_scope.includes('未声称实际查看PDF图像'));
 });
 
@@ -470,7 +470,7 @@ test('low-NA comparison preserves study identity and new SI contradictions',()=>
  assert.equal(c.entries.find(e=>e.record_id==='wang_low_na_achromat').study_id,c.entries.find(e=>e.record_id==='wang_upconversion_scan_2021').study_id);
  assert.match(r.parameters.find(p=>p.name==='SI采集时间（与主文冲突）').value,/4 s.*60 s.*未解释/);
  assert.match(r.parameters.find(p=>p.name==='SI缩小模型聚焦效率').value,/80%.*模拟.*不是.*实测/);
- assert.equal(d.sources.find(s=>s.id==='balli_3d_2021').checked_on,'2026-11-06');
+ assert.equal(d.sources.find(s=>s.id==='balli_3d_2021').checked_on,'2026-12-01');
  assert.equal(d.bests.length,2);
 });
 

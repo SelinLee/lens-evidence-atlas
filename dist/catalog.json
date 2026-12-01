@@ -1965,24 +1965,33 @@
       },
       "balli2021": {
         "source": "balli3d_2021",
-        "record": "balli2021_d200_swir",
+        "record": "balli2021_d200_broad",
         "metrics": [
           "diameter_um",
           "na",
-          "lambda_max_nm"
+          "test_pattern_frequency_lpmm"
         ],
         "needs": [
           {
             "application": "swir",
             "stage": "demonstrated",
-            "location": "摘要，Figs. 2–4",
-            "need": "用 200 μm 镜在可见至短波红外范围成像，另有短波红外照明工况。"
+            "source": "balli3d_fig3_2021",
+            "location": "Fig. 3a 倒数第二幅和 Fig. 3c，SI §3",
+            "need": "200 μm 镜在 1000–1700 nm 长通照明下实拍 USAF 标靶和玩偶。"
           },
           {
-            "application": "micro",
+            "application": "camera",
             "stage": "demonstrated",
-            "location": "Figs. 3–4，低 NA 继像光路",
-            "need": "用 200 μm、NA 0.04 的样品及中继物镜比较宽带与长通照明下的微型标靶图像。"
+            "source": "balli3d_fig3_2021",
+            "location": "Fig. 3a–f、主文 §3 成像段",
+            "need": "同镜实拍七个单色及两个宽带标靶条件。图版另有宽谱玩偶与可见彩色相机拍摄的玩偶、色块。"
+          },
+          {
+            "application": "beam",
+            "stage": "component",
+            "source": "balli3d_fig2_2021",
+            "location": "Fig. 2a–e 与 §3 探测流程",
+            "need": "20 与 200 μm 实物的轴向焦距误差、焦宽与效率曲线；20 μm 镜另有十三色焦斑。"
           }
         ]
       },
@@ -3124,7 +3133,12 @@
       "device-avayu_composite_si_2017": "Avayu 等 2017，期刊补充材料",
       "device-balli_haml_pdf_2020": "Balli 等 2020，期刊主文",
       "device-balli_haml_source_2020": "Balli 等 2020，期刊 Source Data 工作簿",
-      "device-balli_haml_si_2020": "Balli 等 2020，期刊补件"
+      "device-balli_haml_si_2020": "Balli 等 2020，期刊补件",
+      "balli_3d_2021": "Balli 等 2021，期刊主文",
+      "balli_3d_si_2021": "Balli 等 2021，期刊补件",
+      "device-balli3d_fig2_2021": "Balli 等 2021，原论文 Fig. 2",
+      "device-balli3d_fig3_2021": "Balli 等 2021，原论文 Fig. 3",
+      "device-balli3d_uky_2021": "Balli 等 2021，大学存档的作者摘要"
     },
     "applications": [
       {
@@ -5259,6 +5273,15 @@
                     "source_id": "device-avayu_composite_si_2017",
                     "anchor": "#page=10",
                     "location": "补件 PDF p.10，Imaging with the metasurface lens，投影尺寸与收集物镜"
+                  },
+                  {
+                    "kind": "可见彩色相机实拍",
+                    "value": "两幅玩偶、一幅色块",
+                    "conditions": "Fig. 3d–f，Amscope MU1000 记录可见 RGB。没有单独报告通道峰值、配准误差或色差数表。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_rgb",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3d、e、f；相机型号见 SI §3"
                   }
                 ]
               }
@@ -5504,6 +5527,229 @@
                   }
                 ],
                 "gap": "未取得通道色度、三色信噪比、逐波长功率表及校准文件。"
+              }
+            ]
+          },
+          {
+            "id": "visible-swir-target",
+            "title": "比较可见至短波红外不同照明下的标靶与场景图像",
+            "goal": "核对各幅标靶和场景的照明、测试图案、探测器和中继设置，再比较读数所代表的工况。",
+            "metrics": [
+              {
+                "id": "illumination",
+                "name": "逐幅标靶照明",
+                "importance": "关键项",
+                "why": "标明各张图的实际照明，可区分逐色采集和一次宽谱曝光。",
+                "basis": "原论文九个面板和期刊补件",
+                "basisRefs": [
+                  {
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3a 从左第 1–9 幅"
+                  },
+                  {
+                    "source_id": "balli_3d_si_2021",
+                    "location": "补件 p.3，Fig. 2 图注及 §3 Imaging",
+                    "anchor": "#page=3"
+                  }
+                ],
+                "requirement": "比较时保留每幅图的光谱边界及曝光设置。",
+                "gap": "逐幅曝光、谱宽、光谱权重和镜位日志未给出。",
+                "results": [
+                  {
+                    "kind": "窄带标靶采集 · 第 1 幅",
+                    "value": "450 nm",
+                    "conditions": "200 μm、NA 0.04，卤钨灯经窄带滤片；每幅对应一次选波采集，跨帧的焦面设置待核。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_chart_450",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3a 从左第 1 幅上方波长"
+                  },
+                  {
+                    "kind": "窄带标靶采集 · 第 2 幅",
+                    "value": "550 nm",
+                    "conditions": "200 μm、NA 0.04，卤钨灯经窄带滤片；每幅对应一次选波采集，跨帧的焦面设置待核。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_chart_550",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3a 从左第 2 幅上方波长"
+                  },
+                  {
+                    "kind": "窄带标靶采集 · 第 3 幅",
+                    "value": "650 nm",
+                    "conditions": "200 μm、NA 0.04，卤钨灯经窄带滤片；每幅对应一次选波采集，跨帧的焦面设置待核。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_chart_650",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3a 从左第 3 幅上方波长"
+                  },
+                  {
+                    "kind": "窄带标靶采集 · 第 4 幅",
+                    "value": "750 nm",
+                    "conditions": "200 μm、NA 0.04，卤钨灯经窄带滤片；每幅对应一次选波采集，跨帧的焦面设置待核。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_chart_750",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3a 从左第 4 幅上方波长"
+                  },
+                  {
+                    "kind": "窄带标靶采集 · 第 5 幅",
+                    "value": "850 nm",
+                    "conditions": "200 μm、NA 0.04，卤钨灯经窄带滤片；每幅对应一次选波采集，跨帧的焦面设置待核。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_chart_850",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3a 从左第 5 幅上方波长"
+                  },
+                  {
+                    "kind": "窄带标靶采集 · 第 6 幅",
+                    "value": "1000 nm",
+                    "conditions": "200 μm、NA 0.04，卤钨灯经窄带滤片；每幅对应一次选波采集，跨帧的焦面设置待核。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_chart_1000",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3a 从左第 6 幅上方波长"
+                  },
+                  {
+                    "kind": "窄带标靶采集 · 第 7 幅",
+                    "value": "1100 nm",
+                    "conditions": "200 μm、NA 0.04，卤钨灯经窄带滤片；每幅对应一次选波采集，跨帧的焦面设置待核。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_chart_1100",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3a 从左第 7 幅上方波长"
+                  },
+                  {
+                    "kind": "宽谱标靶采集 · 第 8 幅",
+                    "value": "1000–1700 nm",
+                    "conditions": "同一只 200 μm 镜与宽谱相机。FEL1000 滤去短于 1000 nm 的光。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_swir",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3a 从左第 8 幅上方波段"
+                  },
+                  {
+                    "kind": "宽谱标靶采集 · 第 9 幅",
+                    "value": "450–1700 nm",
+                    "conditions": "同一只 200 μm 镜与宽谱相机。钨卤灯宽谱照明，长波端受探测响应约束。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_broad",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3a 从左第 9 幅上方波段"
+                  }
+                ]
+              },
+              {
+                "id": "pattern",
+                "name": "测试组元的物方频率",
+                "importance": "关键项",
+                "why": "同一物方组元使不同照明可以比较相同条纹。对比度或判读规则决定能否进一步认定分辨限。",
+                "basis": "原文成像段给定的组元和频率",
+                "basisRefs": [
+                  {
+                    "source_id": "balli_3d_2021",
+                    "location": "印刷 p.1261 §3，USAF 1951 成像段"
+                  },
+                  {
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3a 从左第 1–9 幅"
+                  }
+                ],
+                "requirement": "记录靶型、组元和频率。最低合格频率、方向与判据需由任务另定。",
+                "gap": "九幅图均未给逐色实测对比度、分辨截止或 MTF 数表。",
+                "results": [
+                  {
+                    "kind": "物方标靶 · USAF 1951 组 5 元 4",
+                    "value": "45.3 lp/mm",
+                    "conditions": "Fig. 3a 显示第 5 组。正文把组 5 元 4 对应到此频率。图案的物方频率有出处，各幅图的判读极限待核。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_broad",
+                    "source_id": "balli_3d_2021",
+                    "location": "印刷 p.1261 §3，USAF 1951 成像段",
+                    "overview": "Balli 2021，九种照明下同一 USAF 标靶的测试组元"
+                  }
+                ]
+              },
+              {
+                "id": "relay",
+                "name": "物距与中继取焦",
+                "importance": "条件项",
+                "why": "物距和中继位置决定系统倍率及比较不同颜色时的像面条件。",
+                "basis": "补件示意图图注和成像方法",
+                "basisRefs": [
+                  {
+                    "source_id": "balli_3d_si_2021",
+                    "location": "补件 p.3，Fig. 2 图注及 §3 Imaging",
+                    "anchor": "#page=3"
+                  },
+                  {
+                    "source_id": "balli_3d_si_2021",
+                    "location": "补件 p.4，§3 相机与响应段",
+                    "anchor": "#page=4"
+                  }
+                ],
+                "requirement": "记录物距、继像物镜、各帧是否共用固定像面或重新对焦。",
+                "gap": "中继位置可按对象尺寸改变。逐色调焦与否、最终倍率及逐色配准均未报告。",
+                "results": [
+                  {
+                    "kind": "标靶到超透镜",
+                    "value": "约 30 mm",
+                    "conditions": "200 μm 镜在内部形成实像，再通过继像物镜送至相机。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_broad",
+                    "source_id": "balli_3d_si_2021",
+                    "location": "补件 p.3，Fig. 2 图注及 §3 Imaging",
+                    "anchor": "#page=3"
+                  },
+                  {
+                    "kind": "测试用继像物镜",
+                    "value": "10×，NA 0.25",
+                    "conditions": "Newport M-10X，可调整其相对内部像的位置。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_broad",
+                    "source_id": "balli_3d_si_2021",
+                    "location": "补件 p.3，Fig. 2 图注及 §3 Imaging",
+                    "anchor": "#page=3"
+                  }
+                ]
+              },
+              {
+                "id": "scene-capture",
+                "name": "同一场景在宽谱和长通照明下的采集",
+                "importance": "条件项",
+                "why": "已知场景与两种光谱照明可用于核对同一套系统在不同波段的成像。",
+                "basis": "原论文 Fig. 3b、c 的同一玩偶与补件中的宽谱相机",
+                "basisRefs": [
+                  {
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3b，图注及 §3"
+                  },
+                  {
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3c，图注及 §3"
+                  }
+                ],
+                "requirement": "比较时注明光源、滤片、探测响应、曝光和像面。",
+                "gap": "图版未列两种照明的定量亮度、通道配准误差或曝光归一化。",
+                "results": [
+                  {
+                    "kind": "宽谱玩偶实拍",
+                    "value": "450–1700 nm",
+                    "conditions": "Fig. 3b。NINOX 宽谱相机采集灰度图。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_broad",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3b，图注及 §3"
+                  },
+                  {
+                    "kind": "长通照明玩偶实拍",
+                    "value": "1000–1700 nm",
+                    "conditions": "同一成像镜，Fig. 3c。NINOX 宽谱相机与 FEL1000。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_swir",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "印刷 p.1262，Fig. 3c，图注及 §3"
+                  }
+                ]
               }
             ]
           }
@@ -8404,6 +8650,43 @@
                     "source_id": "device-balli_haml_pdf_2020",
                     "anchor": "#page=5",
                     "location": "主文 PDF p.5，Fig. 4 图注及 Experimental results"
+                  },
+                  {
+                    "kind": "20 μm 镜 · 十三个焦斑面板",
+                    "value": "450–1700 nm，13 个测点",
+                    "conditions": "450、550、650、750、850、1000、1100、1200、1300、1400、1500、1600、1700 nm。Fig. 2b 的横向强度与 Airy 曲线各自归一化。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d20_summary",
+                    "source_id": "device-balli3d_fig2_2021",
+                    "location": "印刷 p.1262，Fig. 2a、b"
+                  },
+                  {
+                    "kind": "20 μm 镜 · 图注焦面",
+                    "value": "约 36 μm",
+                    "conditions": "NA 0.27，Fig. 2a 图注所述轴向强度峰附近。缺逐色绝对焦位表。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d20_summary",
+                    "source_id": "balli_3d_2021",
+                    "location": "印刷 p.1262，Fig. 2a、e 图注"
+                  },
+                  {
+                    "kind": "200 μm 镜 · 图注焦面",
+                    "value": "2600 μm",
+                    "conditions": "NA 0.04，Fig. 2e 的对应焦面距离。未列各色绝对焦距。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_summary",
+                    "source_id": "balli_3d_2021",
+                    "location": "印刷 p.1262，Fig. 2e 图注"
+                  },
+                  {
+                    "kind": "针孔校准的波长扫描",
+                    "value": "650–1750 nm",
+                    "conditions": "40×、NA 0.55 收集物镜的自身色差由针孔图与 Airy 参照核对。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d20_summary",
+                    "source_id": "balli_3d_si_2021",
+                    "location": "补件 p.3，§3 Optical Testing，针孔校准段",
+                    "anchor": "#page=3"
                   }
                 ]
               },
@@ -8475,6 +8758,24 @@
                     "record_id": "balli2020_merged20_band_focus_summary",
                     "source_id": "device-balli_haml_source_2020",
                     "location": "Figure 4e!D7:L7，波长 D6:L6"
+                  },
+                  {
+                    "kind": "20 μm 镜 · 作者最大焦距误差",
+                    "value": "6%",
+                    "conditions": "作者摘要明确归于 NA 0.27 镜。正文分别使用标称焦距与平均焦距两种表述，逐谱点有符号焦差和精确分母未获数表。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d20_summary",
+                    "source_id": "device-balli3d_uky_2021",
+                    "location": "作者摘要，NA 0.27 的实验段"
+                  },
+                  {
+                    "kind": "实测焦距误差曲线的器件",
+                    "value": "20 与 200 μm",
+                    "conditions": "Fig. 2e 的纵轴为有符号焦距误差（%），横轴为波长（nm）。红圈和蓝叉分别为两种口径。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_summary",
+                    "source_id": "device-balli3d_fig2_2021",
+                    "location": "印刷 p.1262，Fig. 2e 坐标与图例"
                   }
                 ]
               },
@@ -8686,6 +8987,34 @@
                     "record_id": "balli2020_air100_summary",
                     "source_id": "device-balli_haml_si_2020",
                     "location": "补件 PDF p.5，Note 3 与 Fig. S4a–c"
+                  },
+                  {
+                    "kind": "20 μm 镜 · 作者带内平均效率",
+                    "value": "60%",
+                    "conditions": "NA 0.27。焦点附近圆内积分功率除以镜面入射总功率；光谱加权和不确定度未给出。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d20_summary",
+                    "source_id": "device-balli3d_uky_2021",
+                    "location": "作者摘要，NA 0.27 的实验段"
+                  },
+                  {
+                    "kind": "效率积分半径",
+                    "value": "1.5 × FWHM",
+                    "conditions": "焦面轴上焦点为圆心，分母为入射到透镜的总功率。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d20_summary",
+                    "source_id": "balli_3d_si_2021",
+                    "location": "补件 p.3，§3 轴上功率定义",
+                    "anchor": "#page=3"
+                  },
+                  {
+                    "kind": "较大样片效率曲线 · 蓝叉图例",
+                    "value": "200 μm",
+                    "conditions": "Fig. 2c 表示实测聚焦效率随波长变化。正文把 42% 写在 100 μm 名下，200 μm 样品带内均值待核。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_summary",
+                    "source_id": "device-balli3d_fig2_2021",
+                    "location": "印刷 p.1262，Fig. 2c 图例与有色数据点"
                   }
                 ]
               }
@@ -8758,6 +9087,15 @@
                     "source_id": "device-balli_haml_pdf_2020",
                     "anchor": "#page=7",
                     "location": "主文 PDF p.7，Imaging，照明、收集光路、探测器与处理"
+                  },
+                  {
+                    "kind": "Balli 2021 · 长通成像镜",
+                    "value": "200 μm，NA 0.04",
+                    "conditions": "同一透镜用于 Fig. 3a 标靶和 Fig. 3c 玩偶试验。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_swir",
+                    "source_id": "balli_3d_2021",
+                    "location": "§3，EPD、NA 与 USAF 成像；Fig. 3 图注"
                   }
                 ]
               },
@@ -8791,6 +9129,25 @@
                     "source_id": "device-balli_haml_pdf_2020",
                     "anchor": "#page=7",
                     "location": "主文 PDF p.7，Imaging，照明、收集光路、探测器与处理"
+                  },
+                  {
+                    "kind": "长通滤片后的实拍范围",
+                    "value": "1000–1700 nm",
+                    "conditions": "Fig. 3a 第 8 幅，1000 nm 长通滤片。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_swir",
+                    "source_id": "device-balli3d_fig3_2021",
+                    "location": "Fig. 3a 第 8 幅、Fig. 3c"
+                  },
+                  {
+                    "kind": "宽谱相机的较平坦响应区",
+                    "value": "约 1000–1650 nm",
+                    "conditions": "NINOX-VS-CL-640 在接近 1700 nm 时响应迅速下降。实际长波端受探测器限制。",
+                    "study_id": "balli2021",
+                    "record_id": "balli2021_d200_swir",
+                    "source_id": "balli_3d_si_2021",
+                    "location": "补件 p.4，§3 相机与响应段",
+                    "anchor": "#page=4"
                   }
                 ]
               },
@@ -9186,7 +9543,7 @@
           "record_id": "balli_low_na_imaging_2021",
           "study_id": "balli2021",
           "label": "Balli 2021 · 可见至SWIR",
-          "task": "低NA宽带中继成像；目前文字条件已核",
+          "task": "低 NA 宽谱中继标靶和场景成像",
           "cells": {
             "spectrum": {
               "parameter_names": [
@@ -9211,7 +9568,7 @@
             },
             "resolution": {
               "parameter_names": [],
-              "note": "图像与SI示意图尚未视觉核，不从文字线索录最细可辨尺度。"
+              "note": "Fig. 3a 有七个单色与两个宽带标靶图。组 5 元 4 的标称频率为 45.3 lp/mm，各工况可辨极限未另报。"
             },
             "field": {
               "parameter_names": [],
@@ -9584,7 +9941,7 @@
       "ranking_status": "author_explicit",
       "ranking_gap": "仅取得Wang 2021针对近红外低效率缺口的两项相对优先关系；其余物镜任务、分辨率/视场/工作距离等未建立全套原文排名。",
       "metric_mapping_status": "editorial_candidate_set",
-      "metric_mapping_note": "本页低NA检索以文献实际样本NA0.1/0.106为入口，NA0.24扫描样本为邻近对照；不定义统一低NA阈值。可见标靶线宽、近红外激发/可见发射的扫描分辨率估计及单元聚焦效率分开。视场与完整成像共轭缺口保留，不能用图上标尺、收集物镜倍率替代。 Chu计算显微子任务另报告照明、4-f共轭、采样与FP重建；不将算法改善归为裸透镜分辨率。 Zheng 2013补充NA0.08物镜的独立FPM任务；137方向/HDR和2015半周期勘误分别记录，不与Chu系统直接排名。 Balli NA0.04条目补可见至SWIR中继成像文字条件，图像尚待视觉核验；不沿用其他样品效率或假定最终倍率。 2026-11-07补核Chu主文Fig.1/2及SI局部文字：保留60 s/4 s采集时间冲突，NA0.05与约80%属于缩小模型描述。",
+      "metric_mapping_note": "本页低NA检索以文献实际样本NA0.1/0.106为入口，NA0.24扫描样本为邻近对照；不定义统一低NA阈值。可见标靶线宽、近红外激发/可见发射的扫描分辨率估计及单元聚焦效率分开。视场与完整成像共轭缺口保留，不能用图上标尺、收集物镜倍率替代。 Chu计算显微子任务另报告照明、4-f共轭、采样与FP重建；不将算法改善归为裸透镜分辨率。 Zheng 2013补充NA0.08物镜的独立FPM任务；137方向/HDR和2015半周期勘误分别记录，不与Chu系统直接排名。 Balli NA0.04 条目核过 Fig. 3a 的九种标靶照明和中继光路，最终倍率与逐色分辨限待核。 2026-11-07补核Chu主文Fig.1/2及SI局部文字：保留60 s/4 s采集时间冲突，NA0.05与约80%属于缩小模型描述。",
       "legacy_priority_proposal": "物方NA、介质、WD、平场、盖玻片、轴向/横向色差",
       "record_ids": [
         "micro2",
@@ -11348,9 +11705,9 @@
       "url": "https://onlinelibrary.wiley.com/doi/10.1515/nanoph-2020-0550",
       "source_year": 2021,
       "location": "Nanophotonics 10(4):1259–1264；§§1–4，重点§3成像段及Fig.3图注",
-      "evidence_scope": "出版社HTML正文及图注已读；未取得可视觉查看的主文图像，PDF下载403、截图失败，本记录不估读曲线或自行判定标靶分辨率。只收录明确文字条件与作者报告的实验类型。效率段100 μm与制造/成像段200 μm有口径冲突，未自行改字。",
+      "evidence_scope": "已读期刊 §§1–4、Fig. 1–3 图注，并核对同题原论文 Fig. 1–3 图版提取副本。Fig. 3a 有七个单色、两个宽带条件。Fig. 2c 蓝叉明确标 200 μm，效率段将 42% 写在 100 μm 名下。原始探测器帧及曲线作者数表仍缺。",
       "kind": "peer_reviewed_paper",
-      "checked_on": "2026-11-06",
+      "checked_on": "2026-12-01",
       "verification": "checked_excerpt",
       "doi": "10.1515/nanoph-2020-0550"
     },
@@ -11363,7 +11720,7 @@
       "location": "SI pp.2–4 §§2–3及Fig.2图注",
       "evidence_scope": "出版方PDF的可检索文本已读，重点制造限制、成像物距/中继和相机响应；直接下载为空文件、截图405，未声称实际查看PDF图像或核验公式排版。与主文同一研究；页首模板DOI/date未作为正式元数据。",
       "kind": "supplementary_material",
-      "checked_on": "2026-11-06",
+      "checked_on": "2026-12-01",
       "verification": "checked_excerpt",
       "doi": "10.1515/nanoph-2020-0550"
     },
@@ -13048,7 +13405,7 @@
       "application": "显微镜物镜",
       "application_id": "app_04",
       "name": "Balli 2021：NA0.04可见至SWIR中继成像",
-      "evidence_type": "原始研究的文字条件已核；主文图像与SI示意图尚未视觉复核",
+      "evidence_type": "期刊实验段、主文原论文图版和补件光路文字",
       "source_ids": [
         "balli_3d_2021",
         "balli_3d_si_2021"
@@ -13111,12 +13468,20 @@
             "source_id": "balli_3d_si_2021",
             "location": "p.2 §2；主文§3"
           }
+        },
+        {
+          "name": "被测标靶组元",
+          "value": "USAF 1951 组 5 元 4，物方 45.3 lp/mm。七个单色面板和两个宽带面板的分辨限、对比度均未列表。",
+          "evidence": {
+            "source_id": "balli_3d_2021",
+            "location": "§3 成像段和 Fig. 3a 从左第 1–9 幅"
+          }
         }
       ],
-      "conditions": "同一论文主文与SI，不计两项独立研究；本条聚焦200 μm成像系统。仅核出版方文本及图注，未独立判读图像可辨尺度、焦斑曲线或全场像质；不得移用另一20 μm样品的60%效率。",
-      "unreported_or_not_verified": "主文§3效率段写20/100 μm，成像/制造段写20/200 μm，42%归属有冲突，暂不收为200 μm样品效率。缺视觉核图、最终放大率、物方采样、全场MTF、独立重复/不确定度。SI的放大率公式与距离符号需看原页再解释，不用它反算物距或系统倍率；NA0.04不定义通用低NA阈值。",
+      "conditions": "约 30 mm 物距与可移动 10× 中继，逐色对焦状态未列。Fig. 3a 的九幅标靶有印字照明条件，Fig. 3d–f 为可见彩色相机。",
+      "unreported_or_not_verified": "Fig. 2c 蓝叉标 200 μm，主文效率段写 100 μm，42%归属有冲突。缺原始像素、最终放大率、物方采样、全场 MTF 和重复测量。补件图示与公式排版待核。",
       "record_status": "checked_excerpt",
-      "checked_on": "2026-11-06",
+      "checked_on": "2026-12-01",
       "claim_type": "representative_result"
     },
     {

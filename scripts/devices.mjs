@@ -422,6 +422,12 @@ export function validateDevices(d,catalog){
   aoi.angle_reference!=='incident_beam_to_optical_axis'||
   (aoi.azimuth_deg!==null&&!(Number.isFinite(aoi.azimuth_deg)&&aoi.azimuth_deg>=0&&aoi.azimuth_deg<360))||
   !r.values.psf_protocol?.value))errors.push('PSF incidence angle context');
+ const patternFrequency=r.values.test_pattern_frequency_lpmm;
+ if(Number.isFinite(patternFrequency?.value) && (patternFrequency.value<=0 ||
+  patternFrequency.basis!=='reported_configuration' || !patternFrequency.target ||
+  (patternFrequency.target==='USAF 1951' && (!Number.isInteger(patternFrequency.target_group) ||
+   !Number.isInteger(patternFrequency.target_element) || patternFrequency.target_element<1 || patternFrequency.target_element>6))
+ ))errors.push('chart pattern frequency context');
  const chartFrequency=r.values.resolved_test_frequency_lpmm;
  if(Number.isFinite(chartFrequency?.value) && (
   chartFrequency.value<=0 || !(['measured','derived_from_measurement'].includes(chartFrequency.basis) ||

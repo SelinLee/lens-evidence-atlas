@@ -816,24 +816,33 @@
     },
     "balli2021": {
       "source": "balli3d_2021",
-      "record": "balli2021_d200_swir",
+      "record": "balli2021_d200_broad",
       "metrics": [
         "diameter_um",
         "na",
-        "lambda_max_nm"
+        "test_pattern_frequency_lpmm"
       ],
       "needs": [
         {
           "application": "swir",
           "stage": "demonstrated",
-          "location": "摘要，Figs. 2–4",
-          "need": "用 200 μm 镜在可见至短波红外范围成像，另有短波红外照明工况。"
+          "source": "balli3d_fig3_2021",
+          "location": "Fig. 3a 倒数第二幅和 Fig. 3c，SI §3",
+          "need": "200 μm 镜在 1000–1700 nm 长通照明下实拍 USAF 标靶和玩偶。"
         },
         {
-          "application": "micro",
+          "application": "camera",
           "stage": "demonstrated",
-          "location": "Figs. 3–4，低 NA 继像光路",
-          "need": "用 200 μm、NA 0.04 的样品及中继物镜比较宽带与长通照明下的微型标靶图像。"
+          "source": "balli3d_fig3_2021",
+          "location": "Fig. 3a–f、主文 §3 成像段",
+          "need": "同镜实拍七个单色及两个宽带标靶条件。图版另有宽谱玩偶与可见彩色相机拍摄的玩偶、色块。"
+        },
+        {
+          "application": "beam",
+          "stage": "component",
+          "source": "balli3d_fig2_2021",
+          "location": "Fig. 2a–e 与 §3 探测流程",
+          "need": "20 与 200 μm 实物的轴向焦距误差、焦宽与效率曲线；20 μm 镜另有十三色焦斑。"
         }
       ]
     },
