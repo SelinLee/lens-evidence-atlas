@@ -120,6 +120,8 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 
 `resolved_test_line_width_um` 保存实拍标靶中作者辨认的对象侧线宽，附靶型、组/元素、采集通道、场点和对比阈值。共同阈值界限保留 `value=null`。
 
+`test_pattern_frequency_lpmm` 保存作者注明的物方测试图案频率、靶型与组元，性质为测试配置。单色采集附本幅的波长，宽带采集附本幅的波段。原文独立报告的分辨限与条纹对比度使用各自字段。
+
 `resolved_test_frequency_lpmm` 保存作者按物方条纹靶判读的最高可辨线对频率。附靶型、组元或其他定位、照明与处理阶段。仅报告固定组元的通过或未通过时，在条件中保留被测频率和判读结果，极限频率留空。MTF 截止和单色 MTF 曲线各用原有字段。
 
 `simulated_axial_fwhm_um` 保存模型 z 向强度半高全宽。`simulated_relative_spherical_aberration_pct` 保存作者以名义像距为分母的比例原印字，附名义像距并与未归一化 z 宽度分列。两处印字换算有差异时保留原值及对读记录。

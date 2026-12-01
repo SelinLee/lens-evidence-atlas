@@ -124,7 +124,7 @@ test('each paper owns its configurations and its supplementary source IDs resolv
 
 test('visible-light filtering prioritizes the actual spectral row and keeps unknown wavelengths separate',()=>{
  const lens=atlas.domains.find(d=>d.id==='metalens'), filtered=filteredRows(lens,{visible:true,models:null});
- assert.equal(filtered.length,789);
+ assert.equal(filtered.length,793);
  assert.deepEqual(filtered.filter(r=>r.study_id==='lin2025').map(r=>r.values.wavelength_nm?.value),[650,700,650,700,650,700,undefined,undefined,700,700,undefined]);
  assert.ok(!filtered.some(r=>['balli2020','shrestha2018'].includes(r.study_id)));
  assert.equal(groupRows(filtered).length,48);
@@ -145,14 +145,19 @@ test('Balli 2021 shares its imaging paper identity and plots only the assigned e
  assert.equal(atlas.domains.find(domain => domain.id === 'app_04').rows.find(row => row.id === 'balli_low_na_imaging_2021').paper, 'balli_3d_2021');
  assert.deepEqual([...new Set(rows.map(row => row.specimen_id))], ['d20', 'd200']);
 
- const focalRows = rows.filter(row => Number.isFinite(row.values.wavelength_nm?.value));
+ const focalRows = rows.filter(row => row.specimen_id==='d20' && Number.isFinite(row.values.wavelength_nm?.value));
  assert.deepEqual(focalRows.map(row => row.values.wavelength_nm.value), [450, 550, 650, 750, 850, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700]);
  const visible = filteredRows(lens, {visible: true, models: null}).filter(row => row.study_id === 'balli2021');
- assert.equal(visible.length, 8);
+ assert.equal(visible.length, 12);
  assert.ok(!visible.some(row => row.id === 'balli2021_d200_swir'));
  const efficiency = axisPoints(rows, 'diameter_um', 'efficiency_band_mean_pct');
  assert.deepEqual(efficiency.map(point => [point.x, point.y]), [[20, 60]]);
  assert.equal(rows.find(row => row.id === 'balli2021_d200_summary').values.efficiency_band_mean_pct.value, null);
+ const charts = rows.filter(row => row.values.test_pattern_frequency_lpmm);
+ assert.equal(charts.length, 9);
+ assert.deepEqual(axisPoints(charts, 'wavelength_nm', 'test_pattern_frequency_lpmm').map(p => [p.x, p.y]),
+   [450,550,650,750,850,1000,1100].map(wavelength => [wavelength, 45.3]));
+ assert.ok(charts.every(row => row.specimen_id === 'd200' && !row.values.resolved_test_frequency_lpmm && !row.values.reported_chart_contrast));
  assert.equal(axisPoints(rows, 'wavelength_nm', 'measured_focal_um').length, 0);
 });
 
