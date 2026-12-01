@@ -93,6 +93,8 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 
 `image_snr_db`是作者图像SNR，和phone的snr、PSNR及ASNR不同字段。须`calculation_origin: authors`、`statistic: author_reported_image_snr`与`image_snr_protocol`的信号/噪声公式、`metric_kind: author_image_signal_background_ratio`、靶、ROI/噪声估计（未知null）。captured行用derived_from_measurement，linear_intensity_subtraction行用reconstruction并保留非负系数；单λ或明确白光照明与null波长必须绑定。作者只称背景fluctuation时不擅自补为SD/方差或把10log改成20log；重复数、曝光/增益、基线/通道配准与误差缺口写入协议。
 
+作者报告了实验平均聚焦效率但未明确平均所用的频带时，在同一器件下单列汇总。数值使用 `efficiency_band_mean_pct`，注明 `averaging_band_status: unreported`、作者计算及实测来源。该行的波长与波段上下限留空，实验扫频和已确认的消色差带分别在协议或工作带记录中注明。
+
 `reconstruction_depth_cm` 记录光场计算重聚焦的物方深度设置（cm）。边缘重建绑定 `lightfield_disparity_rendered_edge`、靶和实际物深。中央像素块重聚焦绑定 `lightfield_patch_refocusing`、对象、参考面与照明。装置图给出的目标至阵列距离使用 `object_distance_from_array_cm`，注明对象和阵列参考面。由实拍光场估算的物深使用 `estimated_scene_depth_cm`，注明 reconstruction、计算者、算法、对象、参考面及统计口径。各量独立溯源。测距误差需要同一目标同一时刻的独立真值。
 
 `reconstructed_edge_peak_background_ratio` 是作者计算重建的无量纲最大边缘信号／背景比；要求 reconstruction、authors、author_reported_edge_peak_background_ratio、dimensionless、同一阶段/靶/深度/物深的 image_snr_protocol 和明确白光照明、未知单λ。不可混写为 dB SNR、PSNR、MTF 或裸镜测量。背景定义/ROI/曝光和重复数未知留空。
