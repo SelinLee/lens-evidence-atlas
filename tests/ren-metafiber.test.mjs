@@ -19,8 +19,8 @@ test('Ren uses one publication for the measured lenses, confocal systems and sim
  assert.equal(workspace.sources.get('device-ren_metafiber_si_2022').publication_source, paper.paper);
  assert.equal(workspace.sources.get('device-ren_metafiber_review_2022').publication_source, paper.paper);
  assert.equal(workspace.sources.get('device-ren_metafiber_author_thesis_2024').publication_source, paper.paper);
- assert.equal(rows.length, 35);
- assert.equal(new Set(rows.map(row => row.specimen_id)).size, 10);
+ assert.equal(rows.length, 56);
+ assert.equal(new Set(rows.map(row => row.specimen_id)).size, 21);
  assert.ok(rows.every(row => !hasVisibleLight(lens, row)));
 });
 
@@ -73,10 +73,37 @@ test('Ren reports three distinct efficiency ratios and preserves the author basi
  const fiber = specimen('fiber_achromat').find(row => !row.values.wavelength_nm).values;
  assert.equal(fiber.material.support_tower_sidewall_thickness_um,10);
  assert.equal(fiber.psf_protocol.axial_step_um,0.5);
- assert.equal(fiber.psf_protocol.collection_objective_na,undefined);
+ assert.equal(fiber.psf_protocol.collection_objective_na,0.8);
  assert.deepEqual(specimen('model_s11_control').map(row => row.values.simulated_focal_um.value), [292, 271, 258, 237, 217]);
  const invalid = structuredClone(data);
  const sample = invalid.domains.metalens.rows.find(row => row.id === 'ren2022metafiber_glass_achromat_1250');
  sample.values.efficiency_protocol.denominator = 'transmitted_power';
  assert.throws(() => validateDevices(invalid), /optical power ratio context/);
+});
+
+test('Ren task results link the experimental charts, glass model and fiber measurements to their own records', () => {
+ const study = 'ren2022metafiber';
+ const raw = data.domains.metalens.rows.filter(row => row.study_id === study);
+ const requirements = JSON.parse(readFileSync(new URL('../data/application_requirements.json', import.meta.url)));
+ const readings = requirements.applications.flatMap(app => app.tasks.flatMap(task =>
+  task.metrics.flatMap(metric => metric.results.filter(result => result.study_id === study))));
+ const eligible = raw.filter(row => !row.comparison_exclusion);
+ assert.deepEqual(new Set(readings.map(result => result.record_id)), new Set(eligible.map(row => row.id)));
+ const curve = raw.filter(row => row.id.includes('_chart_curve_'));
+ assert.deepEqual(curve.map(row => row.values.wavelength_nm.value), waves);
+ assert.ok(curve.every(row => !row.values.reported_chart_contrast && row.values.chromatic.basis === 'derived_from_measurement'));
+ const sampling = raw.filter(row => row.id.includes('_pitch_model_'));
+ assert.equal(sampling.length, 8);
+ assert.ok(sampling.every(row => row.comparison_exclusion && row.values.simulated_focal_um.basis === 'model'));
+ assert.deepEqual(sampling.map(row => row.values.simulated_focal_um.value), [218,223,229,231,236,238,239,240]);
+ const slice = raw.find(row => row.id.endsWith('_offaxis_slice_7p5'));
+ assert.equal(slice.values.simulated_off_axis_image_height_um.value, 52);
+ assert.equal(slice.values.simulated_off_axis_image_height_um.basis, 'model');
+ for (const [kind, widths] of [['glass_achromat',[3.05,3.52,3.82,4.01,4.32]], ['fiber_achromat',[5.41,5.83,6.23,6.63,7.13]]]) {
+  const points = specimen(kind).filter(row => row.values.wavelength_nm);
+  assert.deepEqual(points.map(row => row.values.diffraction_limited_reference_fwhm_um.value), widths);
+ }
+ const broadband = raw.find(row => row.id.endsWith('_confocal_achromat_broadband'));
+ assert.equal(broadband.values.resolved_test_line_width_um.value, 4.92);
+ assert.equal(broadband.values.wavelength_nm.value, null);
 });
