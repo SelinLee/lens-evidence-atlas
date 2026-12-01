@@ -20,7 +20,7 @@ test('Chen theory example, fabricated focusing lens and large imaging lens do no
 });
 
 test('Wang band mean is scoped to NA .106 and never becomes a point, maximum or zero chromatic shift',()=>{
- const rows=lens.rows.filter(r=>r.study_id==='wang2018');assert.equal(rows.length,3);
+ const rows=lens.rows.filter(r=>r.study_id==='wang2018' && /^wang2018_na[0-9]+$/.test(r.id));assert.equal(rows.length,3);
  const v=row('wang2018_na0106').values;
  assert.equal(v.na.value,.106);assert.equal(v.design_focal_um.value,235);assert.equal(v.diameter_um,undefined);
  assert.equal(v.efficiency_band_mean_pct.value,40);assert.equal(v.efficiency_band_mean_pct.statistic,'band_mean');
@@ -82,4 +82,41 @@ test('Chen 2018 keeps axial scans, narrowband spots and fixed-distance target im
  assert.equal(results.length,12);
  assert.equal(results.find(r=>r.value==='15.6 / 14 μm').record_id,'chen2018_target_670');
  assert.equal(results.find(r=>r.value==='在 5% 以内').record_id,'chen2018_na02');
+});
+
+test('Wang spectral scans preserve measured wavelengths while focal, spot and efficiency ordinates await data', () => {
+ const waves = Array.from({length:14}, (_, i) => 400 + i * 20);
+ for (const id of ['wang2018_na0106', 'wang2018_na0125', 'wang2018_na015']) {
+  const scans = lens.rows.filter(r => r.specimen_id === id && r.values.wavelength_nm);
+  assert.deepEqual(scans.map(r => r.values.wavelength_nm.value), waves);
+  for (const r of scans) {
+   for (const metric of ['measured_focal_um','fwhm_um','efficiency_at_lambda_pct']) assert.equal(r.values[metric].value,null);
+   assert.equal(r.values.psf_protocol.axial_step_um,null);
+   assert.match(r.values.wavelength_nm.location,/S6[abc].*列/);
+  }
+ }
+ const study = lens.rows.filter(r => r.study_id === 'wang2018');
+ assert.deepEqual(study.filter(r => r.values.resolved_test_line_width_um).map(r => r.id),['wang2018_chart_c']);
+ assert.equal(row('wang2018_chart_c').values.resolved_test_line_width_um.value,2.19);
+ assert.ok(row('wang2018_chart_control_b').comparison_exclusion);
+ const factors = study.filter(r => r.values.color_channel_ratio_factor).map(r => r.values.color_channel_ratio_factor);
+ assert.deepEqual(factors.map(f => [f.numerator_wavelength_nm,f.reference_wavelength_nm,f.value]),[[440,660,.75],[540,660,.83]]);
+ const bad = structuredClone(data);
+ bad.domains.metalens.rows.find(r => r.id === 'wang2018_color_blue_red').values.color_channel_ratio_factor.reference_channel = 'blue';
+ assert.throws(() => validateDevices(bad),/color channel ratio context/);
+});
+
+test('Li plasmonic lens samples are model fields with a distinct phase sampling plane', () => {
+ const records = lens.rows.filter(r => r.study_id === 'li2016plasmonic');
+ assert.equal(records.length,4);
+ const summary = row('li2016plasmonic_summary').values;
+ assert.equal(summary.psf_protocol.phase_sampling_plane_nm,200);
+ assert.equal(summary.material.slit_count,51);
+ assert.deepEqual(records.slice(1).map(r => r.values.wavelength_nm.value),[1000,1500,2000]);
+ for (const r of records) {
+  assert.equal(r.visible_light_use,false);
+  assert.equal(r.values.design_focal_um.value,5);
+  assert.ok(Object.values(r.values).every(v => v.basis === 'model'));
+  assert.equal(r.values.measured_focal_um,undefined);
+ }
 });

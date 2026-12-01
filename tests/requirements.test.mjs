@@ -266,8 +266,9 @@ test('Lin broadband microscopy keeps the reported resolution on the NA 0.7 imagi
   assert.equal(summary.values.resolved_test_line_width_um.processing_stage, 'author_resolution_stage_unreported');
   assert.deepEqual(publication.needs.map(n => [n.application,n.stage]), [['micro','demonstrated'],['array','proposed'],['bio','proposed']]);
   assert.equal(result.anchor, '#page=8');
-  assert.equal(images.results.length, 10);
-  for (const item of images.results) {
+  const linImages = images.results.filter(r => r.study_id === 'lin2025');
+  assert.equal(linImages.length, 10);
+  for (const item of linImages) {
     const row = records.get('metalens/' + item.record_id);
     const raw = row.values.chromatic.processing_stage === 'captured';
     assert.equal(item.kind, raw ? '系统实拍' : '作者图像处理');
@@ -378,4 +379,21 @@ test('Chang links the white-light target, extracted camera channels and seven si
   const lcd = target(metric('color-scenes').results[0]);
   assert.equal(lcd.values.illumination.object_pattern_reduction_factor, 15);
   assert.notEqual(lcd.specimen_id, white.specimen_id);
+});
+
+test('Wang application readings keep chart detail, camera calibration and three aperture settings on their respective results', () => {
+ const tasks = data.applications.flatMap(a => a.tasks);
+ const byTask = id => tasks.find(t => t.id === id).metrics.flatMap(m => m.results).filter(r => r.study_id === 'wang2018');
+ const camera = byTask('white-light-color-chart');
+ assert.equal(camera.length,9);
+ assert.deepEqual(camera.filter(r => r.kind.includes('图像处理')).map(r => r.record_id),['wang2018_color_blue_red','wang2018_color_green_red']);
+ const widths = [...camera,...byTask('broadband-target')].filter(r => r.value.includes('2.19'));
+ assert.equal(widths.length,2);
+ assert.ok(widths.every(r => r.record_id === 'wang2018_chart_c' && r.anchor === '#page=5'));
+ const focus = byTask('transmissive-visible-focus');
+ assert.equal(focus.length,9);
+ assert.deepEqual(focus.filter(r => r.value.includes('40%')).map(r => r.record_id),['wang2018_na0106']);
+ const modeled = tasks.find(t => t.id === 'near-ir-achromatic-focus').metrics.flatMap(m => m.results).filter(r => r.study_id === 'li2016plasmonic');
+ assert.equal(modeled.length,4);
+ assert.ok(modeled.every(r => r.kind.includes('模拟') && r.anchor === '#page=6'));
 });

@@ -234,23 +234,32 @@
     },
     "wang2018": {
       "source": "wang_visible_2018",
-      "record": "wang2018_na0106",
+      "record": "wang2018_chart_c",
       "metrics": [
         "na",
-        "efficiency_band_mean_pct"
+        "resolved_test_line_width_um"
       ],
       "needs": [
         {
           "application": "camera",
           "stage": "demonstrated",
-          "location": "摘要末句，全彩成像实验",
-          "need": "在同一成像光路中记录可见光全彩图像，减少换色后的重新对焦。"
+          "source": "wang_visible_2018",
+          "location": "p.230 Fig. 4d–i、p.231 校色段；补件 S8–S9",
+          "need": "用 NA 0.106 镜拍摄三张鸟类图片，并分别展示采集图和按蓝／红、绿／红强度比校色的图像。"
         },
         {
           "application": "micro",
           "stage": "demonstrated",
-          "location": "成像实验，USAF 分辨率靶段",
-          "need": "低 NA 显微成像光路中最小可辨线宽约 2.19 μm，大 NA 收集物镜用于继像。"
+          "source": "wang_visible_2018",
+          "location": "p.230 Fig. 4a–c、p.231 首段；补件 S8",
+          "need": "白光 USAF 成像实拍可辨约 2.19 μm 单线宽。另有普通色散镜同靶对照。"
+        },
+        {
+          "application": "beam",
+          "stage": "component",
+          "source": "wang_visible_si_2018",
+          "location": "补件 pp.6–7 Figs. S4–S6 与主文 Fig. 3",
+          "need": "三种 NA 的透射镜分别在 400–660 nm 的十四个谱点测焦区强度。器件焦距、焦斑、效率谱只见曲线。"
         }
       ]
     },
@@ -2044,6 +2053,32 @@
           "source": "kim_doublet_pdf_2020",
           "location": "§4 Fig. 5d–e、Fig. 7，附录 §7.3 Fig. 10",
           "need": "建模远物成像的场曲与横向色差，并用近轴模型分析有限物距下的像面失配。原作没有实拍图像，离轴通道配准的处理仅作讨论。"
+        }
+      ]
+    },
+    "li2016plasmonic": {
+      "source": "li_plasmonic_2016",
+      "record": "li2016plasmonic_summary",
+      "metrics": [
+        "design_focal_um",
+        "lattice_period_nm",
+        "lambda_min_nm",
+        "lambda_max_nm"
+      ],
+      "needs": [
+        {
+          "application": "beam",
+          "stage": "modeled",
+          "source": "li_plasmonic_pdf_2016",
+          "location": "p.6 Fig. 4 与 Eq. (11) 后正文",
+          "need": "将材料和狭缝结构的色散补偿用于连续近红外聚焦，比较目标相位与计算场。"
+        },
+        {
+          "application": "camera",
+          "stage": "proposed",
+          "source": "li_plasmonic_pdf_2016",
+          "location": "p.6 Discussion 末句",
+          "need": "将多色立体成像列为潜在用途，没有整机或测试图像。"
         }
       ]
     }

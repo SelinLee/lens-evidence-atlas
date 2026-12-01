@@ -109,7 +109,7 @@ test('asset versions match the final bytes including transitive module imports a
 
 test('each paper owns its configurations and its supplementary source IDs resolve to the same publication',()=>{
  const lenses=atlas.domains.find(d=>d.id==='metalens'), groups=groupRows(lenses.rows);
- assert.equal(groups.length,90);
+ assert.equal(groups.length,91);
  const balli=groups.find(g=>g.key==='balli2020');
  assert.equal(balli.rows.length,69);
  assert.equal(new Set(balli.rows.map(r=>r.specimen_id)).size,6);
@@ -124,7 +124,7 @@ test('each paper owns its configurations and its supplementary source IDs resolv
 
 test('visible-light filtering prioritizes the actual spectral row and keeps unknown wavelengths separate',()=>{
  const lens=atlas.domains.find(d=>d.id==='metalens'), filtered=filteredRows(lens,{visible:true,models:null});
- assert.equal(filtered.length,844);
+ assert.equal(filtered.length,896);
  assert.deepEqual(filtered.filter(r=>r.study_id==='lin2025').map(r=>r.values.wavelength_nm?.value),[650,700,650,700,650,700,undefined,undefined,700,700,undefined]);
  assert.ok(!filtered.some(r=>['balli2020','shrestha2018'].includes(r.study_id)));
  assert.equal(groupRows(filtered).length,50);
