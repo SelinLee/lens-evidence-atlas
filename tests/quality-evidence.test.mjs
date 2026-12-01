@@ -66,8 +66,8 @@ test('XR cutoff frequency is not MTF50, a dimensionless MTF value, display PPD o
 });
 test('literature domain and accessory selector use the shared data model and traceable unit-consistent points',()=>{
  const workspace=createWorkspace(load(),d),domain=workspace.domains.find(v=>v.id==='metalens');
- assert.equal(domain.name,'消色差超透镜与折超混合透镜（文献）');assert.equal(domain.category,'文献器件与计算成像');assert.equal(domain.rows.length,2084);
- const rows=filteredRows(domain,{module:'main',query:'',models:null,evidence:'research'});assert.equal(rows.length,1596);
+ assert.equal(domain.name,'消色差超透镜与折超混合透镜（文献）');assert.equal(domain.category,'文献器件与计算成像');assert.equal(domain.rows.length,2091);
+ const rows=filteredRows(domain,{module:'main',query:'',models:null,evidence:'research'});assert.equal(rows.length,1603);
  const ps=axisPoints(rows,'wavelength_nm','measured_focal_um');assert.equal(ps.length,30);
  for(const row of domain.rows)for(const value of Object.values(row.values)){assert.ok(workspace.sources.has(value.source));assert.ok(value.location);assert.ok(value.note);}
 });
@@ -110,7 +110,7 @@ test('Shrestha retains the exact 33 measured wavelength labels without treating 
 
 test("Wang ANN spectral mean keeps the author's range and unknown measurement list", () => {
  const rows=lens.rows.filter(r=>r.study_id==='wang2022ann');
- assert.equal(rows.length,2);
+ assert.equal(rows.length,9);
  assert.equal(new Set(rows.map(r=>r.specimen_id)).size,1);
  const summary=rows.find(r=>r.id.endsWith('_summary')).values;
  assert.deepEqual([summary.diameter_um.value,summary.na.value,summary.measured_focal_band_mean_um.value,summary.efficiency_band_mean_pct.value],[20.8,.084,124,40]);
@@ -123,6 +123,11 @@ test("Wang ANN spectral mean keeps the author's range and unknown measurement li
  assert.equal(axisPoints(rows,'wavelength_nm','measured_focal_um').length,0);
  const selected={...d,domains:{metalens:{...lens,rows:structuredClone(rows)}}};
  assert.equal(validateDevices(selected),true);
+ const chart = selected.domains.metalens.rows.find(row => row.id === 'wang2022ann_target_g5e1').values.test_pattern_frequency_lpmm;
+ const supplier = chart.source;
+ chart.source = 'wang_ann_fig5_2022';
+ assert.throws(()=>validateDevices(selected),/study cell evidence/);
+ chart.source = supplier;
  delete selected.domains.metalens.rows[0].values.measured_focal_band_mean_um.spectral_sample_scope;
  assert.throws(()=>validateDevices(selected),/spectral focal mean context/);
 });

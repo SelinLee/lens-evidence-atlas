@@ -3175,8 +3175,16 @@
           {
             "application": "camera",
             "stage": "demonstrated",
-            "location": "摘要，成像实验",
-            "need": "用神经网络设计的偏振不敏感镜片实际拍摄可见光图像。"
+            "source": "wang_ann_fig5_2022",
+            "location": "Fig. 5a–c 作者图注",
+            "need": "在卤素灯下拍摄 USAF 第 5 组 1–6 元素和三个微加工字母。常规显微镜提供标靶参照。"
+          },
+          {
+            "application": "beam",
+            "stage": "component",
+            "source": "wang_ann_fig4_2022",
+            "location": "Fig. 4a–b 作者图注，另见 Fig. 3a–b",
+            "need": "在可见光工作带实测焦区，并报告跨谱点平均焦距与聚焦效率。"
           }
         ]
       },
@@ -3707,7 +3715,15 @@
       "device-kang_uv_visible_pdf_2026": "Kang 等，Advanced Functional Materials 正式主文（2026）",
       "device-zhang_onchip_pdf_2025": "Zhang 等，Nature Communications 正式主文（2025）",
       "device-zhang_onchip_si_2025": "Zhang 等，原刊补充材料（2025）",
-      "device-zhang_onchip_review_2025": "Zhang 等，原刊公开的作者审稿答复（2025）"
+      "device-zhang_onchip_review_2025": "Zhang 等，原刊公开的作者审稿答复（2025）",
+      "device-wang_ann_2022": "Wang 等 · Advanced Optical Materials 原刊摘要",
+      "device-thorlabs_usaf_v21_catalog": "Thorlabs · USAF 1951 标靶目录原表",
+      "device-wang_ann_fig1_2022": "Wang 等 · 原作 Fig. 1 图注",
+      "device-wang_ann_fig2_2022": "Wang 等 · 原作 Fig. 2 图注",
+      "device-wang_ann_fig3_2022": "Wang 等 · 原作 Fig. 3 图注",
+      "device-wang_ann_fig4_2022": "Wang 等 · 原作 Fig. 4 图注",
+      "device-wang_ann_fig5_2022": "Wang 等 · 原作 Fig. 5 图注",
+      "device-wang_ann_crossref_2022": "Wang 等 · 出版方提交至 Crossref 的原作摘要"
     },
     "applications": [
       {
@@ -7783,6 +7799,199 @@
                     "anchor": "#page=13"
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "id": "broadband-chart-features",
+            "title": "在宽带照明下拍摄线对标靶与微加工图案",
+            "goal": "核对同一镜片实际拍到了哪些图案、物方图案的空间频率以及作者采用的分辨判据。",
+            "metrics": [
+              {
+                "id": "patterns",
+                "name": "参照图、实拍样品和照明",
+                "importance": "条件项",
+                "why": "确认哪幅图由被测镜采集，才能判断白光成像演示覆盖了哪些对象。",
+                "basis": "根据作者标靶拍摄及聚焦实验的对照条件整理。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-wang_ann_fig5_2022",
+                    "location": "Fig. 5a–c 图注"
+                  }
+                ],
+                "requirement": "明确目标、照明谱、像面、视场和需要识别的特征。",
+                "gap": "波段内各光谱权重、拍摄位置、放大率和通道响应未给。",
+                "results": [
+                  {
+                    "kind": "Wang · 卤素灯标靶实拍",
+                    "value": "USAF 第 5 组，元素 1–6",
+                    "conditions": "Fig. 5b 由被测超透镜拍摄。单镜设计口径 20.8 μm。逐色调焦和共同像面条件未说明。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_imaging",
+                    "source_id": "device-wang_ann_fig5_2022",
+                    "location": "Fig. 5b 图注",
+                    "overview": "Wang 实拍宽带标靶，六个物方组元有型号和厂家频率对应。"
+                  },
+                  {
+                    "kind": "Wang · 常规显微镜参照",
+                    "value": "Thorlabs R3L3S1N",
+                    "conditions": "Fig. 5a 由常规显微镜拍摄，说明参照图及靶件型号。型号对应负版靶。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_imaging",
+                    "source_id": "device-wang_ann_fig5_2022",
+                    "location": "Fig. 5a 图注",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-thorlabs_usaf_v21_catalog",
+                        "location": "同页 R3L3S1N 产品行，Negative 1951 USAF Test Target",
+                        "anchor": "#page=1"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Wang · 卤素灯字母图",
+                    "value": "3 个 FIB 制备字母",
+                    "conditions": "Fig. 5c 展示另一种微加工图案。字母笔画宽度、视场与通道位移未从图中估值。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_fib_letters",
+                    "source_id": "device-wang_ann_fig5_2022",
+                    "location": "Fig. 5c 图注"
+                  }
+                ]
+              },
+              {
+                "id": "input-frequency",
+                "name": "标靶标称物方空间频率",
+                "importance": "条件项",
+                "why": "已知图案的物方频率给出实验输入，重现实验还需要镜头成像比例和接收面标定。",
+                "basis": "根据作者标靶拍摄及聚焦实验的对照条件整理。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-wang_ann_fig5_2022",
+                    "location": "Fig. 5a 型号及 b 中组元"
+                  },
+                  {
+                    "source_id": "device-thorlabs_usaf_v21_catalog",
+                    "location": "Resolution of USAF 1951 Targets，Group 5 列和 lp/mm 表脚",
+                    "anchor": "#page=1"
+                  }
+                ],
+                "requirement": "按任务目标选择标靶和组元，记录输入空间频率及物像共轭。",
+                "gap": "作者未逐组元报告实测对比度、方向可辨判定或物方采样。",
+                "results": [
+                  {
+                    "kind": "Wang · 厂家规格 · 标靶输入",
+                    "value": "32.00 lp/mm",
+                    "conditions": "R3L3S1N 负版靶，第 5 组元素 1。型号和元素范围来自论文。该物方频率来自厂家表，作者未给本组元的实测分辨判据。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_target_g5e1",
+                    "source_id": "device-wang_ann_fig5_2022",
+                    "location": "Fig. 5a、b 图注，R3L3S1N 与第 5 组元素 1–6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-thorlabs_usaf_v21_catalog",
+                        "location": "Resolution of USAF 1951 Targets 表，Group 5 列、Element 1 行及表脚",
+                        "anchor": "#page=1"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Wang · 厂家规格 · 标靶输入",
+                    "value": "36.0 lp/mm",
+                    "conditions": "R3L3S1N 负版靶，第 5 组元素 2。型号和元素范围来自论文。该物方频率来自厂家表，作者未给本组元的实测分辨判据。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_target_g5e2",
+                    "source_id": "device-wang_ann_fig5_2022",
+                    "location": "Fig. 5a、b 图注，R3L3S1N 与第 5 组元素 1–6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-thorlabs_usaf_v21_catalog",
+                        "location": "Resolution of USAF 1951 Targets 表，Group 5 列、Element 2 行及表脚",
+                        "anchor": "#page=1"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Wang · 厂家规格 · 标靶输入",
+                    "value": "40.3 lp/mm",
+                    "conditions": "R3L3S1N 负版靶，第 5 组元素 3。型号和元素范围来自论文。该物方频率来自厂家表，作者未给本组元的实测分辨判据。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_target_g5e3",
+                    "source_id": "device-wang_ann_fig5_2022",
+                    "location": "Fig. 5a、b 图注，R3L3S1N 与第 5 组元素 1–6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-thorlabs_usaf_v21_catalog",
+                        "location": "Resolution of USAF 1951 Targets 表，Group 5 列、Element 3 行及表脚",
+                        "anchor": "#page=1"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Wang · 厂家规格 · 标靶输入",
+                    "value": "45.3 lp/mm",
+                    "conditions": "R3L3S1N 负版靶，第 5 组元素 4。型号和元素范围来自论文。该物方频率来自厂家表，作者未给本组元的实测分辨判据。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_target_g5e4",
+                    "source_id": "device-wang_ann_fig5_2022",
+                    "location": "Fig. 5a、b 图注，R3L3S1N 与第 5 组元素 1–6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-thorlabs_usaf_v21_catalog",
+                        "location": "Resolution of USAF 1951 Targets 表，Group 5 列、Element 4 行及表脚",
+                        "anchor": "#page=1"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Wang · 厂家规格 · 标靶输入",
+                    "value": "50.8 lp/mm",
+                    "conditions": "R3L3S1N 负版靶，第 5 组元素 5。型号和元素范围来自论文。该物方频率来自厂家表，作者未给本组元的实测分辨判据。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_target_g5e5",
+                    "source_id": "device-wang_ann_fig5_2022",
+                    "location": "Fig. 5a、b 图注，R3L3S1N 与第 5 组元素 1–6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-thorlabs_usaf_v21_catalog",
+                        "location": "Resolution of USAF 1951 Targets 表，Group 5 列、Element 5 行及表脚",
+                        "anchor": "#page=1"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Wang · 厂家规格 · 标靶输入",
+                    "value": "57.0 lp/mm",
+                    "conditions": "R3L3S1N 负版靶，第 5 组元素 6。型号和元素范围来自论文。该物方频率来自厂家表，作者未给本组元的实测分辨判据。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_target_g5e6",
+                    "source_id": "device-wang_ann_fig5_2022",
+                    "location": "Fig. 5a、b 图注，R3L3S1N 与第 5 组元素 1–6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-thorlabs_usaf_v21_catalog",
+                        "location": "Resolution of USAF 1951 Targets 表，Group 5 列、Element 6 行及表脚",
+                        "anchor": "#page=1"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "resolution",
+                "name": "实测最细可辨线宽或频率",
+                "importance": "验收项",
+                "why": "同一组元的条纹图可用预定方向和对比度判据检验其能否分辨。",
+                "basis": "根据作者标靶拍摄及聚焦实验的对照条件整理。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-wang_ann_fig5_2022",
+                    "location": "Fig. 5b、c 图注"
+                  }
+                ],
+                "requirement": "给定照明、场点、参考面和对比度判据后确定验收门槛。",
+                "gap": "Fig. 5 图注未给极限判据。原始像帧、逐色 MTF、通道位移与场点待补。",
+                "results": []
               }
             ]
           }
@@ -14018,6 +14227,45 @@
                     "source_id": "device-zhang_onchip_si_2025",
                     "location": "补件 p.20 Note 6、Fig. S12",
                     "anchor": "#page=20"
+                  },
+                  {
+                    "kind": "Wang · 工作带",
+                    "value": "420–640 nm",
+                    "conditions": "作者摘要报告连续工作范围。实测采样波长清单、各波长焦位和参考零点仍缺。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_summary",
+                    "source_id": "device-wang_ann_2022",
+                    "location": "摘要末句，偏振无关的消色差聚焦与成像实验",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-wang_ann_crossref_2022",
+                        "location": "message.abstract 末句，作者实验波段及偏振说明"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Wang · 实测光谱的平均焦距",
+                    "value": "124 μm",
+                    "conditions": "作者报告的跨波长实测平均；试样设计口径 20.8 μm。未给逐色焦位、谱权重、轴向零点或平均值的不确定度。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_summary",
+                    "source_id": "device-wang_ann_fig4_2022",
+                    "location": "Fig. 4a 图注，平均焦距"
+                  },
+                  {
+                    "kind": "Wang · 作者由焦距所得实验 NA",
+                    "value": "0.084",
+                    "conditions": "作者将实验 NA 与平均焦距 124 μm 关联，镜片设计直径 20.8 μm。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_summary",
+                    "source_id": "device-wang_ann_fig4_2022",
+                    "location": "Fig. 4a 图注，experimental NA",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-wang_ann_fig1_2022",
+                        "location": "Fig. 1 图注，设计直径"
+                      }
+                    ]
                   }
                 ]
               },
@@ -14316,6 +14564,30 @@
                     "source_id": "device-zhang_onchip_pdf_2025",
                     "location": "原刊 p.4 Fig. 3d/e 及右栏焦距与 FWHM 描述，第 6 列；补件 p.23 S16b",
                     "anchor": "#page=4"
+                  },
+                  {
+                    "kind": "Wang · 实测焦区采样",
+                    "value": "归一化 yz 面与焦面强度",
+                    "conditions": "Fig. 3a 多谱点画在 yz 面，b 是焦面。FWHM 的实测与理想对照在 Fig. 4b。各谱点的焦面选择及其数表待补。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_summary",
+                    "source_id": "device-wang_ann_fig3_2022",
+                    "location": "Fig. 3a、b 图注",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-wang_ann_fig4_2022",
+                        "location": "Fig. 4b 图注，实测与理想 FWHM"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Wang · 图中误差棒",
+                    "value": "3 次测量的标准差",
+                    "conditions": "Fig. 4 图注给出绘图误差棒的定义。逐点数列及各带内平均值的不确定度未知。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_summary",
+                    "source_id": "device-wang_ann_fig4_2022",
+                    "location": "Fig. 4 图注末句"
                   }
                 ]
               },
@@ -14494,6 +14766,15 @@
                     "source_id": "device-zhang_onchip_review_2025",
                     "location": "审稿文件 p.20，Table R1 前模拟与实测均值句",
                     "anchor": "#page=20"
+                  },
+                  {
+                    "kind": "Wang · 作者报告的平均聚焦效率",
+                    "value": "40%",
+                    "conditions": "可见光镜片在测试谱点的平均值。焦圈、功率分母、平均谱权重和各点效率仍缺。",
+                    "study_id": "wang2022ann",
+                    "record_id": "wang2022ann_summary",
+                    "source_id": "device-wang_ann_fig4_2022",
+                    "location": "Fig. 4a 图注，平均聚焦效率"
                   }
                 ]
               }

@@ -1,5 +1,6 @@
 export function validateDevices(d,catalog){
  const errors=[],ids=new Set(d.sources.map(s=>s.id));
+ const sourceKinds = new Map(d.sources.map(source => [source.id, source.kind]));
  const aliases=new Set();
  for(const s of d.sources)if(s.catalog_source!==undefined){
   const target=catalog?.sources.find(p=>p.id===s.catalog_source);
@@ -33,7 +34,8 @@ export function validateDevices(d,catalog){
    reports.some(report=>!Number.isFinite(report?.value)||!v.sourceIds?.includes(report.source)||!report.location||!report.note||
     !['measured','derived_from_measurement'].includes(report.basis))||new Set(reports.map(report=>report.value)).size<2))errors.push('conflicting measured reports');
   if(m?.numeric&&v.frequency_status==='author_scale_unverified'&&!['mtf50_app_reported','mtf50_imatest_reported'].includes(k))errors.push('unverified frequency axis');
-  if(r.evidence_type==='study'&&(!['reported_configuration','measured','model','modeled','derived_from_measurement','reconstruction','unresolved'].includes(v.basis)||!v.note))errors.push('study cell evidence');
+  const manufacturerSpec = v.basis === 'manufacturer_claim' && ['manufacturer','manufacturer_technical'].includes(sourceKinds.get(v.source));
+  if(r.evidence_type==='study'&&((!manufacturerSpec&&!['reported_configuration','measured','model','modeled','derived_from_measurement','reconstruction','unresolved'].includes(v.basis))||!v.note))errors.push('study cell evidence');
   if(v.reported_error&&(!['SD','SE','not_specified'].includes(v.reported_error.type)||!Number.isFinite(v.reported_error.value)||v.reported_error.value<0||
    (v.reported_error.sample_size!==null&&(!Number.isInteger(v.reported_error.sample_size)||v.reported_error.sample_size<2))))errors.push('reported error context');
   if(v.uncertainty&&(!['SD','SEM'].includes(v.uncertainty.type)||!Number.isFinite(v.uncertainty.value)||v.uncertainty.value<0||!Number.isInteger(v.uncertainty.n)||v.uncertainty.n<2||v.statistic!=='mean'))errors.push('reported uncertainty');
@@ -522,7 +524,8 @@ export function validateDevices(d,catalog){
   !r.values.psf_protocol?.value))errors.push('PSF incidence angle context');
  const patternFrequency=r.values.test_pattern_frequency_lpmm;
  if(Number.isFinite(patternFrequency?.value) && (patternFrequency.value<=0 ||
-  patternFrequency.basis!=='reported_configuration' || !patternFrequency.target ||
+  !['reported_configuration','manufacturer_claim'].includes(patternFrequency.basis) || !patternFrequency.target ||
+  (patternFrequency.basis==='manufacturer_claim' && (!patternFrequency.target_model || !patternFrequency.sourceIds?.some(id=>id!==patternFrequency.source))) ||
   (patternFrequency.target==='USAF 1951' && (!Number.isInteger(patternFrequency.target_group) ||
    !Number.isInteger(patternFrequency.target_element) || patternFrequency.target_element<1 || patternFrequency.target_element>6))
  ))errors.push('chart pattern frequency context');
