@@ -87,7 +87,9 @@
     "device-zhang_rgb_imaging_fig2_2025": "Zhang 等，Laser & Photonics Reviews，2025，Fig. 2",
     "device-zhang_rgb_imaging_fig3_2025": "Zhang 等，Laser & Photonics Reviews，2025，Fig. 3",
     "device-zhang_rgb_imaging_fig4_2025": "Zhang 等，Laser & Photonics Reviews，2025，Fig. 4",
-    "device-zhang_rgb_imaging_fig5_2025": "Zhang 等，Laser & Photonics Reviews，2025，Fig. 5"
+    "device-zhang_rgb_imaging_fig5_2025": "Zhang 等，Laser & Photonics Reviews，2025，Fig. 5",
+    "device-kim_doublet_pdf_2020": "Kim、Kim 与 Lee，Optics Express，2020，正式版",
+    "device-kim_doublet_yonsei_2020": "延世大学研究门户 · Kim 2020 作者摘要"
   },
   "applications": [
     {
@@ -2013,6 +2015,11 @@
                   "source_id": "device-wang_metaaxicon_pdf_2026",
                   "location": "Fig. 5d，K0 至 K4 的固定面 RGB 归一化剖面",
                   "anchor": "#page=8"
+                },
+                {
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=11",
+                  "location": "Kim 2020 p.18069 Fig. 5e 与 §4 离轴横向像差段"
                 }
               ],
               "requirement": "比较时注明同一器件、场点、参考波长、方向与像面。作者未给实测 RGB 配准误差的验收上限。",
@@ -2027,6 +2034,26 @@
                   "anchor": "#page=6",
                   "study_id": "wang2026metaaxicon",
                   "record_id": "wang2026metaaxicon_corrected_simulation"
+                },
+                {
+                  "kind": "Kim 2020 · 全像差目标 · 模型",
+                  "value": "离轴三色横向峰位仍有差异",
+                  "conditions": "445、532、660 nm。比较各波长在焦面上的峰位与理想位置。文中讨论后处理配准，未给已校正的实拍图或逐通道误差值。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=9",
+                  "location": "p.18067 Fig. 4e，结合相邻正文对横向焦点的解释",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_all_summary"
+                },
+                {
+                  "kind": "Kim 2020 · 保留轴向校正 · 模型",
+                  "value": "离轴三色横向峰位仍有差异",
+                  "conditions": "445、532、660 nm。比较各波长在焦面上的峰位与理想位置。文中讨论后处理配准，未给已校正的实拍图或逐通道误差值。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=11",
+                  "location": "p.18069 Fig. 5e，结合相邻正文对横向焦点的解释",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_summary"
                 }
               ]
             },
@@ -5743,6 +5770,109 @@
                 }
               ],
               "gap": "仅有曲线。未取得逐点效率、积分焦圈、功率分母和误差，无法量化离焦引起的效率损失。"
+            },
+            {
+              "id": "secondary-peaks",
+              "name": "带边副峰与结构尺寸偏差",
+              "importance": "条件项",
+              "why": "决定哪一个轴向峰最亮会影响实测焦位的判定，即使名义设计焦距相同。",
+              "basis": "原作并列实测与理想模拟，并在正式补件中单独加大全部柱宽。",
+              "basisRefs": [
+                {
+                  "source_id": "device-khor_achromatic_arxiv_2017",
+                  "location": "作者稿 pp.7–8，Fig. 4a–b 解释段",
+                  "anchor": "#page=7"
+                },
+                {
+                  "source_id": "device-khor_achromatic_original_si_2017",
+                  "location": "正式补件 p.6 Fig. S8",
+                  "anchor": "#page=6"
+                }
+              ],
+              "requirement": "约定工作谱点、轴向峰判据和允许的副峰强度，再用实物尺寸测量与焦区原始强度比较。",
+              "gap": "缺实物逐柱偏差分布、逐峰强度及方向。建模的 +10 nm 属于设定值。",
+              "results": [
+                {
+                  "kind": "作者实物轴扫",
+                  "value": "主焦斑前后均有副峰，带边更明显",
+                  "conditions": "490–550 nm 的反射式 AML，实际 z 步长 2 μm。与理想模拟比较，作者认为加工误差可能增强副峰。",
+                  "source_id": "device-khor_achromatic_arxiv_2017",
+                  "anchor": "#page=7",
+                  "location": "作者稿 pp.7–8，Fig. 4a 实测与 Fig. 4b 模拟的比较段",
+                  "study_id": "khor2017",
+                  "record_id": "khor2017_aml_summary"
+                },
+                {
+                  "kind": "490 nm · 柱宽偏差模拟",
+                  "value": "原副峰成为主峰",
+                  "conditions": "相对名义设计将所有柱统一加宽 10 nm。作者明确指出 490 nm 的峰次序变化。 图内横向标尺 20 μm，缺原始场和逐峰功率。",
+                  "source_id": "device-khor_achromatic_original_si_2017",
+                  "anchor": "#page=6",
+                  "location": "正式补件 p.6 Fig. S8 第 1 行及图注",
+                  "study_id": "khor2017",
+                  "record_id": "khor2017_width_plus10_490"
+                },
+                {
+                  "kind": "500 nm · 柱宽偏差模拟",
+                  "value": "x–z 强度分布图",
+                  "conditions": "相对名义设计将所有柱统一加宽 10 nm。该色未给定量变化幅度。 图内横向标尺 20 μm，缺原始场和逐峰功率。",
+                  "source_id": "device-khor_achromatic_original_si_2017",
+                  "anchor": "#page=6",
+                  "location": "正式补件 p.6 Fig. S8 第 2 行及图注",
+                  "study_id": "khor2017",
+                  "record_id": "khor2017_width_plus10_500"
+                },
+                {
+                  "kind": "510 nm · 柱宽偏差模拟",
+                  "value": "x–z 强度分布图",
+                  "conditions": "相对名义设计将所有柱统一加宽 10 nm。该色未给定量变化幅度。 图内横向标尺 20 μm，缺原始场和逐峰功率。",
+                  "source_id": "device-khor_achromatic_original_si_2017",
+                  "anchor": "#page=6",
+                  "location": "正式补件 p.6 Fig. S8 第 3 行及图注",
+                  "study_id": "khor2017",
+                  "record_id": "khor2017_width_plus10_510"
+                },
+                {
+                  "kind": "520 nm · 柱宽偏差模拟",
+                  "value": "x–z 强度分布图",
+                  "conditions": "相对名义设计将所有柱统一加宽 10 nm。该色未给定量变化幅度。 图内横向标尺 20 μm，缺原始场和逐峰功率。",
+                  "source_id": "device-khor_achromatic_original_si_2017",
+                  "anchor": "#page=6",
+                  "location": "正式补件 p.6 Fig. S8 第 4 行及图注",
+                  "study_id": "khor2017",
+                  "record_id": "khor2017_width_plus10_520"
+                },
+                {
+                  "kind": "530 nm · 柱宽偏差模拟",
+                  "value": "x–z 强度分布图",
+                  "conditions": "相对名义设计将所有柱统一加宽 10 nm。该色未给定量变化幅度。 图内横向标尺 20 μm，缺原始场和逐峰功率。",
+                  "source_id": "device-khor_achromatic_original_si_2017",
+                  "anchor": "#page=6",
+                  "location": "正式补件 p.6 Fig. S8 第 5 行及图注",
+                  "study_id": "khor2017",
+                  "record_id": "khor2017_width_plus10_530"
+                },
+                {
+                  "kind": "540 nm · 柱宽偏差模拟",
+                  "value": "x–z 强度分布图",
+                  "conditions": "相对名义设计将所有柱统一加宽 10 nm。该色未给定量变化幅度。 图内横向标尺 20 μm，缺原始场和逐峰功率。",
+                  "source_id": "device-khor_achromatic_original_si_2017",
+                  "anchor": "#page=6",
+                  "location": "正式补件 p.6 Fig. S8 第 6 行及图注",
+                  "study_id": "khor2017",
+                  "record_id": "khor2017_width_plus10_540"
+                },
+                {
+                  "kind": "550 nm · 柱宽偏差模拟",
+                  "value": "x–z 强度分布图",
+                  "conditions": "相对名义设计将所有柱统一加宽 10 nm。该色未给定量变化幅度。 图内横向标尺 20 μm，缺原始场和逐峰功率。",
+                  "source_id": "device-khor_achromatic_original_si_2017",
+                  "anchor": "#page=6",
+                  "location": "正式补件 p.6 Fig. S8 第 7 行及图注",
+                  "study_id": "khor2017",
+                  "record_id": "khor2017_width_plus10_550"
+                }
+              ]
             }
           ]
         },
@@ -7973,6 +8103,230 @@
                   "source_id": "device-li_abbe_cityu_pdf_2020",
                   "anchor": "#page=13",
                   "location": "§3.3 全嵌入模型，Fig. 8c、d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rgb-doublet-off-axis",
+          "title": "用双片设计在斜入射时保持三色共焦",
+          "goal": "比较同一几何下两套相位设计的后焦距偏差、通道放大率、焦面 MTF 与焦区功率，确定模型所支持的入射角和共轭条件。",
+          "metrics": [
+            {
+              "id": "back-focus",
+              "name": "不同波长的后焦距偏差",
+              "importance": "关键项",
+              "why": "若后表面到轴向峰值的距离随颜色变化，各色在同一像面会有不同离焦。",
+              "basis": "作者对两组优化分别给出三色后焦距偏差。",
+              "basisRefs": [
+                {
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=10",
+                  "location": "p.18068 §3、§4 的两组偏差叙述"
+                }
+              ],
+              "requirement": "约定波长、入射角、后表面原点和允许偏差。检查逐角峰位是否符合任务容差。",
+              "gap": "两项均为模型约值，未给三色峰位表、参照色、偏差统计定义及实物轴向扫描。",
+              "results": [
+                {
+                  "kind": "全像差目标 · 作者模拟",
+                  "value": "约 5 μm",
+                  "conditions": "正入射。作者给三色共同的偏差，斜入射时绿、红仍有场曲。 前片 300 μm、后片 720 μm，后表面到轴上或该场点的轴向强度峰为后焦距。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=10",
+                  "location": "p.18068 §3，Fig. 4d 相邻段",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_all_summary"
+                },
+                {
+                  "kind": "保留轴向校正 · 作者模拟",
+                  "value": "约 1 μm",
+                  "conditions": "三目标颜色。作者未把此量逐一对应到 0°–30° 的场角。 前片 300 μm、后片 720 μm，后表面到轴上或该场点的轴向强度峰为后焦距。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=10",
+                  "location": "p.18068 §4，Fig. 5d 相邻段",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_summary",
+                  "overview": "约 1 μm，三色模拟后焦距偏差"
+                }
+              ]
+            },
+            {
+              "id": "effective-focus",
+              "name": "有效焦距与对应 NA",
+              "importance": "关键项",
+              "why": "即使三色后焦距接近，有效焦距的差异也会改变像高及有限物距的成像条件。",
+              "basis": "作者按小角度下的横向像高计算有效焦距，并报告逐色 NA。",
+              "basisRefs": [
+                {
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071，Fig. 7 后有效焦距、NA 段"
+                },
+                {
+                  "source_id": "device-kim_doublet_yonsei_2020",
+                  "location": "机构题录 Abstract 末两句，三色 NA、约 360 μm 后焦距与入射角范围"
+                }
+              ],
+              "requirement": "在同一物距和视场下约定允许的通道尺度差及配准误差。",
+              "gap": "原文没有给各场点成对通道的横向位移数表，也没有实验图像。",
+              "results": [
+                {
+                  "kind": "445 nm · 作者模拟",
+                  "value": "425.2 μm，NA 0.33",
+                  "conditions": "第二套双片的有效焦距取自小入射角下像高对 tan θ 的关系。作者另以约 360 μm 描述系统的后焦距。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 Fig. 7 下方有效焦距及 NA 三元组第 1 项",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_445"
+                },
+                {
+                  "kind": "532 nm · 作者模拟",
+                  "value": "370.3 μm，NA 0.38",
+                  "conditions": "第二套双片的有效焦距取自小入射角下像高对 tan θ 的关系。作者另以约 360 μm 描述系统的后焦距。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 Fig. 7 下方有效焦距及 NA 三元组第 2 项",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_532"
+                },
+                {
+                  "kind": "660 nm · 作者模拟",
+                  "value": "284.6 μm，NA 0.47",
+                  "conditions": "第二套双片的有效焦距取自小入射角下像高对 tan θ 的关系。作者另以约 360 μm 描述系统的后焦距。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 Fig. 7 下方有效焦距及 NA 三元组第 3 项",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_660"
+                }
+              ]
+            },
+            {
+              "id": "directional-mtf",
+              "name": "目标面 x、y 方向的 MTF",
+              "importance": "关键项",
+              "why": "两个方向的响应可揭示斜入射下的像差，也能检查共用焦面时各色的细节传递。",
+              "basis": "作者用模拟点像和方向 MTF 比较双片与单片对照。",
+              "basisRefs": [
+                {
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 Fig. 7a–d 的实线、虚线及正文"
+                }
+              ],
+              "requirement": "规定空间频率、单位、方向、场点、像面与最低 MTF；物方和像方应有标定。",
+              "gap": "缺逐频数表、归一化和原始场。图注标示 x、y，未给与弧矢、切向的明确对应。",
+              "results": [
+                {
+                  "kind": "445 nm · 作者模拟",
+                  "value": "445 nm，x、y 两向曲线",
+                  "conditions": "作者按入射角比较双片方向响应。 x 为实线、y 为虚线。Fig. 7d 是单镜 532 nm 对照。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 Fig. 7a 与 pp.18070–18071 解释段",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_445"
+                },
+                {
+                  "kind": "532 nm · 作者模拟",
+                  "value": "532 nm，x、y 两向曲线",
+                  "conditions": "正入射 532 nm 处，作者将 MTF 下降归因于 0.5 μm 以内离焦、残留球差和前层相位失配。 x 为实线、y 为虚线。Fig. 7d 是单镜 532 nm 对照。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 Fig. 7b 与 pp.18070–18071 解释段",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_532"
+                },
+                {
+                  "kind": "660 nm · 作者模拟",
+                  "value": "660 nm，x、y 两向曲线",
+                  "conditions": "作者按入射角比较双片方向响应。 x 为实线、y 为虚线。Fig. 7d 是单镜 532 nm 对照。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 Fig. 7c 与 pp.18070–18071 解释段",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_660"
+                }
+              ]
+            },
+            {
+              "id": "efficiency",
+              "name": "指定入射角的焦区收光比例",
+              "importance": "关键项",
+              "why": "离轴时焦区收光量会影响该方向的成像信号。",
+              "basis": "作者按同一积分口径计算正入射和 30° 下的三个颜色。",
+              "basisRefs": [
+                {
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "pp.18071–18072 §4 末段，角度、定义及遗漏损耗"
+                }
+              ],
+              "requirement": "规定最低焦区功率份额、角度、波长、焦面和入射功率分母；评估是否计入斜入射衍射损失。",
+              "gap": "三倍 FWHM 对应圆区半径还是直径未写明。30° 模拟省略斜入射衍射效率下降，实物效率和 SNR 待核。",
+              "results": [
+                {
+                  "kind": "445 nm，0° · 作者模拟",
+                  "value": "9.27%",
+                  "conditions": "焦点处三倍 FWHM 所指圆区的功率除以入射光功率。正入射，本文未报告实物功率或测量不确定度。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 §4 末段 0° 聚焦效率第 1 项，p.18072 首句限定",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_eff_445_0"
+                },
+                {
+                  "kind": "445 nm，30° · 作者模拟",
+                  "value": "7.47%",
+                  "conditions": "焦点处三倍 FWHM 所指圆区的功率除以入射光功率。30° 只计优化相位分布造成的变化，未计斜入射单元衍射效率下降。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 §4 末段 30° 聚焦效率第 1 项，p.18072 首句限定",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_eff_445_30"
+                },
+                {
+                  "kind": "532 nm，0° · 作者模拟",
+                  "value": "24.8%",
+                  "conditions": "焦点处三倍 FWHM 所指圆区的功率除以入射光功率。正入射，本文未报告实物功率或测量不确定度。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 §4 末段 0° 聚焦效率第 2 项，p.18072 首句限定",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_eff_532_0"
+                },
+                {
+                  "kind": "532 nm，30° · 作者模拟",
+                  "value": "20%",
+                  "conditions": "焦点处三倍 FWHM 所指圆区的功率除以入射光功率。30° 只计优化相位分布造成的变化，未计斜入射单元衍射效率下降。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 §4 末段 30° 聚焦效率第 2 项，p.18072 首句限定",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_eff_532_30"
+                },
+                {
+                  "kind": "660 nm，0° · 作者模拟",
+                  "value": "52.6%",
+                  "conditions": "焦点处三倍 FWHM 所指圆区的功率除以入射光功率。正入射，本文未报告实物功率或测量不确定度。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 §4 末段 0° 聚焦效率第 3 项，p.18072 首句限定",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_eff_660_0"
+                },
+                {
+                  "kind": "660 nm，30° · 作者模拟",
+                  "value": "41.26%",
+                  "conditions": "焦点处三倍 FWHM 所指圆区的功率除以入射光功率。30° 只计优化相位分布造成的变化，未计斜入射单元衍射效率下降。",
+                  "source_id": "device-kim_doublet_pdf_2020",
+                  "anchor": "#page=13",
+                  "location": "p.18071 §4 末段 30° 聚焦效率第 3 项，p.18072 首句限定",
+                  "study_id": "kim2020doublet",
+                  "record_id": "kim2020doublet_selected_eff_660_30"
                 }
               ]
             }

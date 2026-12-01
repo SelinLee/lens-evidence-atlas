@@ -302,6 +302,18 @@ export function validateDevices(d,catalog){
     (stage==='linear_intensity_subtraction'&&imageSNR.basis==='reconstruction'&&
      Number.isFinite(snrProtocol.subtraction_coefficient)&&snrProtocol.subtraction_coefficient>=0)))errors.push('image SNR context');
  }
+ const modeledAngle=r.values.simulated_incidence_deg;
+ if(Number.isFinite(modeledAngle?.value) && (modeledAngle.basis!=='model' || modeledAngle.value<0 ||
+  modeledAngle.value>90 || modeledAngle.angle_reference!=='incident_wavevector_to_optical_axis'))errors.push('simulated incidence context');
+ const modeledDeviation=r.values.simulated_back_focal_deviation_um;
+ if(Number.isFinite(modeledDeviation?.value)){
+  const wavelengths=modeledDeviation.sample_wavelengths_nm;
+  if(modeledDeviation.value<0 || modeledDeviation.basis!=='model' || modeledDeviation.calculation_origin!=='authors' ||
+   modeledDeviation.statistic!=='author_reported_deviation' || !modeledDeviation.angular_scope ||
+   !modeledDeviation.reference_plane || !modeledDeviation.peak_definition || !Array.isArray(wavelengths) ||
+   !wavelengths.every(n=>Number.isFinite(n)&&n>0) || new Set(wavelengths).size<2 ||
+   Number.isFinite(r.values.wavelength_nm?.value))errors.push('simulated back focal deviation context');
+ }
  const simulatedFocal=r.values.simulated_focal_um;
  if(Number.isFinite(simulatedFocal?.value)){
   const wavelength=r.values.wavelength_nm,protocol=r.values.psf_protocol;
