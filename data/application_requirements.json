@@ -42,7 +42,10 @@
     "device-wang2021_pmc_article": "Wang 等 2021，正式主文",
     "device-wang2021_pmc_supplement": "Wang 等 2021，正式补件",
     "device-wang_metaaxicon_pdf_2026": "Wang 等 2026，正式主文（KIT）",
-    "device-wang_metaaxicon_si_2026": "Wang 等 2026，正式补件"
+    "device-wang_metaaxicon_si_2026": "Wang 等 2026，正式补件",
+    "device-wang_spin_pdf_2025": "J. Wang 等 2025，PhotoniX 正式 PDF",
+    "device-wang_spin_si_2025": "J. Wang 等 2025，补件 DOCX",
+    "device-wang_spin_fig5_2025": "J. Wang 等 2025，期刊 Fig. 5 原图"
   },
   "applications": [
     {
@@ -2991,6 +2994,174 @@
                   "record_domain": "app_04",
                   "record_id": "wang_upconversion_scan_2021",
                   "study_id": "wang2021"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beam",
+      "category_id": "beam",
+      "name": "光束整形与聚焦",
+      "tasks": [
+        {
+          "id": "spin-selective-focus",
+          "title": "将两种圆偏振聚焦在各自的轴向位置",
+          "goal": "检查同一枚反射透镜在不同频率能否分别保持左右圆偏振的目标焦区，以及焦斑宽度和可用功率。",
+          "metrics": [
+            {
+              "id": "axial-focus",
+              "name": "各通道的设计焦距与实际焦位",
+              "importance": "验收项",
+              "why": "应用需要在两个指定轴向位置接收不同偏振。对每个通道，频率变化会改变焦位与接收面的重叠。",
+              "basis": "两种设计焦距、五频实测轴向场与带内近似焦位",
+              "basisRefs": [
+                {
+                  "source_id": "device-wang_spin_pdf_2025",
+                  "location": "Spin-unlocked achromatic meta-lens，Eq. (6) 前的双通道目标与实物半径",
+                  "anchor": "#page=10"
+                },
+                {
+                  "source_id": "device-wang_spin_fig5_2025",
+                  "location": "Fig. 5c 中组，RCP 在上、LCP 在下，五个频点的归一化场强"
+                },
+                {
+                  "source_id": "device-wang_spin_pdf_2025",
+                  "location": "Fig. 5d 及图下第一段，带内近似焦位",
+                  "anchor": "#page=11"
+                }
+              ],
+              "requirement": "每个偏振通道分别规定目标焦位、参考频率和允许轴向偏差。作者给出设计目标，未设焦移验收限。",
+              "gap": "作者公布焦距曲线。逐频峰位、相对参考频率的带内残余和误差仍缺。",
+              "results": [
+                {
+                  "kind": "作者原文概述 · 实测与模拟",
+                  "value": "约 150 mm（RCP）",
+                  "conditions": "264 mm 反射样片，RCP 设计 160 mm。8、9、10、11、12 GHz 分别测试。此数描述带内焦区。",
+                  "source_id": "device-wang_spin_pdf_2025",
+                  "location": "Fig. 5d 及图下第一段，带内近似焦位",
+                  "anchor": "#page=11",
+                  "study_id": "wang2025spinunlocked",
+                  "record_id": "wang2025spinunlocked_rcp_band",
+                  "overview": "J. Wang 2025，双圆偏振微波消色差聚焦"
+                },
+                {
+                  "kind": "作者原文概述 · 实测与模拟",
+                  "value": "约 180 mm（LCP）",
+                  "conditions": "同一反射样片，LCP 设计 200 mm。Fig. 5d 以橙色星形给实测焦位。",
+                  "source_id": "device-wang_spin_pdf_2025",
+                  "location": "Fig. 5d 及图下第一段，带内近似焦位",
+                  "anchor": "#page=11",
+                  "study_id": "wang2025spinunlocked",
+                  "record_id": "wang2025spinunlocked_lcp_band"
+                }
+              ]
+            },
+            {
+              "id": "spot-width",
+              "name": "按频率与偏振检查焦斑宽度",
+              "importance": "关键项",
+              "why": "焦斑横向宽度影响接收面内的场分布，两个通道在同一频率可表现不同。",
+              "basis": "正文给两端的实测值，原图给各频点、左右面板和实测曲线图例",
+              "basisRefs": [
+                {
+                  "source_id": "device-wang_spin_pdf_2025",
+                  "location": "Fig. 5e 后的 FWHM 首尾值句",
+                  "anchor": "#page=11"
+                },
+                {
+                  "source_id": "device-wang_spin_fig5_2025",
+                  "location": "Fig. 5e，左 RCP、右 LCP，红色空心菱形为实测 FWHM，左轴 mm"
+                },
+                {
+                  "source_id": "device-wang_spin_si_2025",
+                  "location": "S18 Fig. S27b，透镜的近场扫描配置"
+                }
+              ],
+              "requirement": "指定频率、偏振、焦面和取宽方向后，按接收器尺寸约定容许宽度。原文的 0.5λ/NA 曲线为理论参考。",
+              "gap": "9、10、11 GHz 的宽度数表、原始复电场与重复测量不确定度待核。RCP 从 11 至 12 GHz 的实测曲线回升。",
+              "results": [
+                {
+                  "kind": "实测 · 焦斑半高全宽",
+                  "value": "36.5 mm（RCP，8 GHz）",
+                  "conditions": "焦面横向 FWHM。测试装置以螺旋天线探针扫描，截线方向、焦面是否逐频重选和步长待核。",
+                  "source_id": "device-wang_spin_pdf_2025",
+                  "location": "Fig. 5e 后的 FWHM 首尾值句，RCP、8 GHz 端点",
+                  "anchor": "#page=11",
+                  "study_id": "wang2025spinunlocked",
+                  "record_id": "wang2025spinunlocked_rcp_8ghz"
+                },
+                {
+                  "kind": "实测 · 焦斑半高全宽",
+                  "value": "26.5 mm（RCP，12 GHz）",
+                  "conditions": "焦面横向 FWHM。测试装置以螺旋天线探针扫描，截线方向、焦面是否逐频重选和步长待核。",
+                  "source_id": "device-wang_spin_pdf_2025",
+                  "location": "Fig. 5e 后的 FWHM 首尾值句，RCP、12 GHz 端点",
+                  "anchor": "#page=11",
+                  "study_id": "wang2025spinunlocked",
+                  "record_id": "wang2025spinunlocked_rcp_12ghz"
+                },
+                {
+                  "kind": "实测 · 焦斑半高全宽",
+                  "value": "36 mm（LCP，8 GHz）",
+                  "conditions": "焦面横向 FWHM。测试装置以螺旋天线探针扫描，截线方向、焦面是否逐频重选和步长待核。",
+                  "source_id": "device-wang_spin_pdf_2025",
+                  "location": "Fig. 5e 后的 FWHM 首尾值句，LCP、8 GHz 端点",
+                  "anchor": "#page=11",
+                  "study_id": "wang2025spinunlocked",
+                  "record_id": "wang2025spinunlocked_lcp_8ghz"
+                },
+                {
+                  "kind": "实测 · 焦斑半高全宽",
+                  "value": "29 mm（LCP，12 GHz）",
+                  "conditions": "焦面横向 FWHM。测试装置以螺旋天线探针扫描，截线方向、焦面是否逐频重选和步长待核。",
+                  "source_id": "device-wang_spin_pdf_2025",
+                  "location": "Fig. 5e 后的 FWHM 首尾值句，LCP、12 GHz 端点",
+                  "anchor": "#page=11",
+                  "study_id": "wang2025spinunlocked",
+                  "record_id": "wang2025spinunlocked_lcp_12ghz"
+                }
+              ]
+            },
+            {
+              "id": "focus-efficiency",
+              "name": "按通道统计带内平均聚焦效率",
+              "importance": "关键项",
+              "why": "两个焦区可用的功率由各自通道的聚焦效率决定。",
+              "basis": "补件将透镜与偏折器分行，按入射圆偏振列平均效率",
+              "basisRefs": [
+                {
+                  "source_id": "device-wang_spin_si_2025",
+                  "location": "S17 Table S6，This work 最后一行 Achromatic meta-lens，Average efficiency 列"
+                },
+                {
+                  "source_id": "device-wang_spin_pdf_2025",
+                  "location": "Fig. 5e 后聚焦效率定义及约 50% 的概述",
+                  "anchor": "#page=11"
+                }
+              ],
+              "requirement": "约定焦区积分范围、功率参考面和频谱权重，再定义任务的最低平均效率。原文未给该最低值。",
+              "gap": "原文给出焦斑处测得的功率与焦面输入功率之比。积分半径、面积标定、平均权重和逐频数表待核。",
+              "results": [
+                {
+                  "kind": "作者由实测汇总 · 带内均值",
+                  "value": "约 45%（RCP）",
+                  "conditions": "264 mm 样片，8–12 GHz。主文概述约 50%，补件分通道列值。",
+                  "source_id": "device-wang_spin_si_2025",
+                  "location": "S17 Table S6，This work 最后一行 Achromatic meta-lens，Average efficiency 列，RCP",
+                  "study_id": "wang2025spinunlocked",
+                  "record_id": "wang2025spinunlocked_rcp_band"
+                },
+                {
+                  "kind": "作者由实测汇总 · 带内均值",
+                  "value": "约 55%（LCP）",
+                  "conditions": "264 mm 样片，8–12 GHz。主文概述约 50%，补件分通道列值。",
+                  "source_id": "device-wang_spin_si_2025",
+                  "location": "S17 Table S6，This work 最后一行 Achromatic meta-lens，Average efficiency 列，LCP",
+                  "study_id": "wang2025spinunlocked",
+                  "record_id": "wang2025spinunlocked_lcp_band"
                 }
               ]
             }

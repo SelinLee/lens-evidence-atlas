@@ -324,3 +324,28 @@ test('Wang off-axis camera distinguishes model bounds, experimental field labels
   assert.equal(before.values.restored_angular_resolution_lp_mrad.value, null);
   assert.ok(task.metrics.flatMap(m => m.results).every(r => !records.get('metalens/' + r.record_id).comparison_exclusion));
 });
+
+test('Jiahao Wang pairs microwave focus width and efficiency with the measured spin channel', () => {
+  const study = 'wang2025spinunlocked';
+  const task = data.applications.find(app => app.id === 'beam').tasks.find(t => t.id === 'spin-selective-focus');
+  const readings = id => task.metrics.find(m => m.id === id).results;
+  const record = result => records.get('metalens/' + result.record_id);
+  const widths = readings('spot-width').map(record);
+  assert.deepEqual(widths.map(r => [
+    r.values.polarization.value, r.values.frequency_thz.original_value, r.values.fwhm_um.value
+  ]), [['RCP',8,36500],['RCP',12,26500],['LCP',8,36000],['LCP',12,29000]]);
+  for (const r of widths) {
+    assert.equal(r.study_id, study);
+    assert.equal(r.values.measured_focal_um.value, null);
+    assert.equal(r.values.efficiency_at_lambda_pct.value, null);
+  }
+  const means = readings('focus-efficiency').map(record);
+  assert.deepEqual(means.map(r => r.values.efficiency_band_mean_pct.value), [45,55]);
+  assert.ok(means.every(r => r.specimen_id === widths[0].specimen_id && r.values.wavelength_nm?.value == null));
+  const rows = [...records.values()].filter(r => r.study_id === study);
+  assert.equal(rows.length, 16);
+  assert.equal(new Set(rows.map(r => r.specimen_id)).size, 3);
+  const simulations = rows.filter(r => r.specimen_id !== widths[0].specimen_id);
+  assert.ok(simulations.every(r => r.values.chromatic.basis === 'model' && !r.values.efficiency_band_mean_pct));
+  assert.ok(rows.every(r => !r.visible_light_use));
+});
