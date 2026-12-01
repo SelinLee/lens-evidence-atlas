@@ -38,3 +38,11 @@ Fig. 3a/b/c 为 633/550/488 nm。每行保留第 2 列采集和第 3 列对比�
 Fig. 4 展示将彩色参考图分成三路，经超透镜取得单色图像后运行恢复网络。图内 `MS SSIM L1 loss` 标注训练目标。Fig. 5a 图版为红、绿、蓝、RGB 四行，第 2 列为透镜采集，第 3 列为恢复图，每个恢复面板有 5 μm 比例尺。Fig. 5 的具体中心波长、RGB 行的采集或合成时序、共同像面、PSNR/SSIM 和探测器数组仍待正文。Fig. 5b 是近眼显示的概念示意，实测视场留空。[Fig. 4 原刊图注](https://www.researchgate.net/figure/Schematic-of-the-neural-network-trained-for-metalens-image-recovery-Chromatic-ground_fig4_392659815) · [Fig. 5 原刊图注](https://www.researchgate.net/figure/a-Captured-monochromatic-images-and-the-corresponding-restored-chromatic-result-From_fig5_392659815) · [Fig. 4 图版](https://i-blog.csdnimg.cn/direct/d7317e04228f4647843d3ebb56a4672c.jpeg) · [Fig. 5 图版](https://i-blog.csdnimg.cn/direct/1f922bd4d85841f18b02ff31f39f6a4d.jpeg)
 
 本次仍只取得原刊首面与图注，Wiley 的正式 PDF 和 5.5 MB 补件直连返回 403。Europe PMC 精确 DOI 检索无记录。未取得 NA 原文、设计焦距、原始轴向 PSF、采样标定、逐频 MTF 表、逐谱点聚焦效率及其焦圈和分母。[Wiley 补件与数据可用性](https://onlinelibrary.wiley.com/doi/abs/10.1002/lpor.202500460) · [Europe PMC 精确 DOI](https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1002%2Flpor.202500460&format=json)
+
+## 2026-12-01 · 应用表中的三种测试
+
+图注核对到 Fig. 3a/b/c 的投影参考、采集及对比度增强。图版每组左图为竖纹、右图为横纹。0.775 μm 是 G9E3 的标称单线宽，在应用表以三色共用的一项记录关联同组标靶。六项逐色结果保留采集或增强阶段。原图未列两个方向的对比度、分色极限或达到定量判据的处理列。[Fig. 3 原刊图注](https://www.researchgate.net/figure/Imaging-resolution-characterization-of-the-RGB-achromatic-metalens-at-wavelengths-of-a_fig3_392659815) · [图版](https://i-blog.csdnimg.cn/direct/044c8c228f604ae7abb56588816f0fe6.jpeg)
+
+Fig. 2 的三条应用记录分别指向 633、550、488 nm 的实物记录，每条均有 x、y 两向实验 MTF 曲线。Fig. 5a 的笑脸另列采集和恢复两组，每组含红、绿、蓝、RGB 四行。Fig. 5b 是头显概念。公开证据尚缺可复算的 PSF、指定频率的 MTF、逐波长最佳焦位、恢复测试分数及实测头显视场。[Fig. 2 原刊图注](https://www.researchgate.net/figure/Focusing-performance-of-the-RGB-achromatic-metalens-on-the-focal-plane-at-wavelengths-of_fig2_392659815) · [Fig. 5 原刊图注](https://www.researchgate.net/figure/a-Captured-monochromatic-images-and-the-corresponding-restored-chromatic-result-From_fig5_392659815)
+
+独立无头 Google Chrome 本次取得 Figs. 1–5 的转载 JPEG，分别为 188374、148536、90484、65939、103037 字节。逐列检查 Figs. 2–5 的面板，以公开索引中的原刊图注核实归属。Crossref 原刊摘要可读，Wiley PDF 和补件三种入口均返回 403。DataCite 关联 DOI 和 Zenodo 精确 DOI 检索各返回零条。作者的数据声明为按合理请求提供。[Wiley 补件与数据声明](https://onlinelibrary.wiley.com/doi/abs/10.1002/lpor.202500460)
