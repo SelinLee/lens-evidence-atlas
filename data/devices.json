@@ -3019,8 +3019,8 @@
       "publication_source": "wang_holographic_2024",
       "title": "Wang 2024 · 中国科大组内存档正式排版 PDF",
       "url": "https://mane.ustc.edu.cn/_upload/article/files/8c/03/317ceaf8400a895dd6b99fdce40b/3e2f5ffd-fe6d-46d3-bc09-35c9d31cd31a.pdf",
-      "scope": "已读 pp.2–8 §§2.2–2.4、§4 与数据声明，视觉核 pp.5–7 Figs. 3–5。版本为 Online First，共九页。",
-      "checked_on": "2026-11-20",
+      "scope": "中国科大作者组目录链接的正式 9 页 PDF。复核 pp.4–7 Figs. 3–5、压电台扫样、CCD 采集、固定光路拍 T 及白光 USAF 截线。S10 洋葱细胞和 S12 阵列仅据正文原述。",
+      "checked_on": "2026-12-01",
       "kind": "publisher_pdf"
     },
     {
@@ -3028,8 +3028,8 @@
       "publication_source": "wang_holographic_2024",
       "title": "Wang 2024 · lpor202300880-sup-0001-SuppMat.pdf",
       "url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1002%2Flpor.202300880&file=lpor202300880-sup-0001-SuppMat.pdf",
-      "scope": "Wiley 补件目录登记 1.5 MB。目录入口与直连返回 HTTP 403，图内容仍待取得。",
-      "checked_on": "2026-11-20",
+      "scope": "Wiley 登记 lpor202300880-sup-0001-SuppMat.pdf（1.5 MB）。期刊补件链接与两个 Wiley 域名在本轮独立会话返回 403。未取得 S10 或 S12 的补件原图或原始数组。",
+      "checked_on": "2026-12-01",
       "kind": "supplementary_material"
     },
     {
@@ -3045,8 +3045,8 @@
       "publication_source": "wang_holographic_2024",
       "title": "Wang 2024 · Crossref 发表日期与引文",
       "url": "https://api.crossref.org/works/10.1002/lpor.202300880",
-      "scope": "在线日期 2023-12-12；卷期日期 2024-03。2026-11-20 查询 57 次。",
-      "checked_on": "2026-11-20"
+      "scope": "2026-12-01 再查 Crossref 共 57 引，正式在线 2023-12-12。",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "wang_holographic_openalex_2024",
@@ -172455,7 +172455,7 @@
         },
           {
             "id": "wang2024holographic_ril_summary",
-          "achromatic_type": "discrete",
+            "achromatic_type": "discrete",
             "model": "Wang 2024 · 32 μm 随机交织实物",
             "study_id": "wang2024holographic",
             "specimen_id": "ril",
@@ -172551,12 +172551,12 @@
                 "display": "共同焦区约 57 μm；逐点峰位待核"
               },
               "psf_protocol": {
-                "value": "CCD 轴扫，1 μm 步长；样片面 z=0",
+                "value": "压电台沿 z 移动样片，CCD 逐层读出二维图像",
                 "source": "wang_holographic_ustc_2024",
-                "location": "主文 p.7 §4 光学表征；主文 p.4 §2.3；Figs. 3d、4a–c",
-                "note": "不同波长用滤片取得，焦面取轴向功率强度峰。Fig. 4a–b 有焦面强度图及归一化 x 截线，横向物方采样、偏振和误差条统计未报告。",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义；pp.5–6 Figs. 3d、4a–c",
+                "note": "样片面定义 z=0，沿轴移动样片并堆叠逐面 CCD 帧，以实测功率强度最大处取焦。Fig. 4b 为各色焦面 x 向截线与 Airy 对照。逐点峰位、物方像素标定及原始帧待补。",
                 "basis": "reported_configuration",
-                "checked_on": "2026-11-20",
+                "checked_on": "2026-12-01",
                 "scan_step_um": 1,
                 "reference_plane": "样片面 z=0",
                 "position_definition": "axial_intensity_maximum",
@@ -172565,7 +172565,9 @@
                 "field_point": "on_axis",
                 "direction": "x",
                 "polarization": null,
-                "lateral_sampling_um": null
+                "lateral_sampling_um": null,
+                "moving_part": "sample",
+                "sensor": "CCD"
               },
               "focus_error_pct": {
                 "value": 5.26,
@@ -172664,13 +172666,23 @@
                 "basis": "unresolved",
                 "checked_on": "2026-11-20",
                 "display": "待原始数值"
+              },
+              "axial_scan_step_um": {
+                "value": 1,
+                "source": "wang_holographic_ustc_2024",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义",
+                "note": "E-727 压电平台沿 z 移动样片。CCD 在每一步记录二维图像。",
+                "basis": "reported_configuration",
+                "checked_on": "2026-12-01",
+                "axis": "z",
+                "moving_part": "sample"
               }
             },
             "visible_light_use": true
           },
           {
             "id": "wang2024holographic_ril_470",
-          "achromatic_type": "discrete",
+            "achromatic_type": "discrete",
             "model": "Wang 2024 · 随机交织实物 · 470 nm",
             "study_id": "wang2024holographic",
             "specimen_id": "ril",
@@ -172745,12 +172757,12 @@
                 "display": "曲线可查"
               },
               "psf_protocol": {
-                "value": "CCD 轴扫，1 μm 步长；样片面 z=0",
+                "value": "压电台沿 z 移动样片，CCD 逐层读出二维图像",
                 "source": "wang_holographic_ustc_2024",
-                "location": "主文 p.7 §4 光学表征；主文 p.4 §2.3；Figs. 3d、4a–c",
-                "note": "不同波长用滤片取得，焦面取轴向功率强度峰。Fig. 4a–b 有焦面强度图及归一化 x 截线，横向物方采样、偏振和误差条统计未报告。",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义；pp.5–6 Figs. 3d、4a–c",
+                "note": "样片面定义 z=0，沿轴移动样片并堆叠逐面 CCD 帧，以实测功率强度最大处取焦。Fig. 4b 为各色焦面 x 向截线与 Airy 对照。逐点峰位、物方像素标定及原始帧待补。",
                 "basis": "reported_configuration",
-                "checked_on": "2026-11-20",
+                "checked_on": "2026-12-01",
                 "scan_step_um": 1,
                 "reference_plane": "样片面 z=0",
                 "position_definition": "axial_intensity_maximum",
@@ -172759,7 +172771,9 @@
                 "field_point": "on_axis",
                 "direction": "x",
                 "polarization": null,
-                "lateral_sampling_um": null
+                "lateral_sampling_um": null,
+                "moving_part": "sample",
+                "sensor": "CCD"
               },
               "efficiency_lambda_nm": {
                 "value": 470,
@@ -172793,12 +172807,22 @@
                 "evaluation_plane": "各波长轴向功率强度峰面",
                 "reference_plane": "样片面 z=0",
                 "polarization": null
+              },
+              "axial_scan_step_um": {
+                "value": 1,
+                "source": "wang_holographic_ustc_2024",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义",
+                "note": "E-727 压电平台沿 z 移动样片。CCD 在每一步记录二维图像。",
+                "basis": "reported_configuration",
+                "checked_on": "2026-12-01",
+                "axis": "z",
+                "moving_part": "sample"
               }
             }
           },
           {
             "id": "wang2024holographic_ril_510",
-          "achromatic_type": "discrete",
+            "achromatic_type": "discrete",
             "model": "Wang 2024 · 随机交织实物 · 510 nm",
             "study_id": "wang2024holographic",
             "specimen_id": "ril",
@@ -172873,12 +172897,12 @@
                 "display": "曲线可查"
               },
               "psf_protocol": {
-                "value": "CCD 轴扫，1 μm 步长；样片面 z=0",
+                "value": "压电台沿 z 移动样片，CCD 逐层读出二维图像",
                 "source": "wang_holographic_ustc_2024",
-                "location": "主文 p.7 §4 光学表征；主文 p.4 §2.3；Figs. 3d、4a–c",
-                "note": "不同波长用滤片取得，焦面取轴向功率强度峰。Fig. 4a–b 有焦面强度图及归一化 x 截线，横向物方采样、偏振和误差条统计未报告。",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义；pp.5–6 Figs. 3d、4a–c",
+                "note": "样片面定义 z=0，沿轴移动样片并堆叠逐面 CCD 帧，以实测功率强度最大处取焦。Fig. 4b 为各色焦面 x 向截线与 Airy 对照。逐点峰位、物方像素标定及原始帧待补。",
                 "basis": "reported_configuration",
-                "checked_on": "2026-11-20",
+                "checked_on": "2026-12-01",
                 "scan_step_um": 1,
                 "reference_plane": "样片面 z=0",
                 "position_definition": "axial_intensity_maximum",
@@ -172887,7 +172911,9 @@
                 "field_point": "on_axis",
                 "direction": "x",
                 "polarization": null,
-                "lateral_sampling_um": null
+                "lateral_sampling_um": null,
+                "moving_part": "sample",
+                "sensor": "CCD"
               },
               "efficiency_lambda_nm": {
                 "value": 510,
@@ -172921,12 +172947,22 @@
                 "evaluation_plane": "各波长轴向功率强度峰面",
                 "reference_plane": "样片面 z=0",
                 "polarization": null
+              },
+              "axial_scan_step_um": {
+                "value": 1,
+                "source": "wang_holographic_ustc_2024",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义",
+                "note": "E-727 压电平台沿 z 移动样片。CCD 在每一步记录二维图像。",
+                "basis": "reported_configuration",
+                "checked_on": "2026-12-01",
+                "axis": "z",
+                "moving_part": "sample"
               }
             }
           },
           {
             "id": "wang2024holographic_ril_550",
-          "achromatic_type": "discrete",
+            "achromatic_type": "discrete",
             "model": "Wang 2024 · 随机交织实物 · 550 nm",
             "study_id": "wang2024holographic",
             "specimen_id": "ril",
@@ -173001,12 +173037,12 @@
                 "display": "曲线可查"
               },
               "psf_protocol": {
-                "value": "CCD 轴扫，1 μm 步长；样片面 z=0",
+                "value": "压电台沿 z 移动样片，CCD 逐层读出二维图像",
                 "source": "wang_holographic_ustc_2024",
-                "location": "主文 p.7 §4 光学表征；主文 p.4 §2.3；Figs. 3d、4a–c",
-                "note": "不同波长用滤片取得，焦面取轴向功率强度峰。Fig. 4a–b 有焦面强度图及归一化 x 截线，横向物方采样、偏振和误差条统计未报告。",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义；pp.5–6 Figs. 3d、4a–c",
+                "note": "样片面定义 z=0，沿轴移动样片并堆叠逐面 CCD 帧，以实测功率强度最大处取焦。Fig. 4b 为各色焦面 x 向截线与 Airy 对照。逐点峰位、物方像素标定及原始帧待补。",
                 "basis": "reported_configuration",
-                "checked_on": "2026-11-20",
+                "checked_on": "2026-12-01",
                 "scan_step_um": 1,
                 "reference_plane": "样片面 z=0",
                 "position_definition": "axial_intensity_maximum",
@@ -173015,7 +173051,9 @@
                 "field_point": "on_axis",
                 "direction": "x",
                 "polarization": null,
-                "lateral_sampling_um": null
+                "lateral_sampling_um": null,
+                "moving_part": "sample",
+                "sensor": "CCD"
               },
               "efficiency_lambda_nm": {
                 "value": 550,
@@ -173049,12 +173087,22 @@
                 "evaluation_plane": "各波长轴向功率强度峰面",
                 "reference_plane": "样片面 z=0",
                 "polarization": null
+              },
+              "axial_scan_step_um": {
+                "value": 1,
+                "source": "wang_holographic_ustc_2024",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义",
+                "note": "E-727 压电平台沿 z 移动样片。CCD 在每一步记录二维图像。",
+                "basis": "reported_configuration",
+                "checked_on": "2026-12-01",
+                "axis": "z",
+                "moving_part": "sample"
               }
             }
           },
           {
             "id": "wang2024holographic_ril_590",
-          "achromatic_type": "discrete",
+            "achromatic_type": "discrete",
             "model": "Wang 2024 · 随机交织实物 · 590 nm",
             "study_id": "wang2024holographic",
             "specimen_id": "ril",
@@ -173129,12 +173177,12 @@
                 "display": "曲线可查"
               },
               "psf_protocol": {
-                "value": "CCD 轴扫，1 μm 步长；样片面 z=0",
+                "value": "压电台沿 z 移动样片，CCD 逐层读出二维图像",
                 "source": "wang_holographic_ustc_2024",
-                "location": "主文 p.7 §4 光学表征；主文 p.4 §2.3；Figs. 3d、4a–c",
-                "note": "不同波长用滤片取得，焦面取轴向功率强度峰。Fig. 4a–b 有焦面强度图及归一化 x 截线，横向物方采样、偏振和误差条统计未报告。",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义；pp.5–6 Figs. 3d、4a–c",
+                "note": "样片面定义 z=0，沿轴移动样片并堆叠逐面 CCD 帧，以实测功率强度最大处取焦。Fig. 4b 为各色焦面 x 向截线与 Airy 对照。逐点峰位、物方像素标定及原始帧待补。",
                 "basis": "reported_configuration",
-                "checked_on": "2026-11-20",
+                "checked_on": "2026-12-01",
                 "scan_step_um": 1,
                 "reference_plane": "样片面 z=0",
                 "position_definition": "axial_intensity_maximum",
@@ -173143,7 +173191,9 @@
                 "field_point": "on_axis",
                 "direction": "x",
                 "polarization": null,
-                "lateral_sampling_um": null
+                "lateral_sampling_um": null,
+                "moving_part": "sample",
+                "sensor": "CCD"
               },
               "efficiency_lambda_nm": {
                 "value": 590,
@@ -173177,12 +173227,22 @@
                 "evaluation_plane": "各波长轴向功率强度峰面",
                 "reference_plane": "样片面 z=0",
                 "polarization": null
+              },
+              "axial_scan_step_um": {
+                "value": 1,
+                "source": "wang_holographic_ustc_2024",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义",
+                "note": "E-727 压电平台沿 z 移动样片。CCD 在每一步记录二维图像。",
+                "basis": "reported_configuration",
+                "checked_on": "2026-12-01",
+                "axis": "z",
+                "moving_part": "sample"
               }
             }
           },
           {
             "id": "wang2024holographic_ril_632",
-          "achromatic_type": "discrete",
+            "achromatic_type": "discrete",
             "model": "Wang 2024 · 随机交织实物 · 632 nm",
             "study_id": "wang2024holographic",
             "specimen_id": "ril",
@@ -173257,12 +173317,12 @@
                 "display": "曲线可查"
               },
               "psf_protocol": {
-                "value": "CCD 轴扫，1 μm 步长；样片面 z=0",
+                "value": "压电台沿 z 移动样片，CCD 逐层读出二维图像",
                 "source": "wang_holographic_ustc_2024",
-                "location": "主文 p.7 §4 光学表征；主文 p.4 §2.3；Figs. 3d、4a–c",
-                "note": "不同波长用滤片取得，焦面取轴向功率强度峰。Fig. 4a–b 有焦面强度图及归一化 x 截线，横向物方采样、偏振和误差条统计未报告。",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义；pp.5–6 Figs. 3d、4a–c",
+                "note": "样片面定义 z=0，沿轴移动样片并堆叠逐面 CCD 帧，以实测功率强度最大处取焦。Fig. 4b 为各色焦面 x 向截线与 Airy 对照。逐点峰位、物方像素标定及原始帧待补。",
                 "basis": "reported_configuration",
-                "checked_on": "2026-11-20",
+                "checked_on": "2026-12-01",
                 "scan_step_um": 1,
                 "reference_plane": "样片面 z=0",
                 "position_definition": "axial_intensity_maximum",
@@ -173271,7 +173331,9 @@
                 "field_point": "on_axis",
                 "direction": "x",
                 "polarization": null,
-                "lateral_sampling_um": null
+                "lateral_sampling_um": null,
+                "moving_part": "sample",
+                "sensor": "CCD"
               },
               "efficiency_lambda_nm": {
                 "value": 632,
@@ -173305,12 +173367,22 @@
                 "evaluation_plane": "各波长轴向功率强度峰面",
                 "reference_plane": "样片面 z=0",
                 "polarization": null
+              },
+              "axial_scan_step_um": {
+                "value": 1,
+                "source": "wang_holographic_ustc_2024",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义",
+                "note": "E-727 压电平台沿 z 移动样片。CCD 在每一步记录二维图像。",
+                "basis": "reported_configuration",
+                "checked_on": "2026-12-01",
+                "axis": "z",
+                "moving_part": "sample"
               }
             }
           },
           {
             "id": "wang2024holographic_ril_660",
-          "achromatic_type": "discrete",
+            "achromatic_type": "discrete",
             "model": "Wang 2024 · 随机交织实物 · 660 nm",
             "study_id": "wang2024holographic",
             "specimen_id": "ril",
@@ -173385,12 +173457,12 @@
                 "display": "曲线可查"
               },
               "psf_protocol": {
-                "value": "CCD 轴扫，1 μm 步长；样片面 z=0",
+                "value": "压电台沿 z 移动样片，CCD 逐层读出二维图像",
                 "source": "wang_holographic_ustc_2024",
-                "location": "主文 p.7 §4 光学表征；主文 p.4 §2.3；Figs. 3d、4a–c",
-                "note": "不同波长用滤片取得，焦面取轴向功率强度峰。Fig. 4a–b 有焦面强度图及归一化 x 截线，横向物方采样、偏振和误差条统计未报告。",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义；pp.5–6 Figs. 3d、4a–c",
+                "note": "样片面定义 z=0，沿轴移动样片并堆叠逐面 CCD 帧，以实测功率强度最大处取焦。Fig. 4b 为各色焦面 x 向截线与 Airy 对照。逐点峰位、物方像素标定及原始帧待补。",
                 "basis": "reported_configuration",
-                "checked_on": "2026-11-20",
+                "checked_on": "2026-12-01",
                 "scan_step_um": 1,
                 "reference_plane": "样片面 z=0",
                 "position_definition": "axial_intensity_maximum",
@@ -173399,7 +173471,9 @@
                 "field_point": "on_axis",
                 "direction": "x",
                 "polarization": null,
-                "lateral_sampling_um": null
+                "lateral_sampling_um": null,
+                "moving_part": "sample",
+                "sensor": "CCD"
               },
               "efficiency_lambda_nm": {
                 "value": 660,
@@ -173433,12 +173507,22 @@
                 "evaluation_plane": "各波长轴向功率强度峰面",
                 "reference_plane": "样片面 z=0",
                 "polarization": null
+              },
+              "axial_scan_step_um": {
+                "value": 1,
+                "source": "wang_holographic_ustc_2024",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义",
+                "note": "E-727 压电平台沿 z 移动样片。CCD 在每一步记录二维图像。",
+                "basis": "reported_configuration",
+                "checked_on": "2026-12-01",
+                "axis": "z",
+                "moving_part": "sample"
               }
             }
           },
           {
             "id": "wang2024holographic_ril_690",
-          "achromatic_type": "discrete",
+            "achromatic_type": "discrete",
             "model": "Wang 2024 · 随机交织实物 · 690 nm",
             "study_id": "wang2024holographic",
             "specimen_id": "ril",
@@ -173513,12 +173597,12 @@
                 "display": "曲线可查"
               },
               "psf_protocol": {
-                "value": "CCD 轴扫，1 μm 步长；样片面 z=0",
+                "value": "压电台沿 z 移动样片，CCD 逐层读出二维图像",
                 "source": "wang_holographic_ustc_2024",
-                "location": "主文 p.7 §4 光学表征；主文 p.4 §2.3；Figs. 3d、4a–c",
-                "note": "不同波长用滤片取得，焦面取轴向功率强度峰。Fig. 4a–b 有焦面强度图及归一化 x 截线，横向物方采样、偏振和误差条统计未报告。",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义；pp.5–6 Figs. 3d、4a–c",
+                "note": "样片面定义 z=0，沿轴移动样片并堆叠逐面 CCD 帧，以实测功率强度最大处取焦。Fig. 4b 为各色焦面 x 向截线与 Airy 对照。逐点峰位、物方像素标定及原始帧待补。",
                 "basis": "reported_configuration",
-                "checked_on": "2026-11-20",
+                "checked_on": "2026-12-01",
                 "scan_step_um": 1,
                 "reference_plane": "样片面 z=0",
                 "position_definition": "axial_intensity_maximum",
@@ -173527,7 +173611,9 @@
                 "field_point": "on_axis",
                 "direction": "x",
                 "polarization": null,
-                "lateral_sampling_um": null
+                "lateral_sampling_um": null,
+                "moving_part": "sample",
+                "sensor": "CCD"
               },
               "efficiency_lambda_nm": {
                 "value": 690,
@@ -173561,6 +173647,16 @@
                 "evaluation_plane": "各波长轴向功率强度峰面",
                 "reference_plane": "样片面 z=0",
                 "polarization": null
+              },
+              "axial_scan_step_um": {
+                "value": 1,
+                "source": "wang_holographic_ustc_2024",
+                "location": "原刊 p.7 §4 光学表征末段；p.4 §2.3 轴上最大功率强度的定义",
+                "note": "E-727 压电平台沿 z 移动样片。CCD 在每一步记录二维图像。",
+                "basis": "reported_configuration",
+                "checked_on": "2026-12-01",
+                "axis": "z",
+                "moving_part": "sample"
               }
             }
           },
@@ -173676,14 +173772,14 @@
           },
           {
             "id": "wang2024holographic_ril_imaging",
-          "achromatic_type": "discrete",
+            "achromatic_type": "discrete",
             "model": "Wang 2024 · 32 μm RIL · 固定成像系统",
             "study_id": "wang2024holographic",
             "specimen_id": "ril_imaging",
             "module": "",
             "variant": "32 μm RIL · 固定成像系统",
             "evidence_type": "study",
-            "measurement_scope": "切换滤片记录三色字样；暖白 LED 下记录 USAF 1951 靶。",
+            "measurement_scope": "固定光路三色字母与暖白光 USAF 标靶；此汇总行保存白光截线结果，三色光路各自展开。",
             "values": {
               "diameter_um": {
                 "value": 32,
@@ -173718,32 +173814,43 @@
               "resolved_test_line_width_um": {
                 "value": 0.92,
                 "source": "wang_holographic_ustc_2024",
-                "location": "主文 p.5 §2.4 分辨率段；p.7 Fig. 5d(ii) 最右印字",
-                "note": "作者在白光 USAF 1951 靶的横向截线上标出 0.92 μm 并称分辨率；靶组、元素、判据及场点未给出。",
+                "location": "原刊 p.7 Fig. 5c、d(i)、d(ii) 与图注；p.5 §2.4 对分辨率的表述",
+                "note": "作者称暖白光下可达 0.92 μm。Fig. 5d(ii) 的归一化强度沿 d(i) 红虚线取样，标有五处尺度。Fig. 5c 是用 5× 物镜拍的参考靶图；本文未给调制度阈值、场角或逐通道位移。",
                 "basis": "derived_from_measurement",
-                "checked_on": "2026-11-20",
+                "checked_on": "2026-12-01",
                 "calculation_origin": "authors",
                 "target": "usaf_1951",
                 "target_group": null,
                 "target_element": null,
                 "field_point": null,
                 "contrast_threshold": null,
-                "processing_stage": "captured"
+                "processing_stage": "captured",
+                "illumination": "warm white LED",
+                "profile_annotation_um": [
+                  1.38,
+                  1.26,
+                  1.15,
+                  1.03,
+                  0.92
+                ],
+                "profile_axis": "x",
+                "profile_direction_description": "沿 Fig. 5d(i) 红虚线",
+                "reference_target_magnification": 5
               },
               "psf_protocol": {
-                "value": "白光 LED／窄带滤片，目标经 RIL 与显微采集系统成像",
+                "value": "准直 LED、光阑／滤片、掩模、RIL、显微中继与 CCD",
                 "source": "wang_holographic_ustc_2024",
-                "location": "主文 p.5 §2.4；p.7 Fig. 5a–d",
-                "note": "5×物镜是成像系统的读取配置；物距及横向色差定标未给出。",
+                "location": "原刊 p.5 §2.4 首段及右栏续段，p.7 Fig. 5a、b；原刊 p.7 Fig. 5c、d(i)、d(ii) 与图注；p.5 §2.4 对分辨率的表述",
+                "note": "三色 T 字图先调清光路，再只换滤片。暖白光另拍 USAF 1951，图 d 为 RIL 成像，图 c 是 5× 参考靶照。原文未给从 T 字换到白光标靶时的物像距离与调焦记录。",
                 "basis": "reported_configuration",
-                "checked_on": "2026-11-20"
+                "checked_on": "2026-12-01"
               }
             },
             "visible_light_use": true
           },
           {
             "id": "wang2024holographic_ril_array",
-          "achromatic_type": "discrete",
+            "achromatic_type": "discrete",
             "model": "Wang 2024 · 2×4 随机交织微透镜阵列",
             "study_id": "wang2024holographic",
             "specimen_id": "ril_array",
@@ -173755,10 +173862,10 @@
               "material": {
                 "value": "2 × 4 随机交织全息宽带微透镜阵列",
                 "source": "wang_holographic_ustc_2024",
-                "location": "主文 p.6 §2.4 末段；主文指向补件 Fig. S12",
-                "note": "作者报告制作阵列并展示宽带成像，阵列单元的口径、NA、焦位及效率未从已核正式主文取到。",
+                "location": "原刊 pp.5–6 §2.4 末段，2 × 4 阵列及 Fig. S12 引文",
+                "note": "作者在正文报告阵列可宽带成像并引向 S12。尚缺 S12 原图、逐单元谱点、视差或重聚焦结果。",
                 "basis": "reported_configuration",
-                "checked_on": "2026-11-20",
+                "checked_on": "2026-12-01",
                 "array_rows": 2,
                 "array_columns": 4,
                 "sourceIds": [
@@ -233448,6 +233555,164 @@
               "checked_on": "2026-12-01",
               "integration_aperture": null,
               "power_denominator": null
+            }
+          }
+        },
+        {
+          "achromatic_type": "discrete",
+          "study_id": "wang2024holographic",
+          "specimen_id": "ril_imaging",
+          "module": "",
+          "variant": "32 μm RIL · 固定成像系统",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "id": "wang2024holographic_ril_letter_470",
+          "model": "Wang 2024 · 固定光路 T 字 · 470 nm",
+          "measurement_scope": "32 μm RIL 成像配置，窄带 T 字实拍。相应小图为衍射追迹模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 32,
+              "source": "wang_holographic_ustc_2024",
+              "location": "主文 p.4 §2.3 实物制备；p.5 Fig. 3a；p.6 §3",
+              "note": "作者报告的是随机交织全息衍射单镜的直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-20"
+            },
+            "wavelength_nm": {
+              "value": 470,
+              "source": "wang_holographic_ustc_2024",
+              "location": "原刊 p.7 Fig. 5b 从左第 1 列 Exp. 主图，470 nm",
+              "note": "作者标注滤片中心波长，未给带宽。",
+              "basis": "measured",
+              "checked_on": "2026-12-01"
+            },
+            "illumination": {
+              "value": "窄带 LED 照明，保持物像光路，仅切换滤片",
+              "source": "wang_holographic_ustc_2024",
+              "location": "原刊 p.5 §2.4 首段及右栏续段，p.7 Fig. 5a、b；原刊 p.7 Fig. 5b 从左第 1 列 Exp. 主图，470 nm",
+              "note": "作者先将像调清，再换滤片；大图为实拍，左下小图为相同图案的衍射追迹模拟。5 μm 为每个 T 图的标尺。缺定量横向色差、曝光和逐色可辨线宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "scale_bar_um": 5,
+              "refocus_between_filters": false,
+              "filter_bandwidth_nm": null,
+              "target": "T mask",
+              "processing_stage": "captured"
+            }
+          }
+        },
+        {
+          "achromatic_type": "discrete",
+          "study_id": "wang2024holographic",
+          "specimen_id": "ril_imaging",
+          "module": "",
+          "variant": "32 μm RIL · 固定成像系统",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "id": "wang2024holographic_ril_letter_550",
+          "model": "Wang 2024 · 固定光路 T 字 · 550 nm",
+          "measurement_scope": "32 μm RIL 成像配置，窄带 T 字实拍。相应小图为衍射追迹模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 32,
+              "source": "wang_holographic_ustc_2024",
+              "location": "主文 p.4 §2.3 实物制备；p.5 Fig. 3a；p.6 §3",
+              "note": "作者报告的是随机交织全息衍射单镜的直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-20"
+            },
+            "wavelength_nm": {
+              "value": 550,
+              "source": "wang_holographic_ustc_2024",
+              "location": "原刊 p.7 Fig. 5b 从左第 2 列 Exp. 主图，550 nm",
+              "note": "作者标注滤片中心波长，未给带宽。",
+              "basis": "measured",
+              "checked_on": "2026-12-01"
+            },
+            "illumination": {
+              "value": "窄带 LED 照明，保持物像光路，仅切换滤片",
+              "source": "wang_holographic_ustc_2024",
+              "location": "原刊 p.5 §2.4 首段及右栏续段，p.7 Fig. 5a、b；原刊 p.7 Fig. 5b 从左第 2 列 Exp. 主图，550 nm",
+              "note": "作者先将像调清，再换滤片；大图为实拍，左下小图为相同图案的衍射追迹模拟。5 μm 为每个 T 图的标尺。缺定量横向色差、曝光和逐色可辨线宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "scale_bar_um": 5,
+              "refocus_between_filters": false,
+              "filter_bandwidth_nm": null,
+              "target": "T mask",
+              "processing_stage": "captured"
+            }
+          }
+        },
+        {
+          "achromatic_type": "discrete",
+          "study_id": "wang2024holographic",
+          "specimen_id": "ril_imaging",
+          "module": "",
+          "variant": "32 μm RIL · 固定成像系统",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "id": "wang2024holographic_ril_letter_660",
+          "model": "Wang 2024 · 固定光路 T 字 · 660 nm",
+          "measurement_scope": "32 μm RIL 成像配置，窄带 T 字实拍。相应小图为衍射追迹模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 32,
+              "source": "wang_holographic_ustc_2024",
+              "location": "主文 p.4 §2.3 实物制备；p.5 Fig. 3a；p.6 §3",
+              "note": "作者报告的是随机交织全息衍射单镜的直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-20"
+            },
+            "wavelength_nm": {
+              "value": 660,
+              "source": "wang_holographic_ustc_2024",
+              "location": "原刊 p.7 Fig. 5b 从左第 3 列 Exp. 主图，660 nm",
+              "note": "作者标注滤片中心波长，未给带宽。",
+              "basis": "measured",
+              "checked_on": "2026-12-01"
+            },
+            "illumination": {
+              "value": "窄带 LED 照明，保持物像光路，仅切换滤片",
+              "source": "wang_holographic_ustc_2024",
+              "location": "原刊 p.5 §2.4 首段及右栏续段，p.7 Fig. 5a、b；原刊 p.7 Fig. 5b 从左第 3 列 Exp. 主图，660 nm",
+              "note": "作者先将像调清，再换滤片；大图为实拍，左下小图为相同图案的衍射追迹模拟。5 μm 为每个 T 图的标尺。缺定量横向色差、曝光和逐色可辨线宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "scale_bar_um": 5,
+              "refocus_between_filters": false,
+              "filter_bandwidth_nm": null,
+              "target": "T mask",
+              "processing_stage": "captured"
+            }
+          }
+        },
+        {
+          "id": "wang2024holographic_ril_onion_imaging",
+          "study_id": "wang2024holographic",
+          "specimen_id": "ril_imaging",
+          "achromatic_type": "continuous",
+          "model": "Wang 2024 · 宽带洋葱表皮细胞成像",
+          "module": "",
+          "variant": "32 μm RIL · 固定成像系统",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "正文在 RIL 成像实验中明确报告的另一类被摄物。沿用论文成像配置分组，具体样片几何、谱点和光路设置未逐项指明。",
+          "values": {
+            "illumination": {
+              "value": "宽带照明下的洋葱表皮细胞实拍",
+              "source": "wang_holographic_ustc_2024",
+              "location": "原刊 p.5 §2.4 右栏，Fig. S10 引文所在句",
+              "note": "正文明确报告已成像；S10 补件图未取得。细胞尺寸、成像照明光谱、曝光和调焦待核，图 5d 的标靶分辨率另属 USAF 测量。",
+              "basis": "measured",
+              "checked_on": "2026-12-01",
+              "target": "onion epidermal cells",
+              "sample_wavelengths_nm": null,
+              "individual_specimen_identity": null,
+              "sourceIds": [
+                "wang_holographic_ustc_2024",
+                "wang_holographic_si_2024"
+              ]
             }
           }
         }

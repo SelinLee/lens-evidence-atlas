@@ -15,12 +15,12 @@ test('Wang groups the measured RIL, Fresnel control, imaging path and array in o
   const [group] = groupRows(rows);
   assert.equal(groupRows(rows).length, 1);
   assert.equal(group.paper, 'device-wang_holographic_2024');
-  assert.equal(rows.length, 11);
+  assert.equal(rows.length, 15);
   assert.equal(new Set(rows.map(row => row.specimen_id)).size, 4);
   for (const source of ['device-wang_holographic_ustc_2024', 'device-wang_holographic_si_2024']) {
     assert.equal(atlas.sources.get(source).publication_source, group.paper);
   }
-  assert.equal(filteredRows(lens, { query: 'Wang 2024', visible: true, models: null }).filter(row => rows.includes(row)).length, 10);
+  assert.equal(filteredRows(lens, { query: 'Wang 2024', visible: true, models: null }).filter(row => rows.includes(row)).length, 14);
   assert.equal(sample('ril_summary').na.calculation_origin, 'atlas');
   assert.equal(sample('ril_summary').design_focal_um.value, 60);
   assert.equal(sample('fresnel_summary').na.value, null);
@@ -57,4 +57,21 @@ test('Wang retains relative error summaries and keeps common focus and curve-onl
   for (const axis of ['measured_focal_um', 'fwhm_um', 'signed_normalized_focal_error_pct']) {
     assert.deepEqual(axisPoints(rows, 'wavelength_nm', axis), [], axis);
   }
+});
+
+test('Wang keeps the moving sample, narrowband letter exposures, and white-light line profile on their own records', () => {
+  const summary = sample('ril_summary');
+  assert.equal(summary.axial_scan_step_um.value, 1);
+  assert.equal(summary.psf_protocol.moving_part, 'sample');
+  for (const n of [470, 550, 660]) {
+    const letter = sample('ril_letter_' + n);
+    assert.equal(letter.wavelength_nm.value, n);
+    assert.equal(letter.illumination.refocus_between_filters, false);
+    assert.equal(letter.resolved_test_line_width_um, undefined);
+  }
+  const white = sample('ril_imaging').resolved_test_line_width_um;
+  assert.deepEqual(white.profile_annotation_um, [1.38, 1.26, 1.15, 1.03, 0.92]);
+  assert.equal(white.illumination, 'warm white LED');
+  assert.equal(sample('ril_onion_imaging').illumination.sample_wavelengths_nm, null);
+  assert.equal(sample('ril_onion_imaging').resolved_test_line_width_um, undefined);
 });
