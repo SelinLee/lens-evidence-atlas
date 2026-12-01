@@ -605,8 +605,8 @@
       "title": "Fan et al. (2019): Supplementary Material — fabrication, optical setup and integral-image reconstruction",
       "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41377-019-0178-2/MediaObjects/41377_2019_178_MOESM1_ESM.pdf",
       "kind": "supplementary_material",
-      "checked_on": "2026-11-14",
-      "scope": "8页SI，读取S1制备/S2参数与S3测量光路、S4–S6光学重建相关文字，视觉核p.2与p.4 S1/S3及TableS1；系统图S4–S6只相关文字/图注。S3给100×/NA0.95收集物镜、分束器/功率计/iris，但未给完整效率焦圈与功率分母、原始PSF/采样或MTF。TableS1为结构几何，非焦距/效率原始表。"
+      "checked_on": "2026-12-01",
+      "scope": "8页SI，读取S1制备/S2参数与S3测量光路、S4–S6光学重建相关文字，视觉核p.2与p.4 S1/S3及TableS1；系统图S4–S6只相关文字/图注。S3给100×/NA0.95收集物镜、分束器/功率计/iris，但未给完整效率焦圈与功率分母、原始PSF/采样或MTF。TableS1为结构几何，非焦距/效率原始表。 2026-12-01 复核 pp.5–7，S4 虚拟相机与式 S4.1，S5a/b 两种深度关系、S6 上行物片及下行实拍。SI 与 PMC 存档字节一致，SHA-256 616475b4399017e475e5cd69e9d9478fca4e9e6d1f71e13d905cdc16cb5aa674。"
     },
     {
       "id": "khor_achromatic_2017",
@@ -4643,6 +4643,15 @@
       "scope": "正式版与用户参考目录 PDF 字节相同。核 pp.5–8、Figs. 3D–G 和 4A–J、Methods 与数据声明。SHA-256 d0e68a3ab84bb6c78cf843981f2980b0be952916c16478e845d71a8e0de238b1，0 个嵌入文件。",
       "checked_on": "2026-12-01",
       "publication_source": "chang_dispersion_2024"
+    },
+    {
+      "id": "fan_array_pmc_pdf_2019",
+      "publication_source": "fan_array_2019",
+      "title": "Fan 等 2019 · 正式主文 PDF（PMC 存档）",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6804934.1/PMC6804934.1.pdf",
+      "kind": "peer_reviewed_paper",
+      "checked_on": "2026-12-01",
+      "scope": "与期刊正式 PDF 字节相同。核对 pp.5–9，单镜焦位范围与效率、计算输入、阵列重建、换色与移焦次序及 Fig. 6。SHA-256 d149ef26bf4b1f00a36aba6e2b343c7937876680497ab51162b5cdd8dc676800。"
     }
   ],
   "domains": {
@@ -49978,7 +49987,7 @@
         {
           "id": "fan2019_array15_image_blue",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 15×15光学重建 · blue",
+          "model": "Fan 2019 · 15×15 积分显示 · 单字符 D · 蓝光",
           "study_id": "fan2019",
           "specimen_id": "array15_system",
           "module": "",
@@ -49990,45 +49999,54 @@
             "wavelength_nm": {
               "value": 488,
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6图注",
+              "location": "补件 p.7 Fig. S6 第 1 列（蓝光），上排 Object、下排 Image",
               "note": "蓝/绿/红488/532/633nm滤片10nm带宽；白光没有一个单值λ，不当8点单镜表征。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "material": {
-              "value": "15×15 SiN阵列 + computer-generated object film“D” + 显微成像",
+              "value": "15×15 SiN 阵列与计算生成的元素图像物片",
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6；主文p.7阵列段",
-              "note": "单镜几何不填为完整光学重建系统D/f/NA；S6是15×15成像补充，不混作主图60×60系统。",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；补件 p.7 Fig. S6 第 1 列（蓝光），上排 Object、下排 Image",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01",
+              "sourceIds": [
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
+              ]
             },
             "illumination": {
               "value": "灯照明 + 10nm RGB滤片 / 白光",
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6图注；主文pp.7–9 Imaging setup",
+              "location": "补件 p.7 Fig. S6 第 1 列（蓝光），上排 Object、下排 Image",
               "note": "成像源不是S3的超连续谱/LLTF；继像倍率主图10×与正文20×有差异，未给S6独立倍率，不推像素尺度。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
                 "fan_array_si_2019",
                 "fan_array_2019"
               ]
             },
             "chromatic": {
-              "value": "由计算编码的film经阵列在自由空间光学重建，记录D图像",
+              "value": "物片上的编码图案经阵列重建为字符 D",
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6及S4/S5相关说明",
-              "note": "实验光学重建实拍，不是对相机图像反卷积；没有横向色差位移、FWHM/MTF/SNR数表，不凭白色图像判断零色差。",
+              "location": "补件 p.7 Fig. S6 第 1 列（蓝光），上排 Object、下排 Image",
+              "note": "上排为灯照物片，下排为阵列光学重建的实拍。原文说明调节物片与阵列使两者匹配，未单列该组逐色换片时的焦面操作。",
               "basis": "measured",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01",
+              "sourceIds": [
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ]
             }
           }
         },
         {
           "id": "fan2019_array15_image_green",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 15×15光学重建 · green",
+          "model": "Fan 2019 · 15×15 积分显示 · 单字符 D · 绿光",
           "study_id": "fan2019",
           "specimen_id": "array15_system",
           "module": "",
@@ -50040,45 +50058,54 @@
             "wavelength_nm": {
               "value": 532,
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6图注",
+              "location": "补件 p.7 Fig. S6 第 2 列（绿光），上排 Object、下排 Image",
               "note": "蓝/绿/红488/532/633nm滤片10nm带宽；白光没有一个单值λ，不当8点单镜表征。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "material": {
-              "value": "15×15 SiN阵列 + computer-generated object film“D” + 显微成像",
+              "value": "15×15 SiN 阵列与计算生成的元素图像物片",
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6；主文p.7阵列段",
-              "note": "单镜几何不填为完整光学重建系统D/f/NA；S6是15×15成像补充，不混作主图60×60系统。",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；补件 p.7 Fig. S6 第 2 列（绿光），上排 Object、下排 Image",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01",
+              "sourceIds": [
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
+              ]
             },
             "illumination": {
               "value": "灯照明 + 10nm RGB滤片 / 白光",
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6图注；主文pp.7–9 Imaging setup",
+              "location": "补件 p.7 Fig. S6 第 2 列（绿光），上排 Object、下排 Image",
               "note": "成像源不是S3的超连续谱/LLTF；继像倍率主图10×与正文20×有差异，未给S6独立倍率，不推像素尺度。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
                 "fan_array_si_2019",
                 "fan_array_2019"
               ]
             },
             "chromatic": {
-              "value": "由计算编码的film经阵列在自由空间光学重建，记录D图像",
+              "value": "物片上的编码图案经阵列重建为字符 D",
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6及S4/S5相关说明",
-              "note": "实验光学重建实拍，不是对相机图像反卷积；没有横向色差位移、FWHM/MTF/SNR数表，不凭白色图像判断零色差。",
+              "location": "补件 p.7 Fig. S6 第 2 列（绿光），上排 Object、下排 Image",
+              "note": "上排为灯照物片，下排为阵列光学重建的实拍。原文说明调节物片与阵列使两者匹配，未单列该组逐色换片时的焦面操作。",
               "basis": "measured",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01",
+              "sourceIds": [
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ]
             }
           }
         },
         {
           "id": "fan2019_array15_image_red",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 15×15光学重建 · red",
+          "model": "Fan 2019 · 15×15 积分显示 · 单字符 D · 红光",
           "study_id": "fan2019",
           "specimen_id": "array15_system",
           "module": "",
@@ -50090,45 +50117,54 @@
             "wavelength_nm": {
               "value": 633,
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6图注",
+              "location": "补件 p.7 Fig. S6 第 3 列（红光），上排 Object、下排 Image",
               "note": "蓝/绿/红488/532/633nm滤片10nm带宽；白光没有一个单值λ，不当8点单镜表征。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "material": {
-              "value": "15×15 SiN阵列 + computer-generated object film“D” + 显微成像",
+              "value": "15×15 SiN 阵列与计算生成的元素图像物片",
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6；主文p.7阵列段",
-              "note": "单镜几何不填为完整光学重建系统D/f/NA；S6是15×15成像补充，不混作主图60×60系统。",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；补件 p.7 Fig. S6 第 3 列（红光），上排 Object、下排 Image",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01",
+              "sourceIds": [
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
+              ]
             },
             "illumination": {
               "value": "灯照明 + 10nm RGB滤片 / 白光",
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6图注；主文pp.7–9 Imaging setup",
+              "location": "补件 p.7 Fig. S6 第 3 列（红光），上排 Object、下排 Image",
               "note": "成像源不是S3的超连续谱/LLTF；继像倍率主图10×与正文20×有差异，未给S6独立倍率，不推像素尺度。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
                 "fan_array_si_2019",
                 "fan_array_2019"
               ]
             },
             "chromatic": {
-              "value": "由计算编码的film经阵列在自由空间光学重建，记录D图像",
+              "value": "物片上的编码图案经阵列重建为字符 D",
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6及S4/S5相关说明",
-              "note": "实验光学重建实拍，不是对相机图像反卷积；没有横向色差位移、FWHM/MTF/SNR数表，不凭白色图像判断零色差。",
+              "location": "补件 p.7 Fig. S6 第 3 列（红光），上排 Object、下排 Image",
+              "note": "上排为灯照物片，下排为阵列光学重建的实拍。原文说明调节物片与阵列使两者匹配，未单列该组逐色换片时的焦面操作。",
               "basis": "measured",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01",
+              "sourceIds": [
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ]
             }
           }
         },
         {
           "id": "fan2019_array15_image_white",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 15×15光学重建 · white",
+          "model": "Fan 2019 · 15×15 积分显示 · 单字符 D · 白光",
           "study_id": "fan2019",
           "specimen_id": "array15_system",
           "module": "",
@@ -50140,46 +50176,55 @@
             "wavelength_nm": {
               "value": null,
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6图注",
+              "location": "补件 p.7 Fig. S6 第 4 列（白光），上排 Object、下排 Image",
               "note": "蓝/绿/红488/532/633nm滤片10nm带宽；白光没有一个单值λ，不当8点单镜表征。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "display": "白光 / 光学重建"
             },
             "material": {
-              "value": "15×15 SiN阵列 + computer-generated object film“D” + 显微成像",
+              "value": "15×15 SiN 阵列与计算生成的元素图像物片",
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6；主文p.7阵列段",
-              "note": "单镜几何不填为完整光学重建系统D/f/NA；S6是15×15成像补充，不混作主图60×60系统。",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；补件 p.7 Fig. S6 第 4 列（白光），上排 Object、下排 Image",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01",
+              "sourceIds": [
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
+              ]
             },
             "illumination": {
               "value": "灯照明 + 10nm RGB滤片 / 白光",
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6图注；主文pp.7–9 Imaging setup",
+              "location": "补件 p.7 Fig. S6 第 4 列（白光），上排 Object、下排 Image",
               "note": "成像源不是S3的超连续谱/LLTF；继像倍率主图10×与正文20×有差异，未给S6独立倍率，不推像素尺度。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
                 "fan_array_si_2019",
                 "fan_array_2019"
               ]
             },
             "chromatic": {
-              "value": "由计算编码的film经阵列在自由空间光学重建，记录D图像",
+              "value": "物片上的编码图案经阵列重建为字符 D",
               "source": "fan_array_si_2019",
-              "location": "SI p.7 S6及S4/S5相关说明",
-              "note": "实验光学重建实拍，不是对相机图像反卷积；没有横向色差位移、FWHM/MTF/SNR数表，不凭白色图像判断零色差。",
+              "location": "补件 p.7 Fig. S6 第 4 列（白光），上排 Object、下排 Image",
+              "note": "上排为灯照物片，下排为阵列光学重建的实拍。原文说明调节物片与阵列使两者匹配，未单列该组逐色换片时的焦面操作。",
               "basis": "measured",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01",
+              "sourceIds": [
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ]
             }
           }
         },
         {
           "id": "fan2019_array60_equal_depth_blue",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 60×60光学重建 · 同深度：focus on3&D · blue",
+          "model": "Fan 2019 · 60×60 积分显示 · 同深度 · 蓝光",
           "study_id": "fan2019",
           "specimen_id": "array60_system",
           "module": "",
@@ -50190,50 +50235,54 @@
           "values": {
             "wavelength_nm": {
               "value": 488,
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b/c/d与图注；p.7系统段",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6b 第 1 列（蓝光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "488/532/633nm、10nm滤片与白光；同系统的颜色/焦面条件不算独立器件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "material": {
-              "value": "60×60 SiN阵列 + computer-generated EIA film + lamp + microscope/CCD",
-              "source": "fan_array_2019",
-              "location": "PDF p.7系统段；p.9 Fig.6；SI S4/S5",
-              "note": "本组为60×60阵列系统，不能借15×15全部子镜表征数据作系统性能，未填整体D/f/NA。",
+              "value": "60×60 SiN 阵列与计算生成的元素图像物片",
+              "source": "fan_array_si_2019",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；主文 p.9 Fig. 6b 第 1 列（蓝光），p.7 积分成像实验段",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
               ]
             },
             "illumination": {
               "value": "Thorlabs OSL2灯；10nm RGB滤片或白光；Mshot MC20 CCD",
-              "source": "fan_array_2019",
-              "location": "PDF pp.8–9 Materials and methods/Imaging setup与Fig.6a",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6b 第 1 列（蓝光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "图6a写10X objective，正文写×20 Olympus MPLFLN20xBD+TTL180；保留冲突，不反推有效倍率/物方像元/MTF频率。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "chromatic": {
-              "value": "同深度：focus on3&D；实验光学重建的3/D清晰/模糊随观察焦面变化",
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b；SI S4/S5",
-              "note": "物体film经计算编码、在自由空间重建，再由显微系统采集；图像深度效应不是单镜色散焦移或横向颜色通道位移原表。",
+              "value": "3 和 D 同时清晰",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6b 第 1 列（蓝光），p.7 积分成像实验段",
+              "note": "d3 和 dD 以中央深度面为参考。每个观察面调清后仅更换或移除滤片；Fig. 6c 与 6d 之间沿轴移动显微系统。作者仅给深度关系，未报面间距或定量分辨率。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
-              ]
+                "fan_array_pmc_pdf_2019",
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ],
+              "object_depth_relation": "dD = d3",
+              "fixed_observation_plane_across_colors": true
             }
           }
         },
         {
           "id": "fan2019_array60_equal_depth_green",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 60×60光学重建 · 同深度：focus on3&D · green",
+          "model": "Fan 2019 · 60×60 积分显示 · 同深度 · 绿光",
           "study_id": "fan2019",
           "specimen_id": "array60_system",
           "module": "",
@@ -50244,50 +50293,54 @@
           "values": {
             "wavelength_nm": {
               "value": 532,
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b/c/d与图注；p.7系统段",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6b 第 2 列（绿光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "488/532/633nm、10nm滤片与白光；同系统的颜色/焦面条件不算独立器件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "material": {
-              "value": "60×60 SiN阵列 + computer-generated EIA film + lamp + microscope/CCD",
-              "source": "fan_array_2019",
-              "location": "PDF p.7系统段；p.9 Fig.6；SI S4/S5",
-              "note": "本组为60×60阵列系统，不能借15×15全部子镜表征数据作系统性能，未填整体D/f/NA。",
+              "value": "60×60 SiN 阵列与计算生成的元素图像物片",
+              "source": "fan_array_si_2019",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；主文 p.9 Fig. 6b 第 2 列（绿光），p.7 积分成像实验段",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
               ]
             },
             "illumination": {
               "value": "Thorlabs OSL2灯；10nm RGB滤片或白光；Mshot MC20 CCD",
-              "source": "fan_array_2019",
-              "location": "PDF pp.8–9 Materials and methods/Imaging setup与Fig.6a",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6b 第 2 列（绿光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "图6a写10X objective，正文写×20 Olympus MPLFLN20xBD+TTL180；保留冲突，不反推有效倍率/物方像元/MTF频率。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "chromatic": {
-              "value": "同深度：focus on3&D；实验光学重建的3/D清晰/模糊随观察焦面变化",
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b；SI S4/S5",
-              "note": "物体film经计算编码、在自由空间重建，再由显微系统采集；图像深度效应不是单镜色散焦移或横向颜色通道位移原表。",
+              "value": "3 和 D 同时清晰",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6b 第 2 列（绿光），p.7 积分成像实验段",
+              "note": "d3 和 dD 以中央深度面为参考。每个观察面调清后仅更换或移除滤片；Fig. 6c 与 6d 之间沿轴移动显微系统。作者仅给深度关系，未报面间距或定量分辨率。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
-              ]
+                "fan_array_pmc_pdf_2019",
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ],
+              "object_depth_relation": "dD = d3",
+              "fixed_observation_plane_across_colors": true
             }
           }
         },
         {
           "id": "fan2019_array60_equal_depth_red",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 60×60光学重建 · 同深度：focus on3&D · red",
+          "model": "Fan 2019 · 60×60 积分显示 · 同深度 · 红光",
           "study_id": "fan2019",
           "specimen_id": "array60_system",
           "module": "",
@@ -50298,50 +50351,54 @@
           "values": {
             "wavelength_nm": {
               "value": 633,
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b/c/d与图注；p.7系统段",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6b 第 3 列（红光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "488/532/633nm、10nm滤片与白光；同系统的颜色/焦面条件不算独立器件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "material": {
-              "value": "60×60 SiN阵列 + computer-generated EIA film + lamp + microscope/CCD",
-              "source": "fan_array_2019",
-              "location": "PDF p.7系统段；p.9 Fig.6；SI S4/S5",
-              "note": "本组为60×60阵列系统，不能借15×15全部子镜表征数据作系统性能，未填整体D/f/NA。",
+              "value": "60×60 SiN 阵列与计算生成的元素图像物片",
+              "source": "fan_array_si_2019",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；主文 p.9 Fig. 6b 第 3 列（红光），p.7 积分成像实验段",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
               ]
             },
             "illumination": {
               "value": "Thorlabs OSL2灯；10nm RGB滤片或白光；Mshot MC20 CCD",
-              "source": "fan_array_2019",
-              "location": "PDF pp.8–9 Materials and methods/Imaging setup与Fig.6a",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6b 第 3 列（红光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "图6a写10X objective，正文写×20 Olympus MPLFLN20xBD+TTL180；保留冲突，不反推有效倍率/物方像元/MTF频率。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "chromatic": {
-              "value": "同深度：focus on3&D；实验光学重建的3/D清晰/模糊随观察焦面变化",
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b；SI S4/S5",
-              "note": "物体film经计算编码、在自由空间重建，再由显微系统采集；图像深度效应不是单镜色散焦移或横向颜色通道位移原表。",
+              "value": "3 和 D 同时清晰",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6b 第 3 列（红光），p.7 积分成像实验段",
+              "note": "d3 和 dD 以中央深度面为参考。每个观察面调清后仅更换或移除滤片；Fig. 6c 与 6d 之间沿轴移动显微系统。作者仅给深度关系，未报面间距或定量分辨率。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
-              ]
+                "fan_array_pmc_pdf_2019",
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ],
+              "object_depth_relation": "dD = d3",
+              "fixed_observation_plane_across_colors": true
             }
           }
         },
         {
           "id": "fan2019_array60_equal_depth_white",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 60×60光学重建 · 同深度：focus on3&D · white",
+          "model": "Fan 2019 · 60×60 积分显示 · 同深度 · 白光",
           "study_id": "fan2019",
           "specimen_id": "array60_system",
           "module": "",
@@ -50352,51 +50409,55 @@
           "values": {
             "wavelength_nm": {
               "value": null,
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b/c/d与图注；p.7系统段",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6b 第 4 列（白光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "488/532/633nm、10nm滤片与白光；同系统的颜色/焦面条件不算独立器件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "display": "白光 / 光学重建"
             },
             "material": {
-              "value": "60×60 SiN阵列 + computer-generated EIA film + lamp + microscope/CCD",
-              "source": "fan_array_2019",
-              "location": "PDF p.7系统段；p.9 Fig.6；SI S4/S5",
-              "note": "本组为60×60阵列系统，不能借15×15全部子镜表征数据作系统性能，未填整体D/f/NA。",
+              "value": "60×60 SiN 阵列与计算生成的元素图像物片",
+              "source": "fan_array_si_2019",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；主文 p.9 Fig. 6b 第 4 列（白光），p.7 积分成像实验段",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
               ]
             },
             "illumination": {
               "value": "Thorlabs OSL2灯；10nm RGB滤片或白光；Mshot MC20 CCD",
-              "source": "fan_array_2019",
-              "location": "PDF pp.8–9 Materials and methods/Imaging setup与Fig.6a",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6b 第 4 列（白光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "图6a写10X objective，正文写×20 Olympus MPLFLN20xBD+TTL180；保留冲突，不反推有效倍率/物方像元/MTF频率。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "chromatic": {
-              "value": "同深度：focus on3&D；实验光学重建的3/D清晰/模糊随观察焦面变化",
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b；SI S4/S5",
-              "note": "物体film经计算编码、在自由空间重建，再由显微系统采集；图像深度效应不是单镜色散焦移或横向颜色通道位移原表。",
+              "value": "3 和 D 同时清晰",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6b 第 4 列（白光），p.7 积分成像实验段",
+              "note": "d3 和 dD 以中央深度面为参考。每个观察面调清后仅更换或移除滤片；Fig. 6c 与 6d 之间沿轴移动显微系统。作者仅给深度关系，未报面间距或定量分辨率。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
-              ]
+                "fan_array_pmc_pdf_2019",
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ],
+              "object_depth_relation": "dD = d3",
+              "fixed_observation_plane_across_colors": true
             }
           }
         },
         {
           "id": "fan2019_array60_focus_3_blue",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 60×60光学重建 · 不同深度：focus on3 · blue",
+          "model": "Fan 2019 · 60×60 积分显示 · 不同深度，对焦 3 · 蓝光",
           "study_id": "fan2019",
           "specimen_id": "array60_system",
           "module": "",
@@ -50407,50 +50468,54 @@
           "values": {
             "wavelength_nm": {
               "value": 488,
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b/c/d与图注；p.7系统段",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6c 第 1 列（蓝光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "488/532/633nm、10nm滤片与白光；同系统的颜色/焦面条件不算独立器件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "material": {
-              "value": "60×60 SiN阵列 + computer-generated EIA film + lamp + microscope/CCD",
-              "source": "fan_array_2019",
-              "location": "PDF p.7系统段；p.9 Fig.6；SI S4/S5",
-              "note": "本组为60×60阵列系统，不能借15×15全部子镜表征数据作系统性能，未填整体D/f/NA。",
+              "value": "60×60 SiN 阵列与计算生成的元素图像物片",
+              "source": "fan_array_si_2019",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；主文 p.9 Fig. 6c 第 1 列（蓝光），p.7 积分成像实验段",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
               ]
             },
             "illumination": {
               "value": "Thorlabs OSL2灯；10nm RGB滤片或白光；Mshot MC20 CCD",
-              "source": "fan_array_2019",
-              "location": "PDF pp.8–9 Materials and methods/Imaging setup与Fig.6a",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6c 第 1 列（蓝光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "图6a写10X objective，正文写×20 Olympus MPLFLN20xBD+TTL180；保留冲突，不反推有效倍率/物方像元/MTF频率。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "chromatic": {
-              "value": "不同深度：focus on3；实验光学重建的3/D清晰/模糊随观察焦面变化",
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6c；SI S4/S5",
-              "note": "物体film经计算编码、在自由空间重建，再由显微系统采集；图像深度效应不是单镜色散焦移或横向颜色通道位移原表。",
+              "value": "3 清晰，D 模糊",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6c 第 1 列（蓝光），p.7 积分成像实验段",
+              "note": "d3 和 dD 以中央深度面为参考。每个观察面调清后仅更换或移除滤片；Fig. 6c 与 6d 之间沿轴移动显微系统。作者仅给深度关系，未报面间距或定量分辨率。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
-              ]
+                "fan_array_pmc_pdf_2019",
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ],
+              "object_depth_relation": "dD > d3",
+              "fixed_observation_plane_across_colors": true
             }
           }
         },
         {
           "id": "fan2019_array60_focus_3_green",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 60×60光学重建 · 不同深度：focus on3 · green",
+          "model": "Fan 2019 · 60×60 积分显示 · 不同深度，对焦 3 · 绿光",
           "study_id": "fan2019",
           "specimen_id": "array60_system",
           "module": "",
@@ -50461,50 +50526,54 @@
           "values": {
             "wavelength_nm": {
               "value": 532,
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b/c/d与图注；p.7系统段",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6c 第 2 列（绿光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "488/532/633nm、10nm滤片与白光；同系统的颜色/焦面条件不算独立器件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "material": {
-              "value": "60×60 SiN阵列 + computer-generated EIA film + lamp + microscope/CCD",
-              "source": "fan_array_2019",
-              "location": "PDF p.7系统段；p.9 Fig.6；SI S4/S5",
-              "note": "本组为60×60阵列系统，不能借15×15全部子镜表征数据作系统性能，未填整体D/f/NA。",
+              "value": "60×60 SiN 阵列与计算生成的元素图像物片",
+              "source": "fan_array_si_2019",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；主文 p.9 Fig. 6c 第 2 列（绿光），p.7 积分成像实验段",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
               ]
             },
             "illumination": {
               "value": "Thorlabs OSL2灯；10nm RGB滤片或白光；Mshot MC20 CCD",
-              "source": "fan_array_2019",
-              "location": "PDF pp.8–9 Materials and methods/Imaging setup与Fig.6a",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6c 第 2 列（绿光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "图6a写10X objective，正文写×20 Olympus MPLFLN20xBD+TTL180；保留冲突，不反推有效倍率/物方像元/MTF频率。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "chromatic": {
-              "value": "不同深度：focus on3；实验光学重建的3/D清晰/模糊随观察焦面变化",
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6c；SI S4/S5",
-              "note": "物体film经计算编码、在自由空间重建，再由显微系统采集；图像深度效应不是单镜色散焦移或横向颜色通道位移原表。",
+              "value": "3 清晰，D 模糊",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6c 第 2 列（绿光），p.7 积分成像实验段",
+              "note": "d3 和 dD 以中央深度面为参考。每个观察面调清后仅更换或移除滤片；Fig. 6c 与 6d 之间沿轴移动显微系统。作者仅给深度关系，未报面间距或定量分辨率。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
-              ]
+                "fan_array_pmc_pdf_2019",
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ],
+              "object_depth_relation": "dD > d3",
+              "fixed_observation_plane_across_colors": true
             }
           }
         },
         {
           "id": "fan2019_array60_focus_3_red",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 60×60光学重建 · 不同深度：focus on3 · red",
+          "model": "Fan 2019 · 60×60 积分显示 · 不同深度，对焦 3 · 红光",
           "study_id": "fan2019",
           "specimen_id": "array60_system",
           "module": "",
@@ -50515,50 +50584,54 @@
           "values": {
             "wavelength_nm": {
               "value": 633,
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b/c/d与图注；p.7系统段",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6c 第 3 列（红光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "488/532/633nm、10nm滤片与白光；同系统的颜色/焦面条件不算独立器件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "material": {
-              "value": "60×60 SiN阵列 + computer-generated EIA film + lamp + microscope/CCD",
-              "source": "fan_array_2019",
-              "location": "PDF p.7系统段；p.9 Fig.6；SI S4/S5",
-              "note": "本组为60×60阵列系统，不能借15×15全部子镜表征数据作系统性能，未填整体D/f/NA。",
+              "value": "60×60 SiN 阵列与计算生成的元素图像物片",
+              "source": "fan_array_si_2019",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；主文 p.9 Fig. 6c 第 3 列（红光），p.7 积分成像实验段",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
               ]
             },
             "illumination": {
               "value": "Thorlabs OSL2灯；10nm RGB滤片或白光；Mshot MC20 CCD",
-              "source": "fan_array_2019",
-              "location": "PDF pp.8–9 Materials and methods/Imaging setup与Fig.6a",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6c 第 3 列（红光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "图6a写10X objective，正文写×20 Olympus MPLFLN20xBD+TTL180；保留冲突，不反推有效倍率/物方像元/MTF频率。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "chromatic": {
-              "value": "不同深度：focus on3；实验光学重建的3/D清晰/模糊随观察焦面变化",
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6c；SI S4/S5",
-              "note": "物体film经计算编码、在自由空间重建，再由显微系统采集；图像深度效应不是单镜色散焦移或横向颜色通道位移原表。",
+              "value": "3 清晰，D 模糊",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6c 第 3 列（红光），p.7 积分成像实验段",
+              "note": "d3 和 dD 以中央深度面为参考。每个观察面调清后仅更换或移除滤片；Fig. 6c 与 6d 之间沿轴移动显微系统。作者仅给深度关系，未报面间距或定量分辨率。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
-              ]
+                "fan_array_pmc_pdf_2019",
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ],
+              "object_depth_relation": "dD > d3",
+              "fixed_observation_plane_across_colors": true
             }
           }
         },
         {
           "id": "fan2019_array60_focus_3_white",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 60×60光学重建 · 不同深度：focus on3 · white",
+          "model": "Fan 2019 · 60×60 积分显示 · 不同深度，对焦 3 · 白光",
           "study_id": "fan2019",
           "specimen_id": "array60_system",
           "module": "",
@@ -50569,51 +50642,55 @@
           "values": {
             "wavelength_nm": {
               "value": null,
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b/c/d与图注；p.7系统段",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6c 第 4 列（白光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "488/532/633nm、10nm滤片与白光；同系统的颜色/焦面条件不算独立器件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "display": "白光 / 光学重建"
             },
             "material": {
-              "value": "60×60 SiN阵列 + computer-generated EIA film + lamp + microscope/CCD",
-              "source": "fan_array_2019",
-              "location": "PDF p.7系统段；p.9 Fig.6；SI S4/S5",
-              "note": "本组为60×60阵列系统，不能借15×15全部子镜表征数据作系统性能，未填整体D/f/NA。",
+              "value": "60×60 SiN 阵列与计算生成的元素图像物片",
+              "source": "fan_array_si_2019",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；主文 p.9 Fig. 6c 第 4 列（白光），p.7 积分成像实验段",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
               ]
             },
             "illumination": {
               "value": "Thorlabs OSL2灯；10nm RGB滤片或白光；Mshot MC20 CCD",
-              "source": "fan_array_2019",
-              "location": "PDF pp.8–9 Materials and methods/Imaging setup与Fig.6a",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6c 第 4 列（白光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "图6a写10X objective，正文写×20 Olympus MPLFLN20xBD+TTL180；保留冲突，不反推有效倍率/物方像元/MTF频率。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "chromatic": {
-              "value": "不同深度：focus on3；实验光学重建的3/D清晰/模糊随观察焦面变化",
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6c；SI S4/S5",
-              "note": "物体film经计算编码、在自由空间重建，再由显微系统采集；图像深度效应不是单镜色散焦移或横向颜色通道位移原表。",
+              "value": "3 清晰，D 模糊",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6c 第 4 列（白光），p.7 积分成像实验段",
+              "note": "d3 和 dD 以中央深度面为参考。每个观察面调清后仅更换或移除滤片；Fig. 6c 与 6d 之间沿轴移动显微系统。作者仅给深度关系，未报面间距或定量分辨率。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
-              ]
+                "fan_array_pmc_pdf_2019",
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ],
+              "object_depth_relation": "dD > d3",
+              "fixed_observation_plane_across_colors": true
             }
           }
         },
         {
           "id": "fan2019_array60_focus_D_blue",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 60×60光学重建 · 不同深度：focus onD · blue",
+          "model": "Fan 2019 · 60×60 积分显示 · 不同深度，对焦 D · 蓝光",
           "study_id": "fan2019",
           "specimen_id": "array60_system",
           "module": "",
@@ -50624,50 +50701,54 @@
           "values": {
             "wavelength_nm": {
               "value": 488,
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b/c/d与图注；p.7系统段",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6d 第 1 列（蓝光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "488/532/633nm、10nm滤片与白光；同系统的颜色/焦面条件不算独立器件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "material": {
-              "value": "60×60 SiN阵列 + computer-generated EIA film + lamp + microscope/CCD",
-              "source": "fan_array_2019",
-              "location": "PDF p.7系统段；p.9 Fig.6；SI S4/S5",
-              "note": "本组为60×60阵列系统，不能借15×15全部子镜表征数据作系统性能，未填整体D/f/NA。",
+              "value": "60×60 SiN 阵列与计算生成的元素图像物片",
+              "source": "fan_array_si_2019",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；主文 p.9 Fig. 6d 第 1 列（蓝光），p.7 积分成像实验段",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
               ]
             },
             "illumination": {
               "value": "Thorlabs OSL2灯；10nm RGB滤片或白光；Mshot MC20 CCD",
-              "source": "fan_array_2019",
-              "location": "PDF pp.8–9 Materials and methods/Imaging setup与Fig.6a",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6d 第 1 列（蓝光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "图6a写10X objective，正文写×20 Olympus MPLFLN20xBD+TTL180；保留冲突，不反推有效倍率/物方像元/MTF频率。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "chromatic": {
-              "value": "不同深度：focus onD；实验光学重建的3/D清晰/模糊随观察焦面变化",
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6d；SI S4/S5",
-              "note": "物体film经计算编码、在自由空间重建，再由显微系统采集；图像深度效应不是单镜色散焦移或横向颜色通道位移原表。",
+              "value": "D 清晰，3 相对模糊",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6d 第 1 列（蓝光），p.7 积分成像实验段",
+              "note": "d3 和 dD 以中央深度面为参考。每个观察面调清后仅更换或移除滤片；Fig. 6c 与 6d 之间沿轴移动显微系统。作者仅给深度关系，未报面间距或定量分辨率。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
-              ]
+                "fan_array_pmc_pdf_2019",
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ],
+              "object_depth_relation": "dD > d3",
+              "fixed_observation_plane_across_colors": true
             }
           }
         },
         {
           "id": "fan2019_array60_focus_D_green",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 60×60光学重建 · 不同深度：focus onD · green",
+          "model": "Fan 2019 · 60×60 积分显示 · 不同深度，对焦 D · 绿光",
           "study_id": "fan2019",
           "specimen_id": "array60_system",
           "module": "",
@@ -50678,50 +50759,54 @@
           "values": {
             "wavelength_nm": {
               "value": 532,
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b/c/d与图注；p.7系统段",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6d 第 2 列（绿光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "488/532/633nm、10nm滤片与白光；同系统的颜色/焦面条件不算独立器件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "material": {
-              "value": "60×60 SiN阵列 + computer-generated EIA film + lamp + microscope/CCD",
-              "source": "fan_array_2019",
-              "location": "PDF p.7系统段；p.9 Fig.6；SI S4/S5",
-              "note": "本组为60×60阵列系统，不能借15×15全部子镜表征数据作系统性能，未填整体D/f/NA。",
+              "value": "60×60 SiN 阵列与计算生成的元素图像物片",
+              "source": "fan_array_si_2019",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；主文 p.9 Fig. 6d 第 2 列（绿光），p.7 积分成像实验段",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
               ]
             },
             "illumination": {
               "value": "Thorlabs OSL2灯；10nm RGB滤片或白光；Mshot MC20 CCD",
-              "source": "fan_array_2019",
-              "location": "PDF pp.8–9 Materials and methods/Imaging setup与Fig.6a",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6d 第 2 列（绿光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "图6a写10X objective，正文写×20 Olympus MPLFLN20xBD+TTL180；保留冲突，不反推有效倍率/物方像元/MTF频率。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "chromatic": {
-              "value": "不同深度：focus onD；实验光学重建的3/D清晰/模糊随观察焦面变化",
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6d；SI S4/S5",
-              "note": "物体film经计算编码、在自由空间重建，再由显微系统采集；图像深度效应不是单镜色散焦移或横向颜色通道位移原表。",
+              "value": "D 清晰，3 相对模糊",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6d 第 2 列（绿光），p.7 积分成像实验段",
+              "note": "d3 和 dD 以中央深度面为参考。每个观察面调清后仅更换或移除滤片；Fig. 6c 与 6d 之间沿轴移动显微系统。作者仅给深度关系，未报面间距或定量分辨率。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
-              ]
+                "fan_array_pmc_pdf_2019",
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ],
+              "object_depth_relation": "dD > d3",
+              "fixed_observation_plane_across_colors": true
             }
           }
         },
         {
           "id": "fan2019_array60_focus_D_red",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 60×60光学重建 · 不同深度：focus onD · red",
+          "model": "Fan 2019 · 60×60 积分显示 · 不同深度，对焦 D · 红光",
           "study_id": "fan2019",
           "specimen_id": "array60_system",
           "module": "",
@@ -50732,50 +50817,54 @@
           "values": {
             "wavelength_nm": {
               "value": 633,
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b/c/d与图注；p.7系统段",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6d 第 3 列（红光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "488/532/633nm、10nm滤片与白光；同系统的颜色/焦面条件不算独立器件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "material": {
-              "value": "60×60 SiN阵列 + computer-generated EIA film + lamp + microscope/CCD",
-              "source": "fan_array_2019",
-              "location": "PDF p.7系统段；p.9 Fig.6；SI S4/S5",
-              "note": "本组为60×60阵列系统，不能借15×15全部子镜表征数据作系统性能，未填整体D/f/NA。",
+              "value": "60×60 SiN 阵列与计算生成的元素图像物片",
+              "source": "fan_array_si_2019",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；主文 p.9 Fig. 6d 第 3 列（红光），p.7 积分成像实验段",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
               ]
             },
             "illumination": {
               "value": "Thorlabs OSL2灯；10nm RGB滤片或白光；Mshot MC20 CCD",
-              "source": "fan_array_2019",
-              "location": "PDF pp.8–9 Materials and methods/Imaging setup与Fig.6a",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6d 第 3 列（红光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "图6a写10X objective，正文写×20 Olympus MPLFLN20xBD+TTL180；保留冲突，不反推有效倍率/物方像元/MTF频率。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "chromatic": {
-              "value": "不同深度：focus onD；实验光学重建的3/D清晰/模糊随观察焦面变化",
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6d；SI S4/S5",
-              "note": "物体film经计算编码、在自由空间重建，再由显微系统采集；图像深度效应不是单镜色散焦移或横向颜色通道位移原表。",
+              "value": "D 清晰，3 相对模糊",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6d 第 3 列（红光），p.7 积分成像实验段",
+              "note": "d3 和 dD 以中央深度面为参考。每个观察面调清后仅更换或移除滤片；Fig. 6c 与 6d 之间沿轴移动显微系统。作者仅给深度关系，未报面间距或定量分辨率。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
-              ]
+                "fan_array_pmc_pdf_2019",
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ],
+              "object_depth_relation": "dD > d3",
+              "fixed_observation_plane_across_colors": true
             }
           }
         },
         {
           "id": "fan2019_array60_focus_D_white",
           "achromatic_type": "continuous",
-          "model": "Fan 2019 · 60×60光学重建 · 不同深度：focus onD · white",
+          "model": "Fan 2019 · 60×60 积分显示 · 不同深度，对焦 D · 白光",
           "study_id": "fan2019",
           "specimen_id": "array60_system",
           "module": "",
@@ -50786,44 +50875,48 @@
           "values": {
             "wavelength_nm": {
               "value": null,
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6b/c/d与图注；p.7系统段",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6d 第 4 列（白光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "488/532/633nm、10nm滤片与白光；同系统的颜色/焦面条件不算独立器件。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "display": "白光 / 光学重建"
             },
             "material": {
-              "value": "60×60 SiN阵列 + computer-generated EIA film + lamp + microscope/CCD",
-              "source": "fan_array_2019",
-              "location": "PDF p.7系统段；p.9 Fig.6；SI S4/S5",
-              "note": "本组为60×60阵列系统，不能借15×15全部子镜表征数据作系统性能，未填整体D/f/NA。",
+              "value": "60×60 SiN 阵列与计算生成的元素图像物片",
+              "source": "fan_array_si_2019",
+              "location": "补件 p.5 S4、Fig. S4b、式 S4.1；主文 p.9 Fig. 6d 第 4 列（白光），p.7 积分成像实验段",
+              "note": "虚拟相机渲染不同视角，选择性重排像素生成元素图像阵列（EIA）。灯照物片后由实物阵列进行光学重建。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
+                "fan_array_si_2019",
+                "fan_array_pmc_pdf_2019",
+                "fan_array_2019"
               ]
             },
             "illumination": {
               "value": "Thorlabs OSL2灯；10nm RGB滤片或白光；Mshot MC20 CCD",
-              "source": "fan_array_2019",
-              "location": "PDF pp.8–9 Materials and methods/Imaging setup与Fig.6a",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6d 第 4 列（白光），p.7 积分成像实验段；p.8 Imaging setup",
               "note": "图6a写10X objective，正文写×20 Olympus MPLFLN20xBD+TTL180；保留冲突，不反推有效倍率/物方像元/MTF频率。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "chromatic": {
-              "value": "不同深度：focus onD；实验光学重建的3/D清晰/模糊随观察焦面变化",
-              "source": "fan_array_2019",
-              "location": "PDF p.9 Fig.6d；SI S4/S5",
-              "note": "物体film经计算编码、在自由空间重建，再由显微系统采集；图像深度效应不是单镜色散焦移或横向颜色通道位移原表。",
+              "value": "D 清晰，3 相对模糊",
+              "source": "fan_array_pmc_pdf_2019",
+              "location": "主文 p.9 Fig. 6d 第 4 列（白光），p.7 积分成像实验段",
+              "note": "d3 和 dD 以中央深度面为参考。每个观察面调清后仅更换或移除滤片；Fig. 6c 与 6d 之间沿轴移动显微系统。作者仅给深度关系，未报面间距或定量分辨率。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "fan_array_2019",
-                "fan_array_si_2019"
-              ]
+                "fan_array_pmc_pdf_2019",
+                "fan_array_si_2019",
+                "fan_array_2019"
+              ],
+              "object_depth_relation": "dD > d3",
+              "fixed_observation_plane_across_colors": true
             }
           }
         },
