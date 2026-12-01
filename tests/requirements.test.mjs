@@ -434,3 +434,26 @@ test('Li task results keep the eleven-channel specimen separate from simulated f
   assert.deepEqual(catalog.achromaticApplications.studies.li2026mosaic.needs.map(n=>[n.application,n.stage]),
     [['beam','component'],['camera','modeled'],['swir','modeled']]);
 });
+
+test('Ndao aperture and polarization evidence links to the matching scans, while the power mean stays at study level',()=>{
+ const beam=data.applications.find(a=>a.id==='beam');
+ const getResults=(task,metric)=>beam.tasks.find(t=>t.id===task).metrics.find(m=>m.id===metric).results.filter(r=>r.study_id==='ndao2020');
+ const t='near-ir-achromatic-focus',red='transmissive-visible-focus';
+ const row=r=>records.get('metalens/'+r.record_id);
+ assert.deepEqual(getResults(red,'axial').map(r=>row(r).values.wavelength_nm.value),[640,700]);
+ const focalProfiles=[...getResults(red,'width'),...getResults(t,'paired')];
+ assert.equal(focalProfiles.length,14);
+ for(const r of focalProfiles){
+  const v=row(r).values;
+  assert.equal(r.source_id,'device-ndao_fishnet_si_2020');
+  assert.ok(r.location.includes(v.diameter_um.value===15?'S6':'S7'));
+  assert.ok(r.location.includes(v.wavelength_nm.value+' nm'));
+ }
+ assert.ok(getResults(t,'power').every(r=>r.record_id==='ndao2020_efficiency_aggregate'));
+ const polarization=getResults(t,'scan').filter(r=>r.record_id.includes('polarization_'));
+ assert.deepEqual(polarization.map(r=>row(r).specimen_id),['polarization_unassigned','polarization_unassigned']);
+ assert.ok(polarization.every(r=>row(r).values.diameter_um.value===null));
+ const uses=catalog.achromaticApplications.studies.ndao2020.needs;
+ assert.deepEqual(uses.filter(n=>n.stage==='component').map(n=>n.application),['beam']);
+ assert.ok(uses.filter(n=>n.application!=='beam').every(n=>n.stage==='proposed'));
+});

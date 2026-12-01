@@ -191,3 +191,5 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 `spectral_focusing_channel_count` 记录给定配置为聚焦所设计的离散波长通道数。`focus_shift_ratio_to_control` 保留作者由实测比较所得的无量纲焦移比值、同文对照记录及两侧实际取样波长。作者报告的跨谱比值和逐波长绝对焦移分别存放。
 
 `atlas_line_profile_fwhm_um` 单列本库从作者实测单剖面算出的宽度（μm），保留工作表与单元格、实测样点数、波长、方向、坐标标定、峰所在行、左右半高穿越相邻行与插值坐标。按已发表基线和样点峰值的一半做线性插值，宽度取两交点之差，保留四位小数。作者报告的 FWHM 留在其原有字段。
+
+`fractional_wavelength_bandwidth_pct` 采用端点波长的算术中点作分母，记录原文的百分数与小数位数；同一记录保留工作波段的两个端点。逐通道照明自身的谱宽另存于 `illumination_bandwidth_nm`，残余焦差按焦位证据填写。

@@ -2019,3 +2019,15 @@ v0.3.138 在本地完成项目校验、442 项测试、构建和差异检查。�
 沿主文参考文献 23 转到 Ndao 2020。重新取得该原作主文与补件（1,911,019 和 953,635 字节），两者哈希与既有核验记录一致。下一批先查 Fig. 3、Fig. 4 和 Fig. S8 的样片归属、聚焦效率分母与应用表的器件验证，分别保留作者在摘要提出的终端用途。[Ndao 原始材料与待核条件](NDAO_2020_REVIEW_2026-11-15.md)
 
 v0.3.139 已通过项目校验、445 项测试与构建。本机独立无头 Google Chrome 从应用表打开本批全部 30 条读数及证据缺口，核对 25 个器件记录落点、56 次散点读数、6 种屏宽、引用往返、可见光筛选、分享、CSV/SVG 导出与 297 个构建文件。原刊主文、补件与 Source Data 工作簿均重新下载，与核查副本逐字节一致。
+
+## 2026-12-01 · Ndao 鱼网消色差镜在红光至近红外的实测聚焦
+
+上批 PR #313 合并至 746d413，主线 CI 与 Pages 均成功。公开站独立无头 Chrome 验过 30 条应用读数、25 个记录落点、56 次散点读数和 297 个构建文件。[发布验收](https://github.com/SelinLee/lens-evidence-atlas/pull/313) · [主线 CI](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46652811879) · [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46652812089)
+
+沿 Li 2026 引文 23 复核经典 Ndao 2020。2026-12-01 查 Crossref 为 187 引。重读主文、补件，核 Fig. 3 的 7 条轴扫条件、S6–S7 的 14 个有明确口径的实测焦斑，以及 S8 两组入射偏振。数据库补 NA 0.12 图组的七个谱点，保持同一文献编号和同一图组；15 μm／NA 0.1、20 μm／NA 0.077 谱点的单元格已指到各自面板。焦距和 FWHM 原表未取得。正文的 65–75% 效率概括与 Fig. 4e 带边不完全相符；聚焦效率约 70% 仅作研究级带内均值。[Ndao 图表与原件](NDAO_2020_REVIEW_2026-11-15.md)
+
+逐篇用途表新增聚焦器件验证，保留四项作者展望。应用需求表复用两项任务，新增分数带宽与带内 Strehl 两个指标，可见光透射聚焦补 6 条，近红外聚焦补 24 条。明确指出 61% 对应波长跨度；作者所述 Strehl > 0.8 缺逐点数表和固定像面验证。当前仍缺主图口径、三种口径的逐色焦移、二维 PSF 原始数组、焦圈半径／直径定义和平均权重。[可见光任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#transmissive-visible-focus-axial) · [近红外任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#near-ir-achromatic-focus-power)
+
+检索近期可见光折超混合研究时，按 DOI 去重选定下一篇 Zhang 2025（10.1002/lpor.202500448），库中已有实物与作者模型，任务表尚缺该文结果。本机独立 Chrome 已取得作者固定提交中的比较脚本（5,175 字节）和优化处方（936 字节），确认脚本用 27 个波长计算固定面的几何光线 RMS。Wiley 正文入口本机本次返回 403。下批对照实验图 3、4 和作者脚本，核实物成像条件、模型百分数分母及应用归属。[Zhang 2025 核验底稿](ZHANG_VISIBLE_HYBRID_REVIEW_2026-11-19.md) · [作者比较脚本](https://github.com/Qiangbo100/DeepHybridMetalens/blob/2a5d4ecb157af59e733b4d2e7660f95938a36cdf/hybrid_optimize/Load_optimized_Geometric_hybrid_vs_SingleLens.py#L26-L108)
+
+v0.3.140 已过校验、447 项测试、构建和差异检查。独立无头 Google Chrome 在本地从 30 条应用读数核到 27 个器件或谱点记录，复查两份原刊 PDF、40 次散点读数、可见光筛选、引用往返、分享、CSV/SVG 导出与六种屏宽。297 个发布文件与本地构建逐字节一致。
