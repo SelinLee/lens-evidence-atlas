@@ -12,7 +12,7 @@ const rows=lens.rows.filter(row=>row.study_id==='wang2017reflect');
 const sample=id=>rows.find(row=>row.id==='wang2017reflect_'+id).values;
 
 test('Wang 2017 labels the actual axial-scan spectra separately from the continuous design and simulations',()=>{
-  assert.equal(rows.length,24);
+  assert.equal(rows.length,30);
   assert.equal(new Set(rows.map(row=>row.specimen_id)).size,13);
   assert.deepEqual(groupRows(rows).map(group=>group.paper),['device-wang_reflect_2017']);
   assert.ok(rows.every(row=>!hasVisibleLight(lens,row)));
@@ -55,4 +55,29 @@ test('Wang 2017 maxima are author spectral maxima with metal-mirror intensity re
   changed.values.efficiency_protocol.denominator='incident_through_aperture';
   const updated={...data,domains:{...data.domains,metalens:{...data.domains.metalens,rows:original.with(index,changed)}}};
   assert.throws(()=>validateDevices(updated,catalog),/mirror-referenced efficiency maximum context/);
+});
+
+test('Wang application evidence separates reflected intensity maxima, design layout and the six high-NA simulations',()=>{
+  const study='wang2017reflect';
+  const results=catalog.applicationRequirements.applications.flatMap(app=>app.tasks.flatMap(task=>
+    task.metrics.flatMap(metric=>metric.results.filter(result=>result.study_id===study))));
+  const eligible=rows.filter(row=>!row.comparison_exclusion);
+  assert.deepEqual(new Set(results.map(result=>result.record_id)),new Set(eligible.map(row=>row.id)));
+  for(const [f,count,phase] of [[65,41,334],[100,51,335],[150,61,332]]) {
+    const v=sample('f'+f+'_summary');
+    assert.equal(v.lattice_period_nm.value,550);
+    assert.equal(v.radial_unit_count.value,count);
+    assert.equal(v.design_additional_phase_shift_deg.value,phase);
+    assert.equal(v.psf_protocol.detector_model,'Xenics XEVA-2.5-320');
+    assert.equal(v.fractional_wavelength_bandwidth_pct.value,33.3);
+    assert.equal(v.focus_variation_um.value,null);
+  }
+  const high=rows.filter(row=>row.specimen_id==='high_na_model' && row.values.wavelength_nm);
+  assert.deepEqual(high.map(row=>row.values.wavelength_nm.value),[1200,1300,1400,1500,1600,1650]);
+  assert.ok(high.every(({values:v})=>v.wavelength_nm.basis==='model' && v.simulated_focal_um.value===null &&
+    !v.measured_focal_um && !v.mirror_referenced_efficiency_max_pct && v.design_focal_um.value===4 &&
+    v.radial_unit_count.value===13 && v.design_additional_phase_shift_deg.value===345));
+  const application=catalog.achromaticApplications.studies[study];
+  assert.equal(application.record,'wang2017reflect_f100_summary');
+  assert.deepEqual(application.needs.map(need=>[need.application,need.stage]),[['beam','component'],['camera','proposed']]);
 });
