@@ -563,6 +563,14 @@ export function validateDevices(d,catalog){
      (contrast.processing_stage==='deconvolved'&&contrast.basis==='reconstruction')))errors.push('system line-pair contrast context');
  }
  const systemMtf=r.values.system_slanted_edge_mtf,mtfFrequency=r.values.mtf_spatial_frequency_lpmm;
+ const modelMtf=r.values.simulated_polychromatic_mtf;
+ if(Number.isFinite(modelMtf?.value)&&(
+  modelMtf.value<0||modelMtf.value>1||modelMtf.basis!=='model'||modelMtf.calculation_origin!=='authors'||
+  !modelMtf.illumination_spectrum||r.values.illumination?.illumination_spectrum!==modelMtf.illumination_spectrum||
+  mtfCurve?.mtf_kind!=='modeled_polychromatic'||mtfCurve.basis!=='model'||
+  mtfCurve.illumination_spectrum!==modelMtf.illumination_spectrum||!['mm^-1','lp/mm','cycles/mm'].includes(mtfCurve.frequency_unit)||
+  !Number.isFinite(mtfFrequency?.value)||mtfFrequency.value<0||Number.isFinite(r.values.wavelength_nm?.value)))
+  errors.push('modeled polychromatic MTF spectrum and frequency');
  if(Number.isFinite(systemMtf?.value)&&(
   systemMtf.value<0||systemMtf.value>1||systemMtf.basis!=='derived_from_measurement'||systemMtf.calculation_origin!=='authors'||
   mtfCurve?.mtf_kind!=='measured_polychromatic_slanted_edge'||mtfCurve.basis!=='derived_from_measurement'||
