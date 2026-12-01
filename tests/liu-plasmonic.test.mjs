@@ -58,7 +58,7 @@ test('Liu task links the four measured scans, the efficiency summary and the sim
   const uses=read('achromatic_applications').studies.liu2025plasmonic;
   assert.deepEqual(uses.needs.map(n => [n.application,n.stage]), [['beam','component']]);
   const task=read('application_requirements').applications.find(a => a.id === 'beam').tasks.find(t => t.id === 'common-microwave-focus');
-  const samples=task.metrics.flatMap(m => m.results);
+  const samples=task.metrics.flatMap(m => m.results).filter(r => r.study_id === 'liu2025plasmonic');
   assert.equal(samples.length,11);
   assert.deepEqual(new Set(samples.map(s => s.record_id)),new Set(rows.map(r => r.id)));
   assert.equal(samples.find(s => s.value==='60%').record_id, average.id);
