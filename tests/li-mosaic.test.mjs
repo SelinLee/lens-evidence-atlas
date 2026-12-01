@@ -11,11 +11,11 @@ const lens = createWorkspace(catalog,data).domains.find(domain => domain.id==='m
 const rows = lens.rows.filter(row => row.study_id==='li2026mosaic');
 const sample = id => rows.find(row => row.id==='li2026mosaic_'+id).values;
 
-test('Li mosaic retains one NIR publication and all eleven Supplementary Table S2 rows',()=>{
-  assert.equal(rows.length,19);
-  assert.equal(new Set(rows.map(row => row.specimen_id)).size,4);
+test('Li mosaic retains one publication and all eleven Supplementary Table S2 rows',()=>{
+  assert.equal(rows.length,35);
+  assert.equal(new Set(rows.map(row => row.specimen_id)).size,7);
   assert.deepEqual(groupRows(rows).map(group => group.paper),['device-li_mosaic_2026']);
-  assert.ok(rows.every(row => !hasVisibleLight(lens,row)));
+  assert.deepEqual(rows.filter(row => hasVisibleLight(lens,row)).map(row => row.values.wavelength_nm.value),[473,514,633]);
   const table = [
     [1200,6.82,.06,.809,.006,.064],[1220,5.98,.15,.705,.015,.159],[1240,6.18,.11,.793,.012,.107],
     [1260,5.65,.14,.755,.016,.162],[1280,6.32,.17,.771,.017,.157],[1300,5.43,.14,.859,.019,.151],
@@ -65,4 +65,40 @@ test('The published line profile retains its real figure and worksheet provenanc
   assert.equal(sample('main').mtf_curve.data_availability.raw_psf,null);
   assert.equal(sample('main').mtf_curve.data_availability.author_numeric_mtf,null);
   assert.equal(sample('main').mtf_curve.data_availability.independently_recomputed_mtf,null);
+});
+
+test('Measured line width, author table width and band comparison retain independent evidence',()=>{
+  const v=sample(1200),width=v.atlas_line_profile_fwhm_um;
+  assert.equal(width.value,6.9823);
+  assert.equal(width.calculation_origin,'atlas');
+  assert.equal(width.sample_range,'A2:B54');
+  assert.deepEqual(width.crossing_rows,[[23,24],[32,33]]);
+  assert.equal(Number((width.crossings_um[1]-width.crossings_um[0]).toFixed(4)),width.value);
+  assert.equal(v.fwhm_um.value,6.82);
+  const ratio=sample('main').focus_shift_ratio_to_control;
+  assert.equal(ratio.value,1/30);
+  assert.equal(ratio.calculation_origin,'authors');
+  assert.equal(ratio.reference_record,'li2026mosaic_control');
+  assert.deepEqual(ratio.control_wavelengths_nm,[1230,1280,1330]);
+  assert.deepEqual(ratio.sample_wavelengths_nm,Array.from({length:11},(_,i)=>1200+20*i));
+});
+
+test('Nine modeled focal maps and three-wavelength finite-conjugate imaging use separate configurations',()=>{
+  const nine=rows.filter(r=>r.specimen_id==='nine_share_model');
+  assert.deepEqual(nine.map(r=>r.values.wavelength_nm.value),[473,514,633,1350,1550,2050,2940,3400,4000]);
+  assert.ok(nine.every(r=>r.values.spectral_focusing_channel_count.value===9 && r.values.wavelength_nm.basis==='model'));
+  const imaging=rows.filter(r=>r.specimen_id==='three_share_imaging_model');
+  assert.equal(imaging.length,4);
+  for(const {values:v} of imaging){
+    assert.equal(v.diameter_um.value,3000);
+    assert.equal(v.design_focal_um.value,10000);
+    assert.equal(v.imaging_object_distance_mm.value,20);
+    assert.equal(v.design_image_distance_um.value,20000);
+    assert.ok(v.chromatic.common_image_plane);
+    assert.equal(v.chromatic.basis,'model');
+  }
+  assert.deepEqual(sample('imaging_combined').illumination.wavelengths_nm,[1000,1200,1400]);
+  const controls=rows.filter(r=>r.specimen_id==='single_share_imaging_model');
+  assert.equal(controls.length,3);
+  assert.ok(controls.every(r=>r.comparison_exclusion));
 });

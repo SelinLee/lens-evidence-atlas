@@ -2201,14 +2201,31 @@
         "record": "li2026mosaic_main",
         "metrics": [
           "diameter_um",
-          "focus_variation_um"
+          "na",
+          "spectral_focusing_channel_count",
+          "focus_shift_ratio_to_control"
         ],
         "needs": [
           {
-            "application": "unspecified",
-            "stage": "unspecified",
-            "location": "摘要，Fig. 4 及 Discussion",
-            "need": "消色差器件验证大口径多通道共焦。同文的偏振成像是另一器件示例。"
+            "application": "beam",
+            "stage": "component",
+            "source": "li_mosaic_2026",
+            "location": "pp.5–6 Fig. 4a、c–f；补件 Fig. S8、Table S2",
+            "need": "11 通道实物在 1200–1400 nm 测量焦场，以单份额色散样片比较残余轴向色差。另以独立九通道模型展示从可见光到中红外的聚焦。"
+          },
+          {
+            "application": "camera",
+            "stage": "modeled",
+            "source": "li_mosaic_si_2026",
+            "location": "pp.15–16 Note 3F，Fig. S14a–h",
+            "need": "在独立 3 mm、f=10 mm 单镜模型中比较三个波长逐色及同时照明的 USAF Group 4 标靶；物像面各为 2f。"
+          },
+          {
+            "application": "swir",
+            "stage": "modeled",
+            "source": "li_mosaic_si_2026",
+            "location": "pp.15–16 Fig. S14e–h",
+            "need": "验证 1000、1200、1400 nm 三份额镜在共同像面的模拟成像。Fig. 4 的 8.1 mm 器件实测为焦斑。"
           }
         ]
       },
@@ -3397,7 +3414,10 @@
       "device-li_plasmonic_pdf_2016": "Yang Li 等，Scientific Reports，2016，正式版",
       "device-hsiao_iru_thesis_2018": "台大 · 陳郁涵，中英文作者摘要",
       "device-hsiao_iru_ntnu_2018": "台师大研究门户 · Hsiao 等原刊摘要",
-      "device-hu_lattice_si_2016": "Hu 等，ACS Nano，原始补充材料"
+      "device-hu_lattice_si_2016": "Hu 等，ACS Nano，原始补充材料",
+      "device-li_mosaic_2026": "Chi Li 等，Nature Communications，2026，原刊主文",
+      "device-li_mosaic_si_2026": "Chi Li 等，期刊补充说明及表格",
+      "device-li_mosaic_source_2026": "Chi Li 等，期刊 Source Data 工作簿"
     },
     "applications": [
       {
@@ -6369,6 +6389,16 @@
                     "source_id": "balli_3d_si_2021",
                     "location": "补件 p.3，Fig. 2 图注及 §3 Imaging",
                     "anchor": "#page=3"
+                  },
+                  {
+                    "kind": "Li 2026 · 作者成像模型",
+                    "value": "物面、像面各 2f（20 mm）",
+                    "conditions": "3 mm、f=10 mm 独立设计；物像面固定。与相同几何的全口径、1200 nm 单设计波长参照镜比较。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_imaging_combined",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.15 Note 3F 首段、Fig. S14a 及图注",
+                    "anchor": "#page=15"
                   }
                 ]
               },
@@ -10881,6 +10911,16 @@
                     "location": "p.6 Fig. 4a 第 3 幅场图与 Fig. 4b–c 同色曲线",
                     "study_id": "li2016plasmonic",
                     "record_id": "li2016plasmonic_2000"
+                  },
+                  {
+                    "kind": "Li 2026 · 实测轴向扫描",
+                    "value": "1 μm 轴向步长；图中参考面 27.76 mm",
+                    "conditions": "直径 8.1 mm、NA 0.15，1200–1400 nm 每隔 20 nm 测量。圆偏振入射、交叉圆偏振检出，经 10× NA 0.3 物镜继像。Fig. 4d 的虚线标出共同参考，未列逐色峰位。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_main",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "pp.10–11 Note 3B、Fig. S8，主文 Fig. 4d",
+                    "anchor": "#page=11"
                   }
                 ]
               },
@@ -10990,6 +11030,16 @@
                     "location": "PDF p.6 Eq. (11) 下方及 Fig. 4a",
                     "study_id": "li2016plasmonic",
                     "record_id": "li2016plasmonic_summary"
+                  },
+                  {
+                    "kind": "Li 2026 · 作者比较实测轴扫",
+                    "value": "焦移约为色散对照的 1/30",
+                    "conditions": "十一份额实物覆盖 1200–1400 nm；单份额色散镜对照测 1230、1280、1330 nm。比值是作者的带内比较，两组取样范围不同。主镜逐色剩余焦差仍未知。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_main",
+                    "source_id": "device-li_mosaic_2026",
+                    "location": "pp.5–6 Fig. 4c、d 与图注",
+                    "anchor": "#page=6"
                   }
                 ]
               },
@@ -11146,6 +11196,116 @@
                     "record_id": "balli2020_air100_1800",
                     "source_id": "device-balli_haml_source_2020",
                     "location": "Supplementary Figure 4-c!L6、Supplementary Figure 4-a!L6、Supplementary Figure 4-b!L7；波长见 Supplementary Figure 4-c!L5"
+                  },
+                  {
+                    "kind": "Li 2026 · 1200 nm 焦斑实测",
+                    "value": "FWHM 6.82 ± 0.06 μm，Strehl 0.809 ± 0.006，旁瓣／主瓣 0.064",
+                    "conditions": "8.1 mm 主镜。实测、理想二维 PSF 分别按积分归一后比较峰值。表内未列 ± 的统计类型、重复数和本行相对共同焦面的轴向位置。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_1200",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.26 Table S2，第 1 行三项结果；p.3 Note 1A",
+                    "anchor": "#page=26"
+                  },
+                  {
+                    "kind": "Li 2026 · 1220 nm 焦斑实测",
+                    "value": "FWHM 5.98 ± 0.15 μm，Strehl 0.705 ± 0.015，旁瓣／主瓣 0.159",
+                    "conditions": "8.1 mm 主镜。实测、理想二维 PSF 分别按积分归一后比较峰值。表内未列 ± 的统计类型、重复数和本行相对共同焦面的轴向位置。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_1220",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.26 Table S2，第 2 行三项结果；p.3 Note 1A",
+                    "anchor": "#page=26"
+                  },
+                  {
+                    "kind": "Li 2026 · 1240 nm 焦斑实测",
+                    "value": "FWHM 6.18 ± 0.11 μm，Strehl 0.793 ± 0.012，旁瓣／主瓣 0.107",
+                    "conditions": "8.1 mm 主镜。实测、理想二维 PSF 分别按积分归一后比较峰值。表内未列 ± 的统计类型、重复数和本行相对共同焦面的轴向位置。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_1240",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.26 Table S2，第 3 行三项结果；p.3 Note 1A",
+                    "anchor": "#page=26"
+                  },
+                  {
+                    "kind": "Li 2026 · 1260 nm 焦斑实测",
+                    "value": "FWHM 5.65 ± 0.14 μm，Strehl 0.755 ± 0.016，旁瓣／主瓣 0.162",
+                    "conditions": "8.1 mm 主镜。实测、理想二维 PSF 分别按积分归一后比较峰值。表内未列 ± 的统计类型、重复数和本行相对共同焦面的轴向位置。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_1260",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.26 Table S2，第 4 行三项结果；p.3 Note 1A",
+                    "anchor": "#page=26"
+                  },
+                  {
+                    "kind": "Li 2026 · 1280 nm 焦斑实测",
+                    "value": "FWHM 6.32 ± 0.17 μm，Strehl 0.771 ± 0.017，旁瓣／主瓣 0.157",
+                    "conditions": "8.1 mm 主镜。实测、理想二维 PSF 分别按积分归一后比较峰值。表内未列 ± 的统计类型、重复数和本行相对共同焦面的轴向位置。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_1280",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.26 Table S2，第 5 行三项结果；p.3 Note 1A",
+                    "anchor": "#page=26"
+                  },
+                  {
+                    "kind": "Li 2026 · 1300 nm 焦斑实测",
+                    "value": "FWHM 5.43 ± 0.14 μm，Strehl 0.859 ± 0.019，旁瓣／主瓣 0.151",
+                    "conditions": "8.1 mm 主镜。实测、理想二维 PSF 分别按积分归一后比较峰值。表内未列 ± 的统计类型、重复数和本行相对共同焦面的轴向位置。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_1300",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.26 Table S2，第 6 行三项结果；p.3 Note 1A",
+                    "anchor": "#page=26"
+                  },
+                  {
+                    "kind": "Li 2026 · 1320 nm 焦斑实测",
+                    "value": "FWHM 5.38 ± 0.14 μm，Strehl 0.871 ± 0.019，旁瓣／主瓣 0.132",
+                    "conditions": "8.1 mm 主镜。实测、理想二维 PSF 分别按积分归一后比较峰值。表内未列 ± 的统计类型、重复数和本行相对共同焦面的轴向位置。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_1320",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.26 Table S2，第 7 行三项结果；p.3 Note 1A",
+                    "anchor": "#page=26"
+                  },
+                  {
+                    "kind": "Li 2026 · 1340 nm 焦斑实测",
+                    "value": "FWHM 6.55 ± 0.25 μm，Strehl 0.794 ± 0.025，旁瓣／主瓣 0.239",
+                    "conditions": "8.1 mm 主镜。实测、理想二维 PSF 分别按积分归一后比较峰值。表内未列 ± 的统计类型、重复数和本行相对共同焦面的轴向位置。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_1340",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.26 Table S2，第 8 行三项结果；p.3 Note 1A",
+                    "anchor": "#page=26"
+                  },
+                  {
+                    "kind": "Li 2026 · 1360 nm 焦斑实测",
+                    "value": "FWHM 6.23 ± 0.18 μm，Strehl 0.789 ± 0.019，旁瓣／主瓣 0.217",
+                    "conditions": "8.1 mm 主镜。实测、理想二维 PSF 分别按积分归一后比较峰值。表内未列 ± 的统计类型、重复数和本行相对共同焦面的轴向位置。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_1360",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.26 Table S2，第 9 行三项结果；p.3 Note 1A",
+                    "anchor": "#page=26"
+                  },
+                  {
+                    "kind": "Li 2026 · 1380 nm 焦斑实测",
+                    "value": "FWHM 6.40 ± 0.17 μm，Strehl 0.759 ± 0.017，旁瓣／主瓣 0.181",
+                    "conditions": "8.1 mm 主镜。实测、理想二维 PSF 分别按积分归一后比较峰值。表内未列 ± 的统计类型、重复数和本行相对共同焦面的轴向位置。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_1380",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.26 Table S2，第 10 行三项结果；p.3 Note 1A",
+                    "anchor": "#page=26"
+                  },
+                  {
+                    "kind": "Li 2026 · 1400 nm 焦斑实测",
+                    "value": "FWHM 8.82 ± 0.34 μm，Strehl 0.623 ± 0.019，旁瓣／主瓣 0.298",
+                    "conditions": "8.1 mm 主镜。实测、理想二维 PSF 分别按积分归一后比较峰值。表内未列 ± 的统计类型、重复数和本行相对共同焦面的轴向位置。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_1400",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.26 Table S2，第 11 行三项结果；p.3 Note 1A",
+                    "anchor": "#page=26"
                   }
                 ]
               },
@@ -11168,6 +11328,11 @@
                   {
                     "source_id": "device-balli_haml_si_2020",
                     "location": "补件 PDF p.5，Note 3 与 Fig. S4a–c"
+                  },
+                  {
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "Li 2026 p.14 Note 3E、Fig. S13，独立 800 μm 两份额样片",
+                    "anchor": "#page=14"
                   }
                 ],
                 "requirement": "比较时声明焦圈半径、功率参考面、光谱采样和聚合规则。作者没有给特定产品的合格门槛。",
@@ -11269,6 +11434,16 @@
                     "source_id": "device-wang_bilayer_pdf_2021",
                     "location": "PDF p.5，Fig. 5c 及文末的聚焦效率定义，续 p.6",
                     "anchor": "#page=5"
+                  },
+                  {
+                    "kind": "Li 2026 · 主镜证据范围",
+                    "value": "主镜聚焦效率待原始功率",
+                    "conditions": "Fig. 4 为 8.1 mm 十一份额实物；Fig. S13 的两项效率取自独立 800 μm 双份额样片，短波面板与图注还存在波长冲突。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_main",
+                    "source_id": "device-li_mosaic_2026",
+                    "location": "p.6 Fig. 4a、d–f；补件 pp.13–14 Note 3E 和 Fig. S13",
+                    "anchor": "#page=6"
                   }
                 ]
               },
@@ -11407,6 +11582,37 @@
                     "source_id": "device-wang_bilayer_pdf_2021",
                     "location": "PDF p.6，Fig. 6d 从左第 3 列上方波长与该面板偏移标记",
                     "anchor": "#page=6"
+                  }
+                ]
+              },
+              {
+                "id": "sampled-line-width",
+                "name": "由公开单剖面复算的焦斑宽度",
+                "importance": "关键项",
+                "basis": "作者对焦面、共轭与谱点的设计和对照支持该指标的作用。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-li_mosaic_source_2026",
+                    "location": "fig4d!A1:B54，主文 Fig. 4f 的实验点"
+                  },
+                  {
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.26 Table S2 第 1 行",
+                    "anchor": "#page=26"
+                  }
+                ],
+                "why": "原始横向强度样点可独立验证该剖面的宽度，并与同波长的作者汇总比较。",
+                "requirement": "约定方向、波长、评价面、基线与半高插值方法，再判断允许宽度。",
+                "gap": "原始二维阵列及正交方向的采样缺失，无法由单条剖面复算二维 MTF 或二维 Strehl。",
+                "results": [
+                  {
+                    "kind": "本库由作者实测数据复算",
+                    "value": "约 6.9823 μm",
+                    "conditions": "1200 nm，x 向 53 个样点。保留已发表面积归一强度与原基线，阈值取 B28/2；主峰两边用相邻样点线性插值，交点相减。作者表列 6.82 ± 0.06 μm，方向及统计口径未明。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_1200",
+                    "source_id": "device-li_mosaic_source_2026",
+                    "location": "fig4d!A2:B54，峰 B28，半高跨第 23–24、32–33 行；主文 Fig. 4f"
                   }
                 ]
               }
@@ -12306,6 +12512,122 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "visible-to-mid-ir-common-focus",
+            "title": "让可见、近红外与中红外的指定谱线共焦",
+            "goal": "按每条设计谱线检查焦斑与纵向重合，再确定实际可验证的光谱范围。",
+            "metrics": [
+              {
+                "id": "tested-wavelengths",
+                "name": "离散波长对应的纵向与横向焦场",
+                "importance": "关键项",
+                "basis": "作者对焦面、共轭与谱点的设计和对照支持该指标的作用。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "pp.8–9 Note 2D 与 Fig. S6",
+                    "anchor": "#page=9"
+                  }
+                ],
+                "why": "跨谱段共焦需使各目标波长在同一设计焦面附近形成焦斑。",
+                "requirement": "指定工作线、允许的轴向焦差及共同焦面的横向宽度。",
+                "gap": "九线设计缺绝对焦位、可独立重算的二维场、逐线 FWHM 及样片实测。",
+                "results": [
+                  {
+                    "kind": "473 nm · 作者模型",
+                    "value": "纵向和横向模拟焦斑",
+                    "conditions": "九个聚焦通道各占孔径的 1/9，作者指定同一焦距。图中展示经过放大的 x–z 与 x–y 场强图。没有该谱点的实测焦位或宽度表。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_nine_473",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.9 Fig. S6 自左第 1 列两行，p.8 Note 2D",
+                    "anchor": "#page=9",
+                    "overview": "九份额 · 473 nm 的数值焦场"
+                  },
+                  {
+                    "kind": "514 nm · 作者模型",
+                    "value": "纵向和横向模拟焦斑",
+                    "conditions": "九个聚焦通道各占孔径的 1/9，作者指定同一焦距。图中展示经过放大的 x–z 与 x–y 场强图。没有该谱点的实测焦位或宽度表。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_nine_514",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.9 Fig. S6 自左第 2 列两行，p.8 Note 2D",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "kind": "633 nm · 作者模型",
+                    "value": "纵向和横向模拟焦斑",
+                    "conditions": "九个聚焦通道各占孔径的 1/9，作者指定同一焦距。图中展示经过放大的 x–z 与 x–y 场强图。没有该谱点的实测焦位或宽度表。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_nine_633",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.9 Fig. S6 自左第 3 列两行，p.8 Note 2D",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "kind": "1350 nm · 作者模型",
+                    "value": "纵向和横向模拟焦斑",
+                    "conditions": "九个聚焦通道各占孔径的 1/9，作者指定同一焦距。图中展示经过放大的 x–z 与 x–y 场强图。没有该谱点的实测焦位或宽度表。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_nine_1350",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.9 Fig. S6 自左第 4 列两行，p.8 Note 2D",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "kind": "1550 nm · 作者模型",
+                    "value": "纵向和横向模拟焦斑",
+                    "conditions": "九个聚焦通道各占孔径的 1/9，作者指定同一焦距。图中展示经过放大的 x–z 与 x–y 场强图。没有该谱点的实测焦位或宽度表。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_nine_1550",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.9 Fig. S6 自左第 5 列两行，p.8 Note 2D",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "kind": "2050 nm · 作者模型",
+                    "value": "纵向和横向模拟焦斑",
+                    "conditions": "九个聚焦通道各占孔径的 1/9，作者指定同一焦距。图中展示经过放大的 x–z 与 x–y 场强图。没有该谱点的实测焦位或宽度表。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_nine_2050",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.9 Fig. S6 自左第 6 列两行，p.8 Note 2D",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "kind": "2940 nm · 作者模型",
+                    "value": "纵向和横向模拟焦斑",
+                    "conditions": "九个聚焦通道各占孔径的 1/9，作者指定同一焦距。图中展示经过放大的 x–z 与 x–y 场强图。没有该谱点的实测焦位或宽度表。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_nine_2940",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.9 Fig. S6 自左第 7 列两行，p.8 Note 2D",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "kind": "3400 nm · 作者模型",
+                    "value": "纵向和横向模拟焦斑",
+                    "conditions": "九个聚焦通道各占孔径的 1/9，作者指定同一焦距。图中展示经过放大的 x–z 与 x–y 场强图。没有该谱点的实测焦位或宽度表。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_nine_3400",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.9 Fig. S6 自左第 8 列两行，p.8 Note 2D",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "kind": "4000 nm · 作者模型",
+                    "value": "纵向和横向模拟焦斑",
+                    "conditions": "九个聚焦通道各占孔径的 1/9，作者指定同一焦距。图中展示经过放大的 x–z 与 x–y 场强图。没有该谱点的实测焦位或宽度表。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_nine_4000",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.9 Fig. S6 自左第 9 列两行，p.8 Note 2D",
+                    "anchor": "#page=9"
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -12522,6 +12844,118 @@
                     "source_id": "device-balli_haml_pdf_2020",
                     "anchor": "#page=6",
                     "location": "主文 PDF p.6，左栏首段，接 p.5 右栏 300 μm 实物成像结果"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "three-wavelength-common-image",
+            "title": "在同一像面分辨三个近红外波长的标靶",
+            "goal": "分别检查单独照明、同时照明及普通镜参照的成像条件，确认是否发生逐色调焦。",
+            "metrics": [
+              {
+                "id": "geometry",
+                "name": "有限共轭几何及统一像面",
+                "importance": "关键项",
+                "basis": "作者对焦面、共轭与谱点的设计和对照支持该指标的作用。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.15 Fig. S14a、Note 3F",
+                    "anchor": "#page=15"
+                  }
+                ],
+                "why": "物距和像距决定三个谱点是否在同一配置下接受比较。",
+                "requirement": "指定物距、接收面的离焦容差和照明相干性。",
+                "gap": "无实物相机、传感器或轴向峰位数表。",
+                "results": [
+                  {
+                    "kind": "Li 2026 · 作者设计",
+                    "value": "直径 3 mm，焦距 10 mm，物像面各距镜 20 mm",
+                    "conditions": "物像两侧均为 2f。作者缩小计算口径；与 Fig. 4 的实物配置分开登记。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_imaging_combined",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "p.15 Note 3F 首段、Fig. S14a",
+                    "anchor": "#page=15"
+                  }
+                ]
+              },
+              {
+                "id": "target",
+                "name": "三幅单色图的物方条纹可辨性",
+                "importance": "关键项",
+                "basis": "作者对焦面、共轭与谱点的设计和对照支持该指标的作用。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "pp.15–16 Fig. S14b–g 及正文",
+                    "anchor": "#page=15"
+                  }
+                ],
+                "why": "通过同一靶图比较各波长出现的离焦与模糊。",
+                "requirement": "指定最细组元、线对频率、方向与对比判据，再报告分辨率。",
+                "gap": "作者给出 Group 4，没有给极限组元、条纹对比度、全场 MTF 或焦面误差。",
+                "results": [
+                  {
+                    "kind": "1000 nm · 单色模拟",
+                    "value": "USAF Group 4 条纹可辨",
+                    "conditions": "固定像面。Fig. S14e 为三份额设计，Fig. S14b 为相同几何、按 1200 nm 设计的普通镜对照。没有独立分辨率阈值。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_imaging_1000",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "pp.15–16 Fig. S14e；对照面板 b",
+                    "anchor": "#page=15"
+                  },
+                  {
+                    "kind": "1200 nm · 单色模拟",
+                    "value": "USAF Group 4 条纹可辨",
+                    "conditions": "固定像面。Fig. S14f 为三份额设计，Fig. S14c 为相同几何、按 1200 nm 设计的普通镜对照。没有独立分辨率阈值。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_imaging_1200",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "pp.15–16 Fig. S14f；对照面板 c",
+                    "anchor": "#page=15"
+                  },
+                  {
+                    "kind": "1400 nm · 单色模拟",
+                    "value": "USAF Group 4 条纹可辨",
+                    "conditions": "固定像面。Fig. S14g 为三份额设计，Fig. S14d 为相同几何、按 1200 nm 设计的普通镜对照。没有独立分辨率阈值。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_imaging_1400",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "pp.15–16 Fig. S14g；对照面板 d",
+                    "anchor": "#page=15"
+                  }
+                ]
+              },
+              {
+                "id": "combined",
+                "name": "三波长同时照明时的标靶细节",
+                "importance": "关键项",
+                "basis": "作者对焦面、共轭与谱点的设计和对照支持该指标的作用。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "pp.15–16 Fig. S14h 与图注",
+                    "anchor": "#page=15"
+                  }
+                ],
+                "why": "同一像面同时接收三波长才能检查它们组合后保留的细节。",
+                "requirement": "按所需照明光谱规定共用像面、允许色边和最低条纹对比度。",
+                "gap": "合成焦面的定量对比度与通道配准误差未报告。",
+                "results": [
+                  {
+                    "kind": "三波长同时照明 · 作者模拟",
+                    "value": "1000、1200、1400 nm 共面标靶图",
+                    "conditions": "Fig. S14h 使用三波长同时照明；图上 200 μm 为标尺，未给最小可辨线宽或实测影像。",
+                    "study_id": "li2026mosaic",
+                    "record_id": "li2026mosaic_imaging_combined",
+                    "source_id": "device-li_mosaic_si_2026",
+                    "location": "pp.15–16 Fig. S14h 及图注续文",
+                    "anchor": "#page=15",
+                    "overview": "三份额模型 · 同时照明的 Group 4 标靶"
                   }
                 ]
               }

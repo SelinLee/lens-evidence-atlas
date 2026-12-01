@@ -37,6 +37,28 @@ export function validateDevices(d,catalog){
   if(v.reported_error&&(!['SD','SE','not_specified'].includes(v.reported_error.type)||!Number.isFinite(v.reported_error.value)||v.reported_error.value<0||
    (v.reported_error.sample_size!==null&&(!Number.isInteger(v.reported_error.sample_size)||v.reported_error.sample_size<2))))errors.push('reported error context');
   if(v.uncertainty&&(!['SD','SEM'].includes(v.uncertainty.type)||!Number.isFinite(v.uncertainty.value)||v.uncertainty.value<0||!Number.isInteger(v.uncertainty.n)||v.uncertainty.n<2||v.statistic!=='mean'))errors.push('reported uncertainty');
+  if(k==='spectral_focusing_channel_count' && v.value!==null && (!Number.isInteger(v.value)||v.value<1))errors.push('spectral focusing channel count');
+  if(k==='focus_shift_ratio_to_control' && v.value!==null){
+   const isSpectrum=waves=>Array.isArray(waves)&&waves.length>=2&&waves.every((n,i)=>Number.isFinite(n)&&n>0&&(i===0||waves[i-1]<n));
+   const control=c.rows.find(row=>row.id===v.reference_record);
+   if(v.value<0||v.basis!=='derived_from_measurement'||v.calculation_origin!=='authors'||
+    !control||control.study_id!==r.study_id||control.specimen_id===r.specimen_id||
+    !isSpectrum(v.sample_wavelengths_nm)||!isSpectrum(v.control_wavelengths_nm))errors.push('focus shift control and sampled spectra');
+  }
+  if(k==='atlas_line_profile_fwhm_um' && v.value!==null){
+   const psf=r.values.psf_protocol,profile=psf?.published_1d_profile;
+   const crossings=v.crossings_um,pairs=v.crossing_rows;
+   const brackets=Array.isArray(pairs)&&pairs.length===2&&pairs.every(pair=>Array.isArray(pair)&&pair.length===2&&
+    Number.isInteger(pair[0])&&pair[0]>0&&pair[1]===pair[0]+1)&&pairs[0][1]<=v.peak_row&&pairs[1][0]>=v.peak_row;
+   if(!(v.value>0)||v.basis!=='derived_from_measurement'||v.calculation_origin!=='atlas'||v.source_profile!=='measured'||
+    !profile||psf.source!==v.source||profile.sheet!==v.sheet||profile.measurement!==v.sample_range||!(profile.axis_step_um>0)||
+    profile.wavelength_nm!==r.values.wavelength_nm?.value||profile.measurement_point_count!==v.sample_count||
+    !Number.isInteger(v.sample_count)||v.sample_count<3||profile.x_unit!=='μm'||v.coordinate_unit!=='μm'||
+    !v.direction||v.threshold!=='half_sampled_peak'||v.baseline!=='as_published'||v.interpolation!=='linear_first_crossing_each_side'||
+    !Number.isInteger(v.peak_row)||!brackets||!Array.isArray(crossings)||crossings.length!==2||
+    !crossings.every(Number.isFinite)||crossings[1]<=crossings[0]||Math.abs(crossings[1]-crossings[0]-v.value)>.00005)
+    errors.push('published measured line and atlas half-maximum crossings');
+  }
   if(k==='imaging_object_distance_mm' && Number.isFinite(v.value) &&
     (v.value<0 || !v.target || !v.reference))errors.push('imaging object distance context');
   if(k==='imaging_magnification_abs' && Number.isFinite(v.value) &&

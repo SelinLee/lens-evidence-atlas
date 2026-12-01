@@ -187,3 +187,7 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 图像校色的 `color_channel_ratio_factor` 记录作者对分子通道与参照通道强度比采用的无量纲调节系数。保留两个通道名、各自标称波长与处理阶段。宽带照片可有两项调节系数，拍摄波长、单色聚焦效率、配准误差及处理后色差保留各自的来源。
 
 `simulated_max_focal_error_pct` 和 `simulated_max_focal_error_um` 记录作者模型在一组明确波长上相对于设计焦距的最大偏差。保留采样谱点、该镜的设计焦距和作者统计口径，百分数注明归一化分母。仅给严格长度上界时使用 `strict_upper_bound_um`、含不等式的 `display` 与空 `value`。逐谱点的有符号误差和实测焦移另行登记。
+
+`spectral_focusing_channel_count` 记录给定配置为聚焦所设计的离散波长通道数。`focus_shift_ratio_to_control` 保留作者由实测比较所得的无量纲焦移比值、同文对照记录及两侧实际取样波长。作者报告的跨谱比值和逐波长绝对焦移分别存放。
+
+`atlas_line_profile_fwhm_um` 单列本库从作者实测单剖面算出的宽度（μm），保留工作表与单元格、实测样点数、波长、方向、坐标标定、峰所在行、左右半高穿越相邻行与插值坐标。按已发表基线和样点峰值的一半做线性插值，宽度取两交点之差，保留四位小数。作者报告的 FWHM 留在其原有字段。
