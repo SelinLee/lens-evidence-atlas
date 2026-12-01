@@ -109,7 +109,7 @@ test('asset versions match the final bytes including transitive module imports a
 
 test('each paper owns its configurations and its supplementary source IDs resolve to the same publication',()=>{
  const lenses=atlas.domains.find(d=>d.id==='metalens'), groups=groupRows(lenses.rows);
- assert.equal(groups.length,87);
+ assert.equal(groups.length,88);
  const balli=groups.find(g=>g.key==='balli2020');
  assert.equal(balli.rows.length,69);
  assert.equal(new Set(balli.rows.map(r=>r.specimen_id)).size,6);
@@ -249,4 +249,24 @@ test('achromatic filters partition eligible records and distinguish different de
   'zhou2018nir','arbabi2016spatial']);
  assert.ok(full.every(row => !excluded.has(row.study_id)));
  assert.ok(full.every(row => !['sted','sted_model','sted_l1','sted_l4'].includes(row.specimen_id)));
+});
+
+test('Wang bilayer groups the simulated alignment cases and keeps the uncorrected control out of comparisons', () => {
+ const lens = atlas.domains.find(domain=>domain.id==='metalens');
+ const study = lens.rows.filter(row=>row.study_id==='wang2021bilayer');
+ const rows = filteredRows(lens,{models:null}).filter(row=>row.study_id==='wang2021bilayer');
+ assert.equal(study.length,20);
+ assert.equal(rows.length,19);
+ assert.equal(new Set(rows.map(row=>row.specimen_id)).size,4);
+ assert.deepEqual(groupRows(rows).map(group=>group.paper),['device-wang_bilayer_2021']);
+ assert.equal(study.find(row=>row.specimen_id==='singlet_control').values.chromatic.reported_shift_lower_bound_um,100);
+ assert.deepEqual(rows.filter(row=>row.specimen_id==='aligned' && row.values.psf_protocol && row.values.wavelength_nm).map(row=>row.values.wavelength_nm.value), [1000,1100,1200,1300,1400,1500,1600,1700]);
+ for(const offset of [500,1000,1500]){
+  const cases=rows.filter(row=>row.specimen_id==='offset'+offset);
+  assert.deepEqual(cases.map(row=>row.values.wavelength_nm.value),[1000,1300,1700]);
+  assert.ok(cases.every(row=>row.values.material.interlayer_misalignment_nm===offset));
+ }
+ assert.equal(rows.find(row=>row.id.endsWith('_1350')).values.wavelength_nm.basis,'model');
+ assert.equal(rows.find(row=>row.id.endsWith('_summary')).values.simulated_spectral_efficiency_mean_pct.value,null);
+ assert.ok(rows.every(row=>!row.values.measured_focal_um && !row.values.fwhm_um && !row.values.efficiency_at_lambda_pct));
 });

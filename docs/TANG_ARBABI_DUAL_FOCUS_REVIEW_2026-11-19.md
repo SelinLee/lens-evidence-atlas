@@ -31,3 +31,9 @@ Fig. 4b 的效率是针孔焦区实测功率除以入射到镜面的总功率。
 ACS Figshare 的公开 OAI-PMH 与文件列表定位组件 `10.1021/acsphotonics.6c00399.s001`、条目 32029879 v1、文件 63774052。登记 `ph6c00399_si_001.pdf` 为 17 页、1423163 字节，MD5 `78f1fd684ae24b7da9fd1654e3ed7697`。Figshare 预览、文件下载和 ACS 出版者入口未取得 PDF 字节。逐样品谱点、<1 μm 的分配、原始 PSF、MTF 数表与协议仍缺。[ACS 文件登记](https://widgets.figshare.com/public/articles/32029879/versions/1/files) · [Crossref 组件](https://api.crossref.org/works/10.1021/acsphotonics.6c00399.s001)
 
 2026-11-29 复核公开文件登记与 Crossref 主文题录，均可读。ACS 正文、Figshare 官方公共文件 API、公开 ndownloader 和 PDF 预览仍返回 HTTP 403。按完整题名、通讯作者 Bo Dai／Dawei Zhang、上海理工大学机构和资助编号查到正式摘要，暂未取得作者全文。<1 μm 维持论文层级原述，等待逐个原型的实际谱点、取焦和残差定义。[官方文件 API](https://api.figshare.com/v2/file/download/63774052) · [主文题录](https://api.crossref.org/works/10.1021/acsphotonics.6c00399)
+
+## 2026-12-01 两只原型与应用任务
+
+ACS Figshare 的 OAI 记录完整收录作者摘要。三种设计波长各产生三个轴向焦点，每种颜色有一个焦点与其他颜色共用主焦位置。作者把相干红／黄／绿原型用于光场表征，把非相干红／绿／蓝原型用于多倍率成像。用途表分别登记元件验证、成像演示及引言的三维成像展望。应用需求表保留三色共焦、制备采样和多倍率成像工况。650 nm 为晶格周期，约 16 为结构纵横比。作者在介绍两只原型之前给出小于 1 μm 的轴向色差，未说明对应原型、参考焦面和统计定义。精确光谱、倍率、伴随焦位与逐色 MTF 继续留空。[ACS 存档的作者摘要](https://api.figshare.com/v2/oai?verb=GetRecord&identifier=oai:figshare.com:article%2F32029879&metadataPrefix=oai_dc)
+
+正式文件清单可读。条目 32029879 v1 的文件 63774052 为 `ph6c00399_si_001.pdf`，登记 1,423,163 字节、17 页，登记 MD5 为 `78f1fd684ae24b7da9fd1654e3ed7697`。本机访问 ACS 主文及 Figshare 文件、预览均返回 403，未取得可核页码的 PDF。按正式 DOI 查 DataCite 关联、Zenodo 与 Europe PMC，未定位原附件或作者 PSF 数组。SI 目录可以确认有 MTF 与效率，样品归属、方向、采样和归一化仍待补。[文件清单](https://widgets.figshare.com/public/articles/32029879/versions/1/files) · [组件 DOI](https://doi.org/10.1021/acsphotonics.6c00399.s001)
