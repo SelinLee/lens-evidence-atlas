@@ -185,3 +185,5 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 `reported_chart_contrast` 保存作者在指定标靶频率报告的图像条纹对比度，关联同一行的 `resolved_test_frequency_lpmm`、靶型、展示图处理状态与数值取样阶段。如果作者只说明图像经盲去卷积，仍可将该图的可辨频率标为 `reconstruction`，并将独立对比度的取样阶段记为 `not_separately_reported`。单色衍射参照、原始图像的对比度及 MTF 各自需要相应依据。
 
 图像校色的 `color_channel_ratio_factor` 记录作者对分子通道与参照通道强度比采用的无量纲调节系数。保留两个通道名、各自标称波长与处理阶段。宽带照片可有两项调节系数，拍摄波长、单色聚焦效率、配准误差及处理后色差保留各自的来源。
+
+`simulated_max_focal_error_pct` 和 `simulated_max_focal_error_um` 记录作者模型在一组明确波长上相对于设计焦距的最大偏差。保留采样谱点、该镜的设计焦距和作者统计口径，百分数注明归一化分母。仅给严格长度上界时使用 `strict_upper_bound_um`、含不等式的 `display` 与空 `value`。逐谱点的有符号误差和实测焦移另行登记。
