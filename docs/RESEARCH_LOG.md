@@ -1837,3 +1837,13 @@ v0.3.118 本地数据校验、411 项测试、构建和差异检查通过。独�
 v0.3.119 本地数据校验、412 项测试、构建及差异检查通过。本机独立无头 Chrome 从应用表逐项核对 11 条读数与 11 条器件记录、4 个可见光散点、未给单色波长的空配对、主文与补件指纹、引用往返及六种视口。 合并版本、Pages 部署和公开页面的浏览器验收见 [PR #293](https://github.com/SelinLee/lens-evidence-atlas/pull/293)。
 
 本批没有新增论文。检索取得下一篇待核的 Jiahao Wang 等 2025 年反射式消色差透镜，先核期刊大类分区，再核两个自旋通道的逐频微波聚焦结果及效率口径。[期刊原文](https://link.springer.com/article/10.1186/s43074-025-00217-z)
+
+## 2026-12-01 · 新增 PhotoniX 双圆偏振消色差反射镜和聚焦任务
+
+上一批离轴彩色标靶经 [PR #293](https://github.com/SelinLee/lens-evidence-atlas/pull/293) 合并到 `7ffed44`。[主线检查](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46594364129) 和 [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46594364128) 通过；公开站 287 个文件逐个一致，应用表的 11 个条目均已点回器件。
+
+本批新增 Jiahao Wang 等 2025 年 PhotoniX 论文，属中科院 2025 年升级版物理与天体物理大类一区。取得原刊 16 页 PDF、Fig. 5 图版与正式 DOCX 补件。1 个研究编号下记录 3 种配置、16 条记录，含同一枚 264 mm 微波实物的双通道汇总与十个通道频点，以及补件两种模型的四条通道记录。核 8/12 GHz 的 RCP 和 LCP 端点 FWHM，Table S6 给带内平均效率约 45% 和 55%。逐频实测焦位、NA、焦区积分范围与原始复电场待补。[原件、分区与单位核验](WANG_SPIN_FOCUS_EVIDENCE_2026-12-01.md)
+
+光束整形与聚焦应用新增双圆偏振分别聚焦任务，三项指标含两项带内近似焦位、四项频带端点实测 FWHM 和两项带内效率。用途表将微波聚焦列为器件验证，全彩成像、无线能量传输和片上光谱探测列为作者展望。下一篇沿原作补件引文 13 回到 Chang 2024，复核可见光 400 μm 器件的成像任务，把实拍场景、MTF 曲线、作者可复算数据的缺口分别连到应用表。[既有 Fig. S6 核查](CHANG_MTF_DATA_AUDIT_2026-11-14.md)
+
+v0.3.120 本地校验、413 项测试、构建和差异检查通过。本机独立无头 Chrome 核了 8 项应用读数、6 条具体器件记录、6 个散点、缺原值的空配对和可见光筛选。复验四类用途、引用往返、原刊 PDF／补件／图版指纹与六种视口。 合并版本与部署后的浏览器验收见 [PR #294](https://github.com/SelinLee/lens-evidence-atlas/pull/294)。
