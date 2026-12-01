@@ -1867,3 +1867,13 @@ v0.3.121 数据校验、414 项测试、构建及差异检查通过。合并版�
 下篇沿 Fan 参考 38 复核 Lin 2019 的全彩图像光场相机，对照实物采集、计算重聚焦与阵列聚焦的证据。[原作](https://doi.org/10.1038/s41565-018-0347-0)
 
 v0.3.122 通过数据校验、415 项测试、构建与差异检查。本地独立无头 Chrome 验证 19 条应用读数、17 条器件记录、10 个散点与两份原始 PDF。合并和线上验收见 [PR #296](https://github.com/SelinLee/lens-evidence-atlas/pull/296)。
+
+## 2026-12-01 · Lin 2019 全彩光场的采集、重聚焦与估深
+
+前批 Fan 2019 经 [PR #296](https://github.com/SelinLee/lens-evidence-atlas/pull/296) 合并至 `eb4ea3c`。[主线检查](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46602207231)与 [Pages 发布](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46602207247)成功。公开页面核对 19 条应用读数、10 个散点和两份原始 PDF，289 个站点文件逐一一致。
+
+沿 Fan 的参考 38 复核已收录的 Lin 2019，维持一篇研究。新增 7 条器件观察，分清字符、移动火箭和分辨率标靶三种光路条件。字符物深和重聚焦设置各有图中标注；火箭的单帧平均估深为 49.8 cm，未取得逐帧独立真值。白光渲染标靶的可辨线宽为 1.95 μm。更新阵列和深度感知两项演示及五项用途展望。应用表有 13 条新增读数，覆盖光场采样、重聚焦、视差估深、运动条件、白光标靶和交叉偏振功率比。[逐图核查](LIN_ARRAY_REVIEW_2026-11-14.md#2026-12-01-光场采集重聚焦与测距证据)
+
+下一篇初筛到尚未入库的 Liu 等 2025 消色差等离激元透镜。原文摘要明确区分数值模拟和实验，下批接正文、补件和逐频焦面。另查到 Cheng 等的光电融合论文，其摘要将像差改善归于计算映射与恢复，现阶段只列检索线索。[Liu 正式条目](https://onlinelibrary.wiley.com/doi/10.1002/lpor.202500719) · [Cheng 正式条目](https://doi.org/10.1021/acs.nanolett.3c03891)
+
+v0.3.123 数据校验、417 项测试、构建和差异检查通过。合并与线上验收见 [PR #297](https://github.com/SelinLee/lens-evidence-atlas/pull/297)。

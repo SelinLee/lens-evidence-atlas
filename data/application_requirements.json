@@ -50,7 +50,9 @@
     "device-chang_dispersion_cloud_si_2024": "Chang 等 2024，正式补件 PDF",
     "device-chang_dispersion_cloud_review_2024": "Chang 等 2024，期刊公开审稿回应",
     "device-fan_array_pmc_pdf_2019": "Fan 等 2019，正式主文 PDF",
-    "device-fan_array_si_2019": "Fan 等 2019，正式补充材料 PDF"
+    "device-fan_array_si_2019": "Fan 等 2019，正式补充材料 PDF",
+    "device-lin_array_full_2019": "Lin 等 2019，共同作者存档正式主文 PDF",
+    "device-lin_array_si_2019": "Lin 等 2019，期刊补件 PDF"
   },
   "applications": [
     {
@@ -679,13 +681,56 @@
                 }
               ],
               "gap": "随机一件样品，逐色取焦面。共同像面的 Strehl、样品间分散程度和可复算的二维强度阵列仍待补。"
+            },
+            {
+              "id": "operation-efficiency",
+              "name": "交叉圆偏振通道的功率比",
+              "importance": "关键项",
+              "why": "带内各色通过工作偏振通道的功率不同。作者将图像轻微偏色与光谱效率差异相联系。",
+              "basis": "依据作者的偏振功率定义及成像讨论",
+              "basisRefs": [
+                {
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=2",
+                  "location": "Fig. 1 附近正文，operation efficiency、偏振分母与 colour cast"
+                },
+                {
+                  "source_id": "device-lin_array_si_2019",
+                  "anchor": "#page=8",
+                  "location": "Fig. S3d 及图注，均值与标准差"
+                }
+              ],
+              "requirement": "依据采集通道的功率预算和颜色容差制定任务下限，并明确积分区域和输入偏振。",
+              "gap": "积分半径、带内加权方式、重复样本数，以及相机色偏的定量标定仍缺。",
+              "results": [
+                {
+                  "kind": "单元实测 · 指定波长",
+                  "value": "74.8 ± 2.6%（420 nm）",
+                  "conditions": "21.65 μm 子镜，工作圆偏振输出功率相对于相反手性入射功率。补件说明测点为均值、误差条为标准差。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_unit_420",
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=2",
+                  "location": "印刷 p.228 第 1 段及补件 p.8 Fig. S3"
+                },
+                {
+                  "kind": "单元实测 · 作者报告的带内均值",
+                  "value": "约 39.1 ± 1.8%",
+                  "conditions": "400–660 nm。保留作者的带内约值和误差，带内 ± 的统计含义未单列。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_unit_summary",
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=2",
+                  "location": "印刷 p.228 第 1 段，平均 operation efficiency 及分母"
+                }
+              ]
             }
           ]
         },
         {
           "id": "plenoptic-depth",
           "title": "用光场阵列分辨不同深度的细节",
-          "goal": "比较两种阵列安装方式，在规定线宽和目标深度内获得可辨认的图像。",
+          "goal": "在给定光路、照明和处理条件下，检验光场图像可分辨的线宽，并记录不同物深的判读条件。",
           "metrics": [
             {
               "name": "物方可辨线宽与条纹对比度",
@@ -697,6 +742,16 @@
                   "location": "结果 Fig. 6a–d 及相邻正文，USAF 线剖面",
                   "source_id": "kim_lee_plenoptic_2025",
                   "anchor": "#Fig6"
+                },
+                {
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=4",
+                  "location": "Fig. 4b 虚线框 G8E1 及分辨率段，Fig. 4a 为输入光场"
+                },
+                {
+                  "source_id": "device-lin_array_si_2019",
+                  "anchor": "#page=12",
+                  "location": "Fig. S7，标靶与相机继像配置"
                 }
               ],
               "requirement": "用目标的最小线宽、最低对比度及要求覆盖的场点制定判据。",
@@ -708,9 +763,19 @@
                   "location": "结果 Fig. 6a–d 及相邻正文，USAF 线剖面",
                   "source_id": "kim_lee_plenoptic_2025",
                   "anchor": "#Fig6"
+                },
+                {
+                  "kind": "实拍光场经作者重建 · 白光标靶",
+                  "value": "1.95 μm 线宽",
+                  "conditions": "宽带卤素灯照明 USAF 1951 靶，20×、NA 0.4 继像至 Nikon 7500。作者按 Rayleigh 判据在渲染图上辨出 G8E1。此结果属于光场系统。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_usaf_rendered",
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=4",
+                  "location": "Fig. 4b 虚线框 G8E1 及分辨率段，Fig. 4a 为输入光场"
                 }
               ],
-              "gap": "这是指定条纹的线宽与对比度。论文未据此确定全视场的极限分辨率。",
+              "gap": "Kim 和 Lee 给指定线宽处的对比度。Lin 给白光渲染图上最细可辨组元，缺方向、场点和条纹对比度数表。",
               "id": "line-contrast"
             },
             {
@@ -971,6 +1036,193 @@
                 }
               ],
               "gap": "未报告两字符面间距、最小可分深度、逐色最佳焦移或重建 MTF。"
+            }
+          ]
+        },
+        {
+          "id": "lightfield-refocus",
+          "title": "从实拍光场重聚焦并估计运动目标的深度",
+          "goal": "先核对相机实际采集的子图，再检验可重聚焦的对象及视差估深结果，保留物方距离和运动条件。",
+          "metrics": [
+            {
+              "id": "acquisition",
+              "name": "实拍子图与算法采样",
+              "importance": "条件项",
+              "why": "子图提供同一场景的多个视角。中央采样块的大小决定算法重聚焦的深度。",
+              "basis": "作者图示和 Methods",
+              "basisRefs": [
+                {
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=3",
+                  "location": "Fig. 2a 实拍光场与 Fig. 2b、c 子图局部，排布数量见 PDF p.2"
+                },
+                {
+                  "source_id": "device-lin_array_si_2019",
+                  "anchor": "#page=10",
+                  "location": "Fig. S5，三种字符的尺寸、距阵列距离及继像光路"
+                },
+                {
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=6",
+                  "location": "Methods，Rendering for images with different depths of focus"
+                }
+              ],
+              "requirement": "按任务规定采集视角覆盖、图像采样和重聚焦范围。论文展示这一套布置。",
+              "gap": "未公开完整相机原始数组，87 pixels 的二维排布未明确。",
+              "results": [
+                {
+                  "kind": "实物阵列 · 相机采集",
+                  "value": "55 × 40 幅子图",
+                  "conditions": "60×60 阵列，卤素灯照明高 7.5 mm 的塑料字符。主镜像面距阵列 300 μm，阵列至感测面 58.5 μm。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_lightfield_system",
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=2",
+                  "location": "印刷 p.228，Fig. 2a 的采集与子图数量",
+                  "overview": "Lin 2019，同一幅实拍光场重聚焦三个字符"
+                },
+                {
+                  "kind": "作者算法设置 · 每个子图",
+                  "value": "47 × 47 至 5 × 5 像素",
+                  "conditions": "从最远到最近重聚焦面，作者分别选取不同大小的中央方块并合成图像。每一幅图采用的确切块尺寸未单列。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_lightfield_system",
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=6",
+                  "location": "Methods，Rendering for images with different depths of focus"
+                }
+              ]
+            },
+            {
+              "id": "letter-depth",
+              "name": "已知物深的重聚焦平面",
+              "importance": "关键项",
+              "why": "比较实物布置和同次采集所生成的不同清晰平面，确认能否选择目标深度。",
+              "basis": "Fig. 2 实拍与渲染图和 Fig. S5 距离箭头",
+              "basisRefs": [
+                {
+                  "source_id": "device-lin_array_si_2019",
+                  "anchor": "#page=10",
+                  "location": "Fig. S5，三种字符的尺寸、距阵列距离及继像光路"
+                },
+                {
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=3",
+                  "location": "Fig. 2a–f 的实拍与重聚焦"
+                }
+              ],
+              "requirement": "按任务分别规定物深、要求分开的最小间距和清晰度判据。",
+              "gap": "三个布置距离对应三个渲染示例。未报告最小可分深度、独立误差分布或单色焦移。",
+              "results": [
+                {
+                  "kind": "作者计算重聚焦 · 字符 C",
+                  "value": "48.1 cm",
+                  "conditions": "同一次卤素灯光场采集。补件 Fig. S5 将字符 C 至阵列的布置距离标为 48.1 cm；Fig. 2 箭头给出渲染设置。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_letter_C",
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=3",
+                  "location": "Fig. 2d 箭头；补件 p.10 Fig. S5 实物布置"
+                },
+                {
+                  "kind": "作者计算重聚焦 · 字符 B",
+                  "value": "52.8 cm",
+                  "conditions": "同一次卤素灯光场采集。补件 Fig. S5 将字符 B 至阵列的布置距离标为 52.8 cm；Fig. 2 箭头给出渲染设置。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_letter_B",
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=3",
+                  "location": "Fig. 2e 箭头；补件 p.10 Fig. S5 实物布置"
+                },
+                {
+                  "kind": "作者计算重聚焦 · 字符 A",
+                  "value": "65.3 cm",
+                  "conditions": "同一次卤素灯光场采集。补件 Fig. S5 将字符 A 至阵列的布置距离标为 65.3 cm；Fig. 2 箭头给出渲染设置。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_letter_A",
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=3",
+                  "location": "Fig. 2f 箭头；补件 p.10 Fig. S5 实物布置"
+                }
+              ]
+            },
+            {
+              "id": "moving-target",
+              "name": "运动目标的重聚焦与视差估深",
+              "importance": "关键项",
+              "why": "在不同位置对焦同一目标，并检查从相邻子图视差得到的物方深度。测距精度另需每帧有独立真值。",
+              "basis": "作者对运动场景的设置和单帧平均估深",
+              "basisRefs": [
+                {
+                  "source_id": "device-lin_array_si_2019",
+                  "anchor": "#page=11",
+                  "location": "Fig. S6，地球与土星位置、移台行程及图注"
+                },
+                {
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=3",
+                  "location": "Fig. 3a–i 与 p.229 文末"
+                },
+                {
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=6",
+                  "location": "Methods，Depth estimation 段；补件 Fig. S9"
+                }
+              ],
+              "requirement": "验收精度需要逐帧标定的目标距离、空间采样和误差统计。",
+              "gap": "其他两帧未给火箭平均估深表，亦未报告逐帧真值与 RMSE。移台分辨率仅描述定位器。",
+              "results": [
+                {
+                  "kind": "作者计算重聚焦 · 火箭",
+                  "value": "50 cm",
+                  "conditions": "白光 LED 照明下火箭移动。Fig. 3a 为重聚焦图，3d 为对应视差估深，3g 为全对焦渲染。该数值取自重聚焦面板。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_rocket_near",
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=3",
+                  "location": "Fig. 3a 箭头及图注"
+                },
+                {
+                  "kind": "作者计算重聚焦 · 火箭",
+                  "value": "54 cm",
+                  "conditions": "白光 LED 照明下火箭移动。Fig. 3b 为重聚焦图，3e 为对应视差估深，3h 为全对焦渲染。该数值取自重聚焦面板。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_rocket_mid",
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=3",
+                  "location": "Fig. 3b 箭头及图注"
+                },
+                {
+                  "kind": "作者计算重聚焦 · 火箭",
+                  "value": "66.5 cm",
+                  "conditions": "白光 LED 照明下火箭移动。Fig. 3c 为重聚焦图，3f 为对应视差估深，3i 为全对焦渲染。该数值取自重聚焦面板。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_rocket_far",
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=3",
+                  "location": "Fig. 3c 箭头及图注"
+                },
+                {
+                  "kind": "作者由实拍视差估计 · 火箭平均值",
+                  "value": "49.8 cm",
+                  "conditions": "火箭靠近地球时，以相邻子图 RGB 差异最小的位移求视差。地球和土星距阵列分别为 49.5 和 67 cm，均为参照物。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_rocket_near",
+                  "source_id": "device-lin_array_full_2019",
+                  "anchor": "#page=3",
+                  "location": "Fig. 3d 下方文字，火箭平均深度 49.8 cm"
+                },
+                {
+                  "kind": "运动条件 · 移台设置",
+                  "value": "1 cm/s",
+                  "conditions": "火箭在固定的地球与土星之间移动。装置图标注行程 16.5 cm，移台标称分辨率 2 μm。",
+                  "study_id": "lin2019",
+                  "record_id": "lin2019_rocket_near",
+                  "source_id": "device-lin_array_si_2019",
+                  "anchor": "#page=11",
+                  "location": "Fig. S6，地球与土星位置、移台行程及图注"
+                }
+              ]
             }
           ]
         }

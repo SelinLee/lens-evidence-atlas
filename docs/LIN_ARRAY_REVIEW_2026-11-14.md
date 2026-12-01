@@ -71,3 +71,17 @@ S3的1μm是**轴向**扫描步长，不是横向物方像素间距。S4的频�
 实际发布：[PR #94](https://github.com/SelinLee/lens-evidence-atlas/pull/94)最终头`bf0e0d544d4c5422008dc569602bda86c98bf861`通过CI43594051135，合并`4889d26926748df10108d37b93a7c0bc6dc94d7f`；主线CI43594149455与[Pages43594149421](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/43594149421)成功。公开12文件与本地逐字节一致，devices-data.js SHA256=`cd38d2fa9ce84320e58cd5f522d949b0c1a11d03b78a6db05f8cb1331f3baa61`；workspace.js SHA256=`17b5c7765890120a1ceef944ca873dc30b2b3fb4823825d304ebee6a3ed8f267`。首次文件读取index.html短暂503，重新读取核验成功，未重启部署；线上独立无头Chrome通过全部新增样本/±与约值读数、三材料引用往返/实际原始链接、14设计谱点和未知实测f/聚焦效率空态、可见光/分享CSV、六视口及框选14→8/重载/重置14。已查看线上桌面/320宽截图，无页面错误或页面溢出。仅关闭001j有范围核查，原始MTF/PSF及逐点f仍缺，未复算。
 
 接续新增近期研究Zhang2025，主文8页/SI33页已取得并视觉核部分关键页；单镜、5×5与8×8集成组分开，已发现设计f/几何NA待核差异，未录新数值，见[下一批检查点](ZHANG_ONCHIP_NEXT_CHECKPOINT_2026-11-14.md)。持续目标保持active。
+
+## 2026-12-01 光场采集、重聚焦与测距证据
+
+本篇按经典研究纳入，沿 Fan 2019 参考 38 复核。2026-12-01，Crossref 的 `is-referenced-by-count` 为 654，OpenAlex 作品 W2908982964 的 `cited_by_count` 为 722。重新取得共同作者存档的出版社排版 PDF 与期刊补件，散列与上次核查一致。[Crossref](https://api.crossref.org/works/10.1038/s41565-018-0347-0) · [OpenAlex](https://api.openalex.org/works/W2908982964)
+
+| 实验与测试条件 | 作者直接报告的结果 | 能支持的结论 |
+| --- | --- | --- |
+| 卤素灯照明三个 7.5 mm 塑料字符，60×60 阵列。主镜像面至阵列 300 μm，阵列至感测面 58.5 μm | Fig. 2a 含 55×40 个子图。S5 标注紫 C、绿 B、黄 A 距阵列 48.1、52.8、65.3 cm，Fig. 2d–f 分别在相应深度重聚焦 | 一次实拍数据可按对象重新选焦。三种颜色对应不同物体与物深。逐色轴向色差仍需对同一目标测量。[主文 pp.2–3](https://dsl.nju.edu.cn/litao/papers/Lin_RJ-nnano-14-227%282019%29.pdf#page=3) · [补件 S5](https://static-content.springer.com/esm/art%3A10.1038%2Fs41565-018-0347-0/MediaObjects/41565_2018_347_MOESM1_ESM.pdf#page=10) |
+| 白光 LED 照明移动的纸火箭，地球、土星分别固定在距阵列 49.5、67 cm 处。移台速度 1 cm/s，标称分辨率 2 μm | Fig. 3a–c 标注三个渲染深度 50、54、66.5 cm。Fig. 3d–f 为视差估深，正文只给靠近地球时火箭平均值 49.8 cm。Fig. 3g–i 为全对焦渲染 | 论文给出了运动目标的深度变化和一个定量估计。未取得逐帧同目标标定真值、测距 RMSE 或实测速度误差。图中色条仅作图例。[主文 p.3](https://dsl.nju.edu.cn/litao/papers/Lin_RJ-nnano-14-227%282019%29.pdf#page=3) · [补件 S6](https://static-content.springer.com/esm/art%3A10.1038%2Fs41565-018-0347-0/MediaObjects/41565_2018_347_MOESM1_ESM.pdf#page=11) |
+| 宽带非相干卤素照明 USAF 1951 标靶，继像至 Nikon 7500 | Fig. 4a 为原始光场，Fig. 4b 为计算渲染图。作者以 Rayleigh 判据辨出 G8E1，线宽 1.95 μm | 给出系统经重建后的标靶分辨率。未报告逐色条纹对比度或裸镜焦斑半高全宽的逐点原表。[主文 p.4](https://dsl.nju.edu.cn/litao/papers/Lin_RJ-nnano-14-227%282019%29.pdf#page=4) · [补件 S7](https://static-content.springer.com/esm/art%3A10.1038%2Fs41565-018-0347-0/MediaObjects/41565_2018_347_MOESM1_ESM.pdf#page=12) |
+
+Methods 说明，重聚焦将各子图不同尺寸的中央方块组合，最远至最近的选择范围是 47×47 至 5×5 像素。深度估计则比较相邻子图在 RGB 上的差异寻找视差。两者对应不同读数。作者说明数据与代码可向通讯作者合理请求。本批仍无可复算的原始二维 PSF 及横向采样。Fig. S4 的三条单色 MTF 曲线维持原有归属与处理条件缺口。[Methods](https://dsl.nju.edu.cn/litao/papers/Lin_RJ-nnano-14-227%282019%29.pdf#page=6)
+
+应用表另列 420 nm 的 74.8 ± 2.6% 和 400–660 nm 的约 39.1 ± 1.8%。两者是交叉圆偏振工作通道的功率比，焦圈待核。已演示的用途为阵列采集与深度感知。多焦显微、高光谱显微、机器人及载具视觉、虚拟与增强现实和高维量子技术按原文展望登记。[效率定义及色偏讨论](https://dsl.nju.edu.cn/litao/papers/Lin_RJ-nnano-14-227%282019%29.pdf#page=2)
