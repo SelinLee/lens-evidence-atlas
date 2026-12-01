@@ -413,3 +413,24 @@ test('polarization-converted focus links the three Hsiao wavelengths and keeps t
  assert.equal(items[3].record_id,'wang2018_na0106');
  assert.equal(items[3].value,'约 40% 带内平均');
 });
+
+test('Li task results keep the eleven-channel specimen separate from simulated focusing and imaging',()=>{
+  const expected=[
+    ['beam','near-ir-achromatic-focus',15,'main11'],
+    ['beam','visible-to-mid-ir-common-focus',9,'nine_share_model'],
+    ['camera','visible-swir-target',1,'three_share_imaging_model'],
+    ['swir','three-wavelength-common-image',5,'three_share_imaging_model'],
+  ];
+  for(const [application,task,count,specimen] of expected){
+    const item=data.applications.find(a=>a.id===application).tasks.find(t=>t.id===task);
+    const readings=item.metrics.flatMap(m=>m.results).filter(r=>r.study_id==='li2026mosaic');
+    assert.equal(readings.length,count);
+    assert.ok(readings.every(r=>records.get('metalens/'+r.record_id).specimen_id===specimen));
+  }
+  const focus=data.applications.find(a=>a.id==='beam').tasks.find(t=>t.id==='near-ir-achromatic-focus');
+  const profile=focus.metrics.find(m=>m.id==='sampled-line-width').results.find(r=>r.study_id==='li2026mosaic');
+  assert.equal(profile.source_id,'device-li_mosaic_source_2026');
+  assert.match(profile.location,/fig4d!A2:B54/);
+  assert.deepEqual(catalog.achromaticApplications.studies.li2026mosaic.needs.map(n=>[n.application,n.stage]),
+    [['beam','component'],['camera','modeled'],['swir','modeled']]);
+});

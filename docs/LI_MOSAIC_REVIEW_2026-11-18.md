@@ -28,3 +28,11 @@ Chi Li 等的 *Disordered mosaic metasurfaces with scalable functional density* 
 - 复算光学 MTF 所需的二维焦面强度、双轴物方尺度及相关处理条件尚缺。逐频 MTF、主镜逐波长轴向峰位、实测横色差及主镜聚焦效率均留缺。
 
 [出版社数表](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-71774-5/MediaObjects/41467_2026_71774_MOESM3_ESM.xlsx) · [作者仓库](https://github.com/Chi0000000001/raw_data_mosaic_work) · [PMC 文件清单](https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC13223217.1%2F)
+
+## 2026-12-01 · 剖面复算与应用任务
+
+8.1 mm、NA 0.15 的十一份额实物在 1200–1400 nm 每隔 20 nm 扫描一次。应用表把 Fig. 4d 的相对焦移和 Table S2 逐色的 FWHM、Strehl 及旁瓣／主瓣比分开登记。表内 ± 的统计类型与重复次数未给出，各行相对 27.76 mm 虚线的轴向位移也未列出。材料只支持器件级验证。[主文 pp.5–6 Fig. 4](https://www.nature.com/articles/s41467-026-71774-5.pdf#page=6) · [补件 p.26 Table S2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-71774-5/MediaObjects/41467_2026_71774_MOESM1_ESM.pdf#page=26)
+
+1200 nm 实测单剖面可从出版社工作簿 `41467_2026_71774_MOESM3_ESM.xlsx` 复算。文件 SHA256 为 `8aaf553ecc6397ade22fbe3af7131c687e515af2e19afe9c364d02abf6f191af`。在 `fig4d!A2:B54` 上保留原基线，53 个实验点的最高强度为 B28 = 0.123359470044788，半高为 0.061679735022394。主峰左侧在 23–24 行、右侧在 32–33 行穿越半高。每侧用相邻点线性插值，公式为 x₁ + (I半高 − I₁)(x₂ − x₁)/(I₂ − I₁)。左右交点分别为 −3.48775 和 +3.49454 μm，取未舍入交点之差得约 **6.9823 μm**，以本库由实测计算登记。作者的 **6.82 ± 0.06 μm** 来自 Table S2 首行，表中未说明采用此剖面的这一插值方法。当前材料缺独立复算二维 MTF 所需的焦面阵列。[出版社 Source Data](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-71774-5/MediaObjects/41467_2026_71774_MOESM3_ESM.xlsx)
+
+补件定位到两个独立模型。Note 2D、Fig. S6 将孔径面积分为九份，各谱线在同一设计焦距形成焦斑，只有 473、514、633 nm 三条可见光记录。Table S1 所举用途只解释选波长的动机。Note 3F、Fig. S14 给出直径 3 mm、焦距 10 mm 的三波长标靶成像模型。相干照明，物面和像面各为 2f（20 mm）；1000、1200、1400 nm 的单色模拟对应 e–g，同时照明对应 h。b–d 是相同共轭条件下的单色设计对照。作者展示 USAF Group 4，未给最细可辨组元、对比阈值或实拍。200 μm 是图中标尺。[Fig. S6](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-71774-5/MediaObjects/41467_2026_71774_MOESM1_ESM.pdf#page=9) · [Fig. S14](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-71774-5/MediaObjects/41467_2026_71774_MOESM1_ESM.pdf#page=15)
