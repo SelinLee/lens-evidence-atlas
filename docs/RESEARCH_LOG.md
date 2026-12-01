@@ -1963,3 +1963,13 @@ Baek 2022 为已有经典可见光研究。本批补同一 D 450 μm、NA 0.87�
 v0.3.133 通过校验、430 项测试、构建及差异检查。本机独立无头 Chrome 已在本地核验 44 条应用结果、13 个记录落点、70 次散点读数、6 种屏宽和 293 个发布文件，并检查可见光筛选、引用往返、分享和 CSV/SVG 导出。机构公告及两份原图均与重取文件的 SHA-256 相符。正式主文已核其索引全文，Wiley PDF 与补件直链在该会话返回 403。
 
 沿本作参考 55 接着查 Li 2024，南开作者组的主文及补件已重新取得。Fig. 4 与 Fig. S12 的滤色标靶、铬膜蜂图和无滤片彩片涉及不同拍摄条件，待逐项同步应用表。另外筛到尚未入库的 Li 2020 有效阿贝数双层消色差设计（Crossref 84 次，2026-12-01）。城大原版有解析与 FDTD 结果，可在可见光实物之后按模型补核。[Li 2024 原作](https://doi.org/10.1002/lpor.202300729) · [Li 2020 城大原版](https://scholars.cityu.edu.hk/files/84158766/82615455.pdf) · [Crossref](https://api.crossref.org/works/10.1364/OE.402478)
+
+## 2026-12-01 · Li 2024 三色显微实拍和 Li 2020 线聚焦模型
+
+上一批 [PR #307](https://github.com/SelinLee/lens-evidence-atlas/pull/307) 已合并并发布。公开站逐条核对 Hasegawa 的 44 条应用结果、13 个记录、70 次散点读数和 293 个文件。[主线校验](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46635559894) · [Pages 部署](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46635559522)
+
+复核 Junhao Li 2024 的两只实物。用途表将原先误记的“生物样品”更正为激光直写的铬膜蜂形图案。主镜在 490、570、700 nm 的实测焦距为 365、369、365 μm，三色跨度由本库复算为 4 μm。三色显微标靶均辨认到约 2.19 μm 的单线。有限物距的点源横向焦宽来自模型，换镜时作者采用不同 CCD 曝光。补入 20 条显微任务结果和 16 条元件聚焦结果。[原件与适用条件](RGB_APLANATIC_REVIEW_2026-11-18.md#2026-12-01-显微标靶铬膜图案及彩片的证据) · [显微成像任务](https://selinlee.github.io/lens-evidence-atlas/requirements-micro.html#rgb-aplanatic-microscopy)
+
+新增 Mengmeng Li 2020（Crossref 84 次，2026-12-01），其两种可见光双层柱面模型各有色差界限及功率结果。部分覆盖模型在 460–700 nm 报焦距差 <2 μm，全嵌入模型在 400–700 nm 报 <1.5 μm。两模型的带内模拟效率分别为 50% 与 42%。24 条比较记录关联两种几何、21 个带谱点标记的图幅及正文单列效率，另留 2 条单层色散对照。应用表新增 8 条线聚焦模型结果。[本批原件](LI_2020_ABBE_EVIDENCE_2026-12-01.md) · [宽带线聚焦任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#broadband-cylindrical-focus)
+
+v0.3.134 通过校验、432 项测试、构建和差异检查。本机独立无头 Google Chrome 在本地验过 44 条应用读数、33 个记录落点、116 次散点读数、6 种屏宽、三份原始 PDF 及全部 294 个发布文件。已核可见光筛选、分享、导出及出处往返。沿 Li 2024 后续引用已复核 Zhang 2025 的作者摘要，下一批优先区分 410 μm 镜的原始采集、标靶判读和神经网络恢复。Park 2026 同样出现在双层镜引用网络中，其分区和被引数仍未满足项目准入要求。[Zhang 原刊](https://onlinelibrary.wiley.com/doi/10.1002/lpor.202500460)
