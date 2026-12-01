@@ -906,3 +906,9 @@ Liu 等 2025 已纳入一篇、一件实物、六条记录。核实四个轴向�
 2026-12-01 已完成 Chung 与 Miller 2020 的可见光逆设计核查，按一个文献编号登记 25 组模型配置、64 条记录。应用任务已关联 450 nm 主副焦点、带内功率和加密采样等 18 条结果或条件。仍缺逐色焦位与 FWHM 数组、模型原始场及实验验证。[本次核查](CHUNG_2020_VISIBLE_INVERSE_DESIGN_2026-12-01.md)
 
 沿 Chung 参考 4 接续 Avayu 等 2017。已重新取得主文与补件，确认 Crossref 引用 427 次（2026-12-01）。复用既有文献号，重点补同一三层实物的 RGB 聚焦、固定面成像、红光宽度跨材料表述和功率积分条件，逐项回链应用表。[期刊原作](https://www.nature.com/articles/ncomms14992) · [已核器件](AVAYU_2017_REVIEW_2026-11-15.md)
+
+2026-12-01 已复核 Avayu 2017。三色激光焦斑、氙灯下白光焦点、LED 图案 CCD 实拍各自归到相应条件。红光主文与补件给出的 FWHM 差异、未配对的效率范围、离设计点的逐色焦距原表及 MTF 仍留待补证。[本批核查](AVAYU_2017_REVIEW_2026-11-15.md#2026-12-01--三种照明的用途与应用读数)
+
+下一篇回到指定本地文献库中的 Balli 2020。已重取官方 14 表 Source Data 工作簿和补件，Crossref 221 引（2026-12-01）。优先把 300 μm、f/20 实物的标靶成像、原图和盲去卷积结果归入应用表，和不同口径小透镜的焦差与效率测量分别关联。[原作](https://doi.org/10.1038/s41467-020-17646-y) · [Source Data](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-17646-y/MediaObjects/41467_2020_17646_MOESM3_ESM.xlsx)
+
+同期筛到 2026-11-24 正式上线的 RGB 消色差双层透镜（DOI 10.1002/adom.72066），Crossref 当日 0 引。武汉大学高影响力期刊指南列 Advanced Optical Materials 为中科院大类材料科学二区，页面未标明分区表版本；本次没有支持大类一区的证据，保留检索记录。[Crossref](https://api.crossref.org/works/10.1002/adom.72066) · [武汉大学期刊指南](https://topj.lib.whu.edu.cn/show.asp?cat=sci&id=12564)

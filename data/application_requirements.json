@@ -62,7 +62,9 @@
     "device-chen_visible_si_2018": "Chen 等 2018，期刊补充材料",
     "device-khor_achromatic_arxiv_2017": "Khorasaninejad 等 2017，作者稿 arXiv v1",
     "device-khor_achromatic_original_si_2017": "Khorasaninejad 等 2017，ACS 原始补件",
-    "device-chung_inverse_pdf_2020": "Chung 与 Miller 2020，耶鲁作者组存档的正式期刊 PDF"
+    "device-chung_inverse_pdf_2020": "Chung 与 Miller 2020，耶鲁作者组存档的正式期刊 PDF",
+    "device-avayu_composite_pdf_2017": "Avayu 等 2017，期刊正式主文 PDF",
+    "device-avayu_composite_si_2017": "Avayu 等 2017，期刊补充材料"
   },
   "applications": [
     {
@@ -2117,7 +2119,7 @@
               "name": "全彩图案实拍与物方图案条件",
               "importance": "条件项",
               "why": "与输入图案对照可检查实际成像范围和可见细节。",
-              "basis": "三组实验与参考图分别配对",
+              "basis": "Chang 的全彩实拍与参考图，以及 Avayu 的 LED 投影图样和 CCD 像",
               "basisRefs": [
                 {
                   "source_id": "device-chang_dispersion_pmc_pdf_2024",
@@ -2128,6 +2130,21 @@
                   "source_id": "device-chang_dispersion_pmc_pdf_2024",
                   "location": "Fig. 4E–J，三幅采集图像与对应源图",
                   "anchor": "#page=7"
+                },
+                {
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=7",
+                  "location": "补件 PDF p.7，Fig. S7a 投影输入与 b 彩色 CCD 输出"
+                },
+                {
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=10",
+                  "location": "补件 PDF p.10，Imaging with the metasurface lens，投影尺寸与收集物镜"
+                },
+                {
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=6",
+                  "location": "主文 PDF p.6，Experimental optical set-up，氙灯、线偏振 OPO 及 LED 投影器"
                 }
               ],
               "requirement": "指定输入图案、物方尺度、照明、相机和色彩评价方法。原文作定性比较。",
@@ -2152,6 +2169,36 @@
                   "anchor": "#page=6",
                   "study_id": "chang2024",
                   "record_id": "chang2024_d400_lcd"
+                },
+                {
+                  "kind": "三层透镜实拍 · 投影输入与 CCD 输出",
+                  "value": "RGB 字样 → 彩色 CCD",
+                  "conditions": "Fig. S7a 为 LED 投影图样，b 为透镜所成的像，由物镜继像至彩色 CCD。成像曝光、原色中心波长及逐色调焦程序未报告。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_imaging",
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=7",
+                  "location": "补件 PDF p.7，Fig. S7a 投影输入与 b 彩色 CCD 输出"
+                },
+                {
+                  "kind": "测试条件 · 物方投影尺寸",
+                  "value": "约 500 μm",
+                  "conditions": "4f 光路将图案缩小到三层透镜的视野。该尺度描述投影物，透镜有效口径另待核实。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_imaging",
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=10",
+                  "location": "补件 PDF p.10，Imaging with the metasurface lens，投影尺寸与收集物镜"
+                },
+                {
+                  "kind": "测试条件 · 收集物镜",
+                  "value": "20×，NA 0.42",
+                  "conditions": "Mitutoyo 物镜把三层透镜所成的像送到彩色 CCD。超透镜自身 NA、实际系统放大率及场角待核。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_imaging",
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=10",
+                  "location": "补件 PDF p.10，Imaging with the metasurface lens，投影尺寸与收集物镜"
                 }
               ]
             }
@@ -5024,6 +5071,221 @@
                 }
               ],
               "importance": "条件项"
+            }
+          ]
+        },
+        {
+          "id": "three-color-common-focus",
+          "title": "让三个离散可见波长聚在同一焦区",
+          "goal": "在同一实物上核对各色的轴向焦位、焦斑和进入主焦点的功率，并检验偏离三个设计波长后的残余色差。",
+          "metrics": [
+            {
+              "id": "axial",
+              "name": "三色焦位与白光焦点",
+              "importance": "关键项",
+              "why": "逐色比较最佳焦位可量化轴向色差。宽谱照明能显示合成焦点。",
+              "basis": "实物在激光与氙灯下分别测量",
+              "basisRefs": [
+                {
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，Fig. 3f–i 及下方两段，圆圈为三层透镜的实测焦位"
+                },
+                {
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=4",
+                  "location": "主文 PDF p.4，右栏氙灯白光对照，Fig. 3b 见下页"
+                },
+                {
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=3",
+                  "location": "补件 PDF p.3，Fig. S3，实测焦位圆圈及分段理论曲线"
+                },
+                {
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=6",
+                  "location": "主文 PDF p.6，Experimental optical set-up，氙灯、线偏振 OPO 及 LED 投影器"
+                }
+              ],
+              "requirement": "需约定参考面、各色实际波长和允许的轴向偏差。作者将三层透镜与普通 FZP 对照，未给验收阈值。",
+              "gap": "Fig. 3i 和补图 S3 的横轴为波长（nm）、纵轴为焦距（mm）。逐色焦位及误差只见图。缺少原表，无法给出三色的精确峰间差。",
+              "results": [
+                {
+                  "kind": "实测条件 · 三色激光",
+                  "value": "450、550、650 nm",
+                  "conditions": "Fig. 3f–h 为三层元件，i 中圆圈为其焦位。作者还在设计波长之外测得残余色散，见补图 S3。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_rgb_summary",
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，Fig. 3f–i 及下方两段，圆圈为三层透镜的实测焦位"
+                },
+                {
+                  "kind": "氙灯实测 · 整体焦点距镜面",
+                  "value": "1 mm",
+                  "conditions": "非偏振氙弧灯照明。正文描述白色焦点距透镜 1 mm，Fig. 3b 的 y–z 图作了显示对比度归一化。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_rgb_xenon",
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=4",
+                  "location": "主文 PDF p.4，右栏氙灯白光对照，Fig. 3b 见下页",
+                  "overview": "Avayu 2017，三层透镜在氙灯白光下的焦点位置"
+                }
+              ]
+            },
+            {
+              "id": "width",
+              "name": "各色最佳焦点的焦斑半高全宽",
+              "importance": "关键项",
+              "why": "焦斑宽度表征各色在自身焦面所能集中的范围。与共同探测面上的成像表现比较还需要固定面测量。",
+              "basis": "激光焦斑、轴向扫描方法及红光剖面",
+              "basisRefs": [
+                {
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=4",
+                  "location": "主文 PDF p.4，Fig. 2a–e、图下左栏焦宽与效率段"
+                },
+                {
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=10",
+                  "location": "补件 PDF p.10，Focal spot characterisation 与 Eq. (2)"
+                },
+                {
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=4",
+                  "location": "补件 PDF p.4，Fig. S4a/b 图注，轴扫宽度与计算焦点"
+                }
+              ],
+              "requirement": "按实际波长、横向方向及评价面报告半高全宽。作者未给应用允许的最大焦宽。",
+              "gap": "蓝绿未单列 x、y 方向。红光的两份材料给出不同宽度，未获统一计算定义、原始阵列、物方像素或定位误差，合并值留空。",
+              "results": [
+                {
+                  "kind": "轴扫条件 · 焦面定位",
+                  "value": "20 个轴向位置",
+                  "conditions": "在预期焦区逐面测 Gaussian 光束宽度，按 Eq. (2) 拟合传播以定位焦面和束腰。实际扫描步长未给。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_rgb_summary",
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=10",
+                  "location": "补件 PDF p.10，Focal spot characterisation 与 Eq. (2)"
+                },
+                {
+                  "kind": "450 nm · 实测焦斑 FWHM",
+                  "value": "2.11 μm",
+                  "conditions": "蓝光激光在相应焦点的作者报告值。Fig. 2a 为二维焦斑。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_rgb_450",
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=4",
+                  "location": "主文 PDF p.4，Fig. 2a–e、图下左栏焦宽与效率段"
+                },
+                {
+                  "kind": "550 nm · 实测焦斑 FWHM",
+                  "value": "2.43 μm",
+                  "conditions": "绿光激光在相应焦点的作者报告值。Fig. 2b 为二维焦斑。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_rgb_550",
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=4",
+                  "location": "主文 PDF p.4，Fig. 2a–e、图下左栏焦宽与效率段"
+                },
+                {
+                  "kind": "650 nm · 主文的 x 向实测剖面",
+                  "value": "2.6 μm",
+                  "conditions": "Fig. 2d 中对 Fig. 2c 焦斑的横向剖面作 Gaussian 拟合，图中明确标数。正文也报告此值。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_rgb_650",
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=4",
+                  "location": "主文 PDF p.4，Fig. 2a–e、图下左栏焦宽与效率段"
+                },
+                {
+                  "kind": "650 nm · 补件从实测拟合焦面提取",
+                  "value": "2.3 μm",
+                  "conditions": "Fig. S4b 以轴向实测宽度拟合传播；2.3 μm 来自图注对计算焦点 FWHM 的表述。作者未解释与主文读数的差异。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_rgb_650",
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=4",
+                  "location": "补件 PDF p.4，Fig. S4a/b 图注，轴扫宽度与计算焦点"
+                }
+              ]
+            },
+            {
+              "id": "power",
+              "name": "主焦点收光效率与分母",
+              "importance": "关键项",
+              "why": "相同入射功率下，各色进入主焦点的比例影响信号强弱。",
+              "basis": "作者对每种激光的测量和束腰功率口径",
+              "basisRefs": [
+                {
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=4",
+                  "location": "主文 PDF p.4，Fig. 2a–e、图下左栏焦宽与效率段"
+                },
+                {
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=10",
+                  "location": "补件 PDF p.10，Lens efficiency calculation，校准 CMOS 测两个功率"
+                }
+              ],
+              "requirement": "比较时统一积分焦面、接收区域与透镜入射功率。文中未给应用最低效率。",
+              "gap": "正文只给三色实测范围，未给各色配对或均值。束腰积分的形状、半径或直径及误差待补。",
+              "results": [
+                {
+                  "kind": "三色实测 · 聚焦效率范围",
+                  "value": "5.8–8.7%",
+                  "conditions": "三层透射透镜的三种激光，效率定义为主焦点功率除以入射透镜的总功率。作者未将端点对应到某个颜色。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_rgb_summary",
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=4",
+                  "location": "主文 PDF p.4，Fig. 2a–e、图下左栏焦宽与效率段"
+                },
+                {
+                  "kind": "测试条件 · 束腰区域覆盖功率",
+                  "value": "约 86%",
+                  "conditions": "用校准 CMOS 测主焦点功率和入射功率。作者报告在拟合束腰处选取的积分区域所覆盖的功率比例。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_rgb_summary",
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=10",
+                  "location": "补件 PDF p.10，Lens efficiency calculation，校准 CMOS 测两个功率"
+                }
+              ]
+            },
+            {
+              "id": "leakage",
+              "name": "设计波长处的残余光功率",
+              "importance": "条件项",
+              "why": "相对主光束的非目标颜色功率反映通道串扰，会影响颜色分离。",
+              "basis": "正文讨论层间串扰及离设计点的色散",
+              "basisRefs": [
+                {
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，Fig. 3f–i 及下方两段，圆圈为三层透镜的实测焦位"
+                },
+                {
+                  "source_id": "device-avayu_composite_si_2017",
+                  "anchor": "#page=3",
+                  "location": "补件 PDF p.3，Fig. S3，实测焦位圆圈及分段理论曲线"
+                }
+              ],
+              "requirement": "须声明比较通道、检测位置和功率参考。若应用需逐通道配准或抑制指标，需另取依据。",
+              "gap": "未给各颜色对的功率矩阵、横向位移或各通道出现的场点。",
+              "results": [
+                {
+                  "kind": "实测 · 其他颜色残余功率上界",
+                  "value": "<10%（相对主束）",
+                  "conditions": "作者在设计波长给出其他颜色的残余功率相对于主光束的上界。Fig. S3 报告的是另一项随波长变化的轴向焦位。",
+                  "study_id": "avayu2017",
+                  "record_id": "avayu2017_rgb_residual",
+                  "source_id": "device-avayu_composite_pdf_2017",
+                  "anchor": "#page=5",
+                  "location": "主文 PDF p.5，Fig. 3f–i 及下方两段，圆圈为三层透镜的实测焦位"
+                }
+              ]
             }
           ]
         }

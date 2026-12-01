@@ -1909,3 +1909,11 @@ v0.3.126 的校验、422 项测试、构建与差异检查通过。本地独立�
 新增 Chung 与 Miller 2020 一个文献编号、25 组模型配置与 64 条记录。NA 0.9 常截面模型在 450 nm 的轴向主、副焦点分别为 3.0 和 1.9 μm。应用需求表新增可见光聚焦任务的五项指标、18 条结果或条件，涵盖几何、焦位、带内效率、光谱采样、网格收敛。显微、集成和可穿戴均保留作者展望层级。NA 0.1 的两处焦距表述有差异，精确单值留空；逐色实验焦移、MTF 和效率仍缺。[原始记录与版本](CHUNG_2020_VISIBLE_INVERSE_DESIGN_2026-12-01.md) · [应用任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#visible-focus-inverse-design)
 
 v0.3.127 通过项目校验、425 项测试、构建和差异检查。独立无头 Chrome 的本地验收包括 18 条应用读数、13 个记录落点、55 次散点读数、6 种屏宽和正式 PDF 校验值。沿本文参考 4 重新取得 Avayu 2017 期刊原文与补件，下一批核对三色实物的焦斑和成像任务。[Avayu 原作](https://www.nature.com/articles/ncomms14992)
+
+## 2026-12-01 · Avayu 三色激光、白光焦点与彩色图案实拍
+
+上一批 [PR #301](https://github.com/SelinLee/lens-evidence-atlas/pull/301) 已合并到主线并发布。独立无头 Chrome 在线核过 18 条应用读数、13 个器件记录落点、55 次散点读数和 291 个发布文件。[主线校验](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46617221689) · [Pages 部署](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46617221906)
+
+本批复用 Avayu 2017 的文献号，补一条同器件的氙灯白光焦点记录（距镜面 1 mm），清除 LED 投影成像记录中原先混入的激光波长列表。聚焦应用新增离散三色共焦任务，4 项指标、10 条读数或条件；相机应用的全彩图案实拍指标加 3 条。红光主文 2.6 μm 与补件 2.3 μm 的取值过程分别可查，两处差异仍未消解。单色焦位、对应波长的效率、原始 PSF 和 MTF 仍缺。[本批原始核查](AVAYU_2017_REVIEW_2026-11-15.md#2026-12-01--三种照明的用途与应用读数)
+
+v0.3.128 校验、426 项测试、构建和差异检查通过。本机独立无头 Chrome 在本地从两个应用页点验 13 条读数、7 个记录落点、12 次散点读数，核对主文与补件 PDF、完整与可见光筛选和 6 种屏宽。下一篇复核指定目录中的 Balli 2020，主文、官方工作簿和补件已定位。[Balli 原作](https://doi.org/10.1038/s41467-020-17646-y)
