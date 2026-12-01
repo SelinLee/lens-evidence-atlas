@@ -455,6 +455,15 @@ export function validateDevices(d,catalog){
     r.values.mtf_curve?.processing_stage===chartFrequency.processing_stage)) ||
   !chartFrequency.target || !chartFrequency.processing_stage
  ))errors.push('resolved chart frequency context');
+ const channelFactor = r.values.color_channel_ratio_factor;
+ if (channelFactor?.value != null && (
+  !Number.isFinite(channelFactor.value) || channelFactor.value < 0 ||
+  channelFactor.basis !== 'reconstruction' || !channelFactor.processing_stage ||
+  !channelFactor.numerator_channel || !channelFactor.reference_channel ||
+  channelFactor.numerator_channel === channelFactor.reference_channel ||
+  ![channelFactor.numerator_wavelength_nm, channelFactor.reference_wavelength_nm].every(n => Number.isFinite(n) && n > 0) ||
+  channelFactor.numerator_wavelength_nm === channelFactor.reference_wavelength_nm
+ )) errors.push('color channel ratio context');
  const chartContrast=r.values.reported_chart_contrast;
  if(Number.isFinite(chartContrast?.value) && (
   chartContrast.value<0 || chartContrast.value>1 || chartContrast.basis!=='derived_from_measurement' ||
