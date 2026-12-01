@@ -349,3 +349,31 @@ test('Jiahao Wang pairs microwave focus width and efficiency with the measured s
   assert.ok(simulations.every(r => r.values.chromatic.basis === 'model' && !r.values.efficiency_band_mean_pct));
   assert.ok(rows.every(r => !r.visible_light_use));
 });
+
+test('Chang links the white-light target, extracted camera channels and seven single-wavelength PSF measurements', () => {
+  const study = catalog.achromaticApplications.studies.chang2024;
+  const task = data.applications.find(a => a.id === 'camera').tasks.find(t => t.id === 'white-light-color-chart');
+  const metric = id => task.metrics.find(m => m.id === id);
+  const target = result => records.get('metalens/' + result.record_id);
+  const white = target(metric('chart-detail').results[0]);
+  assert.equal(study.record, white.id);
+  assert.equal(white.values.resolved_test_frequency_lpmm.value, 57);
+  assert.equal(white.values.resolved_test_line_width_um.value, 8.77);
+  const channels = metric('color-channels').results.map(target);
+  assert.deepEqual(channels.map(r => r.values.chromatic.chart_channel), ['red','green','blue','gray']);
+  assert.ok(channels.every(r => r.values.chromatic.same_color_camera_frame && r.values.resolved_test_frequency_lpmm.value === null && !r.values.wavelength_nm));
+  const spectral = metric('psf-mtf').results.map(target);
+  assert.deepEqual(spectral.map(r => r.values.wavelength_nm.value), [400,450,500,550,600,650,700]);
+  for (const r of spectral) {
+    assert.equal(r.specimen_id, 'd400');
+    assert.equal(r.values.mtf_curve.basis, 'derived_from_measurement');
+    assert.deepEqual(r.values.mtf_curve.directions, ['tangential','sagittal']);
+    assert.equal(r.values.mtf_curve.data_availability.raw_psf, null);
+    assert.equal(r.values.mtf_curve.data_availability.author_numeric_mtf, null);
+    assert.equal(r.values.author_reported_mtf_cutoff_lpmm.value, null);
+    assert.equal(r.values.measured_focal_um.value, null);
+  }
+  const lcd = target(metric('color-scenes').results[0]);
+  assert.equal(lcd.values.illumination.object_pattern_reduction_factor, 15);
+  assert.notEqual(lcd.specimen_id, white.specimen_id);
+});

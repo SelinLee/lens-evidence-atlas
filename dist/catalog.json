@@ -1302,6 +1302,10 @@
       "wireless_power": {
         "label": "无线能量传输",
         "domains": []
+      },
+      "multispectral": {
+        "label": "多光谱成像",
+        "domains": []
       }
     },
     "studies": {
@@ -1433,17 +1437,34 @@
       },
       "chang2024": {
         "source": "chang_dispersion_2024",
-        "record": "chang2024_d400",
+        "record": "chang2024_d400_usaf_white",
         "metrics": [
           "diameter_um",
-          "na"
+          "na",
+          "resolved_test_frequency_lpmm",
+          "resolved_test_line_width_um"
         ],
         "needs": [
           {
             "application": "camera",
             "stage": "demonstrated",
-            "location": "摘要及 400 μm 镜全彩成像实验",
-            "need": "用 400 μm、NA 0.02 的镜片验证全可见光彩色图像再现。"
+            "source": "chang_dispersion_pmc_pdf_2024",
+            "location": "主文 p.5 成像段、p.6 彩色图案段、p.7 Fig. 4A–J 与 p.8 光路",
+            "need": "同片白光实拍 G5E6（57 lp/mm、8.77 μm），蓝绿可辨、红不可辨；另拍三幅 LCD 全彩图案。"
+          },
+          {
+            "application": "micro",
+            "stage": "proposed",
+            "source": "chang_dispersion_pmc_pdf_2024",
+            "location": "主文 p.7 Discussion 末段，broadband achromatic objective lenses for microscopy",
+            "need": "作者展望宽带消色差显微物镜。所展示的两组目标为 USAF 靶与 LCD 图案。"
+          },
+          {
+            "application": "multispectral",
+            "stage": "proposed",
+            "source": "chang_dispersion_pmc_pdf_2024",
+            "location": "主文 p.7 Discussion 末段，imaging lenses in multi-spectral imaging systems",
+            "need": "作者提出将这类透镜用于多光谱成像系统。相机演示只给白光标靶与全彩图案。"
           }
         ]
       },
@@ -2891,7 +2912,10 @@
       "device-wang_metaaxicon_si_2026": "Wang 等 2026，正式补件",
       "device-wang_spin_pdf_2025": "J. Wang 等 2025，PhotoniX 正式 PDF",
       "device-wang_spin_si_2025": "J. Wang 等 2025，补件 DOCX",
-      "device-wang_spin_fig5_2025": "J. Wang 等 2025，期刊 Fig. 5 原图"
+      "device-wang_spin_fig5_2025": "J. Wang 等 2025，期刊 Fig. 5 原图",
+      "device-chang_dispersion_pmc_pdf_2024": "Chang 等 2024，正式主文 PDF",
+      "device-chang_dispersion_cloud_si_2024": "Chang 等 2024，正式补件 PDF",
+      "device-chang_dispersion_cloud_review_2024": "Chang 等 2024，期刊公开审稿回应"
     },
     "applications": [
       {
@@ -4197,6 +4221,276 @@
                     "location": "S6，Fig. S5a 及其后 T1–T6 的标靶频率列表",
                     "study_id": "wang2026metaaxicon",
                     "record_id": "wang2026metaaxicon_captured_t1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "white-light-color-chart",
+            "title": "在同一张白光图像中检验分色条纹分辨率",
+            "goal": "核对整幅彩色图、各相机通道和独立单色 MTF 的证据，以及实拍全彩物体时的光路。",
+            "metrics": [
+              {
+                "id": "chart-detail",
+                "name": "白光整幅图可辨的最细条纹",
+                "importance": "验收项",
+                "why": "最细可辨组元给出整机在物方能分开的细节尺度。",
+                "basis": "作者按 USAF 1951 靶最细可辨组元判读",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chang_dispersion_pmc_pdf_2024",
+                    "location": "Full-color imaging tests 首段，G5E6 的物方空间频率和线宽",
+                    "anchor": "#page=5"
+                  },
+                  {
+                    "source_id": "device-chang_dispersion_pmc_pdf_2024",
+                    "location": "Fig. 4A–D，白光原照与分色面板",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "source_id": "device-chang_dispersion_pmc_pdf_2024",
+                    "location": "Methods 成像光路与 0.5 mm 选镜针孔",
+                    "anchor": "#page=8"
+                  }
+                ],
+                "requirement": "先约定物方靶、照明光谱、像面和定量判读条件。论文报告本次达到的组元，未指定应用的最低线对数。",
+                "gap": "场点、条纹方向的分别判读、对比阈值与重复测量误差待核。",
+                "results": [
+                  {
+                    "kind": "白光图实测 · 作者判读",
+                    "value": "57 lp/mm",
+                    "conditions": "400 μm、名义 NA 0.02 的镜片与 30 mm 消色差双胶合管镜组成 2f–2f 中继。白光照明，彩色 CCD 成像，最细可辨组元为 G5E6。",
+                    "source_id": "device-chang_dispersion_pmc_pdf_2024",
+                    "location": "Full-color imaging tests 首段，G5E6 的物方空间频率和线宽",
+                    "anchor": "#page=5",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_usaf_white",
+                    "overview": "Chang 2024，同一张白光照片的 USAF 标靶"
+                  },
+                  {
+                    "kind": "同一组元的物方线宽",
+                    "value": "8.77 μm",
+                    "conditions": "G5E6 的一条线宽，对应线对周期约 17.54 μm；0.5 mm 针孔选出目标镜片。",
+                    "source_id": "device-chang_dispersion_pmc_pdf_2024",
+                    "location": "Full-color imaging tests 首段，G5E6 的物方空间频率和线宽",
+                    "anchor": "#page=5",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_usaf_white"
+                  }
+                ]
+              },
+              {
+                "id": "color-channels",
+                "name": "同一曝光中各通道的条纹可辨性",
+                "importance": "关键项",
+                "why": "整幅图还能分开线条时，个别颜色通道可能已经丢失这一级细节。",
+                "basis": "Fig. 4 分色图与 Fig. S12 横跨三条线的强度剖面",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chang_dispersion_pmc_pdf_2024",
+                    "location": "Fig. 4A–D，白光原照与分色面板",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Note S9，同一张彩色 CCD 原照与 9 条相邻截线",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S12a–d，横轴像素，纵轴强度 (a.u.)",
+                    "anchor": "#page=23"
+                  }
+                ],
+                "requirement": "在同一靶、像面和曝光下分别判读各通道，注明线对频率与判据。此处按作者对 G5E6 的判读登记。",
+                "gap": "相机 RGB 响应曲线、分通道极限频率及数值对比度待核。",
+                "results": [
+                  {
+                    "kind": "同帧分色 · 红",
+                    "value": "红通道不可辨",
+                    "conditions": "G5E6，57 lp/mm。Fig. 4B 提取红通道，S12a 取 9 条相邻截线的平均。",
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S12a，红通道；判读见 Note S9 pp.9–10",
+                    "anchor": "#page=23",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_usaf_red"
+                  },
+                  {
+                    "kind": "同帧分色 · 绿",
+                    "value": "绿通道可辨，对比度较低",
+                    "conditions": "G5E6，57 lp/mm。Fig. 4C 和 S12b 为同一帧绿通道。对比降低的讨论见 Note S5。",
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S12b，绿通道；Notes S5、S9",
+                    "anchor": "#page=23",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_usaf_green"
+                  },
+                  {
+                    "kind": "同帧分色 · 蓝",
+                    "value": "蓝通道可辨",
+                    "conditions": "G5E6，57 lp/mm。Fig. 4D 和 S12c 为同一帧蓝通道。",
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S12c，蓝通道；Note S9 pp.9–10",
+                    "anchor": "#page=23",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_usaf_blue"
+                  },
+                  {
+                    "kind": "作者由实拍转换",
+                    "value": "灰度剖面接近绿通道",
+                    "conditions": "同一位置，经 MATLAB rgb2gray 转换。作者用此剖面解释白光整图仍可辨 G5E6。",
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S12d，灰度；解释见 Note S9 p.10",
+                    "anchor": "#page=23",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_usaf_gray"
+                  }
+                ]
+              },
+              {
+                "id": "psf-mtf",
+                "name": "单色 PSF 推算的弧矢与切向 MTF",
+                "importance": "关键项",
+                "why": "单色对比传递随空间频率变化，有助于解释白光靶各颜色的表现。",
+                "basis": "Fig. S6 七面板及 Note S5 的变换方法",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Note S5，二维 PSF 作二维傅里叶变换后取模，讨论 57 lp/mm",
+                    "anchor": "#page=6"
+                  },
+                  {
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S6，七个波长的弧矢、切向与理想 MTF",
+                    "anchor": "#page=17"
+                  },
+                  {
+                    "source_id": "device-chang_dispersion_pmc_pdf_2024",
+                    "location": "Methods，单色 CCD 焦场测量与数据可得性声明",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "source_id": "device-chang_dispersion_cloud_review_2024",
+                    "location": "审稿 PDF pp.20–21，作者回复第 5 个问题及随后引用的补件文字，红通道波长措辞有别。",
+                    "anchor": "#page=20"
+                  }
+                ],
+                "requirement": "比较 MTF 时需约定波长、场点、方向、焦面、评价频率和归一化方法。论文未给本任务的 MTF 验收阈值。",
+                "gap": "本栏列原图的测量波长。MTF 数表、原始 PSF、物方采样、场点、焦面选择和归一化方法待核。",
+                "results": [
+                  {
+                    "kind": "作者由实测 PSF 计算 · 曲线波长",
+                    "value": "400 nm",
+                    "conditions": "单色焦场；蓝线切向、橙线弧矢，横轴 cycles/mm，纵轴 MTF (a.u.)。",
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S6，400 nm 面板，图例与焦场来源见图注",
+                    "anchor": "#page=17",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_mtf_400"
+                  },
+                  {
+                    "kind": "作者由实测 PSF 计算 · 曲线波长",
+                    "value": "450 nm",
+                    "conditions": "单色焦场；蓝线切向、橙线弧矢，横轴 cycles/mm，纵轴 MTF (a.u.)。Note S5 称 57 lp/mm 仍有清楚对比。",
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S6，450 nm 面板，图例与焦场来源见图注",
+                    "anchor": "#page=17",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_mtf_450"
+                  },
+                  {
+                    "kind": "作者由实测 PSF 计算 · 曲线波长",
+                    "value": "500 nm",
+                    "conditions": "单色焦场；蓝线切向、橙线弧矢，横轴 cycles/mm，纵轴 MTF (a.u.)。",
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S6，500 nm 面板，图例与焦场来源见图注",
+                    "anchor": "#page=17",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_mtf_500"
+                  },
+                  {
+                    "kind": "作者由实测 PSF 计算 · 曲线波长",
+                    "value": "550 nm",
+                    "conditions": "单色焦场；蓝线切向、橙线弧矢，横轴 cycles/mm，纵轴 MTF (a.u.)。Note S5 称 57 lp/mm 已接近截止。",
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S6，550 nm 面板，图例与焦场来源见图注",
+                    "anchor": "#page=17",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_mtf_550"
+                  },
+                  {
+                    "kind": "作者由实测 PSF 计算 · 曲线波长",
+                    "value": "600 nm",
+                    "conditions": "单色焦场；蓝线切向、橙线弧矢，横轴 cycles/mm，纵轴 MTF (a.u.)。正式 Note S5 用该波长解释红通道。作者审稿回应另提 650 nm。",
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S6，600 nm 面板，图例与焦场来源见图注",
+                    "anchor": "#page=17",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_mtf_600"
+                  },
+                  {
+                    "kind": "作者由实测 PSF 计算 · 曲线波长",
+                    "value": "650 nm",
+                    "conditions": "单色焦场；蓝线切向、橙线弧矢，横轴 cycles/mm，纵轴 MTF (a.u.)。",
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S6，650 nm 面板，图例与焦场来源见图注",
+                    "anchor": "#page=17",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_mtf_650"
+                  },
+                  {
+                    "kind": "作者由实测 PSF 计算 · 曲线波长",
+                    "value": "700 nm",
+                    "conditions": "单色焦场；蓝线切向、橙线弧矢，横轴 cycles/mm，纵轴 MTF (a.u.)。",
+                    "source_id": "device-chang_dispersion_cloud_si_2024",
+                    "location": "Fig. S6，700 nm 面板，图例与焦场来源见图注",
+                    "anchor": "#page=17",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_mtf_700"
+                  }
+                ]
+              },
+              {
+                "id": "color-scenes",
+                "name": "全彩图案实拍与物方图案条件",
+                "importance": "条件项",
+                "why": "与输入图案对照可检查实际成像范围和可见细节。",
+                "basis": "三组实验与参考图分别配对",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chang_dispersion_pmc_pdf_2024",
+                    "location": "Full-color imaging tests 末段，全高清屏幕与 15 倍缩小",
+                    "anchor": "#page=6"
+                  },
+                  {
+                    "source_id": "device-chang_dispersion_pmc_pdf_2024",
+                    "location": "Fig. 4E–J，三幅采集图像与对应源图",
+                    "anchor": "#page=7"
+                  }
+                ],
+                "requirement": "指定输入图案、物方尺度、照明、相机和色彩评价方法。原文作定性比较。",
+                "gap": "缺少通道配准误差、色差量化、独立色彩标定和场边画质量值。",
+                "results": [
+                  {
+                    "kind": "全彩实拍",
+                    "value": "3 幅图案",
+                    "conditions": "Fig. 4E、G、I 是实拍图，F、H、J 为对应参考图。作者指出针孔限制了边缘光线。",
+                    "source_id": "device-chang_dispersion_pmc_pdf_2024",
+                    "location": "Fig. 4E–J，三幅采集图像与对应源图",
+                    "anchor": "#page=7",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_lcd"
+                  },
+                  {
+                    "kind": "测试条件 · 物方投影",
+                    "value": "15× 缩小",
+                    "conditions": "全高清 LCD 上的图案经倒置显微系统缩小并投到超透镜物面。",
+                    "source_id": "device-chang_dispersion_pmc_pdf_2024",
+                    "location": "Full-color imaging tests 末段，全高清屏幕与 15 倍缩小",
+                    "anchor": "#page=6",
+                    "study_id": "chang2024",
+                    "record_id": "chang2024_d400_lcd"
                   }
                 ]
               }

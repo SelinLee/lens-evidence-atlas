@@ -382,6 +382,11 @@ export function validateDevices(d,catalog){
   aoi.angle_reference!=='incident_beam_to_optical_axis'||
   (aoi.azimuth_deg!==null&&!(Number.isFinite(aoi.azimuth_deg)&&aoi.azimuth_deg>=0&&aoi.azimuth_deg<360))||
   !r.values.psf_protocol?.value))errors.push('PSF incidence angle context');
+ const chartFrequency=r.values.resolved_test_frequency_lpmm;
+ if(Number.isFinite(chartFrequency?.value) && (
+  chartFrequency.value<=0 || !['measured','derived_from_measurement'].includes(chartFrequency.basis) ||
+  !chartFrequency.target || !chartFrequency.processing_stage
+ ))errors.push('resolved chart frequency context');
  const contrast=r.values.system_contrast_protocol;
  if(contrast){
   const waves=contrast.sample_wavelengths_nm,lambda=r.values.wavelength_nm?.value;

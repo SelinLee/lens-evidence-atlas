@@ -6,7 +6,7 @@ const get=id=>lens.rows.find(r=>r.id===id).values;
 
 test('Chang new cloud copies retain the same curves-only audit and do not manufacture raw MTF or PSF',()=>{
  const v=get('chang2024_d400').mtf_curve,a=v.data_availability;
- assert.equal(a.checked_on,'2026-11-15');assert.equal(a.status,'curves_only');assert.equal(a.cloud_inventory_objects,10);assert.equal(a.cloud_inventory_truncated,false);assert.equal(a.cloud_copies_identical_to_previously_checked,true);
+ assert.equal(a.checked_on,'2026-12-01');assert.equal(a.status,'curves_only');assert.equal(a.cloud_inventory_objects,10);assert.equal(a.cloud_inventory_truncated,false);assert.equal(a.cloud_copies_identical_to_previously_checked,true);
  for(const k of ['raw_psf','author_numeric_mtf','independently_recomputed_mtf','object_plane_pixel_size_um','normalization_method'])assert.equal(a[k],null);
  assert.equal(atlas.sources.get('device-chang_dispersion_si_2024').checked_on,'2026-11-14');
  for(const id of ['cloud','cloud_si','cloud_review'])assert.ok(valueSources(v).includes('device-chang_dispersion_'+id+'_2024'));
