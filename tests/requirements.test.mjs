@@ -300,3 +300,27 @@ test('Wang fluorescence uses the existing microscope scan record, with the two o
   draft.applications.find(app => app.id === 'bio').tasks[0].metrics[0].results[0].record_domain = 'metalens';
   assert.throws(() => validate(draft), /study record/);
 });
+
+test('Wang off-axis camera distinguishes model bounds, experimental field labels, and the restored T1 result', () => {
+  const task = data.applications.find(app => app.id === 'camera').tasks.find(t => t.id === 'off-axis-color-field');
+  const metric = id => task.metrics.find(m => m.id === id);
+  const rows = id => metric(id).results.map(r => records.get('metalens/' + r.record_id));
+  const [stitched, captured] = rows('stitched-field');
+  assert.equal(catalog.achromaticApplications.studies.wang2026metaaxicon.record, stitched.id);
+  assert.equal(stitched.values.fov_deg.basis, 'reconstruction');
+  assert.equal(captured.values.fov_deg.basis, 'reported_configuration');
+  assert.equal(rows('field-consistency')[0].values.psf_protocol.design_ncc_minimum, .9);
+  const [model] = rows('lateral-color');
+  assert.equal(model.values.chromatic.basis, 'model');
+  assert.deepEqual(model.values.chromatic.bound, {operator:'lt',value:.1,unit:'μm'});
+  assert.deepEqual(rows('psf-field').map(r => r.values.psf_protocol.field_theta_y_deg), [4,2.5,5,4.62,2.50]);
+  for (const row of rows('psf-field')) {
+    assert.equal(row.values.chromatic.value, null);
+    assert.equal(row.values.wavelength_nm.value, null);
+    assert.equal(row.values.psf_protocol.evaluation_plane_um, 21000);
+  }
+  const [after, before] = rows('angular-detail');
+  assert.equal(after.values.restored_angular_resolution_lp_mrad.value, 3.76);
+  assert.equal(before.values.restored_angular_resolution_lp_mrad.value, null);
+  assert.ok(task.metrics.flatMap(m => m.results).every(r => !records.get('metalens/' + r.record_id).comparison_exclusion));
+});

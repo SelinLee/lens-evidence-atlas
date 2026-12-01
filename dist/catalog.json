@@ -2072,7 +2072,7 @@
       },
       "wang2026metaaxicon": {
         "source": "wang_metaaxicon_pdf_2026",
-        "record": "wang2026metaaxicon_array_captured",
+        "record": "wang2026metaaxicon_array_restored",
         "metrics": [
           "fov_deg"
         ],
@@ -2080,8 +2080,9 @@
           {
             "application": "camera",
             "stage": "demonstrated",
-            "location": "摘要，Figs. 5–6",
-            "need": "用集成阵列相机采集离轴视场并经恢复和拼接成像，作者报告拼接视场 10°。"
+            "location": "主文 pp.8–10，Fig. 6a,c 的整阵列直拍与拼接，Fig. 7d–f 的独立离轴标靶",
+            "need": "在约 2 m 处拍摄覆盖 10° 全场的彩色圆靶，将九个有效区域恢复后拼接。另用 3 mm 离轴单元在 4° 处辨认条纹。",
+            "source": "wang_metaaxicon_pdf_2026"
           }
         ]
       },
@@ -2832,7 +2833,9 @@
       "device-lin_spdc_pmc_supplement_2025": "Lin 等 2025，正式补件",
       "device-lin_spdc_pmc_figure4_2025": "Lin 等 2025，Fig. 4 正式图版",
       "device-wang2021_pmc_article": "Wang 等 2021，正式主文",
-      "device-wang2021_pmc_supplement": "Wang 等 2021，正式补件"
+      "device-wang2021_pmc_supplement": "Wang 等 2021，正式补件",
+      "device-wang_metaaxicon_pdf_2026": "Wang 等 2026，正式主文（KIT）",
+      "device-wang_metaaxicon_si_2026": "Wang 等 2026，正式补件"
     },
     "applications": [
       {
@@ -3887,6 +3890,257 @@
                     "anchor": "#page=11",
                     "study_id": "pan2023",
                     "record_id": "pan2023_imaging_s9_white"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "off-axis-color-field",
+            "title": "在离轴视场中辨认彩色标靶",
+            "goal": "核对离轴光学校正、固定面 RGB 焦斑与整阵列实拍，追踪角分辨率和视场读数所用的图像处理阶段。",
+            "metrics": [
+              {
+                "id": "stitched-field",
+                "name": "拼接后的全视场",
+                "importance": "验收项",
+                "why": "决定多通道相机在一幅成像结果中能覆盖的角范围。",
+                "basis": "圆靶几何与整机实拍、恢复、拼接图版",
+                "basisRefs": [
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "测试段末，圆靶直径、距离与全场角",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 6a，九路直拍与恢复面板；Fig. 6c，拼接结果",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "九区域裁取、亮度校正与统一白平衡段",
+                    "anchor": "#page=9"
+                  }
+                ],
+                "requirement": "规定全场角、物距、靶尺寸、拼接方式及边缘画质判据。",
+                "gap": "原文按圆靶给全场直径。单个原始通道可用视场及拼接边缘的定量清晰度待核。",
+                "results": [
+                  {
+                    "kind": "作者由实拍恢复并拼接",
+                    "value": "10°（全场直径）",
+                    "conditions": "距相机约 2 m、直径 35 cm 的圆靶。九个通道经非盲反卷积、亮度和白平衡处理，再裁取各自的有效区域。",
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 6a，九路直拍与恢复面板；Fig. 6c，拼接结果",
+                    "anchor": "#page=9",
+                    "study_id": "wang2026metaaxicon",
+                    "record_id": "wang2026metaaxicon_array_restored",
+                    "overview": "Wang 2026，九个有效区域拼接的圆靶图像"
+                  },
+                  {
+                    "kind": "实拍条件 · 目标空间",
+                    "value": "35 cm（圆靶直径）",
+                    "conditions": "物距约 2 m；Fig. 6a 为各通道采集画面及恢复结果。",
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "测试段末，圆靶直径、距离与全场角",
+                    "anchor": "#page=8",
+                    "study_id": "wang2026metaaxicon",
+                    "record_id": "wang2026metaaxicon_array_captured"
+                  }
+                ]
+              },
+              {
+                "id": "field-consistency",
+                "name": "PSF 一致性的设计判据",
+                "importance": "关键项",
+                "why": "当离轴 PSF 偏离参考 PSF 时，使用同一卷积核恢复图像会影响可辨细节。",
+                "basis": "作者以归一化互相关界定设计有效区",
+                "basisRefs": [
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Eq. (4) 及其前文，NCC 定义和设计容许下限",
+                    "anchor": "#page=4"
+                  },
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 3d,f 后的正文，离轴单元的有效倾角和方位",
+                    "anchor": "#page=6"
+                  },
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 5d，K0 至 K4 的固定面 RGB 归一化剖面",
+                    "anchor": "#page=8"
+                  }
+                ],
+                "requirement": "本研究在模型中采用 NCC ≥ 0.9 划定有效视场。实测验收还需约定参考 PSF、评价面及采样。",
+                "gap": "作者给出了 NCC 设计分布 Fig. 3f；各场点实测 NCC 数表与不确定度待核。",
+                "results": [
+                  {
+                    "kind": "作者模型 · 有效视场",
+                    "value": "2.5° 至 5°（倾角）",
+                    "conditions": "单个离轴单元的设计区域，方位角小于 22.5°。NCC 门槛用于划定此范围。",
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 3d,f 后的正文，离轴单元的有效倾角和方位",
+                    "anchor": "#page=6",
+                    "study_id": "wang2026metaaxicon",
+                    "record_id": "wang2026metaaxicon_offaxis_design"
+                  }
+                ]
+              },
+              {
+                "id": "lateral-color",
+                "name": "横向色差与参考波长",
+                "importance": "关键项",
+                "why": "各色光斑中心的相对移动影响同一视场内彩色图案的配准。",
+                "basis": "设计位移曲线与实测剖面",
+                "basisRefs": [
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 3b,c，以 532 nm 为设计参考的横向光斑位置",
+                    "anchor": "#page=5"
+                  },
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 3b,c 结果段，校正前后光斑偏移幅度",
+                    "anchor": "#page=6"
+                  },
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 5d，K0 至 K4 的固定面 RGB 归一化剖面",
+                    "anchor": "#page=8"
+                  }
+                ],
+                "requirement": "比较时注明同一器件、场点、参考波长、方向与像面。作者未给实测 RGB 配准误差的验收上限。",
+                "gap": "校正前作者给出接近 1 μm 的设计对照。Fig. 5d 的白光相机 RGB 通道缺少实测中心波长和逐通道质心坐标，两两偏移数值待核。",
+                "results": [
+                  {
+                    "kind": "作者设计计算 · 带内上界",
+                    "value": "< 0.1 μm",
+                    "conditions": "3 mm 离轴单元，设计入射角 4°，450–700 nm，参考 532 nm，沿子午方向，工作面 21 mm。作者未列逐波长数表或明确定义位移的聚合方式。",
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 3b,c 结果段，校正前后光斑偏移幅度",
+                    "anchor": "#page=6",
+                    "study_id": "wang2026metaaxicon",
+                    "record_id": "wang2026metaaxicon_corrected_simulation"
+                  }
+                ]
+              },
+              {
+                "id": "psf-field",
+                "name": "固定面 PSF 的测量场点",
+                "importance": "条件项",
+                "why": "只有同一场点、方向和探测面上的三通道剖面可以对照色散。",
+                "basis": "作者在图中逐面板标明入射方向",
+                "basisRefs": [
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 5d，K0 至 K4 的固定面 RGB 归一化剖面",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 5a,b 与测试光路说明",
+                    "anchor": "#page=7"
+                  }
+                ],
+                "requirement": "记录相机通道、固定工作面、场角分量、剖面方向和标定。",
+                "gap": "灰箭头表示垂直色散方向，彩色箭头表示色散方向。K1、K2 的设计图与实测图编号有冲突。逐通道实测质心偏移、离轴 FWHM 及频率 MTF 数据待核。",
+                "results": [
+                  {
+                    "kind": "实测 PSF 的入射场点",
+                    "value": "K0 · 4°",
+                    "conditions": "白光相机 RGB，FB = 21 mm 固定面。沿色散方向取剖面，横轴 μm、纵轴归一化强度。设计场点，图中同时列垂直色散方向剖面。",
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 5d 上排第 2 图，K0 彩色箭头",
+                    "anchor": "#page=8",
+                    "study_id": "wang2026metaaxicon",
+                    "record_id": "wang2026metaaxicon_k0_dispersion"
+                  },
+                  {
+                    "kind": "实测 PSF 的入射场点",
+                    "value": "K1 · 2.5°",
+                    "conditions": "白光相机 RGB，FB = 21 mm 固定面。沿色散方向取剖面，横轴 μm、纵轴归一化强度。按实验面板标注；Fig. 3d 的设计示意将 K1 标在外缘。",
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 5d 上排第 3 图，K1 彩色箭头",
+                    "anchor": "#page=8",
+                    "study_id": "wang2026metaaxicon",
+                    "record_id": "wang2026metaaxicon_printed_k1_dispersion"
+                  },
+                  {
+                    "kind": "实测 PSF 的入射场点",
+                    "value": "K2 · 5.0°",
+                    "conditions": "白光相机 RGB，FB = 21 mm 固定面。沿色散方向取剖面，横轴 μm、纵轴归一化强度。按实验面板标注；Fig. 3d 的设计示意将 K2 标在内缘。",
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 5d 上排第 4 图，K2 彩色箭头",
+                    "anchor": "#page=8",
+                    "study_id": "wang2026metaaxicon",
+                    "record_id": "wang2026metaaxicon_printed_k2_dispersion"
+                  },
+                  {
+                    "kind": "实测 PSF 的入射场点",
+                    "value": "K3 · (1.91°, 4.62°)",
+                    "conditions": "白光相机 RGB，FB = 21 mm 固定面。沿色散方向取剖面，横轴 μm、纵轴归一化强度。按图内 θx、θy 分列，原文称该处 PSF 退化接近作者容许边界。",
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 5d 下排第 2 图，K3 彩色箭头",
+                    "anchor": "#page=8",
+                    "study_id": "wang2026metaaxicon",
+                    "record_id": "wang2026metaaxicon_k3_dispersion"
+                  },
+                  {
+                    "kind": "实测 PSF 的入射场点",
+                    "value": "K4 · (1.04°, 2.50°)",
+                    "conditions": "白光相机 RGB，FB = 21 mm 固定面。沿色散方向取剖面，横轴 μm、纵轴归一化强度。按图内 θx、θy 分列。",
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 5d 下排第 4 图，K4 彩色箭头",
+                    "anchor": "#page=8",
+                    "study_id": "wang2026metaaxicon",
+                    "record_id": "wang2026metaaxicon_k4_dispersion"
+                  }
+                ]
+              },
+              {
+                "id": "angular-detail",
+                "name": "恢复图像的角分辨率",
+                "importance": "验收项",
+                "why": "角线对频率表征在指定场点能分开的细节，受光学成像和图像恢复共同影响。",
+                "basis": "同场点直拍、恢复和条纹截线三联图，与标靶频率表配对",
+                "basisRefs": [
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 7d–f 结果段，离轴 T1 及衍射比较值",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 7d–f 与图下首段，条纹剖面及对比度界限",
+                    "anchor": "#page=10"
+                  },
+                  {
+                    "source_id": "device-wang_metaaxicon_si_2026",
+                    "location": "S6，Fig. S5a 及其后 T1–T6 的标靶频率列表"
+                  }
+                ],
+                "requirement": "注明光路、场角、物距或准直条件、标靶频率和对比判据。作者在这组测试中报告极限条纹对比度至少 0.2。",
+                "gap": "原文未列逐 RGB 通道的对比度数表、对比度公式、未经恢复的极限频率或斜边 MTF。单独中央元件测试另有光路与场点。",
+                "results": [
+                  {
+                    "kind": "实拍后非盲 TV 反卷积",
+                    "value": "3.76 lp/mrad",
+                    "conditions": "3 mm 离轴单元，4° 入射，物距 1.76 m，40× 继像。Fig. 7e 的极限靶条为 T1，Fig. 7f 给相对强度。",
+                    "source_id": "device-wang_metaaxicon_pdf_2026",
+                    "location": "Fig. 7d–f 结果段，离轴 T1 及衍射比较值",
+                    "anchor": "#page=9",
+                    "study_id": "wang2026metaaxicon",
+                    "record_id": "wang2026metaaxicon_restored_t1"
+                  },
+                  {
+                    "kind": "系统直拍 · 标靶条件",
+                    "value": "1.76 m（物距）",
+                    "conditions": "Fig. 7d 在相同 4° 场点拍摄 T1–T6 标靶，各组的名义线对频率见补件。",
+                    "source_id": "device-wang_metaaxicon_si_2026",
+                    "location": "S6，Fig. S5a 及其后 T1–T6 的标靶频率列表",
+                    "study_id": "wang2026metaaxicon",
+                    "record_id": "wang2026metaaxicon_captured_t1"
                   }
                 ]
               }

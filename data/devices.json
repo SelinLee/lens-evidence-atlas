@@ -140000,15 +140000,22 @@
             "psf_protocol": {
               "value": "设计锥面 F0=30 mm；固定工作面 FB=21 mm",
               "source": "wang_metaaxicon_pdf_2026",
-              "location": "主文 p5 Fig. 3a 与 Eq. (5)，补件 S3 第 2 段",
-              "note": "F0 为锥面顶点几何参数。FB 在 450–700 nm 设计的有效贝塞尔区内。",
+              "location": "主文 p5 Fig. 3a 与 Eq. (5)，补件 S3 第 2 段；主文 p.4 Eq. (4)、pp.5–6 Fig. 3d,f 与有效视场段",
+              "note": "F0 为锥面顶点几何参数。FB 在 450–700 nm 设计的有效贝塞尔区内。 作者以 PSF 归一化互相关 NCC ≥ 0.9 定义设计有效区，倾角为 2.5° 至 5°、方位角小于 22.5°。此门槛用于模型。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "reference_plane": "metasurface_plane",
               "evaluation_plane_um": 21000,
               "cone_aperture_angle_deg": 2.86,
               "nominal_design_wavelength_nm": 532,
-              "design_incidence_deg": 4
+              "design_incidence_deg": 4,
+              "design_ncc_minimum": 0.9,
+              "design_inclination_range_deg": [
+                2.5,
+                5
+              ],
+              "design_azimuth_upper_bound_deg": 22.5,
+              "design_azimuth_bound_operator": "lt"
             },
             "mtf_curve": {
               "value": null,
@@ -143281,10 +143288,10 @@
             "fov_deg": {
               "value": 10,
               "source": "wang_metaaxicon_pdf_2026",
-              "location": "主文 pp8–9 Fig. 6a–c 与采集段",
-              "note": "作者装置的全视场直径。Fig. 6 目标约 2 m 远，直径 35 cm。",
-              "basis": "measured",
-              "checked_on": "2026-11-19",
+              "location": "主文 p.8 末段与 p.9 Fig. 6a 图注，圆形标靶的全场角",
+              "note": "作者用直径 35 cm、距相机约 2 m 的圆靶覆盖 10° 全场。单次各通道直拍的可辨边界和全场分辨率待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
               "target_distance_m": 2,
               "target_distance_approximate": true,
               "target_diameter_mm": 350
@@ -143355,10 +143362,10 @@
             "fov_deg": {
               "value": 10,
               "source": "wang_metaaxicon_pdf_2026",
-              "location": "主文 pp8–9 Fig. 6a–c 与采集段",
-              "note": "作者装置的全视场直径。Fig. 6 目标约 2 m 远，直径 35 cm。",
-              "basis": "measured",
-              "checked_on": "2026-11-19",
+              "location": "主文 p.8 末段及 p.9 Fig. 6a、c，九个有效区域恢复后拼接",
+              "note": "圆靶覆盖 10° 全场，图 (c) 为九个恢复区域的拼接。未给场边定量清晰度或每个通道的有效视场实测边界。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-01",
               "target_distance_m": 2,
               "target_distance_approximate": true,
               "target_diameter_mm": 350
