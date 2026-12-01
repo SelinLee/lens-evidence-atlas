@@ -167,3 +167,5 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 `simulated_secondary_axial_peak_um` 记录作者在同一模拟波长下另行辨认的轴向副焦点。该行同时记录模拟主焦点、波长和场分布方法，两个焦点使用同一位置坐标。跨波长轴向焦移另行取证。
 
 `simulated_spectral_efficiency_mean_pct`、`simulated_spectral_efficiency_min_pct` 和 `simulated_spectral_efficiency_max_pct` 分别保存作者对一组模拟波长报告的聚焦效率均值、最小值、最大值。保留统计范围、可得的评估点数及积分区域和功率分母，逐波长行使用单点效率字段。
+
+`broadband_focus_position_um` 记录宽谱照明下作者实测的整体焦点距指定参考面的轴向位置。填照明、宽谱条件、原始单位与取值方法，`psf_protocol.reference_plane` 与焦位的参考面相同。精确的单色峰位和色差需要分别取证。

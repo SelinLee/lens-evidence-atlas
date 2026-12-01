@@ -320,6 +320,14 @@ export function validateDevices(d,catalog){
    !r.values.efficiency_protocol?.denominator || !r.values.efficiency_protocol.integration_region
   ))errors.push('simulated spectral efficiency context');
  }
+ const broadbandFocus=r.values.broadband_focus_position_um;
+ if(Number.isFinite(broadbandFocus?.value)){
+  const psf=r.values.psf_protocol;
+  if(broadbandFocus.value<=0||broadbandFocus.basis!=='measured'||!broadbandFocus.position_definition||
+   !broadbandFocus.reference_plane||psf?.reference_plane!==broadbandFocus.reference_plane||
+   psf.spectral_condition!=='polychromatic'||r.values.wavelength_nm?.value!==null||
+   !r.values.illumination?.value||Number.isFinite(r.values.measured_focal_um?.value))errors.push('broadband focus context');
+ }
  const measuredFocal=r.values.measured_focal_um;
  if(measuredFocal?.position_definition==='minimum_transverse_fwhm'&&
   (!(measuredFocal.value>0)||measuredFocal.basis!=='derived_from_measurement'||measuredFocal.calculation_origin!=='authors'||

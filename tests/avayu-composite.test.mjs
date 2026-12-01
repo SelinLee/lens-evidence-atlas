@@ -3,8 +3,8 @@ import {load} from '../scripts/catalog.mjs';import {validateDevices} from '../sc
 import {createWorkspace,groupRows,axisPoints,hasVisibleLight,valueSources} from '../web/workspace-data.js';
 const data=JSON.parse(fs.readFileSync(new URL('../data/devices.json',import.meta.url))),catalog=load(),atlas=createWorkspace(catalog,data),lens=atlas.domains.find(d=>d.id==='metalens'),rows=lens.rows.filter(r=>r.study_id==='avayu2017'),get=id=>rows.find(r=>r.id==='avayu2017_'+id).values;
 
-test('one 2017 composite publication separates seven optical, system and model configurations rather than seventeen physical samples',()=>{
- assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,17);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,7);assert.equal(groupRows(rows).length,1);assert.ok(rows.every(r=>hasVisibleLight(lens,r)&&r.paper==='device-avayu_composite_2017'));
+test('one 2017 composite publication separates seven optical, system and model configurations rather than a count of physical samples',()=>{
+ assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,18);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,7);assert.equal(groupRows(rows).length,1);assert.ok(rows.every(r=>hasVisibleLight(lens,r)&&r.paper==='device-avayu_composite_2017'));
  assert.equal(atlas.sources.get('device-avayu_composite_si_2017').publication_source,'device-avayu_composite_2017');assert.equal(atlas.sources.get('device-avayu_composite_2017').bibliography.authors,'Avayu, O., Almeida, E., Prior, Y. & Ellenbogen, T.');
  for(const r of rows)for(const v of Object.values(r.values))for(const id of valueSources(v))assert.ok(atlas.sources.has(id));
 });
@@ -36,4 +36,28 @@ test('STED shape demonstration and direct RGB imaging cannot inherit ordinary-le
 test('published PDF checks and bounded repository searches preserve available figures without claiming public raw arrays or an MTF recomputation',()=>{
  const a=atlas.sources.get('device-avayu_composite_2017'),s=atlas.sources.get('device-avayu_composite_si_2017');assert.match(a.scope,/1477087字节.*2b4c620/);assert.match(s.scope,/974259字节.*9d30b6/);assert.match(a.scope,/DataCite精确关联1条arXiv预印本非数据/);assert.match(a.scope,/影片未读取/);
  const m=get('rgb_summary').mtf_curve;for(const k of ['raw_psf','author_numeric_mtf','atlas_recomputed_mtf'])assert.equal(m[k],null);assert.match(m.note,/作者合理请求.*未联系作者/);assert.match(m.note,/GitHub.*0/);
+});
+
+test('xenon focus, laser widths and projected object each retain their own illumination and plane', () => {
+ const white=get('rgb_xenon'), camera=get('imaging'), summary=get('rgb_summary');
+ assert.equal(white.broadband_focus_position_um.value,1000);
+ assert.equal(white.wavelength_nm.value,null);
+ assert.equal(white.psf_protocol.reference_plane,'lens');
+ assert.equal(white.illumination.source_kind,'xenon_arc_lamp');
+ assert.equal(camera.wavelength_nm.sample_wavelengths_nm,undefined);
+ assert.equal(camera.illumination.primary_wavelengths_nm,null);
+ assert.deepEqual([camera.psf_protocol.object_extent_um,camera.psf_protocol.collection_objective_magnification,
+  camera.psf_protocol.collection_objective_na],[500,20,.42]);
+ assert.equal(camera.psf_protocol.refocus_between_channels,null);
+ assert.equal(summary.psf_protocol.axial_planes,20);
+ assert.deepEqual(summary.efficiency_protocol.reported_range_pct,[5.8,8.7]);
+ assert.equal(summary.efficiency_protocol.channel_assignment,null);
+ for(const edit of [
+  v=>{v.wavelength_nm.value=550;}, v=>{v.psf_protocol.reference_plane='CCD';},
+  v=>{v.broadband_focus_position_um.basis='model';}, v=>{delete v.illumination;}
+ ]){
+  const copy=structuredClone(data);
+  edit(copy.domains.metalens.rows.find(r=>r.id==='avayu2017_rgb_xenon').values);
+  assert.throws(()=>validateDevices(copy),/broadband focus context/);
+ }
 });
