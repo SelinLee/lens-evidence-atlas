@@ -1885,3 +1885,11 @@ v0.3.123 数据校验、417 项测试、构建和差异检查通过。合并与�
 新增 Liu 等 2025 一项微波研究，一件实物六条记录。期刊公开图注确认 9、9.5、10、10.5 GHz 的轴向与横向实测，名义共同焦距 100 mm。轴向峰位、实测 NA 和逐频 FWHM 没有取得原始数表。效率曲线覆盖 8.5–11 GHz，其中 9–10.5 GHz 为消色差带。作者报告实验平均 60%、峰值接近 80%，聚焦效率计算采用沿 x 的六倍 FWHM 标记，功率分母及平均区间仍缺。用途表登记波束聚焦元件验证；需求表新增共同焦面任务的四项指标、11 条读数或条件。[原始出处及检索边界](LIU_2025_PLASMONIC_REVIEW_2026-12-01.md)
 
 v0.3.124 校验、420 项测试、构建与差异检查通过。合并与发布验收见 [PR #298](https://github.com/SelinLee/lens-evidence-atlas/pull/298)。下篇沿参考 37 回到 Chen 2018 的可见光成像与器件归属。[原作](https://doi.org/10.1038/s41565-017-0034-6)
+
+## 2026-12-01 · Chen 2018 固定面焦斑与标靶成像
+
+上批 Liu 2025 经 [PR #298](https://github.com/SelinLee/lens-evidence-atlas/pull/298) 合并至 `c06d5cd`。[主线 CI](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46608577446) 和 [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46608577488) 成功。线上验收 11 条应用读数、6 条器件记录、8 个散点、5 个出处链接及 290 份发布文件。
+
+Chen 2018 沿用同一文献号，为原有四种配置标明实物归属，补充 34 条测试记录。NA 0.2 样品有 11 个波长的轴扫，220 μm、NA 0.02 样品有 11 个波长的固定面焦斑、11 个波长的固定物距标靶图及一次同时白光成像。同步更新成像用途与应用表「一次对焦后在多个可见波长上拍清标靶」，五项指标、12 条条件或结果。逐色峰位、PSF 阵列和 MTF 数表留待取得原始文件。[证据与测量条件](VISIBLE_ACHROMATIC_REVIEW_2026-11-14.md) · [应用任务](https://selinlee.github.io/lens-evidence-atlas/requirements-camera.html#fixed-plane-visible)
+
+v0.3.125 通过校验、421 项测试与构建。下篇接续 Khorasaninejad 2017 的反射式消色差实测及其应用证据。[参考文献 24](https://doi.org/10.1021/acs.nanolett.6b05137)

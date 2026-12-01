@@ -57,3 +57,29 @@ test('multiple original sources survive namespacing and preserve both conflict r
   const copy=structuredClone(data);copy.domains.metalens.rows.find(r=>r.id==='chen2018_na02').values.efficiency_at_lambda_pct.sourceIds=sources;assert.throws(()=>validateDevices(copy),/multiple sources/);
  }
 });
+
+test('Chen 2018 keeps axial scans, narrowband spots and fixed-distance target images on their measured specimens',()=>{
+ const records=lens.rows.filter(r=>r.study_id==='chen2018');
+ assert.equal(new Set(records.map(r=>r.specimen_id)).size,4);
+ const wavelengths=Array.from({length:11},(_,i)=>470+20*i);
+ for(const [series,specimen,band] of [['axial','focus_na02',undefined],['psf','image_d220',5],['target','image_d220',40]]){
+  const samples=records.filter(r=>r.id.startsWith('chen2018_'+series+'_'));
+  assert.deepEqual(samples.map(r=>r.values.wavelength_nm.value),wavelengths);
+  for(const sample of samples){
+   assert.equal(sample.specimen_id,specimen);
+   assert.equal(sample.values.illumination_bandwidth_nm?.value,band);
+   assert.equal(sample.values.measured_focal_um,undefined);
+   assert.equal(sample.values.fwhm_um,undefined);
+  }
+ }
+ assert.equal(row('chen2018_axial_470').values.psf_protocol.reference_wavelength_nm,470);
+ assert.equal(row('chen2018_axial_490').values.psf_protocol,undefined);
+ assert.equal(row('chen2018_psf_470').values.psf_protocol.reference_wavelength_nm,undefined);
+ assert.equal(row('chen2018_white').values.illumination_bandwidth_nm.value,200);
+ const apps=JSON.parse(fs.readFileSync(new URL('../data/application_requirements.json',import.meta.url)));
+ const task=apps.applications.find(a=>a.id==='camera').tasks.find(t=>t.id==='fixed-plane-visible');
+ const results=task.metrics.flatMap(m=>m.results);
+ assert.equal(results.length,12);
+ assert.equal(results.find(r=>r.value==='15.6 / 14 μm').record_id,'chen2018_target_670');
+ assert.equal(results.find(r=>r.value==='在 5% 以内').record_id,'chen2018_na02');
+});
