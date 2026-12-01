@@ -305,6 +305,24 @@ export function validateDevices(d,catalog){
  const modeledAngle=r.values.simulated_incidence_deg;
  if(Number.isFinite(modeledAngle?.value) && (modeledAngle.basis!=='model' || modeledAngle.value<0 ||
   modeledAngle.value>90 || modeledAngle.angle_reference!=='incident_wavevector_to_optical_axis'))errors.push('simulated incidence context');
+ for (const unit of ['um', 'pct']) {
+  const err = r.values['simulated_max_focal_error_' + unit];
+  if (!err) continue;
+  const waves = err.sample_wavelengths_nm;
+  const bound = err.strict_upper_bound_um;
+  const hasValidValue = bound === undefined
+   ? Number.isFinite(err.value) && err.value >= 0
+   : unit === 'um' && err.value === null && Number.isFinite(bound) && bound > 0 && !!err.display;
+  if (!hasValidValue || err.basis !== 'model' || err.calculation_origin !== 'authors' ||
+   err.statistic !== 'maximum_deviation_from_design' || err.reference_kind !== 'design_focal_length' ||
+   !Number.isFinite(err.reference_focal_um) || err.reference_focal_um <= 0 ||
+   err.reference_focal_um !== r.values.design_focal_um?.value ||
+   (unit === 'pct' && err.denominator !== 'design_focal_length') ||
+   !Array.isArray(waves) || waves.length < 2 || new Set(waves).size !== waves.length ||
+   !waves.every(n => Number.isFinite(n) && n > 0) || Number.isFinite(r.values.wavelength_nm?.value)) {
+   errors.push('simulated maximum focal error context');
+  }
+ }
  const modeledDeviation=r.values.simulated_back_focal_deviation_um;
  if(Number.isFinite(modeledDeviation?.value)){
   const wavelengths=modeledDeviation.sample_wavelengths_nm;

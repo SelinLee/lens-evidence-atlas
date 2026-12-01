@@ -397,3 +397,19 @@ test('Wang application readings keep chart detail, camera calibration and three 
  assert.equal(modeled.length,4);
  assert.ok(modeled.every(r => r.kind.includes('模拟') && r.anchor === '#page=6'));
 });
+
+test('polarization-converted focus links the three Hsiao wavelengths and keeps the Wang band statistic separate', () => {
+ const beam = data.applications.find(a => a.id === 'beam');
+ const task = beam.tasks.find(t => t.id === 'polarization-converted-focus');
+ const items = task.metrics.find(m => m.id === 'channel-power').results;
+ assert.equal(catalog.achromaticApplications.studies.hsiao2018iru.needs[0].stage,'component');
+ assert.deepEqual(items.slice(0,3).map(r => [r.record_id,r.value]),[
+  ['hsiao2018iru_na0124_eff_420','26.31%'],['hsiao2018iru_na0124_eff_550','19.71%'],['hsiao2018iru_na0124_eff_650','20.37%']
+ ]);
+ for (const r of items.slice(0,3)) {
+  assert.equal(r.source_id,'device-hsiao_iru_thesis_2018');
+  assert.equal(records.get('metalens/' + r.record_id).values.efficiency_protocol.denominator,null);
+ }
+ assert.equal(items[3].record_id,'wang2018_na0106');
+ assert.equal(items[3].value,'约 40% 带内平均');
+});

@@ -40,3 +40,11 @@ PhotoniX 的许可转载 Fig. 9a(III–VI) 保留样片图、不同 z 面的二�
 完整题录给 §3-4 p52 起为消色差透镜，§3-4-1 p53 设计、§3-4-2 p54 制备、§3-4-3 p57 起模拟与实验量测，下一章 p61。原件登记 `ntu-107-1.pdf`，4.09 MB，66 页，未授权公开取用；登记 dc.date.available 为 2028-07-18，并非开放保证。因此未获正文、图页和原始数表，不提供推测的焦距与残差。DataCite 精确论文 DOI 请求 404，不改变已核台大机构题录；NTU Scholars 原刊登记 [4a0cb518-82ff-4d79-b515-076198546c5d](https://scholars.lib.ntu.edu.tw/entities/publication/4a0cb518-82ff-4d79-b515-076198546c5d) 本机恢复 HTTP 200，未列可取得 PDF 的公开链接。2026-11-25 重查 Crossref 81 次和 OpenAlex 93 次，与 11-20 相同。
 
 同时找到同组的 [林仁傑 2018 硕士论文](https://tdr.lib.ntu.edu.tw/jspui/handle/123456789/19983?mode=full)（NA/光场，§3-3 p32 特性检测）、[陳沐谷 2019 博士论文](https://tdr.lib.ntu.edu.tw/jspui/handle/123456789/77394?mode=full)（GaN 消色差与60×60光场系统）、[陳柏翰 2018 博士论文](https://tdr.lib.ntu.edu.tw/jspui/handle/123456789/70179?mode=full)（§5.5 p62 实验与成像，dc.date.available 2028-01-23）。三份均未授权公开取用正文，只有题录/摘要/目录；未取得能消除 Lin 2019 与 Chen 2021 样片身份疑问的新证据。作为后续原文路径，不搬用别的样片参数。
+
+## 2026-12-01 · 偏振转换后的可用焦区功率
+
+台师大作者机构题录的 Abstract 与出版方登记摘要均将 NA 0.124 与 420、550、650 nm 的 26.31%、19.71%、20.37% 逐项绑定。共同作者的台大中英文摘要用相同三元组给出口径 41.86 μm，中文摘要还限定功率来自偏振转换后的焦点。两张应用表据此将研究登记为光束聚焦的器件验证，每个百分数分别链接原文及单谱点记录。带内保持焦距为作者的定性实测结论。功率分母、焦圈尺寸、输入输出手性、测量误差、固定像面与最佳像面关系仍待原始方法。应用表另列 Wang 2018 的异手性通道和约 40% 带内平均，两篇的分母与取样统计分别标明。[机构原刊摘要](https://scholar.lib.ntnu.edu.tw/en/publications/integrated-resonant-unit-of-metasurfaces-for-broadband-efficiency-2/) · [共同作者学位论文](https://tdr.lib.ntu.edu.tw/jspui/handle/123456789/69179) · [完整题录](https://tdr.lib.ntu.edu.tw/jspui/handle/123456789/69179?mode=full)
+
+复看转载图 Fig. 9a(IV)，展示的 z 坐标为 −45、−30、−15、0、15、30、45 μm，焦斑图分为 650、500、420 nm 三组。实际轴扫步长、z=0 的具体参考和这组图的样片 NA 仍缺。V 图上半区为消色差镜、下半区为色散对照；VI 的底面投影为 FWHM。图注把 a 引至参考 202（Hsiao 2018），另署“Copyright 2017, NPG”，与原作出版信息冲突，已更正原来源目录对图注的描述。暂缓将另外两种 NA 的图例和不明归属的焦斑数值填入主比较。[转载图及完整图注](https://link.springer.com/article/10.1186/s43074-022-00074-0/figures/9)
+
+本次独立无头 Chrome 可读取原刊摘要的台师大及 Crossref 版本、台大论文题录及图像；Wiley 正文与补件文件直接请求为 403，原刊目录列 `adom201800031-sup-0001-S1.pdf`，994.3 KB。DataCite 关联 DOI 和 Zenodo 精确 DOI 检索均无返回，OpenAlex 未列开放 PDF。2026-12-01 被引计数为 Crossref 81、OpenAlex 89；早期检索日期的读数保留。绝对焦位、残余焦差及逐波长原始 PSF 尚未取得。[原刊与补件目录](https://advanced.onlinelibrary.wiley.com/doi/10.1002/adom.201800031) · [Crossref](https://api.crossref.org/works/10.1002/adom.201800031) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1002/adom.201800031)
