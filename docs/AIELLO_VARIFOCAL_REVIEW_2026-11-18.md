@@ -28,7 +28,7 @@
 
 ## 原始证据边界
 
-作者稿 PDF 及 arXiv 源码归档已取得。归档含 LaTeX 和 14 份 PDF 图版，Fig. 3、Fig. 4 的文件分别为 fig3_cbar1.pdf、fig4_cbar.pdf。DataCite 精确关联 DOI 查询只返回 arXiv 版本；已取得材料没有独立发布的实测 PSF 堆栈、横向物方尺度、原始拟合峰值、LabVIEW 采集代码、效率功率表和 MTF。作者稿没有 MTF 或 Strehl 报告。Figshare 查询返回 403，补件出版社入口的获取限制留在来源记录。
+作者稿 PDF 及 arXiv 源码归档已取得。归档含 18 个普通文件，包括 main.tex、两个 .bbl 和 15 份 PDF 图版，Fig. 3、Fig. 4 的文件分别为 fig3_cbar1.pdf、fig4_cbar.pdf。DataCite 精确关联 DOI 查询只返回 arXiv 版本；已取得材料没有独立发布的实测 PSF 堆栈、横向物方尺度、原始拟合峰值、LabVIEW 采集代码、效率功率表和 MTF。作者稿没有 MTF 或 Strehl 报告。Figshare 查询返回 403，补件出版社入口的获取限制留在来源记录。
 
 [arXiv 源码归档](https://arxiv.org/e-print/1903.03930v2) · [DataCite 关联查询](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1021%2Facsphotonics.9b00523%22&page%5Bsize%5D=25)
 
@@ -37,3 +37,13 @@
 ## 2026-11-23 ACS 原始补件功率与误差
 
 ACS Figshare 条目 9863732 v1、文件 17687645 的 `ph9b00523_si_001.pdf` 为 2856671 字节，MD5 `0a1894e517a3a0623f851f8a202a16b4` 与公开文件登记一致。PDF p.5（印刷 S4）Fig. S2 图注说明实测 ±0.02 来自同设置重复测量的标准差，次数未给。PDF p.16（印刷 S15）§SIV E、Eq. (S20) 和 Fig. S14 明确 581 nm 光路。M4 为出射偏振片及二级像面附近虹膜后的功率，M1 为器件取下时的口径入射功率，均扣除 MDK 暗背景。焦圈尺寸和原始功率未给。Fig. S13 的宽带效率来自计算并按灯谱加权，已核实测效率仍对应 581 nm。[误差图注](https://pstorage-acs-6854636.s3.amazonaws.com/17687645/ph9b00523_si_001.pdf#page=5) · [功率协议](https://pstorage-acs-6854636.s3.amazonaws.com/17687645/ph9b00523_si_001.pdf#page=16) · [ACS 文件登记](https://widgets.figshare.com/public/articles/9863732/versions/1/files)
+
+## 2026-12-02 · 消色差轴扫、单靶成像和固定双靶切焦
+
+沿 Wang 2022 的参考 3h 重读同篇作者稿与正式 ACS 补件。Crossref 当日记录 86 次引用。作者稿 Fig. 4b 每幅按各自峰值归一，六行波长为 483、505、533、562、591、620 nm。轴向原点为口径平面，扫描步长 10 μm。单色焦位缺少印字数表。fA 的带内焦距跨度由两组端点算得，原稿 main.tex 第 193–195 行可核。Fig. 3b 在测得的焦距分布上叠加 fA、fB 的偏振仪轨迹；375 μm 是 fB 的设置值。Fig. 4 的直接校正前后轴扫对应 fA。[作者稿 pp.4–6](https://arxiv.org/pdf/1903.03930v2#page=4) · [扫描方法](https://pstorage-acs-6854636.s3.amazonaws.com/17687645/ph9b00523_si_001.pdf#page=12)
+
+单负片靶每档调整共轭、保持相同倍率。作者在两档均辨出 G5E4 的 11 μm 半周期，未报告极限线宽。正式补件 Fig. S11 另给同一物区在无 WDPR、固定 0° 或 90° 下的实拍。作者用 NA 和校正程度共同解释 fA 较好的表现，未给出单由色差带来的对比度变化。Fig. S10 的 50 μm 网格是独立倍率实验，0.97×、0.54× 未与两档消色差设置逐一对应。[主文 Fig. 5](https://arxiv.org/pdf/1903.03930v2#page=7) · [补件 Figs. S10–S11](https://pstorage-acs-6854636.s3.amazonaws.com/17687645/ph9b00523_si_001.pdf#page=13)
+
+两块正片靶相隔 10 mm，靶、超透镜和继像系统保持固定，调节入射偏振与液晶电压以切换成像深度。作者报告近靶和远靶分别缩小 1.9× 和 13.2×。正式补件 Fig. S12 给远靶 fB 扣背景前后图版，主文 Fig. 5e 右下采用处理后图。逐色原始相机阵列、曝光、背景帧、切换时间和 MTF 待补。Fig. S13 是按归一化灯谱加权的作者效率计算。[作者稿 pp.6–7](https://arxiv.org/pdf/1903.03930v2#page=6) · [补件 Figs. S12–S13](https://pstorage-acs-6854636.s3.amazonaws.com/17687645/ph9b00523_si_001.pdf#page=14)
+
+同一只实物现有 33 条工况记录、11 组配置。4 个应用任务覆盖 15 条可比较记录。独立核得作者稿 SHA-256 为 `6b37a93e070c4fec985297e6bc5b8504a9152d7f6f157f43ee2f8d8e45c91975`，正式补件为 `e15d0d4680a47825f146f877f9d8fc9461f98422cab4b45134d3ae025ae73f13`。源码包 18 个普通文件，Fig. 4 的 PDF 是已绘图版，未找到逐色拟合峰值表和相机原始堆栈。[源码归档](https://arxiv.org/e-print/1903.03930v2)

@@ -12,8 +12,8 @@ const rows=lens.rows.filter(row=>row.study_id==='aiello2019');
 const sample=id=>rows.find(row=>row.id==='aiello2019_'+id).values;
 
 test('Aiello shares one fabricated aperture across two separately documented scans',()=>{
- assert.equal(rows.length,25);
- assert.equal(new Set(rows.map(row=>row.specimen_id)).size,8);
+ assert.equal(rows.length,33);
+ assert.equal(new Set(rows.map(row=>row.specimen_id)).size,11);
  assert.deepEqual(groupRows(rows).map(group=>group.paper),['device-aiello_varifocal_2019']);
  assert.ok(rows.every(row=>hasVisibleLight(lens,row)&&row.values.diameter_um.value===40));
  for(const [id,lo,hi,delta] of [['fixed140',260,326,66],['corrected_a',265,278,13]]){
@@ -74,4 +74,29 @@ test('Aiello range validation requires the published endpoints and their consist
   change(v.focus_variation_um);
   assert.throws(()=>validateDevices(changed,catalog),/focal variation context/);
  }
+});
+
+test('Aiello application results preserve the achieved focal range, imaging geometry and processing stage', () => {
+ const results = catalog.applicationRequirements.applications.flatMap(app => app.tasks.flatMap(task =>
+   task.metrics.flatMap(metric => metric.results.filter(item => item.study_id === 'aiello2019'))));
+ const publicRows = rows.filter(row => !row.comparison_exclusion);
+ assert.equal(results.length, 26);
+ assert.deepEqual(new Set(results.map(item => item.record_id)), new Set(publicRows.map(row => row.id)));
+ const controlRows = ['chart_control_0','chart_control_90','grid_left','grid_right'];
+ assert.ok(controlRows.every(id => rows.find(row => row.id === 'aiello2019_' + id).comparison_exclusion));
+ assert.equal(sample('corrected_b').measured_focal_um.value, null);
+ assert.equal(sample('corrected_b').focus_variation_um, undefined);
+ for (const [setting, nominal, factor, magnification] of [['a',278,1.9,0.53],['b',375,13.2,0.0758]]) {
+   assert.equal(sample('chart_'+setting).nominal_focus_setting_um.value, nominal);
+   assert.equal(sample('chart_'+setting).resolved_test_line_width_um.value, 11);
+   assert.equal(sample('chart_'+setting).imaging_object_distance_mm.value, null);
+   const target = sample('switch_'+setting);
+   assert.equal(target.object_plane_separation_mm.value, 10);
+   assert.equal(target.imaging_magnification_abs.author_reported_demagnification, factor);
+   assert.equal(target.imaging_magnification_abs.value, magnification);
+   assert.equal(sample('spectrum_'+setting).chromatic.basis, 'model');
+   assert.equal(sample('spectrum_'+setting).efficiency_at_lambda_pct, undefined);
+ }
+ assert.equal(sample('switch_b_raw').chromatic.basis,'measured');
+ assert.equal(sample('switch_b').chromatic.basis,'reconstruction');
 });
