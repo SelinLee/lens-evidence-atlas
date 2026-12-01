@@ -473,3 +473,18 @@ test('Zhang target photos, ray-traced model and Aieta cylindrical simulation res
  assert.ok(aieta.every(r=>r.source_id==='device-aieta_achromat_author_2015'&&['#page=7','#page=15'].includes(r.anchor)));
  assert.deepEqual(catalog.achromaticApplications.studies.aieta2015.needs.map(n=>n.stage),['modeled']);
 });
+
+test('green AR projection keeps design wavelengths, filter experiments and image processing on their own records', () => {
+  const task = data.applications.find(app => app.id === 'xr').tasks.find(task => task.id === 'green-ar-projection');
+  const readings = task.metrics.flatMap(metric => metric.results);
+  const evidence = suffix => records.get('metalens/chen2024arhybrid_' + suffix).values;
+  assert.ok(readings.every(reading => reading.study_id === 'chen2024arhybrid'));
+  assert.equal(evidence('summary').entrance_pupil_diameter_mm.value, 3.2);
+  assert.equal(evidence('summary').diameter_um, undefined);
+  assert.deepEqual(evidence('summary').distortion_protocol.distortion_pct, {operator: '<', limit: 2});
+  assert.equal(evidence('ideal').wavelength_nm.basis, 'model');
+  assert.equal(evidence('filters').wavelength_nm, undefined);
+  assert.equal(evidence('reproject').ssim.value, null);
+  assert.equal(readings.find(reading => reading.value === '< 7.7 mm').record_id, 'chen2024arhybrid_summary');
+  assert.equal(readings.find(reading => reading.value === '525 nm').record_id, 'chen2024arhybrid_ideal');
+});
