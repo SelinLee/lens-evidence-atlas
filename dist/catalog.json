@@ -1125,6 +1125,16 @@
       "year": 2025,
       "volume": "6",
       "locator": "56"
+    },
+    "10.1002/lpor.202500719": {
+      "authors": "Liu, Y.-Q. et al.",
+      "title": "A Hybrid Achromatic Plasmonic Metalens",
+      "venue": "Laser & Photonics Reviews",
+      "short": "Laser Photonics Rev.",
+      "year": 2025,
+      "volume": "19",
+      "issue": "23",
+      "locator": "e00719"
     }
   },
   "achromaticApplications": {
@@ -2915,6 +2925,24 @@
             "source": "wang_spin_pdf_2025"
           }
         ]
+      },
+      "liu2025plasmonic": {
+        "source": "liu_plasmonic_2025",
+        "record": "liu2025plasmonic_band",
+        "metrics": [
+          "design_focal_um",
+          "chromatic",
+          "material"
+        ],
+        "needs": [
+          {
+            "application": "beam",
+            "stage": "component",
+            "source": "liu_plasmonic_fig3_2025",
+            "location": "轴向实验图注 a–f 及横向焦斑图注 e–l",
+            "need": "用同一混合透镜在多个微波频率维持共同焦面，通过实物近场扫描检验轴向聚焦与横向焦斑。"
+          }
+        ]
       }
     }
   },
@@ -2972,7 +3000,12 @@
       "device-fan_array_pmc_pdf_2019": "Fan 等 2019，正式主文 PDF",
       "device-fan_array_si_2019": "Fan 等 2019，正式补充材料 PDF",
       "device-lin_array_full_2019": "Lin 等 2019，共同作者存档正式主文 PDF",
-      "device-lin_array_si_2019": "Lin 等 2019，期刊补件 PDF"
+      "device-lin_array_si_2019": "Lin 等 2019，期刊补件 PDF",
+      "device-liu_plasmonic_crossref_2025": "Liu 等 2025，出版者登记的作者摘要",
+      "device-liu_plasmonic_fig2_2025": "Liu 等 2025，模拟轴向图注",
+      "device-liu_plasmonic_fig3_2025": "Liu 等 2025，实测轴向图注",
+      "device-liu_plasmonic_fig4_2025": "Liu 等 2025，横向焦斑图注",
+      "device-liu_plasmonic_fig5_2025": "Liu 等 2025，效率与 NA 图注"
     },
     "applications": [
       {
@@ -6875,6 +6908,193 @@
                     "record_id": "wang2025spinunlocked_lcp_band"
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "id": "common-microwave-focus",
+            "title": "在微波频带内维持共同焦面",
+            "goal": "检验同一器件在多个频率下的轴向焦位、横向能量集中程度及效率，识别可支持定量比较的条件。",
+            "metrics": [
+              {
+                "id": "axial",
+                "name": "共同焦面与逐频轴向焦位",
+                "importance": "关键项",
+                "why": "参考面确定后，只有测得各频点的轴向峰位，才能据此比较残余色差。",
+                "basis": "作者用同一标记对照四条实测轴向曲线",
+                "basisRefs": [
+                  {
+                    "source_id": "device-liu_plasmonic_fig3_2025",
+                    "location": "实验装置 a、b，c–f 沿 z 的归一化实测及 100 mm 绿色标记"
+                  },
+                  {
+                    "source_id": "device-liu_plasmonic_fig2_2025",
+                    "location": "模拟纵向图 a–g，误差曲线 h，理想焦面标线"
+                  }
+                ],
+                "requirement": "按实际接收面与允许的轴向偏差设定阈值。文中公开图注给出共同参考面。",
+                "results": [
+                  {
+                    "kind": "作者共同焦面 · 实验图标记",
+                    "value": "100 mm",
+                    "conditions": "混合等离激元透镜，作者用绿条标明四个频率共同的名义焦面。各自的实测峰位来自轴扫。",
+                    "study_id": "liu2025plasmonic",
+                    "record_id": "liu2025plasmonic_band",
+                    "source_id": "device-liu_plasmonic_fig3_2025",
+                    "location": "实验装置 a、b，c–f 沿 z 的归一化实测及 100 mm 绿色标记",
+                    "overview": "Liu 2025，四个微波频率的实测轴向分布"
+                  },
+                  {
+                    "kind": "实测轴向扫描 · 测试频率",
+                    "value": "9 GHz",
+                    "conditions": "近场扫描归一化强度，蓝线模拟、红点实测。该频点的横向实测见焦斑图 e。逐频峰位及其偏离参考面的数值待补。",
+                    "study_id": "liu2025plasmonic",
+                    "record_id": "liu2025plasmonic_9ghz",
+                    "source_id": "device-liu_plasmonic_fig3_2025",
+                    "location": "轴向实验图注 c，频率与共同焦面"
+                  },
+                  {
+                    "kind": "实测轴向扫描 · 测试频率",
+                    "value": "9.5 GHz",
+                    "conditions": "近场扫描归一化强度，蓝线模拟、红点实测。该频点的横向实测见焦斑图 f。逐频峰位及其偏离参考面的数值待补。",
+                    "study_id": "liu2025plasmonic",
+                    "record_id": "liu2025plasmonic_9p5ghz",
+                    "source_id": "device-liu_plasmonic_fig3_2025",
+                    "location": "轴向实验图注 d，频率与共同焦面"
+                  },
+                  {
+                    "kind": "实测轴向扫描 · 测试频率",
+                    "value": "10 GHz",
+                    "conditions": "近场扫描归一化强度，蓝线模拟、红点实测。该频点的横向实测见焦斑图 g。逐频峰位及其偏离参考面的数值待补。",
+                    "study_id": "liu2025plasmonic",
+                    "record_id": "liu2025plasmonic_10ghz",
+                    "source_id": "device-liu_plasmonic_fig3_2025",
+                    "location": "轴向实验图注 e，频率与共同焦面"
+                  },
+                  {
+                    "kind": "实测轴向扫描 · 测试频率",
+                    "value": "10.5 GHz",
+                    "conditions": "近场扫描归一化强度，蓝线模拟、红点实测。该频点的横向实测见焦斑图 h。逐频峰位及其偏离参考面的数值待补。",
+                    "study_id": "liu2025plasmonic",
+                    "record_id": "liu2025plasmonic_10p5ghz",
+                    "source_id": "device-liu_plasmonic_fig3_2025",
+                    "location": "轴向实验图注 f，频率与共同焦面"
+                  }
+                ],
+                "gap": "未取得逐频峰位表、峰位误差及最大残余焦移。"
+              },
+              {
+                "id": "spot",
+                "name": "焦斑剖面与效率积分范围",
+                "importance": "关键项",
+                "why": "同一束焦斑选取不同积分范围会得到不同的收集功率。",
+                "basis": "作者在实测与模拟剖面对照上标明计算窗口",
+                "basisRefs": [
+                  {
+                    "source_id": "device-liu_plasmonic_fig4_2025",
+                    "location": "实测 x–y 功率图 e–h，横向剖面 i–l 及六倍 FWHM 红条"
+                  }
+                ],
+                "requirement": "比较前需约定焦面、积分形状、背景处理与功率分母。",
+                "results": [
+                  {
+                    "kind": "效率计算条件 · x 方向",
+                    "value": "6 × FWHM",
+                    "conditions": "9、9.5、10、10.5 GHz 的横向焦斑剖面标出六倍 FWHM。图注仅明确 x 方向窗口。",
+                    "study_id": "liu2025plasmonic",
+                    "record_id": "liu2025plasmonic_efficiency",
+                    "source_id": "device-liu_plasmonic_fig4_2025",
+                    "location": "实测 x–y 功率图 e–h，横向剖面 i–l 及六倍 FWHM 红条"
+                  }
+                ],
+                "gap": "四个频率的 FWHM 数表、二维积分范围、公开原始焦场及采样标尺待核。"
+              },
+              {
+                "id": "efficiency",
+                "name": "作者报告的聚焦效率及其统计范围",
+                "importance": "关键项",
+                "why": "平均效率描述跨频点的能量利用情况，峰值描述作者测得的最好结果。",
+                "basis": "作者摘要与期刊效率图注",
+                "basisRefs": [
+                  {
+                    "source_id": "device-liu_plasmonic_crossref_2025",
+                    "location": "message.abstract，工作带、模拟 NA 及实验平均与最大效率"
+                  },
+                  {
+                    "source_id": "device-liu_plasmonic_fig5_2025",
+                    "location": "效率与 NA 图注 a、b，扫频与消色差带标记"
+                  }
+                ],
+                "requirement": "根据实际频带、最弱通道功率和收集口径设定要求。作者报告本器件的实验结果。",
+                "results": [
+                  {
+                    "kind": "实测效率曲线 · 比较频带",
+                    "value": "8.5–11 GHz",
+                    "conditions": "图注说明在此范围比较模拟与实测效率，另以色条标出 9–10.5 GHz 消色差区。",
+                    "study_id": "liu2025plasmonic",
+                    "record_id": "liu2025plasmonic_efficiency",
+                    "source_id": "device-liu_plasmonic_fig5_2025",
+                    "location": "效率与 NA 图注 a、b，扫频与消色差带标记"
+                  },
+                  {
+                    "kind": "实验聚焦效率 · 作者报告的平均值",
+                    "value": "60%",
+                    "conditions": "照原摘要登记。效率扫频和消色差工作带覆盖范围不同，平均值的统计区间未单列。",
+                    "study_id": "liu2025plasmonic",
+                    "record_id": "liu2025plasmonic_efficiency",
+                    "source_id": "device-liu_plasmonic_crossref_2025",
+                    "location": "message.abstract，工作带、模拟 NA 及实验平均与最大效率"
+                  },
+                  {
+                    "kind": "实验聚焦效率 · 作者近似峰值",
+                    "value": "接近 80%",
+                    "conditions": "作者报告实验最大值的近似量级，峰值频率与该点原始功率待核。",
+                    "study_id": "liu2025plasmonic",
+                    "record_id": "liu2025plasmonic_efficiency",
+                    "source_id": "device-liu_plasmonic_crossref_2025",
+                    "location": "message.abstract，工作带、模拟 NA 及实验平均与最大效率"
+                  }
+                ],
+                "gap": "未明确平均覆盖的频点、权重、峰值频率及功率分母。"
+              },
+              {
+                "id": "working-band",
+                "name": "消色差工作带与数值孔径的证据",
+                "importance": "条件项",
+                "why": "工作带界定共同聚焦的比较范围。模拟孔径和实验孔径随频率的变化分别影响对焦斑的判断。",
+                "basis": "效率与 NA 两面板的图注及作者摘要",
+                "basisRefs": [
+                  {
+                    "source_id": "device-liu_plasmonic_fig5_2025",
+                    "location": "效率与 NA 图注 a、b，扫频与消色差带标记"
+                  },
+                  {
+                    "source_id": "device-liu_plasmonic_crossref_2025",
+                    "location": "message.abstract，工作带、模拟 NA 及实验平均与最大效率"
+                  }
+                ],
+                "requirement": "明确所需频带与实际收光角。按频率、测试性质及样品分别核对。",
+                "results": [
+                  {
+                    "kind": "作者标注的消色差带",
+                    "value": "9–10.5 GHz",
+                    "conditions": "效率图 a 标亮此区间。轴向和横向实测在其中的四个频率分别展示。",
+                    "study_id": "liu2025plasmonic",
+                    "record_id": "liu2025plasmonic_band",
+                    "source_id": "device-liu_plasmonic_fig5_2025",
+                    "location": "效率与 NA 图注 a、b，扫频与消色差带标记"
+                  },
+                  {
+                    "kind": "模拟 · 带内平均 NA 下界",
+                    "value": ">0.8",
+                    "conditions": "该说法来自摘要的模拟结果。图注 b 含模拟与实测 NA 的对照曲线，未取得实测均值数表。",
+                    "study_id": "liu2025plasmonic",
+                    "record_id": "liu2025plasmonic_band",
+                    "source_id": "device-liu_plasmonic_crossref_2025",
+                    "location": "message.abstract，工作带、模拟 NA 及实验平均与最大效率"
+                  }
+                ],
+                "gap": "仍缺逐频实测 NA 数表和有效通光口径。"
               }
             ]
           }

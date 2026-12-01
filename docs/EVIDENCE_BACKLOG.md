@@ -887,6 +887,8 @@ DEVICE-006限定验收：PR #67合并07057dc，108测试/构建/CI通过，Pages
 
 007入口：IEC官方62508页已读2019版简介、适用范围和出版元数据，未取得条款；当前页面生命周期表未展开，不据搜索结果判定最新版/合规。PMC9691731《Spatiotemporal image quality of virtual reality head mounted displays》为独立测量候选，仅检索元数据/摘要线索，正文、图表尚未读取。下一轮先取原文与图像，不能采纳搜索摘要数字。
 
-### 2026-12-01 下一篇候选
+### 2026-12-01 微波消色差器件及可见光接续
 
-Liu 等 2025，*A Hybrid Achromatic Plasmonic Metalens*，DOI 10.1002/lpor.202500719。已按 DOI 对照器件库去重。Crossref 登记 2025-07-18 发表；同刊 *Laser & Photonics Reviews* 的分区依据见[已有核查](ZHANG_RGB_IMAGING_REVIEW_2026-11-19.md)。原摘要明确区分模拟平均 NA 与实验聚焦效率。下一步核实际工作频带、固定焦面的证据、逐频焦移及效率分母。当前仅登记候选。[期刊原文](https://onlinelibrary.wiley.com/doi/10.1002/lpor.202500719) · [Crossref](https://api.crossref.org/works/10.1002/lpor.202500719)
+Liu 等 2025 已纳入一篇、一件实物、六条记录。核实四个轴向及横向实测频点、100 mm 共同焦面、效率曲线范围与作者汇总。待补逐频焦位、有效口径、效率分母与原始焦场。期刊补件文件名及已查入口见[核查记录](LIU_2025_PLASMONIC_REVIEW_2026-12-01.md)。
+
+沿本篇参考 37 接续 Chen 等 2018 的可见光器件。复核单镜实测焦移、相机固定像面及成像场点，逐一对应不同 NA 的实物和主文／补件，不重复建文献号。[原作](https://doi.org/10.1038/s41565-017-0034-6)

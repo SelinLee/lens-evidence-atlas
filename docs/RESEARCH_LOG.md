@@ -1877,3 +1877,11 @@ v0.3.122 通过数据校验、415 项测试、构建与差异检查。本地独�
 下一篇初筛到尚未入库的 Liu 等 2025 消色差等离激元透镜。原文摘要明确区分数值模拟和实验，下批接正文、补件和逐频焦面。另查到 Cheng 等的光电融合论文，其摘要将像差改善归于计算映射与恢复，现阶段只列检索线索。[Liu 正式条目](https://onlinelibrary.wiley.com/doi/10.1002/lpor.202500719) · [Cheng 正式条目](https://doi.org/10.1021/acs.nanolett.3c03891)
 
 v0.3.123 数据校验、417 项测试、构建和差异检查通过。合并与线上验收见 [PR #297](https://github.com/SelinLee/lens-evidence-atlas/pull/297)。
+
+## 2026-12-01 · Liu 2025 混合等离激元透镜
+
+上批 Lin 2019 经 [PR #297](https://github.com/SelinLee/lens-evidence-atlas/pull/297) 合并至 `7039076`。[主线检查](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46605068842)及 [Pages 发布](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46605068565)成功。线上核对 13 条读数、6 个散点、两份 PDF，289 个站点文件通过一致性检查。
+
+新增 Liu 等 2025 一项微波研究，一件实物六条记录。期刊公开图注确认 9、9.5、10、10.5 GHz 的轴向与横向实测，名义共同焦距 100 mm。轴向峰位、实测 NA 和逐频 FWHM 没有取得原始数表。效率曲线覆盖 8.5–11 GHz，其中 9–10.5 GHz 为消色差带。作者报告实验平均 60%、峰值接近 80%，聚焦效率计算采用沿 x 的六倍 FWHM 标记，功率分母及平均区间仍缺。用途表登记波束聚焦元件验证；需求表新增共同焦面任务的四项指标、11 条读数或条件。[原始出处及检索边界](LIU_2025_PLASMONIC_REVIEW_2026-12-01.md)
+
+v0.3.124 校验、420 项测试、构建与差异检查通过。合并与发布验收见 [PR #298](https://github.com/SelinLee/lens-evidence-atlas/pull/298)。下篇沿参考 37 回到 Chen 2018 的可见光成像与器件归属。[原作](https://doi.org/10.1038/s41565-017-0034-6)

@@ -478,7 +478,14 @@ export function validateDevices(d,catalog){
     v.value!==Number((transmission.value*focal.value/100).toFixed(decimals)))errors.push('incident efficiency from measured power ratios');
   }
   if(k==='efficiency_at_lambda_pct'&&!(r.values.efficiency_lambda_nm?.value>0&&Number.isFinite(r.values.efficiency_lambda_nm.value)))errors.push('efficiency wavelength');
-  if(k==='efficiency_band_mean_pct'&&!(v.statistic==='band_mean'&&r.values.lambda_min_nm?.value>0&&r.values.lambda_max_nm?.value>r.values.lambda_min_nm.value))errors.push('efficiency band mean');
+  if(k==='efficiency_band_mean_pct'){
+   const lo=r.values.lambda_min_nm?.value, hi=r.values.lambda_max_nm?.value;
+   const validBand=v.averaging_band_status==='unreported'
+    ? lo==null && hi==null && r.values.wavelength_nm?.value===null &&
+      v.calculation_origin==='authors' && v.basis==='derived_from_measurement'
+    : lo>0 && hi>lo;
+   if(v.statistic!=='band_mean'||!validBand)errors.push('efficiency band mean');
+  }
  }
  for(const k of ['mtf50_cpp','mtf50_app_reported','mtf50_imatest_reported']){
   const v=r.values[k];if(!Number.isFinite(v?.value))continue;
