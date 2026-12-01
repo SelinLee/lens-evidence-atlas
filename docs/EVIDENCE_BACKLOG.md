@@ -64,7 +64,7 @@
 | QUALITY-001ao Wang 2021 红光至近红外补证 | done | 0.3.34 经 PR #148/0bcdbd0 与 Pages 44326909172 上线。300 项测试，12 文件一致。独立 Chrome 核 23 条、6 配置、三个实验和两个模拟效率散点、8 处来源。低 NA 的 700 nm 图文冲突保留，焦位原值、PSF 数据及 MTF 仍缺。[本批核验](WANG_BROADBAND_REVIEW_2026-11-18.md)  2026-12-01 已核 Fig. 5e 细胞实拍，生物用途升级为演示，需求表复用显微扫描记录。组织深度、细胞分辨率和扫描采样仍缺。 |
 | QUALITY-001ap Colburn 与 Majumdar 可见光变焦补证 | out_of_scope | 0.3.35 经 PR #150/c8b3532 与 Pages 44335431223 上线。302 项测试、12 文件一致，独立 Chrome 核 32 条、9 配置、三处量化散点和来源往返。论文 Fig.4 的轴向色移保留图位，博士论文 Fig.5.9 补 MTF 曲线，原始数组仍缺。[本批核验](COLBURN_QUARTIC_REVIEW_2026-11-18.md)  主文 Fig. 4 报告显著轴向色移，全彩变焦依赖焦深容差与去卷积，移出矩阵。[复核](ACHROMATIC_ELIGIBILITY_AUDIT_2026-11-19.md) |
 | QUALITY-001aq Arbabi 2018 双波长显微物镜 | done | 0.3.36 经 PR #152/3596147 与 Pages 44340061284 上线。304 项测试、12 文件一致。独立 Chrome 核 10 条、5 配置、七个量化散点、出处往返。600/822 nm 两轴向峰差 4 μm 标本库计算，原始 PSF、标定及 MTF 仍缺。[本批核验](ARBABI_DUAL_REVIEW_2026-11-18.md) |
-| QUALITY-001ar Wang 2017 近红外反射式经典消色差 | done | 0.3.37 经 PR #154/bf4f0c4 与 Pages 44345325752 上线。306 项测试，线上 12 文件一致。独立 Chrome 核 24 条、13 配置、三个金属镜归一峰值、六视口和引用往返。三只实物消色差镜与三只色散对照各自标记，逐波长焦位、PSF 与 MTF 原表待补。[本批核验](WANG_REFLECTIVE_REVIEW_2026-11-19.md) |
+| QUALITY-001ar Wang 2017 近红外反射式经典消色差 | done | 0.3.37 经 PR #154/bf4f0c4 与 Pages 44345325752 上线。306 项测试，线上 12 文件一致。独立 Chrome 核 24 条、13 配置、三个金属镜归一峰值、六视口和引用往返。三只实物消色差镜与三只色散对照各自标记，逐波长焦位、PSF 与 MTF 原表待补。[本批核验](WANG_REFLECTIVE_REVIEW_2026-11-19.md) 2026-12-02 复核，近红外聚焦应用任务已有三镜的焦斑、功率参考、布局及逐谱模型定位，归一后的固定面强度与精确残差仍缺。 |
 | QUALITY-001as Zhang 2025 可见光折超混合实物与模型 | done | 0.3.38 经 PR #156/797fca6 与 Pages 44350394909 上线。308 项测试、12 文件一致，独立无头 Chrome 核 70 条、4 配置、54 个模型散点、引用往返和两份作者原始文件。已录混合镜与非球面实拍谱点、实验图注及复算。焦位原值、83% 定义及原始 PSF/MTF 待补。[本批核验](ZHANG_VISIBLE_HYBRID_REVIEW_2026-11-19.md) 2026-12-01 已重取作者脚本与处方。v0.3.141 已补混合镜实物拍靶及轴扫用途、27 谱点的几何最佳面复算与任务读数。待作者实验焦位表、HEW 取宽方法及 83% 算式。 |
 | CLASSIC-AIETA-2015 三线柱面透镜 | 已录模型 | 同一文献编号下 3 个设计谱点、4 个非设计谱点与汇总；聚焦方向宽度和作者的模拟／理想 Airy 直径已入库。原始 FDTD 数组待补。[审计](AIETA_THREE_WAVELENGTH_EVIDENCE_2026-12-01.md) |
 | SCREEN-CHEN-2023 相位延迟扩展准消色差设计 | 已录模型 | Zhang 引文 19，Crossref 2026-12-01 为 52 引。课题组原图给出 24 个设计谱线的焦场、三种照明在 500 lp/mm 的 MTF 标注。供稿仅支持设计频率的平均效率界限，焦距原表与功率定义待补。[证据](CHEN_QAML_EVIDENCE_2026-12-01.md) |
@@ -932,3 +932,7 @@ Liu 等 2025 已纳入一篇、一件实物、六条记录。核实四个轴向�
 2026-12-02 接续 Kang 参考 19 的 Zhang 2025。优先核对 460–650 nm 单镜标靶、阵列和 CMOS 芯片上的彩色成像，将实际采集与后续渲染分开接入任务表。[原作](https://www.nature.com/articles/s41467-025-62539-7) · [现有器件](ZHANG_ONCHIP_REVIEW_2026-11-14.md)
 
 Ren 补件参考 1 接续 Wang 2017 的反射式近红外消色差超透镜。已取得期刊版作者存档及 Crossref 引用数，待按元件光路核焦位、效率与实拍用途。可见光实测研究继续优先。[期刊原作](https://doi.org/10.1038/s41467-017-00166-7)
+
+下一篇回可见光实物 Javed 2026（Advanced Science，DOI 10.1002/advs.77477）。已重新取得正式主文及补件 PDF，待按偏振、孔径与调焦条件分别关联明场与涡旋边缘成像。2025 年 3 月升级版列该刊为综合性期刊大类一区。[主文](https://pmc-oa-opendata.s3.amazonaws.com/PMC13583116.1/PMC13583116.1.pdf) · [分区条目](https://www.ais.cn/journal/database/9591)
+
+同期筛到 Zhao 等 2026（Materials Horizons，DOI 10.1039/D6MH00573J）。出版方摘要明确为实制近红外消色差镜，且将直接成像与 SRResNet 处理分开。按本库所用的 2025 年 3 月中科院分区公开转录，该刊材料科学大类为二区；Crossref 在 2026-12-02 登记 0 引。本次仅留检索记录。[期刊摘要](https://pubs.rsc.org/en/content/articlelanding/2026/mh/d6mh00573j) · [分区转录](https://www.booksci.cn/journal/87.htm) · [Crossref](https://api.crossref.org/works/10.1039/d6mh00573j)
