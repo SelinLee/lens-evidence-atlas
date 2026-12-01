@@ -2796,8 +2796,9 @@
           {
             "application": "thermal",
             "stage": "demonstrated",
-            "location": "作者摘要，室内外热辐射成像实验",
-            "need": "以折超双片捕捉室内和室外目标的环境热辐射，降低热像系统的色差与彗差。"
+            "location": "PMID 38861682，AbstractText 第五、六句，双片的视场、波段与室内外实验",
+            "need": "用折超双片采集室内外目标的环境热辐射，验证被动热成像。摘要报告消色差、彗差校正和偏振不敏感。具体温差分辨与测温精度待核。",
+            "source": "liu_thermal_pubmed_xml_2024"
           }
         ]
       },
@@ -3564,7 +3565,10 @@
       "device-chen_qaml_group_copy_2023": "课题组供稿同文公开版 · 设计频率效率及成像说明",
       "device-chen_ar_mrl_2024": "Chen 等 2024 · 折超混合绿光 AR 投影",
       "device-chen_ar_mrl_si_2024": "Chen 等 2024 · 原刊补充材料 ph4c00989_si_001.pdf",
-      "device-chen_ar_mrl_acs_news_2024": "美国化学会 · 投影与预处理重投影演示说明"
+      "device-chen_ar_mrl_acs_news_2024": "美国化学会 · 投影与预处理重投影演示说明",
+      "device-liu_thermal_pubmed_xml_2024": "PubMed · Liu 2024 原作摘要 XML",
+      "device-liu_thermal_si_index_2024": "ACS · Liu 2024 补件公开目录",
+      "device-liu_thermal_figshare_file_2024": "ACS Figshare · Liu 2024 正式补件文件清单"
     },
     "applications": [
       {
@@ -3733,6 +3737,128 @@
                 ],
                 "gap": "图中未列端点误差条。目标尺寸、距离或镜头变化后需要重新验证。",
                 "id": "source-size"
+              }
+            ]
+          },
+          {
+            "id": "passive-lwir-scenes",
+            "title": "在室内外采集被动长波红外图像",
+            "goal": "由目标和背景发出的环境热辐射成像，检验镜头的波段、覆盖角和空间对比度能否支持辨别场景细节。",
+            "metrics": [
+              {
+                "id": "passband-field",
+                "name": "长波红外通带与全视场",
+                "importance": "关键项",
+                "why": "波段限定镜头接收的辐射，全视场决定场景覆盖范围。",
+                "basis": "作者报告同一折超双片的带内全视场，并展示室内外成像。",
+                "requirement": "按应用场景给出所需通带、视场方向及场边判据，再核镜头表现。",
+                "gap": "场边的清晰度阈值、逐波长视场与探测器光谱响应待核。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-liu_thermal_pubmed_xml_2024",
+                    "location": "PMID 38861682，AbstractText 第五、六句，双片的视场、波段与室内外实验"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "作者报告的工作波段",
+                    "value": "8–12 μm",
+                    "conditions": "折射镜与超表面校正器组成的双片。当前证据只支持带内范围，逐波长测试记录待核。",
+                    "study_id": "liu2024thermalhybrid",
+                    "record_id": "liu2024thermalhybrid_doublet_summary",
+                    "source_id": "device-liu_thermal_pubmed_xml_2024",
+                    "location": "PMID 38861682，AbstractText 第五、六句，双片的视场、波段与室内外实验",
+                    "overview": "折超双片采集室内外环境热辐射的工作波段。"
+                  },
+                  {
+                    "kind": "作者报告的全视场",
+                    "value": "> 20°",
+                    "conditions": "带内全视场角下界；场边判据与方向待核。",
+                    "study_id": "liu2024thermalhybrid",
+                    "record_id": "liu2024thermalhybrid_doublet_summary",
+                    "source_id": "device-liu_thermal_pubmed_xml_2024",
+                    "location": "PMID 38861682，AbstractText 第五、六句，双片的视场、波段与室内外实验"
+                  }
+                ]
+              },
+              {
+                "id": "geometry",
+                "name": "镜组设计焦距、F 数及优化视场",
+                "importance": "条件项",
+                "why": "焦距影响像高，F 数约束通光锥。优化所设的视场说明这些参数适用的设计范围。",
+                "basis": "作者在同一设计段列出三项优化参数，并给出折射镜与超表面的先后顺序。",
+                "requirement": "记录镜组设计条件及实际系统如何核验。场景要求的最小通光量和视场另需判据。",
+                "gap": "缺实物清孔径、实测 NA、逐色最佳焦位和带内焦差。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-liu_thermal_si_index_2024",
+                    "location": "nl4c01218_si_001.pdf p.2，Note 1，8–12 μm、13 mm、F/1.5 与 20° 同句"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "光学设计焦距",
+                    "value": "13 mm",
+                    "conditions": "CAXCAD 光线追迹，先双面非球面硫系玻璃折射镜，后超表面。",
+                    "study_id": "liu2024thermalhybrid",
+                    "record_id": "liu2024thermalhybrid_design",
+                    "source_id": "device-liu_thermal_si_index_2024",
+                    "location": "nl4c01218_si_001.pdf p.2，Note 1，8–12 μm、13 mm、F/1.5 与 20° 同句"
+                  },
+                  {
+                    "kind": "光学设计 F 数",
+                    "value": "F/1.5",
+                    "conditions": "8–12 μm 折超双片设计。光阑、瞳面位置和实物通光量待核。",
+                    "study_id": "liu2024thermalhybrid",
+                    "record_id": "liu2024thermalhybrid_design",
+                    "source_id": "device-liu_thermal_si_index_2024",
+                    "location": "nl4c01218_si_001.pdf p.2，Note 1，8–12 μm、13 mm、F/1.5 与 20° 同句"
+                  },
+                  {
+                    "kind": "光学优化设定的全视场",
+                    "value": "20°",
+                    "conditions": "与 13 mm、F/1.5 同句的设计值，摘要另报告带内全视场下界。",
+                    "study_id": "liu2024thermalhybrid",
+                    "record_id": "liu2024thermalhybrid_design",
+                    "source_id": "device-liu_thermal_si_index_2024",
+                    "location": "nl4c01218_si_001.pdf p.2，Note 1，8–12 μm、13 mm、F/1.5 与 20° 同句"
+                  }
+                ]
+              },
+              {
+                "id": "detail",
+                "name": "空间频率响应与场景细节",
+                "importance": "关键项",
+                "why": "同一空间频率的对比度有助于判断镜组能否保留目标细节，环境图提供整机成像证据。",
+                "basis": "原作补件列双片的实验 MTF，摘要另列室内外热辐射采集。",
+                "requirement": "给出任务细节尺度、观察距离和对比度判据后，才可把实测 MTF 对应到任务。",
+                "gap": "缺逐频点数表、场角、通带权重、固定像面或调焦记录，以及原始热图与标定。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-liu_thermal_si_index_2024",
+                    "location": "ACS 主文 Supporting Information 条目，experimental characterization of the MTF 与三配置比较"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "双片实验台架",
+                    "value": "作者列有实测 MTF",
+                    "conditions": "目录归属混合双片。频率单位、方向、场角、归一化与原始 PSF 尚待完整图页或数据。",
+                    "study_id": "liu2024thermalhybrid",
+                    "record_id": "liu2024thermalhybrid_mtf",
+                    "source_id": "device-liu_thermal_si_index_2024",
+                    "location": "ACS 主文 Supporting Information 条目，experimental characterization of the MTF 与三配置比较"
+                  },
+                  {
+                    "kind": "系统热成像实拍",
+                    "value": "室内、室外被动热成像",
+                    "conditions": "采集环境热辐射；目标温差、距离、图像处理阶段和温度标定均待原始测试条件。",
+                    "study_id": "liu2024thermalhybrid",
+                    "record_id": "liu2024thermalhybrid_passive_image",
+                    "source_id": "device-liu_thermal_pubmed_xml_2024",
+                    "location": "PMID 38861682，AbstractText 第五、六句，双片的视场、波段与室内外实验"
+                  }
+                ]
               }
             ]
           }
