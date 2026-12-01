@@ -1917,3 +1917,11 @@ v0.3.127 通过项目校验、425 项测试、构建和差异检查。独立无�
 本批复用 Avayu 2017 的文献号，补一条同器件的氙灯白光焦点记录（距镜面 1 mm），清除 LED 投影成像记录中原先混入的激光波长列表。聚焦应用新增离散三色共焦任务，4 项指标、10 条读数或条件；相机应用的全彩图案实拍指标加 3 条。红光主文 2.6 μm 与补件 2.3 μm 的取值过程分别可查，两处差异仍未消解。单色焦位、对应波长的效率、原始 PSF 和 MTF 仍缺。[本批原始核查](AVAYU_2017_REVIEW_2026-11-15.md#2026-12-01--三种照明的用途与应用读数)
 
 v0.3.128 校验、426 项测试、构建和差异检查通过。本机独立无头 Chrome 在本地从两个应用页点验 13 条读数、7 个记录落点、12 次散点读数，核对主文与补件 PDF、完整与可见光筛选和 6 种屏宽。下一篇复核指定目录中的 Balli 2020，主文、官方工作簿和补件已定位。[Balli 原作](https://doi.org/10.1038/s41467-020-17646-y)
+
+## 2026-12-01 · Balli 近红外宽谱标靶成像与聚焦应用
+
+上一批 [PR #302](https://github.com/SelinLee/lens-evidence-atlas/pull/302) 已合并并发布。独立无头 Chrome 在公开站验过 13 条应用读数、7 个器件记录落点、12 次散点读数和 291 个文件。[主线检查](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46619570304) · [Pages 部署](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46619570347)
+
+本批复核 Balli 2020，沿用原文献号。应用表增加 2 项任务、8 项指标、34 条读数或条件。短波红外任务关联 300 μm 的宽谱标靶成像和已知处理流程，聚焦任务把五种小口径样品的焦差、焦宽、效率及可用的 Strehl 配到具体波长，含三个代表谱点及单元格。五种样品共 45 个谱点、171 格原表读数逐一复核。标靶对比度 0.089 的取样阶段、原始探测器帧和逐色绝对焦位仍待补。长期目标补充了同篇多样片、处理流程及带内统计的记录归属。[本批核查](BALLI_2020_AIR_SPACED_REVIEW_2026-11-19.md#2026-12-01-宽谱标靶成像与逐波长聚焦在应用表中的归属) · [短波红外成像任务](https://selinlee.github.io/lens-evidence-atlas/requirements-swir.html#broadband-chart-resolution) · [宽带聚焦任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#near-ir-achromatic-focus)
+
+v0.3.129 通过校验、427 项测试、构建和差异检查。本机独立无头 Chrome 本地验过两个任务的 34 条读数、21 个器件记录落点、173 次散点读数、6 种屏宽和三份原始材料。完整与可见光视图、引用往返、分享和导出均通过。下一篇沿后续引用复核 Balli 2021 的可见至短波红外成像样品。[机构存档](https://uknowledge.uky.edu/ece_facpub/43/)

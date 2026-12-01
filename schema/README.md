@@ -169,3 +169,5 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 `simulated_spectral_efficiency_mean_pct`、`simulated_spectral_efficiency_min_pct` 和 `simulated_spectral_efficiency_max_pct` 分别保存作者对一组模拟波长报告的聚焦效率均值、最小值、最大值。保留统计范围、可得的评估点数及积分区域和功率分母，逐波长行使用单点效率字段。
 
 `broadband_focus_position_um` 记录宽谱照明下作者实测的整体焦点距指定参考面的轴向位置。填照明、宽谱条件、原始单位与取值方法，`psf_protocol.reference_plane` 与焦位的参考面相同。精确的单色峰位和色差需要分别取证。
+
+`reported_chart_contrast` 保存作者在指定标靶频率报告的图像条纹对比度，关联同一行的 `resolved_test_frequency_lpmm`、靶型、展示图处理状态与数值取样阶段。如果作者只说明图像经盲去卷积，仍可将该图的可辨频率标为 `reconstruction`，并将独立对比度的取样阶段记为 `not_separately_reported`。单色衍射参照、原始图像的对比度及 MTF 各自需要相应依据。
