@@ -1135,6 +1135,16 @@
       "volume": "19",
       "issue": "23",
       "locator": "e00719"
+    },
+    "10.1364/oe.385440": {
+      "authors": "Chung, H. & Miller, O. D.",
+      "title": "High-NA achromatic metalenses by inverse design",
+      "venue": "Optics Express",
+      "short": "Opt. Express",
+      "year": 2020,
+      "volume": "28",
+      "issue": "5",
+      "locator": "6945–6965"
     }
   },
   "achromaticApplications": {
@@ -1319,6 +1329,14 @@
       },
       "quantum": {
         "label": "量子技术",
+        "domains": []
+      },
+      "wearable_optics": {
+        "label": "可穿戴光学",
+        "domains": []
+      },
+      "integrated_optics": {
+        "label": "集成光学",
         "domains": []
       }
     },
@@ -2957,6 +2975,45 @@
             "need": "用同一混合透镜在多个微波频率维持共同焦面，通过实物近场扫描检验轴向聚焦与横向焦斑。"
           }
         ]
+      },
+      "chung2020": {
+        "source": "chung_inverse_2020",
+        "record": "chung2020_const0p9",
+        "metrics": [
+          "na",
+          "design_focal_um",
+          "simulated_spectral_efficiency_mean_pct"
+        ],
+        "needs": [
+          {
+            "application": "beam",
+            "stage": "modeled",
+            "source": "chung_inverse_pdf_2020",
+            "location": "期刊 PDF p.9（印刷 p.6953），Fig. 4，并见 Figs. 3、5、7、14",
+            "need": "以数值设计研究可见波段共同聚焦和入射功率的收集，通过多波长场分布与效率评价不同 NA 和拓扑。"
+          },
+          {
+            "application": "wearable_optics",
+            "stage": "proposed",
+            "source": "chung_inverse_pdf_2020",
+            "location": "期刊 PDF p.11（印刷 p.6955），§5 结论末段，宏观尺寸的逆设计应用展望",
+            "need": "作者展望大尺寸透镜用于可穿戴光学设备。"
+          },
+          {
+            "application": "micro",
+            "stage": "proposed",
+            "source": "chung_inverse_pdf_2020",
+            "location": "期刊 PDF p.11（印刷 p.6955），§5 结论末段，宏观尺寸的逆设计应用展望",
+            "need": "显微镜是作者提出的大尺寸器件应用。"
+          },
+          {
+            "application": "integrated_optics",
+            "stage": "proposed",
+            "source": "chung_inverse_pdf_2020",
+            "location": "期刊 PDF p.11（印刷 p.6955），§5 结论末段，宏观尺寸的逆设计应用展望",
+            "need": "作者提出集成光学用途，未演示芯片系统。"
+          }
+        ]
       }
     }
   },
@@ -3023,7 +3080,8 @@
       "device-chen_visible_manuscript_2018": "Chen 等 2018，Harvard DASH 作者稿",
       "device-chen_visible_si_2018": "Chen 等 2018，期刊补充材料",
       "device-khor_achromatic_arxiv_2017": "Khorasaninejad 等 2017，作者稿 arXiv v1",
-      "device-khor_achromatic_original_si_2017": "Khorasaninejad 等 2017，ACS 原始补件"
+      "device-khor_achromatic_original_si_2017": "Khorasaninejad 等 2017，ACS 原始补件",
+      "device-chung_inverse_pdf_2020": "Chung 与 Miller 2020，耶鲁作者组存档的正式期刊 PDF"
     },
     "applications": [
       {
@@ -7662,6 +7720,329 @@
                   }
                 ],
                 "gap": "仅有曲线。未取得逐点效率、积分焦圈、功率分母和误差，无法量化离焦引起的效率损失。"
+              }
+            ]
+          },
+          {
+            "id": "visible-focus-inverse-design",
+            "title": "在可见波段内同时控制焦位和焦区功率",
+            "goal": "对给定孔径和焦距，用模拟场检验同一设计能将多少入射功率送入焦斑，以及稀疏取样会遗漏哪些低效率波长。",
+            "metrics": [
+              {
+                "id": "geometry",
+                "name": "横向孔径、设计焦距与检测面",
+                "why": "几何形状和评价面决定同一组焦斑可以支持哪种比较。",
+                "basis": "主文二维剖面和附录三维圆孔",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.8（印刷 p.6952），§4.1、Fig. 3a–e",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.9（印刷 p.6953），§4.2、Fig. 4a–e",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.10（印刷 p.6954），§4.2 末段、§4.3 与 Fig. 5",
+                    "anchor": "#page=10"
+                  },
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.17（印刷 p.6961），§6.8、Fig. 14a/b",
+                    "anchor": "#page=17"
+                  }
+                ],
+                "requirement": "比较前需声明孔径形状、维数、目标焦距和焦面位置。文中数值是模型参数。",
+                "gap": "NA 0.1 的正文和示意图焦距写法有差别，无法选定唯一值。",
+                "results": [
+                  {
+                    "kind": "二维常截面 · 设计焦距出处差异",
+                    "value": "正文 60 μm，图中 62.0 μm",
+                    "conditions": "NA 0.1、宽 12.5 μm、厚 250 nm。两数均保留为设计表述。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_const0p1",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.8（印刷 p.6952），§4.1、Fig. 3a–e",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "二维常截面 · 设计目标",
+                    "value": "3.0 μm",
+                    "conditions": "NA 0.9、宽 12.5 μm、厚 250 nm。Fig. 4a 和正文均给这一目标。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_const0p9",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.9（印刷 p.6953），§4.2、Fig. 4a–e",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "kind": "二维自由形 · 目标焦面",
+                    "value": "0.9 μm",
+                    "conditions": "NA 0.99、宽 12.5 μm、厚 500 nm。八个模拟波长显示目标面的归一化场。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_free0p99",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.10（印刷 p.6954），§4.2 末段、§4.3 与 Fig. 5",
+                    "anchor": "#page=10"
+                  },
+                  {
+                    "kind": "三维圆孔 · 三色观察面",
+                    "value": "15.0 μm",
+                    "conditions": "圆孔直径 7.5 μm，NA 0.25，厚 250 nm。作者仅展示 450、650 和 850 nm 三个目标波长的同面场。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_round",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.17（印刷 p.6961），§6.8、Fig. 14a/b",
+                    "anchor": "#page=17"
+                  }
+                ],
+                "importance": "条件项"
+              },
+              {
+                "id": "focus",
+                "name": "残余焦移与副焦点",
+                "why": "共同目标焦面到各色峰位的距离以及副焦点会影响可用于成像或收光的能量。",
+                "basis": "Fig. 3b、Fig. 4b/e 及 450 nm 场分布的正文说明",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.8（印刷 p.6952），§4.1、Fig. 3a–e",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.9（印刷 p.6953），§4.2、Fig. 4a–e",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.10（印刷 p.6954），§4.2 末段、§4.3 与 Fig. 5",
+                    "anchor": "#page=10"
+                  }
+                ],
+                "requirement": "应在约定坐标系和容差下逐波长比较。作者以轴向强度半高宽定义 NA 0.1 模型的焦深，并报告焦位偏差位于焦深以内。",
+                "gap": "模拟焦距、FWHM 与效率曲线缺逐点源表。固定面展宽、残余色差引起的 MTF 与效率损失缺定量对照。",
+                "results": [
+                  {
+                    "kind": "450 nm 模拟主焦点",
+                    "value": "3.0 μm",
+                    "conditions": "NA 0.9 常截面模型。作者明确描述蓝端主峰落在目标位置。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_const0p9_450",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.10（印刷 p.6954），§4.2 末段、§4.3 与 Fig. 5",
+                    "anchor": "#page=10"
+                  },
+                  {
+                    "kind": "450 nm 模拟副焦点",
+                    "value": "1.9 μm",
+                    "conditions": "同一波长同一设计另有轴向焦点。作者联系蓝端低效率解释，未量化副焦点功率。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_const0p9_450",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.10（印刷 p.6954），§4.2 末段、§4.3 与 Fig. 5",
+                    "anchor": "#page=10"
+                  },
+                  {
+                    "kind": "焦斑剖面的八个模拟波长",
+                    "value": "450、474、500、531、565、604、648、700 nm",
+                    "conditions": "Fig. 4e 逐幅列出场图与焦面 x 向归一化强度。图 4c 的 FWHM 仍以曲线为证据。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_const0p9_700",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.9（印刷 p.6953），§4.2、Fig. 4a–e",
+                    "anchor": "#page=9"
+                  }
+                ],
+                "importance": "关键项"
+              },
+              {
+                "id": "power",
+                "name": "首个电场极小值以内的聚焦效率",
+                "why": "效率均值衡量带内总体收光，最低值揭示最弱谱点，峰值描述模型达到的最高值。",
+                "basis": "正文定义及各配置的效率报告",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.8（印刷 p.6952），§4.1、Fig. 3a–e",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.9（印刷 p.6953），§4.2、Fig. 4a–e",
+                    "anchor": "#page=9"
+                  },
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.10（印刷 p.6954），§4.2 末段、§4.3 与 Fig. 5",
+                    "anchor": "#page=10"
+                  },
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.12（印刷 p.6956），§6.2、Fig. 7a–e",
+                    "anchor": "#page=12"
+                  }
+                ],
+                "requirement": "按任务给出允许的最低效率与入射功率参考。本研究报告模拟结果，未给可穿戴或显微系统的通量门槛。",
+                "gap": "分子为首个电场极小值以内的焦区功率，分母为总入射功率，计入反射损失。没有逐色功率原表、波长权重和光学样品实测。",
+                "results": [
+                  {
+                    "kind": "模拟 · 平均／最低／最高",
+                    "value": "65% / 43% / 78%",
+                    "conditions": "NA 0.1、二维常截面，450–700 nm。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_const0p1",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.8（印刷 p.6952），§4.1、Fig. 3a–e",
+                    "anchor": "#page=8"
+                  },
+                  {
+                    "kind": "模拟 · 平均／最低／最高",
+                    "value": "23% / 13% / 32%",
+                    "conditions": "NA 0.9、二维常截面，450–700 nm。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_const0p9",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.9（印刷 p.6953），§4.2、Fig. 4a–e",
+                    "anchor": "#page=9",
+                    "overview": "Chung 2020，NA 0.9 常截面模型的带内效率"
+                  },
+                  {
+                    "kind": "模拟 · 平均",
+                    "value": "41%",
+                    "conditions": "同为 NA 0.9 的二维自由形模型，层厚 500 nm。拓扑和层厚均与常截面例不同。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_free0p9",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.10（印刷 p.6954），§4.2 末段、§4.3 与 Fig. 5",
+                    "anchor": "#page=10"
+                  },
+                  {
+                    "kind": "模拟 · 平均／最低",
+                    "value": "27% / 23%",
+                    "conditions": "NA 0.99、500 nm 厚二维自由形，450–700 nm。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_free0p99",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.10（印刷 p.6954），§4.2 末段、§4.3 与 Fig. 5",
+                    "anchor": "#page=10"
+                  },
+                  {
+                    "kind": "模拟 · 平均／最低／最高",
+                    "value": "32% / 19% / 39%",
+                    "conditions": "NA 0.6、设计焦距 8.2 μm。n=1.5 玻璃基底样例在基底内计算入射功率。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_glass",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.12（印刷 p.6956），§6.2、Fig. 7a–e",
+                    "anchor": "#page=12"
+                  }
+                ],
+                "importance": "关键项"
+              },
+              {
+                "id": "spectral",
+                "name": "优化频点与评估频点",
+                "why": "仅在优化点检验效率，可能漏掉点间下降；加密评估可检查同一几何的带内表现。",
+                "basis": "主文采样说明及单独稀疏设计的 Fig. 13",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.7（印刷 p.6951），§4，波长采样、二维结构、TM 与模型材料",
+                    "anchor": "#page=7"
+                  },
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.16（印刷 p.6960），§6.7、Fig. 13a/b",
+                    "anchor": "#page=16"
+                  }
+                ],
+                "requirement": "比较前应注明波段、采样与统计权重。此处点数为作者测试设置。",
+                "gap": "稀疏案例正文写 450–700 nm，而 Fig. 13a 的横轴标为 400–700 nm。精确频率数组待补。",
+                "results": [
+                  {
+                    "kind": "主文三组代表设计的模型采样",
+                    "value": "20 个优化点，120 个验证点",
+                    "conditions": "Fig. 13b 标识优化点及加密曲线。NA 0.1、0.9、0.99 对应主文三组设计。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_const0p9",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.16（印刷 p.6960），§6.7、Fig. 13a/b",
+                    "anchor": "#page=16"
+                  },
+                  {
+                    "kind": "单独十点设计 · 平均／最低",
+                    "value": "31% / 20%",
+                    "conditions": "NA 0.99，用优化时选定的十个频点统计。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_grid10",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.16（印刷 p.6960），§6.7、Fig. 13a/b",
+                    "anchor": "#page=16"
+                  },
+                  {
+                    "kind": "同一设计三十点评估 · 平均／最低",
+                    "value": "约 18% / 1%",
+                    "conditions": "在同一几何上加密到三十点后计算。作者未把这组结果归为主文 Fig. 5 的 20 点优化。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_grid30",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.16（印刷 p.6960），§6.7、Fig. 13a/b",
+                    "anchor": "#page=16"
+                  }
+                ],
+                "importance": "关键项"
+              },
+              {
+                "id": "convergence",
+                "name": "数值网格对效率均值的影响",
+                "why": "改变空间离散尺度可检验效率均值对计算网格的敏感性。",
+                "basis": "作者附录的自由形模型收敛检查",
+                "basisRefs": [
+                  {
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.18（印刷 p.6962），Fig. 16 图注",
+                    "anchor": "#page=18"
+                  }
+                ],
+                "requirement": "按所需数值精度选择收敛容差。文中未给硬件验收要求。",
+                "gap": "三值只适用于这项自由形 NA 0.6 网格测试，未公布实物加工偏差的抽样统计。",
+                "results": [
+                  {
+                    "kind": "模拟 · 网格 λ/20",
+                    "value": "63.4%",
+                    "conditions": "NA 0.6 自由形，作者报告该网格下的光谱平均聚焦效率。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_mesh20",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.18（印刷 p.6962），Fig. 16 图注",
+                    "anchor": "#page=18"
+                  },
+                  {
+                    "kind": "模拟 · 网格 λ/40",
+                    "value": "63.0%",
+                    "conditions": "同一网格收敛检查，作者报告的光谱平均聚焦效率。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_mesh40",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.18（印刷 p.6962），Fig. 16 图注",
+                    "anchor": "#page=18"
+                  },
+                  {
+                    "kind": "模拟 · 网格 λ/80",
+                    "value": "63.3%",
+                    "conditions": "同一网格收敛检查，作者报告的光谱平均聚焦效率。",
+                    "study_id": "chung2020",
+                    "record_id": "chung2020_mesh80",
+                    "source_id": "device-chung_inverse_pdf_2020",
+                    "location": "PDF p.18（印刷 p.6962），Fig. 16 图注",
+                    "anchor": "#page=18"
+                  }
+                ],
+                "importance": "条件项"
               }
             ]
           }

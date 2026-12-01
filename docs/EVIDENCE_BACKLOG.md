@@ -902,3 +902,7 @@ Liu 等 2025 已纳入一篇、一件实物、六条记录。核实四个轴向�
 2026-12-01 Khorasaninejad 2017 反射式 AML 的固定面、最佳焦位、方向宽度和应用证据已对应到同一实物。继续保留成刊 Fig. 5 图内绝对焦距视觉核验、七点完整焦位表、原始 PSF/MTF、效率积分和分母的缺口。[本批核查](KHORASANINEJAD_2017_REVIEW_2026-11-14.md)
 
 接续核验新的经典候选 Chung 与 Miller 2020，*High-NA achromatic metalenses by inverse design*。检索词为 achromatic metalens，按 DOI 与库内书目去重。2026-12-01 Crossref 引用 289 次，作者摘要明确给出可见光消色差逆设计。已取得 arXiv 原稿和[耶鲁作者组 21 页期刊 PDF](https://millergroup.yale.edu/sites/default/files/files/2020_2-Chung.pdf)。后续按不同厚度、NA 及自由曲面实例逐组核模拟焦距、效率积分范围与应用归属。作者将本篇结果表述为理论验证。Hu 2016 仍按既有待办追三色样品的实验证据，ACS 补件目录把双／三波长组标为模拟，本次未取得文件内容。[Chung 与 Miller](https://doi.org/10.1364/OE.385440) · [Crossref](https://api.crossref.org/works/10.1364/OE.385440) · [作者稿](https://arxiv.org/abs/1905.09213) · [Hu 2016 出版者目录](https://doi.org/10.1021/acsnano.6b05855)
+
+2026-12-01 已完成 Chung 与 Miller 2020 的可见光逆设计核查，按一个文献编号登记 25 组模型配置、64 条记录。应用任务已关联 450 nm 主副焦点、带内功率和加密采样等 18 条结果或条件。仍缺逐色焦位与 FWHM 数组、模型原始场及实验验证。[本次核查](CHUNG_2020_VISIBLE_INVERSE_DESIGN_2026-12-01.md)
+
+沿 Chung 参考 4 接续 Avayu 等 2017。已重新取得主文与补件，确认 Crossref 引用 427 次（2026-12-01）。复用既有文献号，重点补同一三层实物的 RGB 聚焦、固定面成像、红光宽度跨材料表述和功率积分条件，逐项回链应用表。[期刊原作](https://www.nature.com/articles/ncomms14992) · [已核器件](AVAYU_2017_REVIEW_2026-11-15.md)

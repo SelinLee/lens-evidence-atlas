@@ -299,12 +299,26 @@ export function validateDevices(d,catalog){
   const wavelength=r.values.wavelength_nm,protocol=r.values.psf_protocol;
   const hasSimulatedWavelength=wavelength?.value>0&&wavelength.basis==='model';
   const fromAxialScan=hasSimulatedWavelength&&
-   ['axial_intensity_maximum','author_reported_axial_scan'].includes(simulatedFocal.position_definition);
+   ['axial_intensity_maximum','author_reported_axial_scan','author_reported_primary_focus'].includes(simulatedFocal.position_definition);
   const tableWithDesignOnly=simulatedFocal.position_definition==='author_reported_unspecified'&&
    simulatedFocal.model_wavelength_status==='author_nominal_design_only'&&wavelength?.value===null&&
    protocol?.nominal_design_wavelength_nm>0;
   if(!(simulatedFocal.value>0)||simulatedFocal.basis!=='model'||simulatedFocal.calculation_origin!=='authors'||
    !(fromAxialScan||tableWithDesignOnly)||!protocol?.value||Number.isFinite(r.values.measured_focal_um?.value))errors.push('simulated focal context');
+ }
+ const simulatedSecondary=r.values.simulated_secondary_axial_peak_um;
+ if(Number.isFinite(simulatedSecondary?.value) && (
+  simulatedSecondary.value<=0 || simulatedSecondary.basis!=='model' || simulatedSecondary.calculation_origin!=='authors' ||
+  simulatedSecondary.position_definition!=='author_reported_secondary_focus' || !(simulatedFocal?.value>0) ||
+  simulatedSecondary.value===simulatedFocal.value || !(r.values.wavelength_nm?.value>0) || !r.values.psf_protocol?.value
+ ))errors.push('simulated secondary axial peak context');
+ for(const statistic of ['mean','min','max']){
+  const value=r.values['simulated_spectral_efficiency_'+statistic+'_pct'];
+  if(Number.isFinite(value?.value) && (
+   value.value<0 || value.value>100 || value.basis!=='model' || value.calculation_origin!=='authors' ||
+   value.statistic!==statistic || !value.spectral_scope || Number.isFinite(r.values.wavelength_nm?.value) ||
+   !r.values.efficiency_protocol?.denominator || !r.values.efficiency_protocol.integration_region
+  ))errors.push('simulated spectral efficiency context');
  }
  const measuredFocal=r.values.measured_focal_um;
  if(measuredFocal?.position_definition==='minimum_transverse_fwhm'&&
