@@ -41,6 +41,7 @@ test('overview task, metric and reading links resolve in the generated app pages
   for(const app of data.applications) {
     const file='requirements-'+app.id+'.html';
     const page=fs.readFileSync(path.join(dir,file),'utf8');
+    assert.doesNotMatch(page, /href="[^"#]*#page=\d+#page=/);
     for(const task of app.tasks) {
       for(const anchor of [task.id,'sample-'+task.id,...task.metrics.map(m=>task.id+'-'+m.id)]) {
         assert.ok(overview.includes('href="'+file+'#'+anchor+'"'));

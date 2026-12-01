@@ -2167,4 +2167,12 @@ Chen 2019 在原三配置上补 37 条谱点和光路。九点轴向扫描、七
 
 校验、构建及 463 项测试通过。本机独立无头 Chrome 从 63 条应用结果回到 29 条器件记录，核对完整与可见光视图中的 74 次散点读数、9 组出处往返、分享与 CSV/SVG、6 种屏宽及 305 个文件。主文、正式补件的哈希与核读文件一致。两份 Apple 原规格可打开，Thorlabs V21 旧目录的型号和物方频率另由厂家原表的公开索引核对。
 
-沿主文参考 34 进入 Ren 2022。Crossref 于 2026-12-02 登记 226 次引用。应用需求表尚缺该研究，先核玻璃基底与 SMF-28 光纤端面两者的光路和成像证据。补件 Tables 3–6 明确限定于玻璃基底样片，可见光优先队列继续保留。[Ren 正式原文](https://www.nature.com/articles/s41467-022-31902-3) · [Crossref](https://api.crossref.org/works/10.1038/s41467-022-31902-3) · [正式补件](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-022-31902-3/MediaObjects/41467_2022_31902_MOESM1_ESM.pdf#page=41)
+沿主文参考 34 进入 Ren 2022。Crossref 于 2026-12-02 登记 226 次引用。应用需求表尚缺该研究，先核玻璃基底与 SMF-28 光纤端面两者的光路和成像证据。补件 Tables 3–5 属于玻璃基底样片，Table 6 属于光纤端面透镜，可见光优先队列继续保留。[Ren 正式原文](https://www.nature.com/articles/s41467-022-31902-3) · [Crossref](https://api.crossref.org/works/10.1038/s41467-022-31902-3) · [正式补件](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-022-31902-3/MediaObjects/41467_2022_31902_MOESM1_ESM.pdf#page=41)
+
+## 2026-12-02 · v0.3.154 · Ren 的玻璃样片与光纤共焦探头
+
+[PR #327](https://github.com/SelinLee/lens-evidence-atlas/pull/327) 在 ebe9406 合并并发布。上批公开 Chrome 验收覆盖 63 条应用结果、29 条器件记录、74 次散点读数和 305 个构建文件。已更正上批交接里的补表归属，Tables 3–5 是玻璃样片，Table 6 是光纤端面。[Pages 回执](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46707225106)
+
+本批复核 Ren 2022，一篇原作沿用一个编号。用途表分清标靶实拍、元件聚焦与内窥等展望。近红外聚焦和光纤共焦标靶两项应用任务加入 60 条性能或条件，关联 32 条校正器件及系统记录。补两类器件的五色焦斑参考值、光纤测量光路、玻璃离轴模型和五波长标靶强度与对比度曲线位置。8 档单谱点采样模拟保留在对照档案。宽带标靶最细实拍线宽 4.92 μm，缺两只校正镜的精确带内焦移和对比度数表。后续沿 Ren 补件参考 1 查 Wang 2017 的器件和应用证据。[本次逐图核验](REN_METAFIBER_REVIEW_2026-11-19.md)
+
+项目校验、构建及 464 项测试通过。独立无头 Google Chrome 在本地从 60 条应用读数或条件回到 32 条记录，核对 55 次散点实值、近红外记录的可见光过滤、8 组出处往返、6 种屏宽、分享、CSV/SVG 与 305 个构建文件。三份原始 PDF 的 SHA-256 与核读文件一致。修复学位论文原网址含页码时重复添加 PDF 页锚的问题。

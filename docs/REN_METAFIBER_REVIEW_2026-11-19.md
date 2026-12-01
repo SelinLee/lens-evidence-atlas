@@ -18,7 +18,7 @@ Haoran Ren 等，*Nature Communications* 13, 4183，2022-07-19 正式发表。20
 | 1550 | 3.84 | 6.27 | 30.87 | 30.1 |
 | 1650 | 4.24 | 6.74 | 32.01 | 30.96 |
 
-FWHM 对应 Tables 4 与 6 的 Experiment 列，对照的 Simulation 列作为同波长参考保留在格注。表中横向截面方向、拟合方法和误差未给。Tables 3 与 5 同时报告透过率、透射强度归一的聚焦效率，以及两比值之积。透过率分母为作者所称总入射光强，入射积分面积未交代。聚焦效率的圆孔按 3×FWHM 描述，半径或直径未指定。总效率逐点沿用作者印字。用已印各因子重乘结果的最大绝对差是 0.0371 个百分点，受表中有效位数限制。光纤端面样片无这组实测效率数表。[补件 pp41–44 Tables 3–6](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-31902-3/MediaObjects/41467_2022_31902_MOESM1_ESM.pdf#page=41)
+FWHM 对应 Tables 4 与 6 的 Experiment 列，Simulation 列另列为同波长模型参考。表中横向截面方向、拟合方法和误差未给。Tables 3 与 5 同时报告透过率、透射强度归一的聚焦效率，以及两比值之积。透过率分母为作者所称总入射光强，入射积分面积未交代。聚焦效率的圆孔按 3×FWHM 描述，半径或直径未指定。总效率逐点沿用作者印字。用已印各因子重乘结果的最大绝对差是 0.0371 个百分点，受表中有效位数限制。光纤端面样片无这组实测效率数表。[补件 pp41–44 Tables 3–6](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-31902-3/MediaObjects/41467_2022_31902_MOESM1_ESM.pdf#page=41)
 
 ## 原始数组核查
 
@@ -41,3 +41,13 @@ FWHM 对应 Tables 4 与 6 的 Experiment 列，对照的 Simulation 列作为�
 | 1650 nm | 225 μm | −25 μm |
 
 两端点跨度 **81 μm** 是本库从同一器件的两个正文数值相减。原始峰值算法和坐标零点校准未给。仍缺中间三个谱点的印字焦位、两只校正器件的实测残余焦差、原始 PSF 及 MTF。印刷 p.63 Fig. 4.13 确认平面消色差器件使用 10×、NA 0.2 的接收物镜，滤选波长以正文实测谱点为准。印刷 p.66 另印光纤空心支架 10 μm 侧壁厚度，525 μm 高、120 μm 直径按支架归属。[测量光路](https://edoc.ub.uni-muenchen.de/34173/1/Li_Chenhao.pdf#page=77) · [支架与对照 XZ 图](https://edoc.ub.uni-muenchen.de/34173/1/Li_Chenhao.pdf#page=80)
+
+## 2026-12-02 · 光纤共焦标靶、近红外焦斑与玻璃离轴模型
+
+Jeon 灰度模板论文参考 34 指向本研究。Crossref 在 2026-12-02 登记 226 引，按经典论文纳入。沿用一个论文编号。用途表的共焦显微演示链接 Fig. 5H；内窥、深组织和通信应用的证据止于作者展望。[Crossref](https://api.crossref.org/works/10.1038/s41467-022-31902-3) · [主文](https://pmc-oa-opendata.s3.amazonaws.com/PMC9296535.1/PMC9296535.1.pdf#page=8)
+
+玻璃样片（NA 0.20）的透过率、聚焦效率和总效率来自 Table 3，对照在 Table 5，实测和模拟焦斑在 Table 4。光纤端面样片（NA 0.12）的焦斑来自 Table 6。主文 p.6 给出光纤输出端 100×、NA 0.8 收集物镜、0.5 μm 轴向步进及 300 μm 行程。校正镜的逐色焦位、精确峰峰残差、横向 PSF 数组、MTF 和光纤效率仍缺。原始实验数据按期刊 Data availability 向作者请求。DataCite 按期刊 DOI 精确查到同篇 arXiv 版本。[补件 Tables 3–6](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-31902-3/MediaObjects/41467_2022_31902_MOESM1_ESM.pdf#page=41) · [主文表征](https://pmc-oa-opendata.s3.amazonaws.com/PMC9296535.1/PMC9296535.1.pdf#page=6)
+
+Fig. 5A–D 模拟 G6 和 G7。E/F 在 1250、1450、1650 nm 拍摄同一区域的 G5E4 至 G5E6；普通镜在偏离 1650 nm 时图像变模糊。G 的五个波长有校正和普通探头的平均图像强度（a.u.）及对比度（%）曲线，缺各点数值、对比度公式及功率归一参考。H 的八个等间隔通道共同照明，作者以 G6E5 标定 4.92 μm 物方线宽。图像的显示色标不能给出两探头的功率比或噪声。S13 的实物由压电移台移动透射样品，光纤兼作针孔，在另一端用 Ge 探测器收光。S14 中的扫描内窥结构和 S16 光纤束为后续构想。[Fig. 5](https://pmc-oa-opendata.s3.amazonaws.com/PMC9296535.1/PMC9296535.1.pdf#page=8) · [Fig. S13](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-31902-3/MediaObjects/41467_2022_31902_MOESM1_ESM.pdf#page=32)
+
+Fig. S12 在 1650 nm 比较 22 和 2200 nm 两种采样：玻璃镜的模型焦位为 250、225 μm，光纤镜为 450、410 μm。Note 7 另用 240 μm 目标焦距做八档单波长采样灵敏度计算，八档结果保存在对照档案。Fig. S15B 给 1650 nm 下 2°、4°、7.5° 的玻璃镜计算焦场，Note 8 给出 ±7.5° 对应 ±52 μm 像高及 104 μm 全宽；该宽度用于讨论未来的光纤束。S15C 是焦距，D 是一维聚焦效率，横轴均为入射角；跨色横向误差和实物扫描视场仍待实测。[Note 7](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-31902-3/MediaObjects/41467_2022_31902_MOESM1_ESM.pdf#page=14) · [Fig. S15](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-31902-3/MediaObjects/41467_2022_31902_MOESM1_ESM.pdf#page=34)

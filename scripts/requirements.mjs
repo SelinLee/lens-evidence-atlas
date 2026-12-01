@@ -146,7 +146,8 @@ function applicationPage(app, citation) {
 export function writeRequirementPages(directory, data, sources) {
   const sourceMap = sources instanceof Map ? sources : new Map(sources.map(source=>[source.id,source]));
   const citation = ref => {
-    const url = sourceMap.get(ref.source_id).url + (ref.anchor || '');
+    const sourceUrl = sourceMap.get(ref.source_id).url;
+    const url = ref.anchor ? sourceUrl.split('#', 1)[0] + ref.anchor : sourceUrl;
     return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(data.labels[ref.source_id])} · ${escapeHtml(ref.location)} ↗</a>`;
   };
   const pages = new Map([['requirements.html', page(data,null,overview(data))]]);

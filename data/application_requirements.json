@@ -142,7 +142,10 @@
     "device-jeon_grayscale_pmc_2026": "Jeon 等 · 灰度模板论文（PMC 期刊版）",
     "device-jeon_grayscale_si_2026": "Jeon 等 · 灰度模板正式补件",
     "device-apple_ipad_pro_11_gen3_specs": "Apple · 第三代 11 英寸 iPad Pro 技术规格",
-    "device-apple_ipad_pro_129_gen3_specs": "Apple · 第三代 12.9 英寸 iPad Pro 技术规格"
+    "device-apple_ipad_pro_129_gen3_specs": "Apple · 第三代 12.9 英寸 iPad Pro 技术规格",
+    "device-ren_metafiber_pmc_2022": "Ren 等 · 光纤端面消色差透镜（正式主文）",
+    "device-ren_metafiber_si_2022": "Ren 等 · 正式补充材料",
+    "device-ren_metafiber_author_thesis_2024": "Li · 作者学位论文实验章节"
   },
   "applications": [
     {
@@ -7144,6 +7147,206 @@
               ]
             }
           ]
+        },
+        {
+          "id": "fiber-confocal-chart",
+          "title": "光纤端面共焦扫描分辨率靶",
+          "goal": "用光纤同时收集信号和提供共焦针孔，检查在不同照明波长下能辨别的物方细节及图像对比度。",
+          "metrics": [
+            {
+              "id": "detail",
+              "name": "标靶组元与物方线宽",
+              "importance": "关键项",
+              "why": "可辨线宽反映透射标靶在对应照明下保留下来的细节。",
+              "requirement": "规定标靶、物方线宽、波长或谱宽、场点和判读阈值。",
+              "gap": "作者给出最细组元，未给统一对比度门槛、误差或逐色调焦位置。",
+              "basis": "按实拍标靶及图注判读。",
+              "basisRefs": [
+                {
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.8 Fig. 5E、H",
+                  "anchor": "#page=8"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "Ren · 1250 nm 单色标靶实拍",
+                  "value": "G5E4–E6，线宽 11.05 至 8.77 μm",
+                  "conditions": "比较同一区域的校正镜和普通镜。作者用上述线宽描述展示的靶图，极限对比度、场点及重调焦记录待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_confocal_achromat_1250",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.8 Fig. 5E、F，1250 nm 图",
+                  "anchor": "#page=8",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 右栏，G5E4 和 G5E6 线宽",
+                      "anchor": "#page=6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1450 nm 单色标靶实拍",
+                  "value": "G5E4–E6，线宽 11.05 至 8.77 μm",
+                  "conditions": "比较同一区域的校正镜和普通镜。作者用上述线宽描述展示的靶图，极限对比度、场点及重调焦记录待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_confocal_achromat_1450",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.8 Fig. 5E、F，1450 nm 图",
+                  "anchor": "#page=8",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 右栏，G5E4 和 G5E6 线宽",
+                      "anchor": "#page=6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1650 nm 单色标靶实拍",
+                  "value": "G5E4–E6，线宽 11.05 至 8.77 μm",
+                  "conditions": "比较同一区域的校正镜和普通镜。作者用上述线宽描述展示的靶图，极限对比度、场点及重调焦记录待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_confocal_achromat_1650",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.8 Fig. 5E、F，1650 nm 图",
+                  "anchor": "#page=8",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 右栏，G5E4 和 G5E6 线宽",
+                      "anchor": "#page=6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 八通道宽带标靶实拍",
+                  "value": "G6E5，线宽 4.92 μm",
+                  "conditions": "照明由 1250–1650 nm 间八个等间隔通道组成。逐通道中心、权重、跨波长像移和对比度阈值待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_confocal_achromat_broadband",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.8 Fig. 5H 和图注末两句",
+                  "anchor": "#page=8",
+                  "overview": "Ren 等用八个近红外通道照明，在透射共焦实拍中辨出该组元。"
+                },
+                {
+                  "kind": "Ren · 作者共焦系统模型",
+                  "value": "G6、G7 宽谱模拟图像",
+                  "conditions": "Fig. 5A/B 为校正光路与预测图；C/D 为普通镜对照。标注焦距属于模型，不是实物逐色焦位。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_confocal_model_achromat",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.8 Fig. 5A–D 及图注",
+                  "anchor": "#page=8"
+                }
+              ]
+            },
+            {
+              "id": "contrast",
+              "name": "图像强度与对比度",
+              "importance": "关键项",
+              "why": "在相同物区比较校正镜和普通镜，检验离开设计波长后图像能否维持可辨对比。",
+              "requirement": "注明对比度定义、光功率归一、照明、焦面及所用物区。",
+              "gap": "五个谱点只有曲线，缺均值与对比度数表、公式、噪声和统一归一参考。",
+              "basis": "源自实拍图统计。",
+              "basisRefs": [
+                {
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.8 Fig. 5E–H",
+                  "anchor": "#page=8"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "Ren · 1250 nm 实拍统计",
+                  "value": "平均强度和对比度曲线",
+                  "conditions": "黑色为左轴平均强度（a.u.），蓝色为右轴图像对比度（%）；实线校正镜、虚线普通镜，共焦实拍同一区域。该谱点的纵坐标无数表。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_chart_curve_1250",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.8 Fig. 5G，横轴 1250 nm 的标记",
+                  "anchor": "#page=8"
+                },
+                {
+                  "kind": "Ren · 1350 nm 实拍统计",
+                  "value": "平均强度和对比度曲线",
+                  "conditions": "黑色为左轴平均强度（a.u.），蓝色为右轴图像对比度（%）；实线校正镜、虚线普通镜，共焦实拍同一区域。该谱点的纵坐标无数表。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_chart_curve_1350",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.8 Fig. 5G，横轴 1350 nm 的标记",
+                  "anchor": "#page=8"
+                },
+                {
+                  "kind": "Ren · 1450 nm 实拍统计",
+                  "value": "平均强度和对比度曲线",
+                  "conditions": "黑色为左轴平均强度（a.u.），蓝色为右轴图像对比度（%）；实线校正镜、虚线普通镜，共焦实拍同一区域。该谱点的纵坐标无数表。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_chart_curve_1450",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.8 Fig. 5G，横轴 1450 nm 的标记",
+                  "anchor": "#page=8"
+                },
+                {
+                  "kind": "Ren · 1550 nm 实拍统计",
+                  "value": "平均强度和对比度曲线",
+                  "conditions": "黑色为左轴平均强度（a.u.），蓝色为右轴图像对比度（%）；实线校正镜、虚线普通镜，共焦实拍同一区域。该谱点的纵坐标无数表。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_chart_curve_1550",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.8 Fig. 5G，横轴 1550 nm 的标记",
+                  "anchor": "#page=8"
+                },
+                {
+                  "kind": "Ren · 1650 nm 实拍统计",
+                  "value": "平均强度和对比度曲线",
+                  "conditions": "黑色为左轴平均强度（a.u.），蓝色为右轴图像对比度（%）；实线校正镜、虚线普通镜，共焦实拍同一区域。该谱点的纵坐标无数表。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_chart_curve_1650",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.8 Fig. 5G，横轴 1650 nm 的标记",
+                  "anchor": "#page=8"
+                }
+              ]
+            },
+            {
+              "id": "collection",
+              "name": "针孔、样品扫描与收光",
+              "importance": "条件项",
+              "why": "样品扫描方式与光纤收光决定图像像素的含义。",
+              "requirement": "记录谁在移动、照明方向、耦合方式及探测器。",
+              "gap": "逐像素扫描步长、积分时间及固定物距仍待核。",
+              "basis": "按共焦实验光路核对。",
+              "basisRefs": [
+                {
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.32 Fig. S13",
+                  "anchor": "#page=32"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "Ren · 光纤共焦标靶实拍",
+                  "value": "样品压电扫描，光纤另一端单点探测",
+                  "conditions": "在透射几何下用 P-563 移动样品；光纤作针孔，PDA50B2 探测。Fig. 5H 灰度色标对应两幅图各自的显示范围，功率与噪声需另行测量。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_confocal_achromat_broadband",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.6 右栏，实验共焦收光与探测器",
+                  "anchor": "#page=6",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.32 Fig. S13，探测器与样品扫描",
+                      "anchor": "#page=32"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -10385,6 +10588,57 @@
                   "source_id": "device-ndao_fishnet_si_2020",
                   "location": "补件 pp.6–7 Fig. S8a（焦距）、b（效率），Y polarization 图例",
                   "anchor": "#page=6"
+                },
+                {
+                  "kind": "Ren · 玻璃样片的轴扫",
+                  "value": "口径 100 μm，NA 0.20，设计焦距 250 μm",
+                  "conditions": "以 1650 nm 的设计值为参考。全文给出五色聚焦图，只有 1650 nm 的校正镜绝对焦位可直接取数。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_summary",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.6 玻璃样片表征段及 Fig. 3",
+                  "anchor": "#page=6",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_author_thesis_2024",
+                      "location": "学位论文印刷 p.65 Fig. 4.15 及正文",
+                      "anchor": "#page=79"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 玻璃校正镜 · 实测焦位",
+                  "value": "225 μm（1650 nm）",
+                  "conditions": "设计焦面 250 μm，本库相减为 −25 μm。这是对设计值的偏差，不能据此给出跨波长焦移。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1650",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.6 左栏，f = 225 μm 与设计值 250 μm",
+                  "anchor": "#page=6",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.5 Fig. 3B",
+                      "anchor": "#page=5"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 光纤端面 · 实测光路",
+                  "value": "NA 0.12，轴向步长 0.5 μm",
+                  "conditions": "行程 300 μm，100×、NA 0.8 物镜收集光纤输出。作者称焦位近似恒定；缺逐色绝对焦位和带内残差数表。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_fiber_achromat_summary",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.6 光纤端面表征段，右栏首段",
+                  "anchor": "#page=6",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.7 Fig. 4D–E",
+                      "anchor": "#page=7"
+                    }
+                  ]
                 }
               ]
             },
@@ -10534,6 +10788,23 @@
                   "source_id": "device-ndao_fishnet_pdf_2020",
                   "location": "p.5 Fig. 4a、4d 的 20 μm 图例与图注",
                   "anchor": "#page=5"
+                },
+                {
+                  "kind": "Ren · 玻璃校正镜带内焦位",
+                  "value": "五色轴扫图，精确跨度待核",
+                  "conditions": "校正镜缺逐点焦位。作为对照，普通玻璃镜 1250 和 1650 nm 的实测焦位为 306 与 225 μm，本库相减得两端相距 81 μm。该跨度仅适用于普通镜。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_summary",
+                  "source_id": "device-ren_metafiber_pmc_2022",
+                  "location": "主文 p.5 Fig. 3B、E–F 的校正镜与普通镜轴扫；p.6 文字",
+                  "anchor": "#page=5",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_author_thesis_2024",
+                      "location": "学位论文印刷 p.65，普通镜焦位的两个端点",
+                      "anchor": "#page=79"
+                    }
+                  ]
                 }
               ]
             },
@@ -10900,6 +11171,276 @@
                   "source_id": "device-ndao_fishnet_si_2020",
                   "location": "补件 p.6 Fig. S7 下排第 3 列，1200 nm；主文 p.5 Fig. 4f",
                   "anchor": "#page=6"
+                },
+                {
+                  "kind": "Ren · 1250 nm 玻璃，NA 0.20 · 实测焦斑",
+                  "value": "3.03 μm",
+                  "conditions": "横向强度 FWHM。表头 Experiment。方向、物方像素、该剖面的精确 z 及各色是否使用共同面待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1250",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.42 Table 4，1250 nm 行，Experiment 列",
+                  "anchor": "#page=42"
+                },
+                {
+                  "kind": "Ren · 1250 nm 玻璃，NA 0.20 · 作者衍射参考",
+                  "value": "3.05 μm",
+                  "conditions": "补件表头为 Simulation；主文称同一列为 diffraction-limited case。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1250",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.42 Table 4，1250 nm 行，Simulation 列",
+                  "anchor": "#page=42",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 玻璃与光纤实测焦斑后的括号参考值",
+                      "anchor": "#page=6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1250 nm 光纤端面，NA 0.12 · 实测焦斑",
+                  "value": "4.97 μm",
+                  "conditions": "横向强度 FWHM。表头 Experiment。方向、物方像素、该剖面的精确 z 及各色是否使用共同面待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_fiber_achromat_1250",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.44 Table 6，1250 nm 行，Experiment 列",
+                  "anchor": "#page=44"
+                },
+                {
+                  "kind": "Ren · 1250 nm 光纤端面，NA 0.12 · 作者衍射参考",
+                  "value": "5.41 μm",
+                  "conditions": "补件表头为 Simulation；主文称同一列为 diffraction-limited case。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_fiber_achromat_1250",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.44 Table 6，1250 nm 行，Simulation 列",
+                  "anchor": "#page=44",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 玻璃与光纤实测焦斑后的括号参考值",
+                      "anchor": "#page=6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1350 nm 玻璃，NA 0.20 · 实测焦斑",
+                  "value": "3.83 μm",
+                  "conditions": "横向强度 FWHM。表头 Experiment。方向、物方像素、该剖面的精确 z 及各色是否使用共同面待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1350",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.42 Table 4，1350 nm 行，Experiment 列",
+                  "anchor": "#page=42"
+                },
+                {
+                  "kind": "Ren · 1350 nm 玻璃，NA 0.20 · 作者衍射参考",
+                  "value": "3.52 μm",
+                  "conditions": "补件表头为 Simulation；主文称同一列为 diffraction-limited case。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1350",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.42 Table 4，1350 nm 行，Simulation 列",
+                  "anchor": "#page=42",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 玻璃与光纤实测焦斑后的括号参考值",
+                      "anchor": "#page=6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1350 nm 光纤端面，NA 0.12 · 实测焦斑",
+                  "value": "5.45 μm",
+                  "conditions": "横向强度 FWHM。表头 Experiment。方向、物方像素、该剖面的精确 z 及各色是否使用共同面待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_fiber_achromat_1350",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.44 Table 6，1350 nm 行，Experiment 列",
+                  "anchor": "#page=44"
+                },
+                {
+                  "kind": "Ren · 1350 nm 光纤端面，NA 0.12 · 作者衍射参考",
+                  "value": "5.83 μm",
+                  "conditions": "补件表头为 Simulation；主文称同一列为 diffraction-limited case。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_fiber_achromat_1350",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.44 Table 6，1350 nm 行，Simulation 列",
+                  "anchor": "#page=44",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 玻璃与光纤实测焦斑后的括号参考值",
+                      "anchor": "#page=6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1450 nm 玻璃，NA 0.20 · 实测焦斑",
+                  "value": "3.79 μm",
+                  "conditions": "横向强度 FWHM。表头 Experiment。方向、物方像素、该剖面的精确 z 及各色是否使用共同面待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1450",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.42 Table 4，1450 nm 行，Experiment 列",
+                  "anchor": "#page=42"
+                },
+                {
+                  "kind": "Ren · 1450 nm 玻璃，NA 0.20 · 作者衍射参考",
+                  "value": "3.82 μm",
+                  "conditions": "补件表头为 Simulation；主文称同一列为 diffraction-limited case。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1450",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.42 Table 4，1450 nm 行，Simulation 列",
+                  "anchor": "#page=42",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 玻璃与光纤实测焦斑后的括号参考值",
+                      "anchor": "#page=6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1450 nm 光纤端面，NA 0.12 · 实测焦斑",
+                  "value": "5.81 μm",
+                  "conditions": "横向强度 FWHM。表头 Experiment。方向、物方像素、该剖面的精确 z 及各色是否使用共同面待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_fiber_achromat_1450",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.44 Table 6，1450 nm 行，Experiment 列",
+                  "anchor": "#page=44"
+                },
+                {
+                  "kind": "Ren · 1450 nm 光纤端面，NA 0.12 · 作者衍射参考",
+                  "value": "6.23 μm",
+                  "conditions": "补件表头为 Simulation；主文称同一列为 diffraction-limited case。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_fiber_achromat_1450",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.44 Table 6，1450 nm 行，Simulation 列",
+                  "anchor": "#page=44",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 玻璃与光纤实测焦斑后的括号参考值",
+                      "anchor": "#page=6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1550 nm 玻璃，NA 0.20 · 实测焦斑",
+                  "value": "3.84 μm",
+                  "conditions": "横向强度 FWHM。表头 Experiment。方向、物方像素、该剖面的精确 z 及各色是否使用共同面待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1550",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.42 Table 4，1550 nm 行，Experiment 列",
+                  "anchor": "#page=42"
+                },
+                {
+                  "kind": "Ren · 1550 nm 玻璃，NA 0.20 · 作者衍射参考",
+                  "value": "4.01 μm",
+                  "conditions": "补件表头为 Simulation；主文称同一列为 diffraction-limited case。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1550",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.42 Table 4，1550 nm 行，Simulation 列",
+                  "anchor": "#page=42",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 玻璃与光纤实测焦斑后的括号参考值",
+                      "anchor": "#page=6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1550 nm 光纤端面，NA 0.12 · 实测焦斑",
+                  "value": "6.27 μm",
+                  "conditions": "横向强度 FWHM。表头 Experiment。方向、物方像素、该剖面的精确 z 及各色是否使用共同面待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_fiber_achromat_1550",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.44 Table 6，1550 nm 行，Experiment 列",
+                  "anchor": "#page=44"
+                },
+                {
+                  "kind": "Ren · 1550 nm 光纤端面，NA 0.12 · 作者衍射参考",
+                  "value": "6.63 μm",
+                  "conditions": "补件表头为 Simulation；主文称同一列为 diffraction-limited case。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_fiber_achromat_1550",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.44 Table 6，1550 nm 行，Simulation 列",
+                  "anchor": "#page=44",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 玻璃与光纤实测焦斑后的括号参考值",
+                      "anchor": "#page=6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1650 nm 玻璃，NA 0.20 · 实测焦斑",
+                  "value": "4.24 μm",
+                  "conditions": "横向强度 FWHM。表头 Experiment。方向、物方像素、该剖面的精确 z 及各色是否使用共同面待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1650",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.42 Table 4，1650 nm 行，Experiment 列",
+                  "anchor": "#page=42"
+                },
+                {
+                  "kind": "Ren · 1650 nm 玻璃，NA 0.20 · 作者衍射参考",
+                  "value": "4.32 μm",
+                  "conditions": "补件表头为 Simulation；主文称同一列为 diffraction-limited case。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1650",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.42 Table 4，1650 nm 行，Simulation 列",
+                  "anchor": "#page=42",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 玻璃与光纤实测焦斑后的括号参考值",
+                      "anchor": "#page=6"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1650 nm 光纤端面，NA 0.12 · 实测焦斑",
+                  "value": "6.74 μm",
+                  "conditions": "横向强度 FWHM。表头 Experiment。方向、物方像素、该剖面的精确 z 及各色是否使用共同面待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_fiber_achromat_1650",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.44 Table 6，1650 nm 行，Experiment 列",
+                  "anchor": "#page=44"
+                },
+                {
+                  "kind": "Ren · 1650 nm 光纤端面，NA 0.12 · 作者衍射参考",
+                  "value": "7.13 μm",
+                  "conditions": "补件表头为 Simulation；主文称同一列为 diffraction-limited case。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_fiber_achromat_1650",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.44 Table 6，1650 nm 行，Simulation 列",
+                  "anchor": "#page=44",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.6 玻璃与光纤实测焦斑后的括号参考值",
+                      "anchor": "#page=6"
+                    }
+                  ]
                 }
               ]
             },
@@ -11058,6 +11599,261 @@
                   "source_id": "device-ndao_fishnet_pdf_2020",
                   "location": "p.4 左栏效率段，交叉核对 p.5 Fig. 4e 带边",
                   "anchor": "#page=4"
+                },
+                {
+                  "kind": "Ren · 1250 nm 玻璃校正镜 · 透过率",
+                  "value": "40.6%",
+                  "conditions": "全部透射强度 / 入射强度。同波长普通玻璃镜为 56.8%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1250",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1250 nm 行，Transmission efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1250 nm 普通镜对照行，Transmission efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1250 nm 玻璃校正镜 · 透射光归一聚焦效率",
+                  "value": "34.8%",
+                  "conditions": "焦区积分 / 全部透射强度。同波长普通玻璃镜为 35.4%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1250",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1250 nm 行，Focusing efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1250 nm 普通镜对照行，Focusing efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1250 nm 玻璃校正镜 · 总效率",
+                  "value": "14.13%",
+                  "conditions": "焦区积分 / 入射强度，采用作者表列总值。同波长普通玻璃镜为 20.11%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1250",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1250 nm 行，Total efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1250 nm 普通镜对照行，Total efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1350 nm 玻璃校正镜 · 透过率",
+                  "value": "46.7%",
+                  "conditions": "全部透射强度 / 入射强度。同波长普通玻璃镜为 66.6%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1350",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1350 nm 行，Transmission efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1350 nm 普通镜对照行，Transmission efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1350 nm 玻璃校正镜 · 透射光归一聚焦效率",
+                  "value": "38.7%",
+                  "conditions": "焦区积分 / 全部透射强度。同波长普通玻璃镜为 36.9%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1350",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1350 nm 行，Focusing efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1350 nm 普通镜对照行，Focusing efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1350 nm 玻璃校正镜 · 总效率",
+                  "value": "18.11%",
+                  "conditions": "焦区积分 / 入射强度，采用作者表列总值。同波长普通玻璃镜为 24.58%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1350",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1350 nm 行，Total efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1350 nm 普通镜对照行，Total efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1450 nm 玻璃校正镜 · 透过率",
+                  "value": "56.9%",
+                  "conditions": "全部透射强度 / 入射强度。同波长普通玻璃镜为 72%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1450",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1450 nm 行，Transmission efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1450 nm 普通镜对照行，Transmission efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1450 nm 玻璃校正镜 · 透射光归一聚焦效率",
+                  "value": "43.2%",
+                  "conditions": "焦区积分 / 全部透射强度。同波长普通玻璃镜为 37.5%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1450",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1450 nm 行，Focusing efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1450 nm 普通镜对照行，Focusing efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1450 nm 玻璃校正镜 · 总效率",
+                  "value": "24.58%",
+                  "conditions": "焦区积分 / 入射强度，采用作者表列总值。同波长普通玻璃镜为 27%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1450",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1450 nm 行，Total efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1450 nm 普通镜对照行，Total efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1550 nm 玻璃校正镜 · 透过率",
+                  "value": "58.8%",
+                  "conditions": "全部透射强度 / 入射强度。同波长普通玻璃镜为 72.7%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1550",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1550 nm 行，Transmission efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1550 nm 普通镜对照行，Transmission efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1550 nm 玻璃校正镜 · 透射光归一聚焦效率",
+                  "value": "52.5%",
+                  "conditions": "焦区积分 / 全部透射强度。同波长普通玻璃镜为 41.4%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1550",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1550 nm 行，Focusing efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1550 nm 普通镜对照行，Focusing efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1550 nm 玻璃校正镜 · 总效率",
+                  "value": "30.87%",
+                  "conditions": "焦区积分 / 入射强度，采用作者表列总值。同波长普通玻璃镜为 30.1%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1550",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1550 nm 行，Total efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1550 nm 普通镜对照行，Total efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1650 nm 玻璃校正镜 · 透过率",
+                  "value": "59.5%",
+                  "conditions": "全部透射强度 / 入射强度。同波长普通玻璃镜为 73.2%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1650",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1650 nm 行，Transmission efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1650 nm 普通镜对照行，Transmission efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1650 nm 玻璃校正镜 · 透射光归一聚焦效率",
+                  "value": "53.8%",
+                  "conditions": "焦区积分 / 全部透射强度。同波长普通玻璃镜为 42.3%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1650",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1650 nm 行，Focusing efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1650 nm 普通镜对照行，Focusing efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1650 nm 玻璃校正镜 · 总效率",
+                  "value": "32.01%",
+                  "conditions": "焦区积分 / 入射强度，采用作者表列总值。同波长普通玻璃镜为 30.96%。作者写圆孔 3×FWHM，半径或直径未指明；数据适用于玻璃样片。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_glass_achromat_1650",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.41 Table 3，1650 nm 行，Total efficiency 列及表注",
+                  "anchor": "#page=41",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.43 Table 5，1650 nm 普通镜对照行，Total efficiency 列",
+                      "anchor": "#page=43"
+                    }
+                  ]
                 }
               ]
             },
@@ -11283,6 +12079,212 @@
                   "source_id": "device-ndao_fishnet_pdf_2020",
                   "location": "p.2 正文首部实验 Strehl 概括，pp.4–5 定义与 Fig. 4f 左轴",
                   "anchor": "#page=5"
+                }
+              ]
+            },
+            {
+              "id": "phase-sampling",
+              "name": "相位离散采样与模型焦位",
+              "importance": "条件项",
+              "why": "相位函数的采样间距会改变计算的焦位。",
+              "requirement": "比较同一基底、光路、波长、目标函数及模型的采样设置。",
+              "gap": "跨采样设置的焦位差有模型证据，缺对每种采样制备实物的多色测量。",
+              "basis": "按两类器件的纵向模型图。",
+              "basisRefs": [
+                {
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.31 Fig. S12A–B",
+                  "anchor": "#page=31"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "Ren · 玻璃 · 22 nm 采样计算",
+                  "value": "250 μm",
+                  "conditions": "1650 nm 下的模拟焦距。横向相位采样间距与实验轴扫步长分别记录。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_model_s12_glass_22_1650",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.31 Fig. S12B 上面板",
+                  "anchor": "#page=31",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.7 Discussion，空间采样影响",
+                      "anchor": "#page=7"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 玻璃 · 2200 nm 采样计算",
+                  "value": "225 μm",
+                  "conditions": "1650 nm 下的模拟焦距。横向相位采样间距与实验轴扫步长分别记录。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_model_s12_glass_2200_1650",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.31 Fig. S12B 下面板",
+                  "anchor": "#page=31",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.7 Discussion，空间采样影响",
+                      "anchor": "#page=7"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 光纤端面 · 22 nm 采样计算",
+                  "value": "450 μm",
+                  "conditions": "1650 nm 下的模拟焦距。横向相位采样间距与实验轴扫步长分别记录。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_model_s12_fiber_22_1650",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.31 Fig. S12A 上面板",
+                  "anchor": "#page=31",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.7 Discussion，空间采样影响",
+                      "anchor": "#page=7"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 光纤端面 · 2200 nm 采样计算",
+                  "value": "410 μm",
+                  "conditions": "1650 nm 下的模拟焦距。横向相位采样间距与实验轴扫步长分别记录。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_model_s12_fiber_2200_1650",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.31 Fig. S12A 下面板",
+                  "anchor": "#page=31",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_pmc_2022",
+                      "location": "主文 p.7 Discussion，空间采样影响",
+                      "anchor": "#page=7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "off-axis-model",
+              "name": "离轴焦距、像高与效率模型",
+              "importance": "条件项",
+              "why": "追踪入射角增大时焦斑移动及聚焦效率的变化。",
+              "requirement": "注明玻璃或光纤光路、场角、波长及轴上参考；实测全场色差需同场点跨通道数据。",
+              "gap": "模型只给局部读数和曲线，缺逐场逐色的焦位、效率数表及实物横向色差。",
+              "basis": "作者的玻璃样片三维 FDTD 计算。",
+              "basisRefs": [
+                {
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.34 Fig. S15A–D",
+                  "anchor": "#page=34"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "Ren · 1650 nm 玻璃模型 · 2°",
+                  "value": "纵向焦场分布",
+                  "conditions": "2° 入射下的 x–z 强度图。无精确数表。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_offaxis_slice_2",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.34 Fig. S15B，2°",
+                  "anchor": "#page=34",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.16 Note 8，±7.5° 和 1650 nm 的横向位移",
+                      "anchor": "#page=16"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1650 nm 玻璃模型 · 4°",
+                  "value": "纵向焦场分布",
+                  "conditions": "4° 入射下的 x–z 强度图。无精确数表。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_offaxis_slice_4",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.34 Fig. S15B，4°",
+                  "anchor": "#page=34",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.16 Note 8，±7.5° 和 1650 nm 的横向位移",
+                      "anchor": "#page=16"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1650 nm 玻璃模型 · 7.5°",
+                  "value": "两侧像高各 52 μm",
+                  "conditions": "光轴为像高零点。±7.5° 在 1650 nm 对应 ±52 μm；跨色像差及逐角焦宽缺原始数组。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_offaxis_slice_7p5",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.34 Fig. S15B，7.5°",
+                  "anchor": "#page=34",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.16 Note 8，±7.5° 和 1650 nm 的横向位移",
+                      "anchor": "#page=16"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1250 nm 玻璃模型 · 扫描场角",
+                  "value": "焦距与一维效率曲线",
+                  "conditions": "横轴均为入射角（°），C 为焦距（μm），D 为一维聚焦效率。逐点数表待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_offaxis_curve_1250",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.34 Fig. S15C–D，1250 nm 曲线",
+                  "anchor": "#page=34",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.16 Note 8，三波长模型与光纤束构想",
+                      "anchor": "#page=16"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1450 nm 玻璃模型 · 扫描场角",
+                  "value": "焦距与一维效率曲线",
+                  "conditions": "横轴均为入射角（°），C 为焦距（μm），D 为一维聚焦效率。逐点数表待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_offaxis_curve_1450",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.34 Fig. S15C–D，1450 nm 曲线",
+                  "anchor": "#page=34",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.16 Note 8，三波长模型与光纤束构想",
+                      "anchor": "#page=16"
+                    }
+                  ]
+                },
+                {
+                  "kind": "Ren · 1650 nm 玻璃模型 · 扫描场角",
+                  "value": "推算全宽 104 μm",
+                  "conditions": "模型展示焦距（μm）与一维聚焦效率随入射角（°）变化，作者称至 5° 效率近似平坦。104 μm 是作者据 1650 nm 模型讨论光纤束时采用的全场宽度，实际光纤探头视场待核。",
+                  "study_id": "ren2022metafiber",
+                  "record_id": "ren2022metafiber_offaxis_curve_1650",
+                  "source_id": "device-ren_metafiber_si_2022",
+                  "location": "补件 p.34 Fig. S15C–D，1650 nm 曲线",
+                  "anchor": "#page=34",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-ren_metafiber_si_2022",
+                      "location": "补件 p.16 Note 8，三波长模型与光纤束构想",
+                      "anchor": "#page=16"
+                    }
+                  ]
                 }
               ]
             }
