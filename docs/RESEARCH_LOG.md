@@ -1953,3 +1953,13 @@ Baek 2022 为已有经典可见光研究。本批补同一 D 450 μm、NA 0.87�
 应用表在「三色标靶细节」下补 8 条读数／条件，在「三色共焦」下补 22 条。器件宽度、Strehl、MTF、实测效率、偏振扫描与另一口径模型的效率各有原文落点；CMOS 集成仅作展望。通过项目校验、429 项测试、构建和差异检查。本机独立无头 Chrome 在本地对照 30 条结果、13 个器件记录、44 次散点读数、6 种屏宽和 293 个发布文件。已验引用往返、可见光筛选、分享及 CSV/SVG。重新获取的正式 PDF 与原 SHA-256 一致。
 
 沿 Semantic Scholar 的 Baek 后续引用检索选 Hasegawa 2026 作下一篇。该研究已核近三年大类一区，有可见光 1 mm 镜的实测焦距与成像。下一批把两套照明的焦位与偏差，以及 USAF、LCD 的读数接到应用需求表。本次已取到作者机构两份独立图版。另检出 Wei 等 2025 的近红外实制研究；Crossref 13 次（2026-12-01），武汉大学馆藏条目显示综合性期刊二区。2025 年版大类一区未获证实，暂留选文记录。[Hasegawa 机构成像图](https://www.tuat.ac.jp/images/tuat/outline/disclosure/pressrelease/2026/20261111_01_04.png) · [Wei 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12152600/) · [Crossref](https://api.crossref.org/works/10.1016/j.isci.2025.112628) · [馆藏分区](https://topj.lib.whu.edu.cn/show.asp?cat=zk&id=13095)
+
+## 2026-12-01 · Hasegawa 毫米级离散三色聚焦及彩色相机
+
+上一批 [PR #306](https://github.com/SelinLee/lens-evidence-atlas/pull/306) 经主线校验与 Pages 部署成功发布。独立无头 Chrome 在公开站复验 30 条应用读数、13 个器件记录、44 次散点读数与 293 个发布文件。[主线校验](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46632459247) · [Pages 部署](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/46632459293)
+
+本批复核 Hasegawa 2026 的既有研究，沿用原文献编号。用途表登记彩色相机实拍、三色聚焦元件验证和作者提出的 AR 眼镜应用。应用需求表补 44 条结果或条件，分别为 RGB 标靶 7 条、白光成像 3 条、三色共焦 34 条。两个照明工况分别保留三色位置和本库复算的 90／30 μm 组内跨度。四幅标靶图均采用 20 mm 物距、0.38 倍率，仅伪白光在 G3E3 有数值判据。原始焦斑、S/T 逐频表、换色时固定像面的证据及滤片实测带宽仍缺。[本批核查](HASEGAWA_2026_REVIEW_2026-11-18.md#2026-12-01-两套三色聚焦实验与标靶成像) · [三色聚焦任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#three-color-common-focus) · [白光成像任务](https://selinlee.github.io/lens-evidence-atlas/requirements-camera.html#white-light-color-chart)
+
+v0.3.133 通过校验、430 项测试、构建及差异检查。本机独立无头 Chrome 已在本地核验 44 条应用结果、13 个记录落点、70 次散点读数、6 种屏宽和 293 个发布文件，并检查可见光筛选、引用往返、分享和 CSV/SVG 导出。机构公告及两份原图均与重取文件的 SHA-256 相符。正式主文已核其索引全文，Wiley PDF 与补件直链在该会话返回 403。
+
+沿本作参考 55 接着查 Li 2024，南开作者组的主文及补件已重新取得。Fig. 4 与 Fig. S12 的滤色标靶、铬膜蜂图和无滤片彩片涉及不同拍摄条件，待逐项同步应用表。另外筛到尚未入库的 Li 2020 有效阿贝数双层消色差设计（Crossref 84 次，2026-12-01）。城大原版有解析与 FDTD 结果，可在可见光实物之后按模型补核。[Li 2024 原作](https://doi.org/10.1002/lpor.202300729) · [Li 2020 城大原版](https://scholars.cityu.edu.hk/files/84158766/82615455.pdf) · [Crossref](https://api.crossref.org/works/10.1364/OE.402478)

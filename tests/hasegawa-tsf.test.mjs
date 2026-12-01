@@ -138,3 +138,25 @@ test('Hasegawa records optimization and PSF metrics only on their original model
  const {metrics} = data.domains.metalens;
  assert.throws(() => validateDevices({...data, domains:{metalens:{metrics,rows:[bad]}}}), /simulated Strehl context/);
 });
+
+test('Hasegawa magnification and the figure insets are specific to the four chart captures', () => {
+ const camera=configuration('camera');
+ const charts=camera.filter(v=>v.illumination.target==='USAF 1951');
+ assert.equal(charts.length,4);
+ assert.equal(camera.length,5);
+ assert.ok(camera.every(v=>v.imaging_object_distance_mm.value===20 && v.illumination.common_sensor_plane_between_colors===null));
+ for(const v of charts){
+  assert.equal(v.imaging_magnification_abs.value,.38);
+  assert.equal(v.illumination.target_inset_group,3);
+  assert.deepEqual(v.illumination.target_inset_elements,[2,3]);
+  assert.deepEqual([v.illumination.image_scale_bar_um,v.illumination.object_scale_bar_um],[10,26]);
+ }
+ assert.ok(!camera.find(v=>v.illumination.target==='LCD cube').imaging_magnification_abs);
+ assert.deepEqual(measurements('laser').map(v=>v.lattice_period_nm.value),[340,340,340]);
+ const aggregate=rows.find(r=>r.id.endsWith('halogen_rgb_span'));
+ assert.deepEqual(aggregate.values.chromatic.observed_secondary_focus_wavelengths_nm,[490,580]);
+ assert.equal(aggregate.values.focus_variation_um.measurement_record_ids.length,3);
+ const draft=structuredClone(data);
+ draft.domains.metalens.rows.find(r=>r.id==='hasegawa2026_lcd_usaf').values.imaging_magnification_abs.object_distance_mm=500;
+ assert.throws(()=>validateDevices(draft),/imaging magnification context/);
+});

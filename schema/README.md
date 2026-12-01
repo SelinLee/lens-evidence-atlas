@@ -120,6 +120,8 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 
 `resolved_test_line_width_um` 保存实拍标靶中作者辨认的对象侧线宽，附靶型、组/元素、采集通道、场点和对比阈值。共同阈值界限保留 `value=null`。
 
+`imaging_object_distance_mm` 保存被摄物与指定光学参考位置的距离，标明被摄物及参考位置。`imaging_magnification_abs` 保存该实拍光路的横向放大率大小。成像图注中的物方与像方标尺可以复核倍率；传感器的有效采样尺度需独立标定。测焦用的照明针孔距离随该组焦位记录保存。
+
 `axial_scan_step_um` 表示沿光轴采集相邻强度面的步长，注明扫描轴和采样装置。残余焦移的精度及逐色差值各自保留出处。空间交错子阵列有多个设计周期时，`lattice_period_nm` 应注明所属子阵列及设计色。
 
 `lattice_period_nm` 记录纳米结构重复元胞的名义空间周期。样品独立测得的值、模型输入值和只给出论文总述的加工参数分别注明证据层级。波长字段需有照明或模拟谱点依据。
