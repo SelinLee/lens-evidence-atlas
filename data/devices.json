@@ -551,8 +551,8 @@
       "title": "Lin et al. (2019): coauthor archive of the publisher-layout full paper",
       "url": "https://dsl.nju.edu.cn/litao/papers/Lin_RJ-nnano-14-227%282019%29.pdf",
       "kind": "peer_reviewed_paper",
-      "scope": "共同作者Tao Li大学主页存档的6页出版社排版主文；视觉核PDF p.2/印刷p.228 Fig.1及效率正文、p.3图2/3与p.6 Methods/Data/Code availability。设计f49μm不代替每色实测；作者Operation效率按原始偏振分母保存；光场重建不当裸镜MTF。",
-      "checked_on": "2026-11-14"
+      "scope": "共同作者Tao Li大学主页存档的6页出版社排版主文；视觉核PDF p.2/印刷p.228 Fig.1及效率正文、p.3图2/3与p.6 Methods/Data/Code availability。设计f49μm不代替每色实测；作者Operation效率按原始偏振分母保存；光场重建不当裸镜MTF。 核对 PDF pp.2–4 Figs. 2–4 原图、两组场景与 USAF 结果和 p.6 Methods。SHA-256 50aa2038b3ff8a4c17753be9bc1adce9d2c62c71fcd5d0abc6eadff3c1a1c62d。",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "lin_array_si_2019",
@@ -560,8 +560,8 @@
       "title": "Lin et al. (2019): Supplementary Information — single-lens scans and three-wavelength MTF curves",
       "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41565-018-0347-0/MediaObjects/41565_2018_347_MOESM1_ESM.pdf",
       "kind": "supplementary_material",
-      "scope": "正式15页SI，读设计/制造与S1/S3/S4/S5相关内容，视觉核PDF pp.3–4、8–10（关键S3/S4 p.8/9）。S3有14轴向谱点与焦距/效率/FWHM曲线；S4为PSF Fourier transform所得MTF，PSF输入实测/模拟、单镜/系统归属未单独说明。未读曲线取数、未复算MTF，原始PSF/横向采样仍缺。",
-      "checked_on": "2026-11-14"
+      "scope": "正式15页SI，读设计/制造与S1/S3/S4/S5相关内容，视觉核PDF pp.3–4、8–10（关键S3/S4 p.8/9）。S3有14轴向谱点与焦距/效率/FWHM曲线；S4为PSF Fourier transform所得MTF，PSF输入实测/模拟、单镜/系统归属未单独说明。未读曲线取数、未复算MTF，原始PSF/横向采样仍缺。 核对 pp.10–14 Figs. S5–S9 的几何标注、相机、光源、移台条件与算法。SHA-256 bf793f3b15f589675dcb288fea488f5d75de54acf3ad7d64f44967904e798094。",
+      "checked_on": "2026-12-01"
     },
     {
       "id": "zhang_onchip_2025",
@@ -10374,7 +10374,7 @@
           "label": "图像重建设置深度 (cm；非光学焦距)",
           "numeric": true,
           "definition": "光场成像中作者为计算重建选定的深度，不是物理光学最佳焦面移动。",
-          "conditions": "实际物深、图案/对象、重建算法、采集条件。",
+          "conditions": "注明图案或对象、深度参考、取像与渲染条件。独立物深有出处时另列。",
           "axis_bounds": {
             "min": 0
           },
@@ -10382,6 +10382,10 @@
             {
               "source": "chen_edge_vor_2021",
               "location": "正式版 p.3713 §3，Fig. 4 与对应正文（CityU PDF p.6）"
+            },
+            {
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3 Figs. 2d–f 和 3a–c 的重聚焦深度，p.6 Methods"
             }
           ]
         },
@@ -10606,6 +10610,38 @@
             {
               "source": "chang_dispersion_pmc_pdf_2024",
               "location": "正式主文 p.5，Full-color imaging tests；p.7 Fig. 4A"
+            }
+          ]
+        },
+        {
+          "id": "object_distance_from_array_cm",
+          "label": "目标至阵列距离 (cm)",
+          "numeric": true,
+          "definition": "实验布置中目标与阵列之间标注的物方距离。",
+          "conditions": "明确物体、阵列所在参考面和出处，分别记录装置设定和图像估深。",
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "lin_array_si_2019",
+              "location": "补件 p.10 Fig. S5，三个实物字符至阵列的距离标注"
+            }
+          ]
+        },
+        {
+          "id": "estimated_scene_depth_cm",
+          "label": "光场估计物深 (cm)",
+          "numeric": true,
+          "definition": "作者从采集的光场估计出的目标深度。",
+          "conditions": "注明目标、参考面、估计方法与统计口径；校准真值和误差另需独立证据。",
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "lin_array_full_2019",
+              "location": "印刷 p.229（PDF p.3）Fig. 3d 下方正文；PDF p.6 Depth estimation"
             }
           ]
         }
@@ -44338,34 +44374,34 @@
         {
           "id": "lin2019_lightfield_system",
           "achromatic_type": "continuous",
-          "model": "Lin 2019 · 60×60阵列光场系统 / 重建",
+          "model": "Lin 2019 · 字符场景 · 光场采集与重聚焦",
           "study_id": "lin2019",
           "specimen_id": "lightfield_system",
           "module": "",
           "variant": "GaN消色差子透镜或光场研究系统，非独立商业镜头",
           "evidence_type": "study",
           "visible_light_use": true,
-          "measurement_scope": "不同于S3单子镜表征：主镜头、阵列与继像/相机组成光场系统，a300μm/b58.5μm为文中像面距离，不是系统焦距。",
+          "measurement_scope": "Fig. 2 字符光场采集与派生重聚焦图像。Fig. 3 白光 LED 动态场景与 Fig. 4 标靶另列配置。",
           "values": {
             "wavelength_nm": {
               "value": null,
               "source": "lin_array_si_2019",
-              "location": "SI p.10 S5图/图注；主文图2/3",
-              "note": "卤素白光光场采集与计算渲染，不分派一个中心波长。",
+              "location": "补件 p.10 Fig. S5；主文 p.229 Fig. 2a",
+              "note": "此场景由卤素灯照明，字母本身的颜色是物体属性。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "display": "卤素白光 / 光场系统"
             },
             "material": {
-              "value": "60×60 GaN子透镜阵列+商业主镜头+物镜继像+Nikon7500相机（原图标注）",
-              "source": "lin_array_si_2019",
-              "location": "SI p.10 S5图/图注；主文p.2 Fig.1",
-              "note": "阵列每子镜d21.65μm、设计f49μm；这些数值不填作完整相机/阵列口径和系统焦距。实际采集55×40子图不当新阵列设计。",
+              "value": "60×60 GaN 阵列，55×40 幅实拍子图，Nikon 7500",
+              "source": "lin_array_full_2019",
+              "location": "PDF p.2 Fig. 1a 及 Fig. 2 相邻正文；补件 p.10 Fig. S5",
+              "note": "主镜像面至阵列 300 μm，阵列至感测面 58.5 μm。正文称每幅子图含 87 pixels，未给二维排布。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-01",
               "sourceIds": [
-                "lin_array_si_2019",
-                "lin_array_full_2019"
+                "lin_array_full_2019",
+                "lin_array_si_2019"
               ]
             },
             "illumination": {
@@ -44377,12 +44413,12 @@
               "checked_on": "2026-11-14"
             },
             "chromatic": {
-              "value": "作者全彩图像/深度重建演示；系统残余色差无独立数表",
+              "value": "55×40 幅子图的原始光场可渲染出紫 C、绿 B、黄 A 的三个对焦平面",
               "source": "lin_array_full_2019",
-              "location": "PDF pp.2–3 Fig.1–3；p.6 Rendering/Depth estimation",
-              "note": "1.95μm是作者系统分辨率声明，不当单镜实测FWHM；CMOS/色平衡修正可影响色彩，不把重建图当裸镜MTF或SNR。",
+              "location": "印刷 pp.228–229（PDF pp.2–3），Fig. 2a–c 为原始子图，Fig. 2d–f 为重聚焦",
+              "note": "同一幅原始光场含多个角度。颜色随字符而变，未逐色测量单一物体的最佳焦位。",
               "basis": "reconstruction",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-01"
             },
             "mtf_curve": {
               "value": "主文将S4称imaging system MTF；未明确PSF输入配置，未取得独立系统数表",
@@ -44432,6 +44468,402 @@
                   1
                 ]
               }
+            }
+          }
+        },
+        {
+          "id": "lin2019_letter_C",
+          "achromatic_type": "continuous",
+          "model": "Lin 2019 · 字符 C · 重聚焦 48.1 cm",
+          "study_id": "lin2019",
+          "specimen_id": "lightfield_system",
+          "module": "",
+          "variant": "60×60 GaN 消色差阵列光场相机",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 2a 同一次光场采集与 Fig. 2d–f 三个计算观察面。",
+          "values": {
+            "wavelength_nm": {
+              "value": null,
+              "source": "lin_array_si_2019",
+              "location": "补件 p.10 Fig. S5，C 至阵列距离箭头",
+              "note": "实际为宽带照明，中心波长未指定。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "display": "宽带卤素灯"
+            },
+            "illumination": {
+              "value": "宽带卤素灯",
+              "source": "lin_array_si_2019",
+              "location": "补件 p.10 Fig. S5，C 至阵列距离箭头",
+              "note": "实物塑料字符经商业主镜头成像，用 20×、NA 0.4 物镜继像至 Nikon 7500。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01"
+            },
+            "object_distance_from_array_cm": {
+              "value": 48.1,
+              "source": "lin_array_si_2019",
+              "location": "补件 p.10 Fig. S5，C 至阵列距离箭头",
+              "note": "图中标注的布置距离。三个物体高度均为 7.5 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "target": "C",
+              "reference_plane": "metalens_array"
+            },
+            "reconstruction_depth_cm": {
+              "value": 48.1,
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3（印刷 p.229）Fig. 2d，对应 Fig. 2a 原始光场",
+              "note": "从同一幅 Fig. 2a 光场计算。Methods 指出组合各子图中央的方形像素块可改变重聚焦深度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "processing_stage": "lightfield_patch_refocusing",
+              "target": "C",
+              "reference_plane": "metalens_array"
+            },
+            "chromatic": {
+              "value": "作者计算重聚焦字符 C",
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3（印刷 p.229）Fig. 2d，对应 Fig. 2a 原始光场",
+              "note": "三种颜色对应三个不同的实物，物深差不能用于计算轴向色差。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-01"
+            }
+          }
+        },
+        {
+          "id": "lin2019_letter_B",
+          "achromatic_type": "continuous",
+          "model": "Lin 2019 · 字符 B · 重聚焦 52.8 cm",
+          "study_id": "lin2019",
+          "specimen_id": "lightfield_system",
+          "module": "",
+          "variant": "60×60 GaN 消色差阵列光场相机",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 2a 同一次光场采集与 Fig. 2d–f 三个计算观察面。",
+          "values": {
+            "wavelength_nm": {
+              "value": null,
+              "source": "lin_array_si_2019",
+              "location": "补件 p.10 Fig. S5，B 至阵列距离箭头",
+              "note": "实际为宽带照明，中心波长未指定。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "display": "宽带卤素灯"
+            },
+            "illumination": {
+              "value": "宽带卤素灯",
+              "source": "lin_array_si_2019",
+              "location": "补件 p.10 Fig. S5，B 至阵列距离箭头",
+              "note": "实物塑料字符经商业主镜头成像，用 20×、NA 0.4 物镜继像至 Nikon 7500。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01"
+            },
+            "object_distance_from_array_cm": {
+              "value": 52.8,
+              "source": "lin_array_si_2019",
+              "location": "补件 p.10 Fig. S5，B 至阵列距离箭头",
+              "note": "图中标注的布置距离。三个物体高度均为 7.5 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "target": "B",
+              "reference_plane": "metalens_array"
+            },
+            "reconstruction_depth_cm": {
+              "value": 52.8,
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3（印刷 p.229）Fig. 2e，对应 Fig. 2a 原始光场",
+              "note": "从同一幅 Fig. 2a 光场计算。Methods 指出组合各子图中央的方形像素块可改变重聚焦深度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "processing_stage": "lightfield_patch_refocusing",
+              "target": "B",
+              "reference_plane": "metalens_array"
+            },
+            "chromatic": {
+              "value": "作者计算重聚焦字符 B",
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3（印刷 p.229）Fig. 2e，对应 Fig. 2a 原始光场",
+              "note": "三种颜色对应三个不同的实物，物深差不能用于计算轴向色差。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-01"
+            }
+          }
+        },
+        {
+          "id": "lin2019_letter_A",
+          "achromatic_type": "continuous",
+          "model": "Lin 2019 · 字符 A · 重聚焦 65.3 cm",
+          "study_id": "lin2019",
+          "specimen_id": "lightfield_system",
+          "module": "",
+          "variant": "60×60 GaN 消色差阵列光场相机",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 2a 同一次光场采集与 Fig. 2d–f 三个计算观察面。",
+          "values": {
+            "wavelength_nm": {
+              "value": null,
+              "source": "lin_array_si_2019",
+              "location": "补件 p.10 Fig. S5，A 至阵列距离箭头",
+              "note": "实际为宽带照明，中心波长未指定。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "display": "宽带卤素灯"
+            },
+            "illumination": {
+              "value": "宽带卤素灯",
+              "source": "lin_array_si_2019",
+              "location": "补件 p.10 Fig. S5，A 至阵列距离箭头",
+              "note": "实物塑料字符经商业主镜头成像，用 20×、NA 0.4 物镜继像至 Nikon 7500。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01"
+            },
+            "object_distance_from_array_cm": {
+              "value": 65.3,
+              "source": "lin_array_si_2019",
+              "location": "补件 p.10 Fig. S5，A 至阵列距离箭头",
+              "note": "图中标注的布置距离。三个物体高度均为 7.5 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "target": "A",
+              "reference_plane": "metalens_array"
+            },
+            "reconstruction_depth_cm": {
+              "value": 65.3,
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3（印刷 p.229）Fig. 2f，对应 Fig. 2a 原始光场",
+              "note": "从同一幅 Fig. 2a 光场计算。Methods 指出组合各子图中央的方形像素块可改变重聚焦深度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "processing_stage": "lightfield_patch_refocusing",
+              "target": "A",
+              "reference_plane": "metalens_array"
+            },
+            "chromatic": {
+              "value": "作者计算重聚焦字符 A",
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3（印刷 p.229）Fig. 2f，对应 Fig. 2a 原始光场",
+              "note": "三种颜色对应三个不同的实物，物深差不能用于计算轴向色差。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-01"
+            }
+          }
+        },
+        {
+          "id": "lin2019_rocket_near",
+          "achromatic_type": "continuous",
+          "model": "Lin 2019 · 移动火箭 · 重聚焦 50 cm",
+          "study_id": "lin2019",
+          "specimen_id": "moving_rocket",
+          "module": "",
+          "variant": "60×60 GaN 消色差阵列光场相机",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "白光 LED 下移动纸火箭，分别生成重聚焦图、估深图与全对焦图。",
+          "values": {
+            "wavelength_nm": {
+              "value": null,
+              "source": "lin_array_si_2019",
+              "location": "补件 p.11 Fig. S6，移动火箭场景",
+              "note": "实际为宽带照明，中心波长未指定。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "display": "宽带白光 LED"
+            },
+            "illumination": {
+              "value": "宽带白光 LED",
+              "source": "lin_array_si_2019",
+              "location": "补件 p.11 Fig. S6，移动火箭场景",
+              "note": "纸模型地球距阵列 49.5 cm，土星距阵列 67 cm。火箭由移台以 1 cm/s 移动，图示行程 16.5 cm，移台标称分辨率 2 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01"
+            },
+            "reconstruction_depth_cm": {
+              "value": 50,
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3 Fig. 3a，对应深度图 Fig. 3d 和全对焦 Fig. 3g",
+              "note": "三个面板对应火箭运动中的不同位置。渲染深度与实物逐帧真值分别登记。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "processing_stage": "lightfield_patch_refocusing",
+              "target": "火箭",
+              "reference_plane": "metalens_array"
+            },
+            "chromatic": {
+              "value": "实拍光场经计算得到对焦图、视差深度图和全对焦图",
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3 Fig. 3a，对应深度图 Fig. 3d 和全对焦 Fig. 3g",
+              "note": "作者在相邻子图间比较 RGB 强度以求视差，像素移位对应深度。未报告本帧独立标定误差。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-01"
+            },
+            "estimated_scene_depth_cm": {
+              "value": 49.8,
+              "source": "lin_array_full_2019",
+              "location": "印刷 p.229（PDF p.3）Fig. 3d 下方正文，average depth of the rocket",
+              "note": "作者对靠近地球的火箭报告的平均物深。地球的 49.5 cm 属于另一物体。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-01",
+              "calculation_origin": "authors",
+              "statistic": "target_mean",
+              "target": "火箭",
+              "reference_plane": "metalens_array",
+              "method": "adjacent_subimage_disparity"
+            }
+          }
+        },
+        {
+          "id": "lin2019_rocket_mid",
+          "achromatic_type": "continuous",
+          "model": "Lin 2019 · 移动火箭 · 重聚焦 54 cm",
+          "study_id": "lin2019",
+          "specimen_id": "moving_rocket",
+          "module": "",
+          "variant": "60×60 GaN 消色差阵列光场相机",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "白光 LED 下移动纸火箭，分别生成重聚焦图、估深图与全对焦图。",
+          "values": {
+            "wavelength_nm": {
+              "value": null,
+              "source": "lin_array_si_2019",
+              "location": "补件 p.11 Fig. S6，移动火箭场景",
+              "note": "实际为宽带照明，中心波长未指定。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "display": "宽带白光 LED"
+            },
+            "illumination": {
+              "value": "宽带白光 LED",
+              "source": "lin_array_si_2019",
+              "location": "补件 p.11 Fig. S6，移动火箭场景",
+              "note": "纸模型地球距阵列 49.5 cm，土星距阵列 67 cm。火箭由移台以 1 cm/s 移动，图示行程 16.5 cm，移台标称分辨率 2 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01"
+            },
+            "reconstruction_depth_cm": {
+              "value": 54,
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3 Fig. 3b，对应深度图 Fig. 3e 和全对焦 Fig. 3h",
+              "note": "三个面板对应火箭运动中的不同位置。渲染深度与实物逐帧真值分别登记。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "processing_stage": "lightfield_patch_refocusing",
+              "target": "火箭",
+              "reference_plane": "metalens_array"
+            },
+            "chromatic": {
+              "value": "实拍光场经计算得到对焦图、视差深度图和全对焦图",
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3 Fig. 3b，对应深度图 Fig. 3e 和全对焦 Fig. 3h",
+              "note": "作者在相邻子图间比较 RGB 强度以求视差，像素移位对应深度。未报告本帧独立标定误差。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-01"
+            }
+          }
+        },
+        {
+          "id": "lin2019_rocket_far",
+          "achromatic_type": "continuous",
+          "model": "Lin 2019 · 移动火箭 · 重聚焦 66.5 cm",
+          "study_id": "lin2019",
+          "specimen_id": "moving_rocket",
+          "module": "",
+          "variant": "60×60 GaN 消色差阵列光场相机",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "白光 LED 下移动纸火箭，分别生成重聚焦图、估深图与全对焦图。",
+          "values": {
+            "wavelength_nm": {
+              "value": null,
+              "source": "lin_array_si_2019",
+              "location": "补件 p.11 Fig. S6，移动火箭场景",
+              "note": "实际为宽带照明，中心波长未指定。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "display": "宽带白光 LED"
+            },
+            "illumination": {
+              "value": "宽带白光 LED",
+              "source": "lin_array_si_2019",
+              "location": "补件 p.11 Fig. S6，移动火箭场景",
+              "note": "纸模型地球距阵列 49.5 cm，土星距阵列 67 cm。火箭由移台以 1 cm/s 移动，图示行程 16.5 cm，移台标称分辨率 2 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01"
+            },
+            "reconstruction_depth_cm": {
+              "value": 66.5,
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3 Fig. 3c，对应深度图 Fig. 3f 和全对焦 Fig. 3i",
+              "note": "三个面板对应火箭运动中的不同位置。渲染深度与实物逐帧真值分别登记。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "processing_stage": "lightfield_patch_refocusing",
+              "target": "火箭",
+              "reference_plane": "metalens_array"
+            },
+            "chromatic": {
+              "value": "实拍光场经计算得到对焦图、视差深度图和全对焦图",
+              "source": "lin_array_full_2019",
+              "location": "PDF p.3 Fig. 3c，对应深度图 Fig. 3f 和全对焦 Fig. 3i",
+              "note": "作者在相邻子图间比较 RGB 强度以求视差，像素移位对应深度。未报告本帧独立标定误差。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-01"
+            }
+          }
+        },
+        {
+          "id": "lin2019_usaf_rendered",
+          "achromatic_type": "continuous",
+          "model": "Lin 2019 · USAF 1951 · 白光渲染图",
+          "study_id": "lin2019",
+          "specimen_id": "usaf_system",
+          "module": "",
+          "variant": "60×60 GaN 消色差阵列光场相机",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "标靶置于阵列前，比较原始光场和由作者渲染的分辨率图像。",
+          "values": {
+            "wavelength_nm": {
+              "value": null,
+              "source": "lin_array_si_2019",
+              "location": "补件 p.12 Fig. S7，USAF 标靶配置",
+              "note": "实际为宽带照明，中心波长未指定。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01",
+              "display": "宽带非相干卤素灯"
+            },
+            "illumination": {
+              "value": "宽带非相干卤素灯",
+              "source": "lin_array_si_2019",
+              "location": "补件 p.12 Fig. S7，USAF 标靶配置",
+              "note": "7.5×、NA 0.21 物镜准直照明，20×、NA 0.4 物镜继像至 Nikon 7500。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-01"
+            },
+            "resolved_test_line_width_um": {
+              "value": 1.95,
+              "source": "lin_array_full_2019",
+              "location": "印刷 p.230（PDF p.4）Fig. 4b 虚线框 G8E1，分辨率段",
+              "note": "Fig. 4a 原始光场的计算渲染结果，以作者所述 Rayleigh 判据识别的最细条纹线宽。未报告逐方向对比度。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-01",
+              "calculation_origin": "authors",
+              "processing_stage": "lightfield_rendering",
+              "target": "USAF 1951",
+              "target_group": 8,
+              "target_element": 1,
+              "criterion": "Rayleigh"
+            },
+            "chromatic": {
+              "value": "白光渲染图可辨 USAF G8E1",
+              "source": "lin_array_full_2019",
+              "location": "PDF p.4 Fig. 4a 原始光场与 Fig. 4b 渲染图",
+              "note": "该线宽属白光系统分辨率，缺少单色通道对照、PSF 宽度和系统残余色差数表。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-01"
             }
           }
         },

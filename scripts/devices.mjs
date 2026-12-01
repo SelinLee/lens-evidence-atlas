@@ -253,9 +253,22 @@ export function validateDevices(d,catalog){
   ['fwhm_um','fwhm_x_um','fwhm_y_um'].some(k=>Number.isFinite(r.values[k]?.value))))errors.push('processed PSF width context');
  const imageSNR=r.values.image_snr_db,snrProtocol=r.values.image_snr_protocol;
  const renderedDepth=r.values.reconstruction_depth_cm,edgeRatio=r.values.reconstructed_edge_peak_background_ratio;
- if(Number.isFinite(renderedDepth?.value)&&(!(renderedDepth.value>0)||renderedDepth.basis!=='reported_configuration'||
-  renderedDepth.processing_stage!=='lightfield_disparity_rendered_edge'||!renderedDepth.target||
-  !(renderedDepth.target_object_depth_cm>0)))errors.push('reconstruction depth context');
+ if (Number.isFinite(renderedDepth?.value)) {
+  const stage = renderedDepth.processing_stage;
+  const hasContext = stage === 'lightfield_disparity_rendered_edge'
+   ? renderedDepth.target_object_depth_cm > 0
+   : stage === 'lightfield_patch_refocusing' && renderedDepth.reference_plane && r.values.illumination?.value;
+  if (renderedDepth.value <= 0 || renderedDepth.basis !== 'reported_configuration' || !renderedDepth.target || !hasContext)
+   errors.push('reconstruction depth context');
+ }
+ const objectDistance = r.values.object_distance_from_array_cm;
+ if (Number.isFinite(objectDistance?.value) && (objectDistance.value <= 0 || !objectDistance.target ||
+  objectDistance.reference_plane !== 'metalens_array' || !['reported_configuration','measured'].includes(objectDistance.basis)))
+  errors.push('object distance from array context');
+ const estimatedDepth = r.values.estimated_scene_depth_cm;
+ if (Number.isFinite(estimatedDepth?.value) && (estimatedDepth.value <= 0 || estimatedDepth.basis !== 'reconstruction' ||
+  !estimatedDepth.calculation_origin || !estimatedDepth.target || !estimatedDepth.reference_plane || !estimatedDepth.method || !estimatedDepth.statistic))
+  errors.push('estimated scene depth context');
  if(Number.isFinite(edgeRatio?.value)&&(!(edgeRatio.value>=0)||edgeRatio.basis!=='reconstruction'||
   edgeRatio.calculation_origin!=='authors'||edgeRatio.statistic!=='author_reported_edge_peak_background_ratio'||
   edgeRatio.unit!=='dimensionless'||edgeRatio.processing_stage!=='lightfield_disparity_rendered_edge'||
