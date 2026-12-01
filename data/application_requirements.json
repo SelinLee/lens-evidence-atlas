@@ -106,7 +106,12 @@
     "device-zhang_visible_hybrid_code_2025": "作者代码 · 8 mm 混合镜与非球面对照光线追迹",
     "device-zhang_visible_hybrid_abstract_2025": "Wiley 登记作者摘要 · Zhang 2025 折超混合镜",
     "device-zhang_visible_hybrid_rays_2025": "作者代码 · 最后一面出射光线与像面交点",
-    "device-aieta_achromat_author_2015": "Aieta 等 · arXiv:1411.3966v2 作者稿及原图"
+    "device-aieta_achromat_author_2015": "Aieta 等 · arXiv:1411.3966v2 作者稿及原图",
+    "device-chen_qaml_2023": "Chen 等 2023 · 相位延迟扩展的准消色差透镜",
+    "device-chen_qaml_author_2023": "共同作者 Yubin Gao · 研究摘要",
+    "device-chen_qaml_group_2023": "课题组供稿 · 设计条件、效率说明与成像图 5",
+    "device-chen_qaml_figure_2023": "课题组性能图 · Fig. 5a–e 公开图版",
+    "device-chen_qaml_group_copy_2023": "课题组供稿同文公开版 · 设计频率效率及成像说明"
   },
   "applications": [
     {
@@ -3190,6 +3195,50 @@
                   "record_id": "balli2021_d200_swir",
                   "source_id": "device-balli3d_fig3_2021",
                   "location": "印刷 p.1262，Fig. 3c，图注及 §3"
+                }
+              ]
+            },
+            {
+              "id": "illumination-mtf",
+              "name": "各照明光谱下同一空间频率的 MTF",
+              "importance": "关键项",
+              "why": "不同光源的光谱权重可改变同一图案的细节对比度。",
+              "basis": "作者逐一给出三种照明的图像、MTF 和衍射极限参照。",
+              "basisRefs": [
+                {
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "供稿 Fig. 5e 三组标靶、MTF 和光谱"
+                }
+              ],
+              "requirement": "在相同空间频率和评价条件下比较。具体任务的最低 MTF 需有对应目标、视场与验收依据。",
+              "gap": "尚缺完整光谱权重、原始 PSF、方向与场点、固定或逐色调焦设置及实物 MTF。",
+              "results": [
+                {
+                  "kind": "Chen · 太阳光谱成像模型",
+                  "value": "MTF 0.67 @ 500 lp/mm",
+                  "conditions": "太阳光谱照明下的校徽成像模拟。与同谱衍射极限比较，原图印字为 MTF。光谱、像面及归一化详表待核。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_image_solar",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5e，自左第 1 组（Solar），下排红线标注与相邻照明光谱，印字 MTF=0.67"
+                },
+                {
+                  "kind": "Chen · 窄带 LED成像模型",
+                  "value": "MTF 0.64 @ 500 lp/mm",
+                  "conditions": "窄带 LED照明下的校徽成像模拟。与同谱衍射极限比较，原图印字为 MTF。光谱、像面及归一化详表待核。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_image_led",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5e，自左第 2 组（LED），下排红线标注与相邻照明光谱，印字 MTF=0.64"
+                },
+                {
+                  "kind": "Chen · 光频梳成像模型",
+                  "value": "MTF 0.70 @ 500 lp/mm",
+                  "conditions": "光频梳照明下的校徽成像模拟。与同谱衍射极限比较，原图印字为 MTF。光谱、像面及归一化详表待核。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_image_comb",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5e，自左第 3 组（Comb），下排红线标注与相邻照明光谱，印字 MTF=0.70"
                 }
               ]
             }
@@ -10209,6 +10258,303 @@
                   "source_id": "device-aieta_achromat_author_2015",
                   "location": "作者稿 p.15 Fig. 4H、J 及 p.7 正文",
                   "anchor": "#page=15"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "comb-line-focus",
+          "title": "在可见至近红外的离散频梳谱线上维持共焦",
+          "goal": "检查各设计谱线的纵向焦场，并分辨谱线之间的焦位变化和收光损失。",
+          "metrics": [
+            {
+              "id": "geometry",
+              "name": "口径、NA 与设计谱段",
+              "importance": "关键项",
+              "why": "口径与 NA 决定所需色散补偿，谱线位置限定工作条件。",
+              "basis": "原刊摘要给出同一次模拟的参数。",
+              "basisRefs": [
+                {
+                  "source_id": "device-chen_qaml_author_2023",
+                  "location": "原刊 Abstract 末段与共同作者页面，simulate a quasiachromatic metalens 所在句"
+                }
+              ],
+              "requirement": "记录设计波长集合及其覆盖范围。逐色残余焦移需另有峰位数据。",
+              "gap": "缺少有明确容差的连续合格波段。",
+              "results": [
+                {
+                  "kind": "Chen · 作者模型",
+                  "value": "2 mm，NA 0.55，400–1500 nm",
+                  "conditions": "24 个近等角频率间隔的设计波长，端点描述设计范围。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_summary",
+                  "source_id": "device-chen_qaml_author_2023",
+                  "location": "原刊 Abstract 末段与共同作者页面，simulate a quasiachromatic metalens 所在句",
+                  "overview": "2 mm 口径模型在 24 条设计谱线上补偿相位色散。"
+                }
+              ]
+            },
+            {
+              "id": "axial",
+              "name": "逐谱线轴向焦位",
+              "importance": "关键项",
+              "why": "在同一参考面比较轴向焦场，可判断不同谱线是否需要重新调焦。",
+              "basis": "作者给出各波长的 x–z 场及带内焦距曲线。",
+              "basisRefs": [
+                {
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "供稿 Fig. 5a、b"
+                }
+              ],
+              "requirement": "至少保留各幅设计波长和轴向坐标，量化残差还需参照零点和峰位。",
+              "gap": "缺逐波长最佳焦位表、误差与实物轴向扫描。",
+              "results": [
+                {
+                  "kind": "Chen · 400 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "400 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_400",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 1 行、自左第 1 列，面板标注 400 nm"
+                },
+                {
+                  "kind": "Chen · 413 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "413 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_413",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 1 行、自左第 2 列，面板标注 413 nm"
+                },
+                {
+                  "kind": "Chen · 427 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "427 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_427",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 1 行、自左第 3 列，面板标注 427 nm"
+                },
+                {
+                  "kind": "Chen · 442 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "442 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_442",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 2 行、自左第 1 列，面板标注 442 nm"
+                },
+                {
+                  "kind": "Chen · 458 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "458 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_458",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 2 行、自左第 2 列，面板标注 458 nm"
+                },
+                {
+                  "kind": "Chen · 476 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "476 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_476",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 2 行、自左第 3 列，面板标注 476 nm"
+                },
+                {
+                  "kind": "Chen · 495 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "495 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_495",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 3 行、自左第 1 列，面板标注 495 nm"
+                },
+                {
+                  "kind": "Chen · 515 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "515 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_515",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 3 行、自左第 2 列，面板标注 515 nm"
+                },
+                {
+                  "kind": "Chen · 537 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "537 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_537",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 3 行、自左第 3 列，面板标注 537 nm"
+                },
+                {
+                  "kind": "Chen · 561 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "561 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_561",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 4 行、自左第 1 列，面板标注 561 nm"
+                },
+                {
+                  "kind": "Chen · 587 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "587 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_587",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 4 行、自左第 2 列，面板标注 587 nm"
+                },
+                {
+                  "kind": "Chen · 616 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "616 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_616",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 4 行、自左第 3 列，面板标注 616 nm"
+                },
+                {
+                  "kind": "Chen · 648 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "648 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_648",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 5 行、自左第 1 列，面板标注 648 nm"
+                },
+                {
+                  "kind": "Chen · 683 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "683 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_683",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 5 行、自左第 2 列，面板标注 683 nm"
+                },
+                {
+                  "kind": "Chen · 723 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "723 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_723",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 5 行、自左第 3 列，面板标注 723 nm"
+                },
+                {
+                  "kind": "Chen · 767 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "767 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_767",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 6 行、自左第 1 列，面板标注 767 nm"
+                },
+                {
+                  "kind": "Chen · 817 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "817 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_817",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 6 行、自左第 2 列，面板标注 817 nm"
+                },
+                {
+                  "kind": "Chen · 873 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "873 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_873",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 6 行、自左第 3 列，面板标注 873 nm"
+                },
+                {
+                  "kind": "Chen · 939 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "939 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_939",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 7 行、自左第 1 列，面板标注 939 nm"
+                },
+                {
+                  "kind": "Chen · 1015 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "1015 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_1015",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 7 行、自左第 2 列，面板标注 1015 nm"
+                },
+                {
+                  "kind": "Chen · 1104 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "1104 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_1104",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 7 行、自左第 3 列，面板标注 1104 nm"
+                },
+                {
+                  "kind": "Chen · 1211 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "1211 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_1211",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 8 行、自左第 1 列，面板标注 1211 nm"
+                },
+                {
+                  "kind": "Chen · 1340 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "1340 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_1340",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 8 行、自左第 2 列，面板标注 1340 nm"
+                },
+                {
+                  "kind": "Chen · 1500 nm 作者模拟",
+                  "value": "纵向焦场与共同焦区图证",
+                  "conditions": "1500 nm 设计谱线；纵向坐标 Z、横向坐标 X 均以 μm 标示。逐点焦距和有符号焦移待原始数据。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_1500",
+                  "source_id": "device-chen_qaml_figure_2023",
+                  "location": "课题组 Fig. 5a 自上第 8 行、自左第 3 列，面板标注 1500 nm"
+                }
+              ]
+            },
+            {
+              "id": "efficiency",
+              "name": "设计谱线的平均聚焦效率",
+              "importance": "关键项",
+              "why": "谱线上的平均功率与线间效率对应不同照明条件。",
+              "basis": "课题组单独说明设计频率上的平均值，图版包含线间波长。",
+              "basisRefs": [
+                {
+                  "source_id": "device-chen_qaml_group_2023",
+                  "location": "课题组供稿 研究亮点 c 与 Fig. 5c"
+                },
+                {
+                  "source_id": "device-chen_qaml_group_copy_2023",
+                  "location": "同文公开版，研究亮点 c，图 5c 前的平均效率说明"
+                }
+              ],
+              "requirement": "声明平均所用谱点、权重、积分焦圈及分母。",
+              "gap": "缺单谱点数表、权重和功率定义，任务最低效率待定。",
+              "results": [
+                {
+                  "kind": "Chen · 课题组报告的模拟均值范围",
+                  "value": "设计频率平均聚焦效率 65% 以上",
+                  "conditions": "24 个设计谱点，保持作者的范围措辞。谱线间亦有低效率点，缺焦圈、分母及权重。",
+                  "study_id": "chen2023qaml",
+                  "record_id": "chen2023qaml_summary",
+                  "source_id": "device-chen_qaml_group_copy_2023",
+                  "location": "研究亮点 c，Fig. 5c 前正文关于平均效率的一句"
                 }
               ]
             }
