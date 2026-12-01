@@ -1623,30 +1623,37 @@
       },
       "fan2019": {
         "source": "fan_array_2019",
-        "record": "fan2019_array15_summary",
+        "record": "fan2019_array60_equal_depth_white",
         "metrics": [
-          "diameter_um",
-          "lambda_min_nm",
-          "lambda_max_nm"
+          "material",
+          "chromatic"
         ],
         "needs": [
           {
             "application": "array",
             "stage": "demonstrated",
-            "location": "摘要，Figs. 5–6",
-            "need": "用可见光微透镜阵列采集元素图像，重建白光三维场景。"
+            "location": "主文 p.7 积分成像段、p.9 Fig. 6b–d，输入算法见补件 p.5 S4",
+            "need": "用计算生成的元素图像物片照明 60×60 阵列，在蓝、绿、红和白光下实拍 3 与 D 的光学重建。同深度可同时看清，不同深度可沿光轴分别对焦。",
+            "source": "fan_array_pmc_pdf_2019"
           },
           {
             "application": "xr",
             "stage": "proposed",
             "location": "摘要末句",
-            "need": "作者提出将全彩集成成像用于虚拟／增强现实。"
+            "need": "作者提出虚拟／增强现实作为潜在应用。文中演示在显微系统下观察的积分显示。"
           },
           {
             "application": "lithography",
             "stage": "proposed",
             "location": "摘要末句",
             "need": "作者把高功率微光刻列作该阵列方法的潜在用途；未给曝光工艺性能。"
+          },
+          {
+            "application": "wavefront",
+            "stage": "proposed",
+            "source": "fan_array_pmc_pdf_2019",
+            "location": "摘要 p.1 末句及 p.8 讨论末段",
+            "need": "作者提出高精度波前传感作为潜在用途，波前测量精度待验证。"
           }
         ]
       },
@@ -2915,7 +2922,9 @@
       "device-wang_spin_fig5_2025": "J. Wang 等 2025，期刊 Fig. 5 原图",
       "device-chang_dispersion_pmc_pdf_2024": "Chang 等 2024，正式主文 PDF",
       "device-chang_dispersion_cloud_si_2024": "Chang 等 2024，正式补件 PDF",
-      "device-chang_dispersion_cloud_review_2024": "Chang 等 2024，期刊公开审稿回应"
+      "device-chang_dispersion_cloud_review_2024": "Chang 等 2024，期刊公开审稿回应",
+      "device-fan_array_pmc_pdf_2019": "Fan 等 2019，正式主文 PDF",
+      "device-fan_array_si_2019": "Fan 等 2019，正式补充材料 PDF"
     },
     "applications": [
       {
@@ -3318,6 +3327,11 @@
                     "location": "结果 Fig. 5；Discussion 中提高 NA 的对照",
                     "source_id": "richards",
                     "anchor": "#Fig5"
+                  },
+                  {
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "location": "主文 p.7 首段给出均值，Fig. 4d 给光谱曲线；测量配置见补件 p.4 S3",
+                    "anchor": "#page=7"
                   }
                 ],
                 "requirement": "由最弱波长的光功率预算给出最低效率，并约定是逐色调焦还是共用固定焦面。",
@@ -3372,9 +3386,19 @@
                     "location": "Table S1，Fig. 5a 行，Focusing Efficiency 栏 633 nm",
                     "study_id": "richards2023",
                     "record_id": "richards2023_geometric_5a_633"
+                  },
+                  {
+                    "kind": "单镜实测 · 作者报告的光谱均值",
+                    "value": "47%",
+                    "conditions": "14 μm 单镜，430–780 nm 八个谱点。焦圈、功率分母和光谱加权方式待核。阵列显示的光通量另需测量。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_single_summary",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=7",
+                    "location": "主文 p.7 首段给出均值，Fig. 4d 给光谱曲线；测量配置见补件 p.4 S3"
                   }
                 ],
-                "gap": "四个离散测点；固定共同焦面的带内最低效率待测。",
+                "gap": "Richards 给出四个离散波长的结果，Fan 给出八个谱点的均值。两篇在同一固定焦面上的带内最低效率仍待核。",
                 "id": "efficiency"
               },
               {
@@ -3387,6 +3411,11 @@
                     "location": "结果 Fig. 3a；Methods / Focal length measurements",
                     "source_id": "richards",
                     "anchor": "#Fig3"
+                  },
+                  {
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "location": "主文 p.5 DOF 定义及共同区间，p.6 Fig. 4d 黄色区域",
+                    "anchor": "#page=5"
                   }
                 ],
                 "requirement": "最大允许焦移应由有效景深和图像清晰度要求给出，同时指定参考波长。",
@@ -3400,9 +3429,19 @@
                     "anchor": "#page=4",
                     "study_id": "richards2023",
                     "record_id": "richards2023_geometric_5a_summary"
+                  },
+                  {
+                    "kind": "单镜实测 · 各色焦深的公共范围",
+                    "value": "z = 82.5–89.4 μm",
+                    "conditions": "八个谱点的轴向峰值强度各自归一。作者取强度至少为各自峰值 95% 的焦深区间，报告其交集。逐色最佳焦位之差仍缺数表。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_single_summary",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=5",
+                    "location": "主文 p.5 DOF 定义及共同区间，p.6 Fig. 4d 黄色区域"
                   }
                 ],
-                "gap": "作者报告的是相对中心焦距的误差描述；全带最大峰谷差和跨波长共同焦面尚待验证。",
+                "gap": "Richards 报告相对中心焦距的误差，Fan 报告各色焦深的交集。两项都缺逐色最佳焦位的完整数表，无法据此比较全带峰谷差。",
                 "id": "chromatic-shift"
               },
               {
@@ -3419,6 +3458,11 @@
                   {
                     "location": "Table S1，p. 9，Fig. 5a 与 Fig. 5h 两行",
                     "source_id": "richards_si"
+                  },
+                  {
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "location": "Fig. 4d 图注，average measured focal length 与 NA",
+                    "anchor": "#page=6"
                   }
                 ],
                 "requirement": "由工作介质、物方角度和所需焦斑确定目标 NA。",
@@ -3432,9 +3476,19 @@
                     "anchor": "#page=9",
                     "study_id": "richards2023",
                     "record_id": "richards2023_geometric_5h_summary"
+                  },
+                  {
+                    "kind": "作者据单镜实验焦距给出的 NA",
+                    "value": "0.086",
+                    "conditions": "14 μm 单镜，430–780 nm 八个谱点，作者以约 81.5 μm 的平均实测焦距报告实验 NA。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_single_summary",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=6",
+                    "location": "Fig. 4d 图注，average measured focal length 与 NA"
                   }
                 ],
-                "gap": "此配置只有一件样品，无法估计同批产品的离散程度。",
+                "gap": "Richards 的九区样品只测一件，Fan 据单镜光谱平均焦距给出实验 NA。两项均缺样品间离散度。",
                 "id": "na"
               },
               {
@@ -3572,6 +3626,225 @@
                 ],
                 "gap": "原文未给两种安装方式重复装配的不确定度。倾斜靶景深与轴向两点分辨率分别评价。",
                 "id": "depth-of-field"
+              }
+            ]
+          },
+          {
+            "id": "integral-display",
+            "title": "用消色差阵列在不同深度重建字符",
+            "goal": "检验计算生成的元素图像物片经实物阵列后，能否在各色照明下重现字符，以及能否分别对焦两个物深。",
+            "metrics": [
+              {
+                "id": "film-image",
+                "name": "编码物片与重建字符的对应关系",
+                "importance": "关键项",
+                "basis": "据作者实验设计与相机记录归纳",
+                "why": "将相同照明下的物片和重建像配对，检验元素图像能否在观察面形成预定字符。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-fan_array_si_2019",
+                    "anchor": "#page=5",
+                    "location": "S4、Fig. S4b、式 S4.1，虚拟相机视图和像素重排"
+                  },
+                  {
+                    "source_id": "device-fan_array_si_2019",
+                    "anchor": "#page=7",
+                    "location": "Fig. S6 的 Object 与 Image 两行"
+                  }
+                ],
+                "requirement": "按任务约定图案、照明和字符判读方法。论文给出实拍示例。",
+                "results": [
+                  {
+                    "kind": "15×15 阵列 · 光学重建实拍",
+                    "value": "蓝光可见 D",
+                    "conditions": "中心 488 nm、带宽 10 nm 的滤片。上排为物片，下排为经阵列重建的图像。物片与阵列对准；本组逐色对焦步骤未单列。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array15_image_blue",
+                    "source_id": "device-fan_array_si_2019",
+                    "anchor": "#page=7",
+                    "location": "Fig. S6 第 1 列，上下两幅"
+                  },
+                  {
+                    "kind": "15×15 阵列 · 光学重建实拍",
+                    "value": "绿光可见 D",
+                    "conditions": "中心 532 nm、带宽 10 nm 的滤片。上排为物片，下排为经阵列重建的图像。物片与阵列对准；本组逐色对焦步骤未单列。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array15_image_green",
+                    "source_id": "device-fan_array_si_2019",
+                    "anchor": "#page=7",
+                    "location": "Fig. S6 第 2 列，上下两幅"
+                  },
+                  {
+                    "kind": "15×15 阵列 · 光学重建实拍",
+                    "value": "红光可见 D",
+                    "conditions": "中心 633 nm、带宽 10 nm 的滤片。上排为物片，下排为经阵列重建的图像。物片与阵列对准；本组逐色对焦步骤未单列。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array15_image_red",
+                    "source_id": "device-fan_array_si_2019",
+                    "anchor": "#page=7",
+                    "location": "Fig. S6 第 3 列，上下两幅"
+                  },
+                  {
+                    "kind": "15×15 阵列 · 光学重建实拍",
+                    "value": "白光可见 D",
+                    "conditions": "宽带灯照，移除滤片。上排为物片，下排为经阵列重建的图像。物片与阵列对准；本组逐色对焦步骤未单列。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array15_image_white",
+                    "source_id": "device-fan_array_si_2019",
+                    "anchor": "#page=7",
+                    "location": "Fig. S6 第 4 列，上下两幅"
+                  }
+                ],
+                "gap": "未报告字符最小可辨线宽或对比阈值。100 μm 是图中比例尺。"
+              },
+              {
+                "id": "depth-planes",
+                "name": "不同照明下的深度选择性",
+                "importance": "关键项",
+                "basis": "据作者实验设计与相机记录归纳",
+                "why": "相同物深的字符应同时清晰，不同物深的字符应在不同观察面分别清晰。固定观察面换色可检查这个效果是否保留。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=7",
+                    "location": "积分成像实验段，先调清再换滤片，改变字符观察面时移动显微系统"
+                  },
+                  {
+                    "source_id": "device-fan_array_si_2019",
+                    "anchor": "#page=6",
+                    "location": "Fig. S5a、b，中央深度面及两种物深关系；实测次序见 p.7"
+                  },
+                  {
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6b–d 三行四列"
+                  }
+                ],
+                "requirement": "分别规定要求辨别的深度间隔、照明光谱与清晰度判据，原文给出定性对照。",
+                "results": [
+                  {
+                    "kind": "60×60 阵列 · 光学重建实拍",
+                    "value": "蓝光 · 3 和 D 同时清晰",
+                    "conditions": "488 nm 滤片，带宽 10 nm。dD = d3，两字符的深度以中央深度面为参考。同一观察面仅换滤片；从 Fig. 6c 切换到 6d 时移动显微系统。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array60_equal_depth_blue",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6b 第 1 列，同深度；换色步骤见 p.7"
+                  },
+                  {
+                    "kind": "60×60 阵列 · 光学重建实拍",
+                    "value": "绿光 · 3 和 D 同时清晰",
+                    "conditions": "532 nm 滤片，带宽 10 nm。dD = d3，两字符的深度以中央深度面为参考。同一观察面仅换滤片；从 Fig. 6c 切换到 6d 时移动显微系统。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array60_equal_depth_green",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6b 第 2 列，同深度；换色步骤见 p.7"
+                  },
+                  {
+                    "kind": "60×60 阵列 · 光学重建实拍",
+                    "value": "红光 · 3 和 D 同时清晰",
+                    "conditions": "633 nm 滤片，带宽 10 nm。dD = d3，两字符的深度以中央深度面为参考。同一观察面仅换滤片；从 Fig. 6c 切换到 6d 时移动显微系统。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array60_equal_depth_red",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6b 第 3 列，同深度；换色步骤见 p.7"
+                  },
+                  {
+                    "kind": "60×60 阵列 · 光学重建实拍",
+                    "value": "白光 · 3 和 D 同时清晰",
+                    "conditions": "白光，移除滤片。dD = d3，两字符的深度以中央深度面为参考。同一观察面仅换滤片；从 Fig. 6c 切换到 6d 时移动显微系统。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array60_equal_depth_white",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6b 第 4 列，同深度；换色步骤见 p.7",
+                    "overview": "Fan 2019，计算编码物片经实物阵列重建，CCD 拍摄"
+                  },
+                  {
+                    "kind": "60×60 阵列 · 光学重建实拍",
+                    "value": "蓝光 · 3 清晰，D 模糊",
+                    "conditions": "488 nm 滤片，带宽 10 nm。dD > d3，两字符的深度以中央深度面为参考。同一观察面仅换滤片；从 Fig. 6c 切换到 6d 时移动显微系统。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array60_focus_3_blue",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6c 第 1 列，不同深度，对焦 3；换色步骤见 p.7"
+                  },
+                  {
+                    "kind": "60×60 阵列 · 光学重建实拍",
+                    "value": "绿光 · 3 清晰，D 模糊",
+                    "conditions": "532 nm 滤片，带宽 10 nm。dD > d3，两字符的深度以中央深度面为参考。同一观察面仅换滤片；从 Fig. 6c 切换到 6d 时移动显微系统。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array60_focus_3_green",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6c 第 2 列，不同深度，对焦 3；换色步骤见 p.7"
+                  },
+                  {
+                    "kind": "60×60 阵列 · 光学重建实拍",
+                    "value": "红光 · 3 清晰，D 模糊",
+                    "conditions": "633 nm 滤片，带宽 10 nm。dD > d3，两字符的深度以中央深度面为参考。同一观察面仅换滤片；从 Fig. 6c 切换到 6d 时移动显微系统。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array60_focus_3_red",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6c 第 3 列，不同深度，对焦 3；换色步骤见 p.7"
+                  },
+                  {
+                    "kind": "60×60 阵列 · 光学重建实拍",
+                    "value": "白光 · 3 清晰，D 模糊",
+                    "conditions": "白光，移除滤片。dD > d3，两字符的深度以中央深度面为参考。同一观察面仅换滤片；从 Fig. 6c 切换到 6d 时移动显微系统。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array60_focus_3_white",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6c 第 4 列，不同深度，对焦 3；换色步骤见 p.7"
+                  },
+                  {
+                    "kind": "60×60 阵列 · 光学重建实拍",
+                    "value": "蓝光 · D 清晰，3 相对模糊",
+                    "conditions": "488 nm 滤片，带宽 10 nm。dD > d3，两字符的深度以中央深度面为参考。同一观察面仅换滤片；从 Fig. 6c 切换到 6d 时移动显微系统。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array60_focus_D_blue",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6d 第 1 列，不同深度，对焦 D；换色步骤见 p.7"
+                  },
+                  {
+                    "kind": "60×60 阵列 · 光学重建实拍",
+                    "value": "绿光 · D 清晰，3 相对模糊",
+                    "conditions": "532 nm 滤片，带宽 10 nm。dD > d3，两字符的深度以中央深度面为参考。同一观察面仅换滤片；从 Fig. 6c 切换到 6d 时移动显微系统。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array60_focus_D_green",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6d 第 2 列，不同深度，对焦 D；换色步骤见 p.7"
+                  },
+                  {
+                    "kind": "60×60 阵列 · 光学重建实拍",
+                    "value": "红光 · D 清晰，3 相对模糊",
+                    "conditions": "633 nm 滤片，带宽 10 nm。dD > d3，两字符的深度以中央深度面为参考。同一观察面仅换滤片；从 Fig. 6c 切换到 6d 时移动显微系统。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array60_focus_D_red",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6d 第 3 列，不同深度，对焦 D；换色步骤见 p.7"
+                  },
+                  {
+                    "kind": "60×60 阵列 · 光学重建实拍",
+                    "value": "白光 · D 清晰，3 相对模糊",
+                    "conditions": "白光，移除滤片。dD > d3，两字符的深度以中央深度面为参考。同一观察面仅换滤片；从 Fig. 6c 切换到 6d 时移动显微系统。",
+                    "study_id": "fan2019",
+                    "record_id": "fan2019_array60_focus_D_white",
+                    "source_id": "device-fan_array_pmc_pdf_2019",
+                    "anchor": "#page=9",
+                    "location": "Fig. 6d 第 4 列，不同深度，对焦 D；换色步骤见 p.7"
+                  }
+                ],
+                "gap": "未报告两字符面间距、最小可分深度、逐色最佳焦移或重建 MTF。"
               }
             ]
           }
