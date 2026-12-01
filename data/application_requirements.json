@@ -117,7 +117,8 @@
     "device-chen_ar_mrl_acs_news_2024": "美国化学会 · 投影与预处理重投影演示说明",
     "device-liu_thermal_pubmed_xml_2024": "PubMed · Liu 2024 原作摘要 XML",
     "device-liu_thermal_si_index_2024": "ACS · Liu 2024 补件公开目录",
-    "device-liu_thermal_figshare_file_2024": "ACS Figshare · Liu 2024 正式补件文件清单"
+    "device-liu_thermal_figshare_file_2024": "ACS Figshare · Liu 2024 正式补件文件清单",
+    "device-sawant_hybrid_pdf_2021": "Sawant 等 2021，Chalmers 馆藏正式论文"
   },
   "applications": [
     {
@@ -3549,6 +3550,100 @@
                   "study_id": "zhang2025rgbimaging",
                   "record_id": "zhang2025rgbimaging_image_neural_network_restoration_rgb",
                   "overview": "与同图参考和实拍并列展示"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "broadband-corrector-chart",
+          "title": "比较宽带照明下校正镜组与裸镜的标靶成像",
+          "goal": "在同一照明波段观察加入色差校正器后标靶条纹、背景和伪彩表现，并核对采集条件。",
+          "metrics": [
+            {
+              "id": "illumination",
+              "name": "照明范围和相机颜色编码",
+              "importance": "条件项",
+              "why": "相机显示的颜色同时受光源波段和探测器的通道映射影响。",
+              "basis": "原文说明宽带照明设置、相机及近红外编码。",
+              "basisRefs": [
+                {
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1409 右栏末段至 p.1410（PDF pp.6–7）Fig. 4a–c 及图下成像说明",
+                  "anchor": "#page=6"
+                }
+              ],
+              "requirement": "比较时记录照明、相机响应、曝光、两镜的对焦方式。",
+              "gap": "缺光谱权重、逐通道响应、曝光与两镜换装时的镜位记录。",
+              "results": [
+                {
+                  "kind": "Sawant · 宽带实拍",
+                  "value": "550–800 nm",
+                  "conditions": "超连续光照明；Fig. 4b 为裸镜，c 为加装 LCAM 校正器的同类靶照。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_imaging",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1409 右栏末段至 p.1410（PDF pp.6–7）Fig. 4a–c 及图下成像说明",
+                  "anchor": "#page=7",
+                  "overview": "同一波段下比较裸镜和折超混合镜的实际标靶图像。"
+                },
+                {
+                  "kind": "Sawant · 采集配置",
+                  "value": "1.6 MP 彩色 CMOS",
+                  "conditions": "Thorlabs Zelux，像素数为拍摄配置。原文未据此给出镜头物方分辨率。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_imaging",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1409 右栏末段，Thorlabs Zelux CMOS color camera",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "Sawant · 相机颜色映射",
+                  "value": ">750 nm 编为品红",
+                  "conditions": "作者说明相机将这段近红外光编码为品红。图中色边的横向位移仍缺定量标定。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_imaging",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1409 右栏末段，color coding in magenta",
+                  "anchor": "#page=6"
+                }
+              ]
+            },
+            {
+              "id": "target",
+              "name": "标靶组元、标尺与条纹对比度",
+              "importance": "关键项",
+              "why": "靶元和标尺标明被摄细节；可据测得的调制度和判据判断最小可辨尺度。",
+              "basis": "Fig. 4b、c 给出实际靶图和标尺，正文比较条纹清晰度与同偏振漏光。",
+              "basisRefs": [
+                {
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1409 右栏末段至 p.1410（PDF pp.6–7）Fig. 4a–c 及图下成像说明",
+                  "anchor": "#page=7"
+                }
+              ],
+              "requirement": "记录所拍组元、测试方向及可辨判据。允许的条纹对比度和背景需有任务规范。",
+              "gap": "缺原始相机帧、定量条纹对比度、明确的极限组元、横向色差与 LCAM 成像 MTF。",
+              "results": [
+                {
+                  "kind": "Sawant · 靶板与图内标尺",
+                  "value": "USAF 1951 第 3 组；标尺 50 μm",
+                  "conditions": "Fig. 4b、c 均标 50 μm，图中可见组元编号；未给该光路的极限可辨组元判据。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_imaging",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1409 右栏末段至 p.1410（PDF pp.6–7）Fig. 4a–c 及图下成像说明",
+                  "anchor": "#page=7"
+                },
+                {
+                  "kind": "Sawant · 两幅实拍对照",
+                  "value": "条纹更清晰，仍有漏光背景",
+                  "conditions": "作者指出同偏振分量未被完全滤除，LCAM 中仍有球差。图 4d、e 另属准单色比较。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_imaging",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1409 右栏末段至 p.1410（PDF pp.6–7）Fig. 4a–c 及图下成像说明",
+                  "anchor": "#page=7"
                 }
               ]
             }
@@ -10070,15 +10165,20 @@
               "name": "实物轴向色差与对照",
               "importance": "关键项",
               "why": "轴向扫描和相同条件下的对照决定了能否量化剩余色差。",
-              "basis": "原刊 Fig. 3d、f 以纵向强度和峰位比较混合镜与单非球面。",
+              "basis": "Zhang 等依据两种光学配置的轴扫报告带内表现；Sawant 等给出混合镜与裸镜两个指定波长间的焦距差比值。",
               "basisRefs": [
                 {
                   "source_id": "device-zhang_visible_hybrid_fig3_2025",
                   "location": "Fig. 3d–g 及原刊图注，混合镜与同文单非球面对照"
+                },
+                {
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2b、c 下方左栏 CAC 公式及 Δf 的端点定义",
+                  "anchor": "#page=5"
                 }
               ],
               "requirement": "注明评价量、比较对象、波长及轴向零点。",
-              "gap": "作者未给可核的 83% 算式或逐谱点实测焦位表。",
+              "gap": "Zhang 等的 83% 仍缺可核算式；Sawant 等明确 CAC 的分子与分母，仍缺两组以长度为单位的焦位差和逐点数据。",
               "results": [
                 {
                   "kind": "Zhang · 实物焦位扫描",
@@ -10097,6 +10197,16 @@
                   "study_id": "zhang2025visiblehybrid",
                   "source_id": "device-zhang_visible_hybrid_abstract_2025",
                   "location": "出版社提交的 message.abstract，83% 所在比较句"
+                },
+                {
+                  "kind": "Sawant · 两端点轴向色差校正率",
+                  "value": "≥80%",
+                  "conditions": "作者按 1 − Δf混合镜/Δf裸镜 计算，两者都取 600 与 800 nm 的最佳焦位差。混合镜校正器直径 10 mm，NA 约 0.1。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_summary",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2b、c 下方左栏 CAC 公式及 Δf 的端点定义",
+                  "anchor": "#page=5"
                 }
               ]
             },
@@ -10410,6 +10520,200 @@
                   "source_id": "device-zhang_visible_hybrid_rays_2025",
                   "location": "diffoptics/optics.py L752–769，有效射线与最后一段传播",
                   "overview": "轴上 27 个波长的最小几何 RMS 焦面跨度，本库由作者处方复算。"
+                }
+              ]
+            },
+            {
+              "id": "axial-scan-sampling",
+              "name": "实测轴向扫描的取焦与采样",
+              "importance": "条件项",
+              "why": "每个谱点独立取焦可比较焦位，轴向零点和采样还决定是否能换算成绝对焦差。",
+              "basis": "Fig. 2a–c 给出光路、25 nm 谱点步长和按波长归一化的强度。",
+              "basisRefs": [
+                {
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦",
+                  "anchor": "#page=5"
+                }
+              ],
+              "requirement": "保留取焦方法与实际波长。作者另要求相机可采空间频率高于系统衍射截止；这是测量采样条件。",
+              "gap": "轴向步长、绝对峰位、相机物方像素标尺及原始数组待作者数据。",
+              "results": [
+                {
+                  "kind": "Sawant · 550 nm 轴扫",
+                  "value": "550 nm",
+                  "conditions": "左旋圆偏振入射，取交叉右旋的一阶焦点。550 nm 切片按本波长归一，以轴向峰值取焦；峰位数表及绝对零点待补。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_z_550",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦，Fig. 2c 的 550 nm 谱点",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Sawant · 575 nm 轴扫",
+                  "value": "575 nm",
+                  "conditions": "左旋圆偏振入射，取交叉右旋的一阶焦点。575 nm 切片按本波长归一，以轴向峰值取焦；峰位数表及绝对零点待补。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_z_575",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦，Fig. 2c 的 575 nm 谱点",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Sawant · 600 nm 轴扫",
+                  "value": "600 nm",
+                  "conditions": "左旋圆偏振入射，取交叉右旋的一阶焦点。600 nm 切片按本波长归一，以轴向峰值取焦；峰位数表及绝对零点待补。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_z_600",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦，Fig. 2c 的 600 nm 谱点",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Sawant · 625 nm 轴扫",
+                  "value": "625 nm",
+                  "conditions": "左旋圆偏振入射，取交叉右旋的一阶焦点。625 nm 切片按本波长归一，以轴向峰值取焦；峰位数表及绝对零点待补。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_z_625",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦，Fig. 2c 的 625 nm 谱点",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Sawant · 650 nm 轴扫",
+                  "value": "650 nm",
+                  "conditions": "左旋圆偏振入射，取交叉右旋的一阶焦点。650 nm 切片按本波长归一，以轴向峰值取焦；峰位数表及绝对零点待补。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_z_650",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦，Fig. 2c 的 650 nm 谱点",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Sawant · 675 nm 轴扫",
+                  "value": "675 nm",
+                  "conditions": "左旋圆偏振入射，取交叉右旋的一阶焦点。675 nm 切片按本波长归一，以轴向峰值取焦；峰位数表及绝对零点待补。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_z_675",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦，Fig. 2c 的 675 nm 谱点",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Sawant · 700 nm 轴扫",
+                  "value": "700 nm",
+                  "conditions": "左旋圆偏振入射，取交叉右旋的一阶焦点。700 nm 切片按本波长归一，以轴向峰值取焦；峰位数表及绝对零点待补。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_z_700",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦，Fig. 2c 的 700 nm 谱点",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Sawant · 725 nm 轴扫",
+                  "value": "725 nm",
+                  "conditions": "左旋圆偏振入射，取交叉右旋的一阶焦点。725 nm 切片按本波长归一，以轴向峰值取焦；峰位数表及绝对零点待补。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_z_725",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦，Fig. 2c 的 725 nm 谱点",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Sawant · 750 nm 轴扫",
+                  "value": "750 nm",
+                  "conditions": "左旋圆偏振入射，取交叉右旋的一阶焦点。750 nm 切片按本波长归一，以轴向峰值取焦；峰位数表及绝对零点待补。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_z_750",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦，Fig. 2c 的 750 nm 谱点",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Sawant · 775 nm 轴扫",
+                  "value": "775 nm",
+                  "conditions": "左旋圆偏振入射，取交叉右旋的一阶焦点。775 nm 切片按本波长归一，以轴向峰值取焦；峰位数表及绝对零点待补。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_z_775",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦，Fig. 2c 的 775 nm 谱点",
+                  "anchor": "#page=5"
+                },
+                {
+                  "kind": "Sawant · 800 nm 轴扫",
+                  "value": "800 nm",
+                  "conditions": "左旋圆偏振入射，取交叉右旋的一阶焦点。800 nm 切片按本波长归一，以轴向峰值取焦；峰位数表及绝对零点待补。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_z_800",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦，Fig. 2c 的 800 nm 谱点",
+                  "anchor": "#page=5"
+                }
+              ]
+            },
+            {
+              "id": "added-spherical",
+              "name": "校正后的剩余球差与焦区宽度",
+              "importance": "关键项",
+              "why": "色差减小时，同一光路的球差变化仍会影响焦区的轴向宽度。",
+              "basis": "正文把 LCAM 波前比较与相同样片的轴扫展宽联系起来。",
+              "basisRefs": [
+                {
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1409（PDF p.6）右栏，Fig. S7 引用前后，LCAM 与裸镜的 Zernike 球差比较",
+                  "anchor": "#page=6"
+                }
+              ],
+              "requirement": "注明参照镜、评价的像差分量和测量瞳。允许的球差与焦区宽度需从具体任务取得。",
+              "gap": "Fig. S7 的系数表、LCAM 波前测量的单独谱点和瞳径、轴向宽度数表均待补。",
+              "results": [
+                {
+                  "kind": "Sawant · 作者由波前测量计算",
+                  "value": "球差约增加 20%",
+                  "conditions": "Zernike 球差分量相对裸折射镜的变化。正文引向 Fig. S7，系数原值与此项的瞳面条件待补。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_wavefront",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1409（PDF p.6）右栏，Fig. S7 引用前后，LCAM 与裸镜的 Zernike 球差比较",
+                  "anchor": "#page=6"
+                },
+                {
+                  "kind": "Sawant · 轴向焦区实测",
+                  "value": "校正后焦区沿轴向展宽",
+                  "conditions": "Fig. 2b、c 比较同类轴扫。作者将展宽归于附加球差，未列轴向宽度或横向 FWHM。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_summary",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦",
+                  "anchor": "#page=5"
+                }
+              ]
+            },
+            {
+              "id": "collected-power",
+              "name": "校正镜组报告的聚焦效率",
+              "importance": "关键项",
+              "why": "成像或聚焦任务可用的焦区功率影响对比度与曝光。",
+              "basis": "正文直接报告两种混合镜在各自条件下的实验效率。",
+              "basisRefs": [
+                {
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1409（PDF p.6）左栏第 1 段，分别报告 LCAM 带内和 LSAM 650 nm 聚焦效率",
+                  "anchor": "#page=6"
+                }
+              ],
+              "requirement": "功率判据需说明焦圈、分母与带内聚合方式。任务最低可用功率须另有依据。",
+              "gap": "此处缺积分窗、入射或透射功率分母、样本波长清单和权重。",
+              "results": [
+                {
+                  "kind": "Sawant · 作者报告的实验效率",
+                  "value": "约 8.5%",
+                  "conditions": "550–800 nm 的 LCAM。作者未定义带内统计量与参考功率，单谱点及带内算术均值留空。",
+                  "study_id": "sawant2021hybrid",
+                  "record_id": "sawant2021hybrid_lcam_summary",
+                  "source_id": "device-sawant_hybrid_pdf_2021",
+                  "location": "p.1409（PDF p.6）左栏第 1 段，分别报告 LCAM 带内和 LSAM 650 nm 聚焦效率",
+                  "anchor": "#page=6"
                 }
               ]
             }

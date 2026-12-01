@@ -1946,8 +1946,8 @@
       "title": "Sawant et al. (2021): Aberration-corrected large-scale hybrid metalenses",
       "url": "https://research.chalmers.se/publication/527384/file/527384_Fulltext.pdf",
       "kind": "peer_reviewed_paper",
-      "scope": "Chalmers 馆藏正式 Optica 8(11), 1405–1411。PDF 第 1 页为馆藏封面，第 2–8 页为正式正文。已核 §2–4、Figs. 1–4 和 p1410 Data Availability。",
-      "checked_on": "2026-11-19",
+      "scope": "Chalmers 正式 Optica 8(11), 1405–1411，PDF 第 1 页为机构封面。复核 pp.1408–1410 的 Figs. 2–4、CAC 两端点、两种校正器相对于裸镜的球差变化、带内效率原述和标靶实拍。Fig. S7 的 LCAM 系数表仍待补。",
+      "checked_on": "2026-12-01",
       "doi": "10.1364/optica.434040"
     },
     {
@@ -2009,8 +2009,8 @@
       "title": "Crossref · 发表日期与引用量",
       "url": "https://api.crossref.org/works/10.1364/optica.434040",
       "kind": "repository_metadata",
-      "scope": "2021-11-03 正式发表。2026-11-19 查询 is-referenced-by-count 为 92 次。",
-      "checked_on": "2026-11-19",
+      "scope": "2026-12-01 Crossref 引用 92 次，正式在线日期 2021-11-03。参考 19 指向 Chen 等 2018 的折超色差校正器。",
+      "checked_on": "2026-12-01",
       "publication_source": "sawant_hybrid_pdf_2021"
     },
     {
@@ -11583,6 +11583,19 @@
             {
               "source": "chen_ar_mrl_2024",
               "location": "主文 Abstract，distortion 与 field of view 同句"
+            }
+          ]
+        },
+        {
+          "id": "spherical_aberration_change_pct",
+          "label": "球差相对裸镜的变化 (%)",
+          "numeric": true,
+          "definition": "作者比较混合镜与裸折射镜的 Zernike 球差分量所报告的相对变化。正值表示增加，负值表示减少。",
+          "conditions": "应给出实物镜组、裸镜参照及波前测量工况，保留作者的约值与系数定义。",
+          "definition_refs": [
+            {
+              "source": "sawant_hybrid_pdf_2021",
+              "location": "p.1409（PDF p.6）Fig. 3 对应正文与右栏引向 Fig. S7 的 LCAM 比较"
             }
           ]
         }
@@ -144463,10 +144476,10 @@
             "chromatic": {
               "value": "作者 §3 报告 ≥80% 轴向色差抑制",
               "source": "sawant_hybrid_pdf_2021",
-              "location": "p1408 Fig. 2b–c 与左栏 CAC 公式",
-              "note": "以 600 和 800 nm 的轴向峰位差比较 LCAM 与裸镜。论文摘要和 §3 称至少 80%，引言写最高 80%，结论写 80%。保留措辞差异与缺失的两组源峰位。 根据 2026-11-19 Crossref 92 次及厘米级裸镜对照，作为经典研究纳入。",
+              "location": "p.1408（PDF p.5）Fig. 2b、c 下方左栏 CAC 公式及 Δf 的端点定义",
+              "note": "按 600 与 800 nm 的轴向峰位差计算。分母为裸平凸镜的端点焦距差。作者 §3 写至少 80%，仍缺两种镜组以长度计的端点差及逐谱点焦位。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "calculation_origin": "authors",
               "sourceIds": [
                 "sawant_hybrid_pdf_2021",
@@ -144513,10 +144526,10 @@
             "fwhm_um": {
               "value": null,
               "source": "sawant_hybrid_pdf_2021",
-              "location": "p1408 Fig. 2b–c 与左栏 CAC 公式",
-              "note": "作者观察 LCAM 的焦区轴向展宽，并在 p1409 将其归因于引入的球差。无可录横向 FWHM。",
+              "location": "p.1408（PDF p.5）Fig. 2a–c 及左栏，按各谱点的最大轴向强度取焦，CAC 定义后焦区展宽的说明",
+              "note": "作者观察 LCAM 焦区在轴向变宽，并归因于附加球差。横向 FWHM 与轴向宽度均未在该段给出数值。",
               "basis": "unresolved",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "display": "焦区轴向展宽；横向 FWHM 待补"
             },
             "efficiency_band_mean_pct": {
@@ -144537,10 +144550,10 @@
             "efficiency_protocol": {
               "value": null,
               "source": "sawant_hybrid_pdf_2021",
-              "location": "p1409 §3 左栏首段；p1410 右栏效率段",
-              "note": "正文未给用于效率的焦圈、参考功率、实际采样波长或权重。偏振参照可见 §3 的 PSF 路径，效率光路尚未核实。",
+              "location": "p.1409（PDF p.6）左栏第 1 段，分别报告 LCAM 带内和 LSAM 650 nm 聚焦效率",
+              "note": "作者将约 8.5% 归给 550–800 nm 的 LCAM。缺采样波长、带内聚合方式、焦圈及功率分母。",
               "basis": "unresolved",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "display": "焦圈、功率分母和聚合方式待补",
               "denominator": null,
               "numerator": null,
@@ -147295,22 +147308,25 @@
             "illumination": {
               "value": "550–800 nm 超连续光；USAF 1951 第 3 组",
               "source": "sawant_hybrid_pdf_2021",
-              "location": "p1410 Fig. 4a,c 及左栏",
-              "note": "Thorlabs Zelux 1.6 MP 彩色 CMOS。作者称超过 750 nm 的响应显示为品红；LCAM 照片仍有同偏振漏光背景。",
+              "location": "p.1409 右栏末段至 p.1410（PDF pp.6–7）Fig. 4a–c 及图下成像说明",
+              "note": "图 b 为裸镜，c 为 LCAM，图上为 USAF 1951 第 3 组，标尺 50 μm。Zelux 彩色 CMOS 1.6 MP 将高于 750 nm 的响应编码为品红。作者将图 c 背景归于未完全滤除的同偏振光。两镜之间的调焦及曝光设置待核。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "camera": "Thorlabs Zelux",
               "sensor_megapixels": 1.6,
               "test_target": "USAF 1951",
-              "group": 3
+              "group": 3,
+              "scale_bar_um": 50,
+              "magenta_above_nm": 750,
+              "refocus_between_configurations": null
             },
             "mtf_curve": {
               "value": null,
               "source": "sawant_hybrid_pdf_2021",
-              "location": "p1410 Fig. 4a,c 及左栏",
-              "note": "图示宽带成像对比，作者未给离轴场点、横向色差通道对应或斜边/正弦频响。",
+              "location": "p.1409 右栏末段至 p.1410（PDF pp.6–7）Fig. 4a–c 及图下成像说明",
+              "note": "宽带图比较标靶清晰度。Fig. S5 的 MTF 另属 650 nm 球差校正镜及裸镜。图 b、c 缺 MTF、条纹对比度和横向色差原表。",
               "basis": "unresolved",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-01",
               "display": "仅图像对照，横向色差与成像 MTF 待补"
             }
           }
@@ -147517,6 +147533,20 @@
               "pupil_diameter_approximate": true,
               "defocus_removed": true,
               "reported_spherical_aberration_reduction_pct": 70
+            },
+            "spherical_aberration_change_pct": {
+              "value": -70,
+              "source": "sawant_hybrid_pdf_2021",
+              "location": "p.1409（PDF p.6）左栏 Zernike 段，Fig. 3a、b",
+              "note": "作者报告约减少 70%，统一变化方向记为负。617 nm LED，LSAM 与裸镜用相同约 7.5 mm 测量瞳；扣除离焦。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-01",
+              "approximate": true,
+              "reference_specimen_id": "bare",
+              "component": "spherical_aberration",
+              "calculation_origin": "authors",
+              "original_magnitude_pct": 70,
+              "change_direction": "decrease"
             }
           }
         },
@@ -230778,6 +230808,56 @@
               "note": "摘要确认成功捕获热场景。场景温度、观察距离、图像处理阶段、最小可辨细节与 NETD 均待核。",
               "basis": "measured",
               "checked_on": "2026-12-01"
+            }
+          }
+        },
+        {
+          "id": "sawant2021hybrid_lcam_wavefront",
+          "study_id": "sawant2021hybrid",
+          "specimen_id": "lcam",
+          "achromatic_type": "continuous",
+          "model": "Sawant 2021 · LCAM 相对裸镜的球差",
+          "variant": "LCAM · 轴向色差校正折超混合镜",
+          "module": "",
+          "evidence_type": "study",
+          "measurement_scope": "对应 LCAM 的波前分析，p.1409 右栏及 Fig. S7。正文未为这一 LCAM 配置单独重述波长和瞳径。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "sawant_hybrid_pdf_2021",
+              "location": "p1406 §2 右栏半英寸平凸镜与 1 cm 校正器段",
+              "note": "平面侧超表面校正器的标称直径。折射基件为半英寸口径，Zernike 测量另外限瞳。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19",
+              "diameter_definition": "metacorrector_pattern_diameter",
+              "substrate_lens_aperture_um": 12700
+            },
+            "spherical_aberration_change_pct": {
+              "value": 20,
+              "source": "sawant_hybrid_pdf_2021",
+              "location": "p.1409（PDF p.6）右栏，Fig. S7 引用前后，LCAM 与裸镜的 Zernike 球差比较",
+              "note": "作者报告相对于裸镜约增加 20%。据正文引用 Fig. S7；球差系数原表、系数单位和符号约定待补。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-01",
+              "approximate": true,
+              "reference_specimen_id": "bare",
+              "component": "spherical_aberration",
+              "calculation_origin": "authors",
+              "original_magnitude_pct": 20,
+              "change_direction": "increase"
+            },
+            "psf_protocol": {
+              "value": "LCAM 的 Zernike 球差比较与轴向焦区展宽",
+              "source": "sawant_hybrid_pdf_2021",
+              "location": "p.1409（PDF p.6）右栏，Fig. S7 引用前后，LCAM 与裸镜的 Zernike 球差比较；p.1408 Fig. 2b、c",
+              "note": "作者把球差增加与 LCAM 的焦区展宽相联系。主文 Fig. 3 的 617 nm 与 7.5 mm 瞳明确给出的是 LSAM 和其裸镜对照。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-01",
+              "calculation_origin": "authors",
+              "comparison_reference": "bare plano-convex lens",
+              "wavelength_nm": null,
+              "pupil_diameter_um": null,
+              "individual_coefficients": null
             }
           }
         }

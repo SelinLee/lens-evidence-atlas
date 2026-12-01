@@ -11,7 +11,7 @@ const rows = lens.rows.filter(row => row.study_id === 'sawant2021hybrid');
 const cells = id => rows.find(row => row.id === 'sawant2021hybrid_' + id).values;
 
 test('Sawant LCAM and its bare reference retain the same scan wavelengths without synthetic focus positions', () => {
-  assert.equal(rows.length, 33);
+  assert.equal(rows.length, 34);
   assert.equal(new Set(rows.map(row => row.specimen_id)).size, 3);
   assert.deepEqual(groupRows(rows).map(group => group.paper), ['device-sawant_hybrid_pdf_2021']);
   assert.equal(rows.filter(row => hasVisibleLight(lens, row)).length, 31);
@@ -47,4 +47,20 @@ test('Sawant MTF and 650 nm efficiency belong to the spherical-aberration experi
   assert.equal(cells('lsam_wavefront_617').psf_protocol.pupil_diameter_um, 7500);
   assert.equal(axisPoints(rows, 'efficiency_lambda_nm', 'efficiency_at_lambda_pct').length, 1);
   assert.equal(atlas.sources.get('device-sawant_hybrid_si_2021').publication_source, 'device-sawant_hybrid_pdf_2021');
+});
+
+test('Sawant wavefront comparison keeps each corrector and its measurement conditions distinct', () => {
+  const lcam = cells('lcam_wavefront');
+  const lsam = cells('lsam_wavefront_617');
+  assert.equal(lcam.spherical_aberration_change_pct.value, 20);
+  assert.equal(lsam.spherical_aberration_change_pct.value, -70);
+  for (const comparison of [lcam, lsam]) {
+    assert.equal(comparison.spherical_aberration_change_pct.reference_specimen_id, 'bare');
+    assert.equal(comparison.spherical_aberration_change_pct.approximate, true);
+  }
+  assert.equal(lcam.psf_protocol.pupil_diameter_um, null);
+  assert.equal(lcam.wavelength_nm, undefined);
+  assert.equal(lsam.wavelength_nm.value, 617);
+  assert.equal(cells('lcam_imaging').illumination.scale_bar_um, 50);
+  assert.equal(cells('lcam_imaging').illumination.refocus_between_configurations, null);
 });
