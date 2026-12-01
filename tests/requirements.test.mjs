@@ -21,6 +21,7 @@ test('requirements reject missing evidence, unscoped numbers, and conflicting ro
     metric => {metric.basisRefs=[];},
     metric => {metric.results[0].conditions='';},
     metric => {metric.results[0].source_id='missing-source';},
+    metric => {metric.results[0].supportingRefs=[{source_id:'missing', location:'table'}];},
     metric => {metric.importance='行业最高';}
   ]) {
     const draft=structuredClone(data);
@@ -487,4 +488,22 @@ test('green AR projection keeps design wavelengths, filter experiments and image
   assert.equal(evidence('reproject').ssim.value, null);
   assert.equal(readings.find(reading => reading.value === '< 7.7 mm').record_id, 'chen2024arhybrid_summary');
   assert.equal(readings.find(reading => reading.value === '525 nm').record_id, 'chen2024arhybrid_ideal');
+});
+
+test('Wang target frequencies link both the reported target and the independent manufacturer specification', () => {
+  const task = data.applications.find(app => app.id === 'camera').tasks.find(task => task.id === 'broadband-chart-features');
+  const inputs = task.metrics.find(metric => metric.id === 'input-frequency').results;
+  assert.deepEqual(inputs.map(result => parseFloat(result.value)), [32, 36, 40.3, 45.3, 50.8, 57]);
+  for (const [i, result] of inputs.entries()) {
+    const row = records.get('metalens/' + result.record_id);
+    assert.equal(row.paper, 'device-wang_ann_2022');
+    assert.equal(result.source_id, 'device-wang_ann_fig5_2022');
+    assert.equal(result.supportingRefs[0].source_id, 'device-thorlabs_usaf_v21_catalog');
+    assert.equal(row.values.test_pattern_frequency_lpmm.target_element, i + 1);
+    assert.equal(row.values.test_pattern_frequency_lpmm.evidence, '厂商标称');
+    assert.equal(row.values.test_pattern_frequency_lpmm.value, parseFloat(result.value));
+    assert.equal(row.values.resolved_test_frequency_lpmm, undefined);
+    assert.equal(row.values.resolved_test_line_width_um, undefined);
+  }
+  assert.deepEqual(task.metrics.find(metric => metric.id === 'resolution').results, []);
 });

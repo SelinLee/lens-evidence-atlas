@@ -65,6 +65,10 @@ export function validateRequirements(data, applicationIds, sourceIds, categories
         for (const result of metric.results) {
           fields(result, ['kind','value','conditions'], context);
           source(result, context);
+          if (result.supportingRefs !== undefined) {
+            check(Array.isArray(result.supportingRefs) && result.supportingRefs.length > 0, context + '/supporting sources');
+            for (const ref of result.supportingRefs) source(ref, context);
+          }
           if (result.record_id !== undefined || result.study_id !== undefined || result.record_domain !== undefined) {
             const record = records.get((result.record_domain ?? 'metalens') + '/' + result.record_id);
             const material = sourceIds.get(result.source_id);
@@ -118,7 +122,10 @@ function readingLink(result) {
 }
 
 function metricCard(metric, taskId, citation) {
-  const readings = metric.results.map(r=>`<div class="reading"${r.overview?` id="sample-${taskId}"`:''}><div class="reading-head"><span>${escapeHtml(r.kind)}</span><strong>${escapeHtml(r.value)}</strong></div><p>${escapeHtml(r.conditions)}</p><small>${citation(r)}${readingLink(r)}</small></div>`).join('');
+  const readings = metric.results.map(r => {
+    const citations = [r, ...(r.supportingRefs || [])].map(citation).join(' · ');
+    return `<div class="reading"${r.overview?` id="sample-${taskId}"`:''}><div class="reading-head"><span>${escapeHtml(r.kind)}</span><strong>${escapeHtml(r.value)}</strong></div><p>${escapeHtml(r.conditions)}</p><small>${citations}${readingLink(r)}</small></div>`;
+  }).join('');
   return `<article class="metric-entry" id="${taskId}-${metric.id}"><div class="metric-head">${role(metric)}<h4>${escapeHtml(metric.name)}</h4></div>
     <p class="why">${escapeHtml(metric.why)}</p>
     <div class="requirement"><b>需求门槛</b><span>${escapeHtml(metric.requirement)}</span></div>
