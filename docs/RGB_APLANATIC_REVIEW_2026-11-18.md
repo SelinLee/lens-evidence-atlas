@@ -29,3 +29,13 @@ Nano Letters 22(10), 3969–3975，DOI 10.1021/acs.nanolett.2c00486。Europe PMC
 ## 本批范围
 
 Li 2024 共 40 条记录、13 个测量或模型配置，对应两只实制方案。Feng 2022 一只实物、一条摘要证据。全库 35 篇、187 个配置、1368 条记录。下一篇沿 Feng 对应作者的机构发表列表核 Zhang 2025 的 410 μm 实物、标靶和重建处理，继续并行寻找 Feng 2022 主文/SI。Chang 2024 的逐频或 PSF 缺口继续跟踪。[Zhang 2025](https://doi.org/10.1002/lpor.202500460)
+
+## 2026-12-01 显微标靶、铬膜图案及彩片的证据
+
+从 Hasegawa 2026 参考 55 回查原文。正式在线 2024-03-07，处于本次滚动三年范围。项目采用的 2025 年版分区为物理与天体物理大类一区。对照论文、主文 DOI 和作者组补件，沿用研究号 `li2024aplanatic`。[Crossref](https://api.crossref.org/works/10.1002/lpor.202300729) · [武汉大学图书馆分区条目](https://topj.lib.whu.edu.cn/show.asp?cat=sci&id=13647)
+
+- Fig. 4g–o 的物体是激光直写的铬膜蜂形图案。已更正原用途表的“生物样品”。主文 Fig. 4a–f 为负片 USAF 1951 的三色实拍；主镜三色都辨认出 G7E6 约 2.19 μm 的最细单线。对照镜也校正 RGB 色差，作者只报告三色分辨线宽共同界限 >7.81 μm，未给每通道的阈值或对比度。Fig. 4n/o 标明 RGB 白光混合比 25∶2∶5，作者说明换镜时 CCD 曝光设置不同。[主文 pp.6–7](https://chenlab.nankai.edu.cn/_upload/article/files/c5/69/8c299a51483ea5789903f3712615/3ba82c34-8f68-4421-bd79-10665ff89ec1.pdf#page=6)
+- Fig. S12 去滤片彩片的三列为彩条及两幅彩色文字。行标分别是无镜参考、主镜和对照。Methods 与 Fig. S9c 列出 O3 物方中继和 DCU224C 彩色探测器。正文另指 S9b，已保留两处出处。换色时的固定像面、曝光定标、定量横向色差与每通道传递函数仍待证实。[补件 pp.12–16](https://chenlab.nankai.edu.cn/_upload/article/files/c5/69/8c299a51483ea5789903f3712615/79af856e-d670-4d61-8797-5ad83919c64f.pdf#page=12)
+- 主镜轴上正入射的 365、369、365 μm 对应 490、570、700 nm。按印字复算组内跨度为 4 μm。作者约 1% 的相对量另存，其分母未说明。Fig. 3a–e 的横向剖面各按本子图虚线取出；对照镜 Fig. S10 在共同黄色虚线上比较。有限物距 Fig. S11 的主镜和对照焦宽来自 Fresnel 模拟。主镜设计周期 400 nm、柱高 600 nm 在 Fig. 1e／相邻结构段及制程中可核。[主文 pp.3–5](https://chenlab.nankai.edu.cn/_upload/article/files/c5/69/8c299a51483ea5789903f3712615/3ba82c34-8f68-4421-bd79-10665ff89ec1.pdf#page=3) · [Figs. S10–S11](https://chenlab.nankai.edu.cn/_upload/article/files/c5/69/8c299a51483ea5789903f3712615/79af856e-d670-4d61-8797-5ad83919c64f.pdf#page=14)
+
+重新检查 DataCite 的 DOI 关联和 Zenodo 的主文 DOI，均为零条。本批已取得的 PDF 与上次核验的两份 SHA-256 一致。单色原始 PSF、轴扫步进、像素标定和定量 MTF 缺口保留。[数据声明所在页](https://chenlab.nankai.edu.cn/_upload/article/files/c5/69/8c299a51483ea5789903f3712615/3ba82c34-8f68-4421-bd79-10665ff89ec1.pdf#page=7)

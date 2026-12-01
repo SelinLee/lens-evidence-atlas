@@ -112,3 +112,50 @@ test('Feng 2022 links the group photograph and RGB image to the published geomet
  assert.equal(axisPoints(feng,'diameter_um','na').length,1);
  assert.equal(axisPoints(feng,'wavelength_nm','measured_focal_um').length,0);
 });
+
+test('Li charts and photographs keep their objects, exposure conditions and focus references', () => {
+ const summary = cells('summary');
+ assert.equal(summary.focus_variation_um.value, 4);
+ assert.deepEqual(summary.focus_variation_um.measurement_record_ids,
+  [490,570,700].map(wave => 'li2024aplanatic_aplanatic_focus_'+wave));
+ assert.equal(summary.lattice_period_nm.value, 400);
+ assert.equal(summary.height_nm.value, 600);
+ for (const shape of ['aplanatic','nonaplanatic']) {
+  const slides = cells(shape+'_slides').illumination;
+  const bee = cells(shape+'_bee_white').illumination;
+  assert.deepEqual(slides.targets, ['colored bars','HUST WNLO','NKU']);
+  assert.equal(slides.detector_model, 'Thorlabs DCU224C');
+  assert.equal(bee.target, 'laser-written chromium film bee pattern');
+  assert.deepEqual(bee.rgb_mixing_ratio, [25,2,5]);
+  assert.equal(bee.exposure_match_between_lenses, false);
+  for (const wave of [490,570,700]) {
+   assert.equal(cells(shape+'_usaf_'+wave).illumination.common_sensor_plane_between_colors, null);
+   assert.equal(cells('nonaplanatic_focus_'+wave).psf_protocol.absolute_profile_plane_um, null);
+  }
+ }
+});
+
+test('the two Li 2020 cylindrical models preserve figure wavelengths, band means and upper bounds', () => {
+ const rows = domain.rows.filter(r => r.study_id==='li2020abbe');
+ assert.equal(groupRows(rows).length, 1);
+ const designs = [
+  ['partial',[464,485,507,528,550,571,592,614,635,657,678,700],460,2,50,59],
+  ['embedded',[400,420,460,500,540,580,620,660,700],400,1.5,42,55],
+ ];
+ for (const [shape,waves,low,bound,mean,peak] of designs) {
+  const configuration = rows.filter(r => r.specimen_id===shape);
+  const find = suffix => configuration.find(r => r.id==='li2020abbe_'+shape+'_'+suffix).values;
+  const summary = find('summary');
+  assert.equal(summary.cylindrical_aperture_width_um.value, 19.5);
+  assert.equal(summary.design_focal_um.value, 36);
+  assert.deepEqual(summary.chromatic.bound, {operator:'lt', value:bound, unit:'μm'});
+  assert.deepEqual(summary.chromatic.spectral_scope_nm, [low,700]);
+  assert.equal(summary.simulated_spectral_efficiency_mean_pct.value, mean);
+  assert.equal(find('550').simulated_focusing_efficiency_pct.value, peak);
+  assert.equal(find('550').simulated_focusing_efficiency_pct.basis, 'model');
+  const panels = configuration.filter(r => r.values.wavelength_nm && r.values.psf_protocol);
+  assert.deepEqual(panels.map(r => r.values.wavelength_nm.value), waves);
+  assert.ok(configuration.every(r => !r.values.measured_focal_um && !r.values.diameter_um && !r.values.fwhm_um));
+ }
+ assert.equal(rows.filter(r => r.comparison_exclusion).length, 2);
+});
