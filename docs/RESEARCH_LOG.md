@@ -2070,3 +2070,16 @@ Chen、Zhou 等的 ACS Photonics 原作于 2024-09-06 正式上线。指定本�
 本批本地校验、453 项测试、构建及 git diff --check 通过。独立无头 Google Chrome 验收 10 条任务读数、6 条记录、完整及可见光视图的系统入瞳与全视场散点、四处引用往返、分享、CSV/SVG 导出、六种屏宽和 300 个本地发布文件。ACS 主文与补件直链返回 403，主文与附件的 Crossref 记录及载有原作摘要的 OpenAlex 入口返回 200。[摘要副本](https://api.openalex.org/works/https://doi.org/10.1021/acsphotonics.4c00989)
 
 下一篇复核待办 QUALITY-001ce 的 Tang 等 2026 热成像折超混合镜，优先核三波长的 MTF 与三场点宽带 MTF 所用像面、数据表及消色差设计依据。图注将 8.0、10.1、12.6 μm 指定为轴上单色测点，将 0°、20°、40° 指定为多色 MTF 场点。数据说明为向通讯作者索取。确认准入后再更新热成像任务。[原作](https://doi.org/10.1002/lpor.71431)
+
+
+## 2026-12-01 · v0.3.144 · 长波红外折超镜的应用与 MTF 归属
+
+[PR #317](https://github.com/SelinLee/lens-evidence-atlas/pull/317) 已合并至 552c549；主线 CI 46667998240、Pages 46667998337 通过。公开站独立无头 Google Chrome 核对 10 条应用读数与 6 条器件记录，300 个构建文件逐字节匹配。
+
+Tang 2026 的实验图注支持两组不同的测量。轴上单色 MTF 测点为 8.0、10.1、12.6 μm，多色 MTF 测了 0°、20°、40° 三个场点。设计图 k、l 的 8、10、12 μm 对应场曲和畸变。数据可向通讯作者索取。摘要中的色差措辞出现在常规光学系统的背景段；尚待取得针对本镜组的明确色差校正设计或实验证据。维持检索待核状态，保留像面、调焦及原始表缺口。[Wiley 原作](https://doi.org/10.1002/lpor.71431) · [作者图注](https://www.researchgate.net/publication/407021593_Hybrid_Meta-Optics_Enable_Large_Spatial-Spectral-Bandwidth_Thermal_Imaging_for_Augmented_Reality_Application)
+
+沿 Tang 参考 23 复核 Liu 2024，复用文献编号。新增三条记录，分别为 CAXCAD 优化、台架 MTF 和室内外热像。应用需求表补「在室内外采集被动长波红外图像」的波段及视场、设计条件、空间对比度及场景演示三项指标，共七条结果或测试条件。用途卡关联作者登记的实拍证据。镜组设计为焦距 13 mm、F/1.5、全视场 20°；作者另报告带内视场 >20°。任务验收阈值、原始 MTF、残余焦移和测温能力仍待证据。[本批文献记录](HE_LIU_CHROMATIC_EVIDENCE_2026-11-20.md#2026-12-01-设计处方和被动热成像)
+
+下一篇沿 Tang 参考 28 复核 Sawant 等 2021 的大口径折超混合透镜。已有器件数据与用途卡，尚缺对应任务读数。本次已用无头 Chrome 取到机构正式 PDF（8 页，SHA256 dfe8148096bb41998af1f6738525d97778052497ad4f72a0ba2b7b13fc444942），Crossref 92 引。图 2b、c 的轴扫覆盖 550–800 nm，正文按 600 与 800 nm 的端点差定义校正量。Fig. 4 的宽带色差校正 LCAM、单色球差校正 LSAM 及裸折射镜各自保留光路。4e 图注末尾写 LCAM，同页正文指向 LSAM；接续时注明这处差异。[作者机构正式 PDF](https://research.chalmers.se/publication/527384/file/527384_Fulltext.pdf)
+
+本批校验、453 项测试、构建、git diff --check 通过。本机独立无头 Chrome 验收应用表七条结果至四条记录的回链、三种散点读数、可见光筛选、四处引用往返、分享、CSV/SVG、六种屏宽和 300 个本地构建文件。PubMed XML、补件文件登记与主从 DOI 登记可复核，ACS 原刊入口在本机返回 403。

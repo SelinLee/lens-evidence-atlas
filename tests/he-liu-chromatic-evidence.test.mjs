@@ -31,15 +31,22 @@ test('He retains the double-helix orientation protocol and component provenance'
 test('Liu retains a bounded full field and unverified MTF points on its own hybrid specimen', () => {
   const [liu] = group('liu2024thermalhybrid');
   assert.equal(liu.paper, 'device-liu_thermal_doublet_2024');
-  assert.equal(liu.rows.length, 1);
-  const {values} = liu.rows[0];
+  assert.equal(liu.rows.length, 4);
+  const valuesFor = suffix => liu.rows.find(row => row.id === 'liu2024thermalhybrid_' + suffix).values;
+  const values = valuesFor('doublet_summary');
   assert.deepEqual([values.lambda_min_nm.value, values.lambda_max_nm.value], [8000, 12000]);
   assert.equal(values.fov_deg.value, null);
   assert.deepEqual(values.fov_deg.bound, {operator:'>',value:20,unit:'°'});
   assert.equal(values.fov_deg.fov_scope, 'full_angle');
   assert.equal(values.mtf_curve.value, null);
   assert.equal(atlas.sources.get('device-liu_thermal_si_index_2024').publication_source, liu.paper);
-  assert.deepEqual(axisPoints(liu.rows, 'lambda_max_nm', 'fov_deg'), []);
+  const design = valuesFor('design');
+  assert.equal(design.design_focal_um.basis, 'model');
+  assert.deepEqual([design.design_focal_um.value, design.fnumber.value, design.fov_deg.value], [13000, 1.5, 20]);
+  assert.deepEqual(axisPoints(liu.rows, 'lambda_max_nm', 'fov_deg').map(p => [p.x, p.y]), [[12000,20]]);
+  assert.equal(valuesFor('mtf').mtf_curve.frequency_unit, null);
+  assert.equal(valuesFor('passive_image').psf_protocol.basis, 'measured');
+  assert.equal(axisPoints(liu.rows, 'wavelength_nm', 'measured_focal_um').length, 0);
 
   for (const query of ['He 2026', 'Liu 2024 · 长波红外消色差折超双片']) {
     assert.equal(filteredRows(lens, {query,visible:true,models:null}).length, 0);
