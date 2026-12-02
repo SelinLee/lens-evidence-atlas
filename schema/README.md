@@ -203,3 +203,5 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 研究器件使用的标靶或附件可有独立的厂家规格。以 `basis: manufacturer_claim` 记录原厂材料实际印出的值。标靶物方频率保留型号、组元及论文确认该靶件的第二出处，进入 `test_pattern_frequency_lpmm`。实测可辨频率及 MTF 另需实验判据。应用结果的主出处仍指向该论文，选填 `supportingRefs` 可逐项附上独立原厂参数表或同篇其他图注，每个来源保留自己的位置。
 
 `nominal_focus_setting_um` 用于可调光路的一档标称焦距。实测单谱点焦距和带内跨度存入各自的实测或复算字段。`object_plane_separation_mm` 描述两物平面沿轴向的间距，并在出处中保留两靶的布置和介质。物面间隔与切焦时间、像面偏移分别取证。
+
+跨波长的模拟焦位极差可存入 `simulated_spectral_focus_span_um`。注明模型的焦位定义、波长列表、参与计算的记录，以及最大、最小值对应的记录。若按原表印字自行计算，使用 `basis: model` 和 `calculation_origin: atlas`。同一模型在指定开口的轴向强度分布位置分别用 `predicted_axial_intensity_position_um` 与 `simulated_axial_intensity_position_um` 保存公式预测与数值场计算，注明波长、开口和位置定义。实物与模型的照明直径均可用 `illuminated_aperture_diameter_um`，与图案尺寸分项列出。

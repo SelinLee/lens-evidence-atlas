@@ -13,7 +13,7 @@ test('Chang new cloud copies retain the same curves-only audit and do not manufa
  assert.match(atlas.sources.get('device-chang_dispersion_cloud_si_2024').scope,/ffd9cd70.*逐字节一致.*0嵌入附件/);
 });
 test('recovered Javed PDF and Word SI belong to the same publication rather than an extra study or physical configuration',()=>{
- const rows=lens.rows.filter(r=>r.study_id==='javed2026');assert.equal(rows.length,47);assert.equal(groupRows(rows).length,1);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,6);
+ const rows=lens.rows.filter(r=>r.study_id==='javed2026');assert.equal(rows.length,68);assert.equal(groupRows(rows).length,1);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,9);
  for(const id of ['pdf','si','docx','cloud'])assert.equal(atlas.sources.get('device-javed_twinlever_'+id+'_2026').publication_source,'device-javed_twinlever_2026');
  assert.match(atlas.sources.get('device-javed_twinlever_si_2026').scope,/44嵌入XML均MathML/);assert.match(atlas.sources.get('device-javed_twinlever_docx_2026').scope,/第5个w:tbl.*无word\/embeddings/);
  assert.equal(validateDevices(data,catalog),true);

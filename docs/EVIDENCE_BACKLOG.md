@@ -936,3 +936,7 @@ Ren 补件参考 1 接续 Wang 2017 的反射式近红外消色差超透镜。�
 下一篇回可见光实物 Javed 2026（Advanced Science，DOI 10.1002/advs.77477）。已重新取得正式主文及补件 PDF，待按偏振、孔径与调焦条件分别关联明场与涡旋边缘成像。2025 年 3 月升级版列该刊为综合性期刊大类一区。[主文](https://pmc-oa-opendata.s3.amazonaws.com/PMC13583116.1/PMC13583116.1.pdf) · [分区条目](https://www.ais.cn/journal/database/9591)
 
 同期筛到 Zhao 等 2026（Materials Horizons，DOI 10.1039/D6MH00573J）。出版方摘要明确为实制近红外消色差镜，且将直接成像与 SRResNet 处理分开。按本库所用的 2025 年 3 月中科院分区公开转录，该刊材料科学大类为二区；Crossref 在 2026-12-02 登记 0 引。本次仅留检索记录。[期刊摘要](https://pubs.rsc.org/en/content/articlelanding/2026/mh/d6mh00573j) · [分区转录](https://www.booksci.cn/journal/87.htm) · [Crossref](https://api.crossref.org/works/10.1039/d6mh00573j)
+
+2026-12-02 复核 Javed 2026 正式主文与补件，已将固定像面的明场和边缘增强靶图按偏振、组元及波长接入任务表。原始 PSF、固定像面 MTF、精确实物焦位、标定后的第五通道波长及效率积分圈仍缺。补表 S2 的 f Measured 列在模拟区。补表 S3 模拟焦位极差已按本库复算标明。[本批核验](JAVED_2026_REVIEW_2026-11-15.md#2026-12-02--固定像面标靶与独立轴扫)
+
+下一篇复核已有经典可见光器件 Yuan 2017（2026-11-22 查 Crossref 168 引，OpenAlex 190 引）。将 Fig. 5 的各色轴扫、共同面单色与 RGB 同时照明实拍关联到对应任务，核对焦斑宽度、中央焦斑能量比例的分母及误差。Javed 补件参考 7 的 Du 2025 已按原文完成资格复核，现有图证支持长焦深加偏振强度减法，继续保留在对照档案。[Yuan 原文 Fig. 5](https://www.nature.com/articles/lsa201736.pdf#page=6) · [Yuan 既有证据](ZHAO_YUAN_SUPEROSCILLATORY_EVIDENCE_2026-11-22.md) · [Du 资格核查](ACHROMATIC_COMPARISON_AUDIT_2026-11-29.md)
