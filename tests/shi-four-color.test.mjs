@@ -18,9 +18,9 @@ test('Shi plots four published axial foci and their 9 µm span for one specimen'
   assert.equal(groupRows(rows).length, 1);
   assert.equal(group.paper, 'device-shi_multicolor_2018');
   assert.equal(atlas.sources.get('device-shi_multicolor_si_2018').publication_source, group.paper);
-  assert.equal(rows.length, 15);
-  assert.equal(new Set(rows.map(row => row.specimen_id)).size, 3);
-  assert.equal(filteredRows(lens, {query:'Shi 2018',visible:true,models:null}).filter(row => row.study_id === study).length, 13);
+  assert.equal(rows.length, 18);
+  assert.equal(new Set(rows.map(row => row.specimen_id)).size, 4);
+  assert.equal(filteredRows(lens, {query:'Shi 2018',visible:true,models:null}).filter(row => row.study_id === study).length, 16);
   assert.deepEqual(xy(axisPoints(rows.filter(row => !row.id.endsWith('_off_design')),'wavelength_nm','measured_focal_um')), [[460,979],[540,985],[567,976],[700,982]]);
   assert.deepEqual(xy(axisPoints(rows,'diameter_um','focus_variation_um')), [[400,9]]);
   const mam = byId('mam_summary');
@@ -85,4 +85,33 @@ test('Shi preserves both fixed-plane vortex sets with their distinct charges and
     }
   }
   assert.deepEqual(xy(axisPoints(rows,'wavelength_nm','fwhm_x_um')), []);
+});
+
+test('Shi uses the measured 540 nm focal position as the reference for four signed offsets', () => {
+  const key = 'axial_color_shift_from_reference_wavelength_um';
+  assert.deepEqual(xy(axisPoints(rows, 'wavelength_nm', key)), [[460,-6],[540,0],[567,-9],[700,-3]]);
+  for (const wave of [460,540,567,700]) {
+    const values = byId('mam_' + wave);
+    assert.equal(values.measured_focal_um.reference_plane, 'mam_surface');
+    assert.equal(values[key].reference_record_id, study + '_mam_540');
+    assert.equal(values[key].reference_focal_um, 985);
+    assert.equal(values[key].calculation_origin, 'atlas');
+  }
+  const changed = structuredClone(raw);
+  const cell = changed.domains.metalens.rows.find(row => row.id === study + '_mam_460').values[key];
+  cell.reference_record_id = study + '_wcbg1_540';
+  assert.throws(() => validateDevices(changed), /reference-wavelength axial color shift inputs/);
+});
+
+test('Shi S8 holds three simulated wavelengths on a shared but unquantified plane', () => {
+  const model = rows.filter(row => row.specimen_id === 'wcbg_highna_model');
+  assert.deepEqual(xy(axisPoints(model, 'wavelength_nm', 'na')), [[600,.8],[535,.8],[512,.8]]);
+  assert.deepEqual(model.map(row => row.values.chromatic.topological_charge), [0,1,0]);
+  for (const row of model) {
+    assert.ok(Object.values(row.values).every(cell => cell.basis === 'model' && cell.calculation_origin === 'authors'));
+    assert.equal(row.values.chromatic.focus_mode, 'shared_focal_plane');
+    assert.equal(row.values.measured_focal_um, undefined);
+    assert.equal(row.values.diameter_um, undefined);
+    assert.equal(row.values.design_focal_um, undefined);
+  }
 });
