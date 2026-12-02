@@ -14,7 +14,7 @@ test('four supplied studies are deduplicated across versions, supplements and sp
  assert.equal(new Set(added.map(r=>r.study_id+'/'+r.specimen_id)).size,27);
  assert.equal(lens.rows.length,2232);assert.equal(new Set(lens.rows.map(r=>r.study_id)).size,101);
  assert.ok(!added.some(r=>/arxiv|proxy/i.test(r.study_id)));
- assert.equal(data.sources.length,624);assert.ok(data.sources.filter(s=>/balli_|lin_spdc|chang_dispersion|choi_rgb/.test(s.id)&&!s.id.includes('_cloud')).every(s=>s.checked_on>=(s.id.startsWith('balli_haml_')?'2026-11-19':'2026-11-14')&&s.scope));
+ assert.equal(data.sources.length,625);assert.ok(data.sources.filter(s=>/balli_|lin_spdc|chang_dispersion|choi_rgb/.test(s.id)&&!s.id.includes('_cloud')).every(s=>s.checked_on>=(s.id.startsWith('balli_haml_')?'2026-11-19':'2026-11-14')&&s.scope));
 });
 
 test('Lin measured x and y PSF widths and complete-device efficiency retain the original ordered sequences',()=>{
@@ -118,6 +118,8 @@ test('Choi lens data preserve RGB-only scope and distinct measured and simulated
   assert.equal(v.design_focal_um.value,5100);assert.equal(v.design_focal_um.approximate,true);
   assert.equal(v.fwhm_um.value,fw);assert.equal(v.strehl.value,sr);assert.equal(v.efficiency_at_lambda_pct.value,e);
   assert.equal(v.fwhm_um.basis,'measured');
+  assert.equal(v.psf_fwhm_relative_to_model_pct.value, Math.round(10000 * (fw / model - 1)) / 100);
+  assert.equal(v.psf_fwhm_relative_to_model_pct.calculation_origin, 'atlas');
   assert.equal(v.simulated_psf_fwhm_x_um.value,model);
   assert.equal(v.simulated_psf_fwhm_x_um.basis,'model');
   assert.equal(v.simulated_psf_fwhm_x_um.direction,'x');

@@ -434,6 +434,15 @@
       "doi": "10.1038/s41563-025-02121-0"
     },
     {
+      "id": "choi_rgb_ned_fig3_2025",
+      "title": "Choi 等（2025），Fig. 3 三色轴扫、焦斑与聚焦效率",
+      "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_Fig3_HTML.png",
+      "kind": "publisher_figure",
+      "publication_source": "choi_rgb_ned_2025",
+      "scope": "出版者原图 2166 × 2411 像素，943559 字节，SHA-256 e36042705fdd793512771300abba661b2a2ed3c26d73b036cce99881ab85e066。Fig. 3b 为实测轴扫，c 为各色最佳面的焦斑。d 从左至右逐色标注 x 向 FWHM、Strehl 比和聚焦效率。a 是模拟轴向强度，d 中灰虚线对应理想镜模型。",
+      "checked_on": "2026-12-02"
+    },
+    {
       "id": "choi_rgb_ned_fig5_2025",
       "title": "Nature Materials · Choi 2025 正式 Fig. 5，九幅全息显示实拍图的 PSNR 与 SC",
       "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_Fig5_HTML.png",
@@ -12602,6 +12611,23 @@
             {
               "source": "sawant_hybrid_author_2019",
               "location": "正式主文 p.3，式 (2) 及 Fig. 2 前的 600–800 nm 色散补偿段"
+            }
+          ]
+        },
+        {
+          "id": "psf_fwhm_relative_to_model_pct",
+          "label": "实测焦斑相对模型的宽度差 (%)",
+          "numeric": true,
+          "definition": "同一器件、波长和方向的实测 FWHM 减去模型 FWHM，再除以模型 FWHM，乘以 100%。正值表示实测较宽。",
+          "conditions": "注明焦面选择、模拟参考和方向。该差值可同时受制作、照明和测量影响。",
+          "definition_refs": [
+            {
+              "source": "choi_rgb_ned_fig3_2025",
+              "location": "Fig. 3c、d 实测 x 剖线与模型参考"
+            },
+            {
+              "source": "choi_rgb_ned_2025",
+              "location": "排版稿 p.4，Characterization of metalens 的 FDTD 焦宽与实物焦面说明"
             }
           ]
         }
@@ -38887,13 +38913,17 @@
             },
             "fwhm_um": {
               "value": 0.4821,
-              "source": "choi_rgb_ned_2025",
-              "location": "PDF p.5 Fig.3d / 450nm",
+              "source": "choi_rgb_ned_fig3_2025",
+              "location": "正式 Fig. 3d 左图（450 nm），图内印字",
               "note": "实测x截面FWHM，非主文模拟.336/.4029/.469μm。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-02",
               "display": "0.4821",
-              "direction": "x"
+              "direction": "x",
+              "sourceIds": [
+                "choi_rgb_ned_fig3_2025",
+                "choi_rgb_ned_2025"
+              ]
             },
             "simulated_psf_fwhm_x_um": {
               "value": 0.336,
@@ -38929,19 +38959,27 @@
             },
             "strehl": {
               "value": 0.71,
-              "source": "choi_rgb_ned_2025",
-              "location": "PDF p.5 Fig.3d / 450nm",
+              "source": "choi_rgb_ned_fig3_2025",
+              "location": "正式 Fig. 3d 左图（450 nm），图内印字",
               "note": "逐色实测PSF的作者Strehl；不把约.76均值或“diffraction-limited”叙述改写成每色≥.8。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "choi_rgb_ned_fig3_2025",
+                "choi_rgb_ned_2025"
+              ]
             },
             "efficiency_at_lambda_pct": {
               "value": 10.05,
-              "source": "choi_rgb_ned_2025",
-              "location": "PDF pp.4–5 characterization / Fig.3d",
+              "source": "choi_rgb_ned_fig3_2025",
+              "location": "正式 Fig. 3d 左图（450 nm），图内印字",
               "note": "实测聚焦效率；模拟14.07/13.78/11.40%另列为模拟描述，未进入本实测字段。",
               "basis": "measured",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "choi_rgb_ned_fig3_2025",
+                "choi_rgb_ned_2025"
+              ]
             },
             "efficiency_lambda_nm": {
               "value": 450,
@@ -39046,6 +39084,20 @@
                 "choi_rgb_ned_si_2025"
               ],
               "absolute_focal_position_available": false
+            },
+            "psf_fwhm_relative_to_model_pct": {
+              "value": 43.48,
+              "source": "choi_rgb_ned_fig3_2025",
+              "sourceIds": [
+                "choi_rgb_ned_fig3_2025",
+                "choi_rgb_ned_2025"
+              ],
+              "location": "正式 Fig. 3d 左图（450 nm），图内印字；排版稿 p.4，Characterization of metalens 的 FDTD 焦宽句，450 nm",
+              "note": "本库按 100 × (0.4821 − 0.336) / 0.336 计算，两个宽度均为 μm。实物在各色各自最佳焦面取 x 向剖线，参考为优化理想镜同色 FDTD 焦斑。作者提及制作误差和入射照明不均，两者贡献未分别量化。",
+              "basis": "derived_from_measurement",
+              "calculation_origin": "atlas",
+              "direction": "x",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -39105,13 +39157,17 @@
             },
             "fwhm_um": {
               "value": 0.4732,
-              "source": "choi_rgb_ned_2025",
-              "location": "PDF p.5 Fig.3d / 532nm",
+              "source": "choi_rgb_ned_fig3_2025",
+              "location": "正式 Fig. 3d 中图（532 nm），图内印字",
               "note": "实测x截面FWHM，非主文模拟.336/.4029/.469μm。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-02",
               "display": "0.4732",
-              "direction": "x"
+              "direction": "x",
+              "sourceIds": [
+                "choi_rgb_ned_fig3_2025",
+                "choi_rgb_ned_2025"
+              ]
             },
             "simulated_psf_fwhm_x_um": {
               "value": 0.4029,
@@ -39147,19 +39203,27 @@
             },
             "strehl": {
               "value": 0.83,
-              "source": "choi_rgb_ned_2025",
-              "location": "PDF p.5 Fig.3d / 532nm",
+              "source": "choi_rgb_ned_fig3_2025",
+              "location": "正式 Fig. 3d 中图（532 nm），图内印字",
               "note": "逐色实测PSF的作者Strehl；不把约.76均值或“diffraction-limited”叙述改写成每色≥.8。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "choi_rgb_ned_fig3_2025",
+                "choi_rgb_ned_2025"
+              ]
             },
             "efficiency_at_lambda_pct": {
               "value": 10.64,
-              "source": "choi_rgb_ned_2025",
-              "location": "PDF pp.4–5 characterization / Fig.3d",
+              "source": "choi_rgb_ned_fig3_2025",
+              "location": "正式 Fig. 3d 中图（532 nm），图内印字",
               "note": "实测聚焦效率；模拟14.07/13.78/11.40%另列为模拟描述，未进入本实测字段。",
               "basis": "measured",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "choi_rgb_ned_fig3_2025",
+                "choi_rgb_ned_2025"
+              ]
             },
             "efficiency_lambda_nm": {
               "value": 532,
@@ -39264,6 +39328,20 @@
                 "choi_rgb_ned_si_2025"
               ],
               "absolute_focal_position_available": false
+            },
+            "psf_fwhm_relative_to_model_pct": {
+              "value": 17.45,
+              "source": "choi_rgb_ned_fig3_2025",
+              "sourceIds": [
+                "choi_rgb_ned_fig3_2025",
+                "choi_rgb_ned_2025"
+              ],
+              "location": "正式 Fig. 3d 中图（532 nm），图内印字；排版稿 p.4，Characterization of metalens 的 FDTD 焦宽句，532 nm",
+              "note": "本库按 100 × (0.4732 − 0.4029) / 0.4029 计算，两个宽度均为 μm。实物在各色各自最佳焦面取 x 向剖线，参考为优化理想镜同色 FDTD 焦斑。作者提及制作误差和入射照明不均，两者贡献未分别量化。",
+              "basis": "derived_from_measurement",
+              "calculation_origin": "atlas",
+              "direction": "x",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -39323,13 +39401,17 @@
             },
             "fwhm_um": {
               "value": 0.5565,
-              "source": "choi_rgb_ned_2025",
-              "location": "PDF p.5 Fig.3d / 635nm",
+              "source": "choi_rgb_ned_fig3_2025",
+              "location": "正式 Fig. 3d 右图（635 nm），图内印字",
               "note": "实测x截面FWHM，非主文模拟.336/.4029/.469μm。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-02",
               "display": "0.5565",
-              "direction": "x"
+              "direction": "x",
+              "sourceIds": [
+                "choi_rgb_ned_fig3_2025",
+                "choi_rgb_ned_2025"
+              ]
             },
             "simulated_psf_fwhm_x_um": {
               "value": 0.469,
@@ -39365,19 +39447,27 @@
             },
             "strehl": {
               "value": 0.75,
-              "source": "choi_rgb_ned_2025",
-              "location": "PDF p.5 Fig.3d / 635nm",
+              "source": "choi_rgb_ned_fig3_2025",
+              "location": "正式 Fig. 3d 右图（635 nm），图内印字",
               "note": "逐色实测PSF的作者Strehl；不把约.76均值或“diffraction-limited”叙述改写成每色≥.8。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "choi_rgb_ned_fig3_2025",
+                "choi_rgb_ned_2025"
+              ]
             },
             "efficiency_at_lambda_pct": {
               "value": 9.51,
-              "source": "choi_rgb_ned_2025",
-              "location": "PDF pp.4–5 characterization / Fig.3d",
+              "source": "choi_rgb_ned_fig3_2025",
+              "location": "正式 Fig. 3d 右图（635 nm），图内印字",
               "note": "实测聚焦效率；模拟14.07/13.78/11.40%另列为模拟描述，未进入本实测字段。",
               "basis": "measured",
-              "checked_on": "2026-11-14"
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "choi_rgb_ned_fig3_2025",
+                "choi_rgb_ned_2025"
+              ]
             },
             "efficiency_lambda_nm": {
               "value": 635,
@@ -39541,6 +39631,20 @@
               "reference_wavelength_nm": null,
               "reference_kind": "design_focal_length",
               "axial_scan_step_um": 0.5
+            },
+            "psf_fwhm_relative_to_model_pct": {
+              "value": 18.66,
+              "source": "choi_rgb_ned_fig3_2025",
+              "sourceIds": [
+                "choi_rgb_ned_fig3_2025",
+                "choi_rgb_ned_2025"
+              ],
+              "location": "正式 Fig. 3d 右图（635 nm），图内印字；排版稿 p.4，Characterization of metalens 的 FDTD 焦宽句，635 nm",
+              "note": "本库按 100 × (0.5565 − 0.469) / 0.469 计算，两个宽度均为 μm。实物在各色各自最佳焦面取 x 向剖线，参考为优化理想镜同色 FDTD 焦斑。作者提及制作误差和入射照明不均，两者贡献未分别量化。",
+              "basis": "derived_from_measurement",
+              "calculation_origin": "atlas",
+              "direction": "x",
+              "checked_on": "2026-12-02"
             }
           }
         },
