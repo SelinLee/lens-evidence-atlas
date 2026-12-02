@@ -3154,30 +3154,67 @@
       },
       "yuan2017rgbsol": {
         "source": "yuan_sol_vor_2017",
-        "record": "yuan2017rgbsol_532",
+        "record": "yuan2017rgbsol_simultaneous",
         "metrics": [
-          "wavelength_nm",
-          "fwhm_um",
-          "efficiency_at_lambda_pct"
+          "fixed_psf_plane_um",
+          "psf_protocol"
         ],
         "needs": [
+          {
+            "application": "beam",
+            "stage": "component",
+            "location": "主文 PDF p.6 Fig. 5d1–d3、e1–e4，补件 §2 光路",
+            "need": "在同一平面产生三色亚波长热点，验证单色场分布与三通道同时照明时的共面聚焦。",
+            "source": "yuan_sol_pmc_pdf_2017"
+          },
           {
             "application": "micro",
             "stage": "proposed",
             "location": "摘要末句，Fig. 5",
-            "need": "作者提出将多色亚波长热点用于空间分辨的非线性显微观察。"
+            "need": "作者提出将多色亚波长热点用于空间分辨的非线性显微观察。",
+            "source": "yuan_sol_pmc_pdf_2017"
           },
           {
             "application": "storage",
             "stage": "proposed",
             "location": "摘要末句",
-            "need": "作者提出将小焦斑用于数据存储。"
+            "need": "作者提出将小焦斑用于数据存储。",
+            "source": "yuan_sol_pmc_pdf_2017"
           },
           {
             "application": "processing_laser",
             "stage": "proposed",
             "location": "摘要末句",
-            "need": "作者提出光加工用途，此处指标对应焦斑表征。"
+            "need": "作者提出光加工用途，此处指标对应焦斑表征。",
+            "source": "yuan_sol_pmc_pdf_2017"
+          },
+          {
+            "application": "camera",
+            "stage": "proposed",
+            "source": "yuan_sol_pmc_pdf_2017",
+            "location": "主文 p.1 摘要末句、p.7 结论末段 photography",
+            "need": "作者展望多色亚波长聚焦用于摄影，本文的 RGB 实验拍摄焦斑。"
+          },
+          {
+            "application": "bio",
+            "stage": "proposed",
+            "source": "yuan_sol_pmc_pdf_2017",
+            "location": "主文 p.7 结论末段，retinal diagnostics、label-free biological imaging",
+            "need": "作者提出视网膜诊断和无标记生物成像，未提供对应样品图。"
+          },
+          {
+            "application": "spectroscopy",
+            "stage": "proposed",
+            "source": "yuan_sol_pmc_pdf_2017",
+            "location": "主文 p.7 讨论热点旁瓣、结论末段的 coherent Raman",
+            "need": "作者讨论空间分辨的非线性光谱用途，未给实际光谱或系统灵敏度。"
+          },
+          {
+            "application": "lithography",
+            "stage": "proposed",
+            "source": "yuan_sol_pmc_pdf_2017",
+            "location": "主文 p.7 左栏，光刻与激光能量密度的讨论",
+            "need": "作者讨论用于光刻，并用低损耗介质器件估计可承受光强。RGB 金膜掩模仅实测了热点。"
           }
         ]
       },
@@ -3804,7 +3841,10 @@
       "device-wang_reflect_si_2017": "Wang 等 · 反射式消色差正式补件",
       "device-javed_twinlever_pdf_2026": "Javed 等 · 可见光双模式透镜正式主文",
       "device-javed_twinlever_si_2026": "Javed 等 · 正式补充材料",
-      "device-edmund_usaf_1951_frequency_chart": "Edmund Optics · USAF 1951 组元频率表"
+      "device-edmund_usaf_1951_frequency_chart": "Edmund Optics · USAF 1951 组元频率表",
+      "device-yuan_sol_pmc_pdf_2017": "Yuan 等 · PMC 期刊排印版",
+      "device-yuan_sol_pmc_si_2017": "Yuan 等 · 正式补件",
+      "device-yuan_sol_openaire_2017": "OpenAIRE · 作者数据文件登记"
     },
     "applications": [
       {
@@ -12215,6 +12255,72 @@
                         "anchor": "#page=20"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Yuan · 405 nm 三色掩模的模拟焦宽",
+                    "value": "0.523λ，约 0.212 μm",
+                    "conditions": "作者模拟同一三色设计在 z=10 μm 的横向宽度，μm 为本库从原始波长倍数换算。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_rgb_model_405",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 Fig. 5c1 和右栏首段模拟宽度",
+                    "anchor": "#page=6"
+                  },
+                  {
+                    "kind": "Yuan · 532 nm 三色掩模的模拟焦宽",
+                    "value": "0.422λ，约 0.225 μm",
+                    "conditions": "作者模拟同一三色设计在 z=10 μm 的横向宽度，μm 为本库从原始波长倍数换算。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_rgb_model_532",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 Fig. 5c2 和右栏首段模拟宽度",
+                    "anchor": "#page=6"
+                  },
+                  {
+                    "kind": "Yuan · 633 nm 三色掩模的模拟焦宽",
+                    "value": "0.438λ，约 0.277 μm",
+                    "conditions": "作者模拟同一三色设计在 z=10 μm 的横向宽度，μm 为本库从原始波长倍数换算。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_rgb_model_633",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 Fig. 5c3 和右栏首段模拟宽度",
+                    "anchor": "#page=6"
+                  },
+                  {
+                    "kind": "Yuan · 405 nm 四色掩模的模拟焦宽",
+                    "value": "0.52λ，约 0.211 μm",
+                    "conditions": "独立四色二元透过率设计。作者按 z=10 μm 的横向焦斑标注数值。模拟纵截面的其他亮峰可见，逐色最佳焦位与效率待核。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_four_model_405",
+                    "source_id": "device-yuan_sol_pmc_si_2017",
+                    "location": "§7 Fig. S7b 图内 λ 与 FWHM 印字，原 DOCX 的 word/media/image7.tiff"
+                  },
+                  {
+                    "kind": "Yuan · 532 nm 四色掩模的模拟焦宽",
+                    "value": "0.41λ，约 0.218 μm",
+                    "conditions": "独立四色二元透过率设计。作者按 z=10 μm 的横向焦斑标注数值。模拟纵截面的其他亮峰可见，逐色最佳焦位与效率待核。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_four_model_532",
+                    "source_id": "device-yuan_sol_pmc_si_2017",
+                    "location": "§7 Fig. S7c 图内 λ 与 FWHM 印字，原 DOCX 的 word/media/image7.tiff"
+                  },
+                  {
+                    "kind": "Yuan · 633 nm 四色掩模的模拟焦宽",
+                    "value": "0.43λ，约 0.272 μm",
+                    "conditions": "独立四色二元透过率设计。作者按 z=10 μm 的横向焦斑标注数值。模拟纵截面的其他亮峰可见，逐色最佳焦位与效率待核。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_four_model_633",
+                    "source_id": "device-yuan_sol_pmc_si_2017",
+                    "location": "§7 Fig. S7d 图内 λ 与 FWHM 印字，原 DOCX 的 word/media/image7.tiff"
+                  },
+                  {
+                    "kind": "Yuan · 785 nm 四色掩模的模拟焦宽",
+                    "value": "0.42λ，约 0.330 μm",
+                    "conditions": "独立四色二元透过率设计。作者按 z=10 μm 的横向焦斑标注数值。模拟纵截面的其他亮峰可见，逐色最佳焦位与效率待核。该谱点属于近红外。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_four_model_785",
+                    "source_id": "device-yuan_sol_pmc_si_2017",
+                    "location": "§7 Fig. S7e 图内 λ 与 FWHM 印字，原 DOCX 的 word/media/image7.tiff"
                   }
                 ],
                 "importance": "关键项"
@@ -12641,7 +12747,7 @@
                   }
                 ],
                 "requirement": "需约定参考面、各色实际波长和允许的轴向偏差。作者将三层透镜与普通 FZP 对照，未给验收阈值。",
-                "gap": "Fig. 3i 和补图 S3 的横轴为波长（nm）、纵轴为焦距（mm）。逐色焦位及误差只见图。缺少原表，无法给出三色的精确峰间差。",
+                "gap": "Fig. 3i 和补图 S3 的横轴为波长（nm）、纵轴为焦距（mm）。逐色焦位及误差只见图。缺少原表，无法给出三色的精确峰间差。 Yuan 的轴扫公开图缺逐色最大强度位置的数表，三个色斑共面成像时的精确轴向残差待核。",
                 "results": [
                   {
                     "kind": "实测条件 · 三色激光",
@@ -12904,6 +13010,86 @@
                         "anchor": "#page=23"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Yuan · 三色共同工作面",
+                    "value": "设计工作距离 10 μm，图案外径 40 μm",
+                    "conditions": "掩模面为 z 起点。以三色目标强度分布优化同一二元振幅掩模。Fig. 5d 各图的虚线都标在 10 μm，轴扫范围为 0–15 μm。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_summary",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 Fig. 5b、d 与 RGB 小节左栏末段",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-yuan_sol_pmc_si_2017",
+                        "location": "§1 Table S1，第 4 行 Working distance 与 SOL size"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Yuan · 三个通道同时照明",
+                    "value": "405、532、633 nm 同开，z=10 μm",
+                    "conditions": "以 AOTF 调节三色相对强度，作者在同一像面拍到中央热点。通道强度配比、合成热点 FWHM、逐色横向偏移以及轴向峰位的精确差值待核。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_simultaneous",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 Fig. 5e4 和右栏关于 AOTF 权重的段落",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-yuan_sol_pmc_si_2017",
+                        "location": "§2 Fig. S2，RGB 相机和调光方法"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Yuan · 405 nm 单色实测轴向场",
+                    "value": "共同虚线 z=10 μm",
+                    "conditions": "Fig. 5d1 的横轴 z=0–15 μm，纵轴 x=-3 至 3 μm。沿轴最大值的数值和误差未列。补件 §2 说明沿 z 扫描样品，实时处理纵截面；RGB 轴向步长待核。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_405",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 Fig. 5d1，白色虚线与坐标轴",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-yuan_sol_pmc_si_2017",
+                        "location": "§2，压电台、LabVIEW 与 Fig. S2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Yuan · 532 nm 单色实测轴向场",
+                    "value": "共同虚线 z=10 μm",
+                    "conditions": "Fig. 5d2 的横轴 z=0–15 μm，纵轴 x=-3 至 3 μm。沿轴最大值的数值和误差未列。补件 §2 说明沿 z 扫描样品，实时处理纵截面；RGB 轴向步长待核。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_532",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 Fig. 5d2，白色虚线与坐标轴",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-yuan_sol_pmc_si_2017",
+                        "location": "§2，压电台、LabVIEW 与 Fig. S2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Yuan · 633 nm 单色实测轴向场",
+                    "value": "共同虚线 z=10 μm",
+                    "conditions": "Fig. 5d3 的横轴 z=0–15 μm，纵轴 x=-3 至 3 μm。沿轴最大值的数值和误差未列。补件 §2 说明沿 z 扫描样品，实时处理纵截面；RGB 轴向步长待核。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_633",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 Fig. 5d3，白色虚线与坐标轴",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-yuan_sol_pmc_si_2017",
+                        "location": "§2，压电台、LabVIEW 与 Fig. S2"
+                      }
+                    ]
                   }
                 ]
               },
@@ -12938,10 +13124,15 @@
                     "source_id": "device-li_aplanatic_si_2024",
                     "anchor": "#page=14",
                     "location": "补件 p.14 Fig. S10a–f 三图共同虚线"
+                  },
+                  {
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 RGB 小节左栏末段，工作距离、设计宽度目标及衍射限参照",
+                    "anchor": "#page=6"
                   }
                 ],
-                "requirement": "按实际波长、横向方向及评价面报告半高全宽。作者未给应用允许的最大焦宽。 同时注明各色独立取焦，或各色剖面取自同一截面。",
-                "gap": "蓝绿未单列 x、y 方向。红光的两份材料给出不同宽度，未获统一计算定义、原始阵列、物方像素或定位误差，合并值留空。",
+                "requirement": "按实际波长、横向方向及评价面报告半高全宽。作者未给应用允许的最大焦宽。 同时注明各色独立取焦，或各色剖面取自同一截面。 Yuan 的 40 μm 二元掩模将 z=10 μm 处的横向 FWHM 设计为 0.4λ，给出 0.56λ 衍射限参照。两者均为该设计特定值。",
+                "gap": "蓝绿未单列 x、y 方向。红光的两份材料给出不同宽度，未获统一计算定义、原始阵列、物方像素或定位误差，合并值留空。 Yuan 实物未说明误差类型、样本量和横向截线方向。",
                 "results": [
                   {
                     "kind": "轴扫条件 · 焦面定位",
@@ -13200,6 +13391,46 @@
                         "anchor": "#page=8"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Yuan · 设计目标与衍射限参照",
+                    "value": "目标 0.4λ，衍射限参照 0.56λ",
+                    "conditions": "均针对 RGB 掩模在 z=10 μm 的横向宽度。阈值来源为作者设计目标，三条实测中心值分别与其比较。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_summary",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 RGB 小节左栏末段，targeted FWHM 与 diffraction limit",
+                    "anchor": "#page=6"
+                  },
+                  {
+                    "kind": "Yuan · 405 nm 固定面横向实测",
+                    "value": "(0.54 ± 0.03)λ，约 0.219 ± 0.012 μm",
+                    "conditions": "论文给出以本色波长为单位的宽度和误差，μm 为本库换算。三个横截面共用 z=10 μm，各色中心值均大于本器件 0.4λ 设计目标。误差定义和方向待核。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_405",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 Fig. 5e1，右栏首段实测宽度",
+                    "anchor": "#page=6"
+                  },
+                  {
+                    "kind": "Yuan · 532 nm 固定面横向实测",
+                    "value": "(0.445 ± 0.04)λ，约 0.237 ± 0.021 μm",
+                    "conditions": "论文给出以本色波长为单位的宽度和误差，μm 为本库换算。三个横截面共用 z=10 μm，各色中心值均大于本器件 0.4λ 设计目标。误差定义和方向待核。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_532",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 Fig. 5e2，右栏首段实测宽度",
+                    "anchor": "#page=6"
+                  },
+                  {
+                    "kind": "Yuan · 633 nm 固定面横向实测",
+                    "value": "(0.457 ± 0.01)λ，约 0.289 ± 0.006 μm",
+                    "conditions": "论文给出以本色波长为单位的宽度和误差，μm 为本库换算。三个横截面共用 z=10 μm，各色中心值均大于本器件 0.4λ 设计目标。误差定义和方向待核。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_633",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 Fig. 5e3，右栏首段实测宽度",
+                    "anchor": "#page=6"
                   }
                 ]
               },
@@ -13222,7 +13453,7 @@
                   }
                 ],
                 "requirement": "比较时统一积分焦面、接收区域与透镜入射功率。文中未给应用最低效率。",
-                "gap": "正文只给三色实测范围，未给各色配对或均值。束腰积分的形状、半径或直径及误差待补。",
+                "gap": "正文只给三色实测范围，未给各色配对或均值。束腰积分的形状、半径或直径及误差待补。 Yuan 的 RGB 中央热点能量数据缺积分边界、入射采样口径和逐色功率校准。",
                 "results": [
                   {
                     "kind": "三色实测 · 聚焦效率范围",
@@ -13544,6 +13775,57 @@
                         "anchor": "#page=7"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Yuan · 405 nm 目标面的中央热点",
+                    "value": "1.54%",
+                    "conditions": "作者报告进入中央热点的能量比例。讨论以入射能量为参考，未列该色积分圈、相机响应或功率校准。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_405",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 RGB 小节右栏首段，按红绿蓝列出热点能量",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-yuan_sol_pmc_pdf_2017",
+                        "location": "主文 p.7 左栏第 2 段，用 incident energy 描述中央热点",
+                        "anchor": "#page=7"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Yuan · 532 nm 目标面的中央热点",
+                    "value": "1.18%",
+                    "conditions": "作者报告进入中央热点的能量比例。讨论以入射能量为参考，未列该色积分圈、相机响应或功率校准。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_532",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 RGB 小节右栏首段，按红绿蓝列出热点能量",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-yuan_sol_pmc_pdf_2017",
+                        "location": "主文 p.7 左栏第 2 段，用 incident energy 描述中央热点",
+                        "anchor": "#page=7"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Yuan · 633 nm 目标面的中央热点",
+                    "value": "1.35%",
+                    "conditions": "作者报告进入中央热点的能量比例。讨论以入射能量为参考，未列该色积分圈、相机响应或功率校准。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_633",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.6 RGB 小节右栏首段，按红绿蓝列出热点能量",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-yuan_sol_pmc_pdf_2017",
+                        "location": "主文 p.7 左栏第 2 段，用 incident energy 描述中央热点",
+                        "anchor": "#page=7"
+                      }
+                    ]
                   }
                 ]
               },
@@ -13662,6 +13944,27 @@
                     "source_id": "device-li_aplanatic_pdf_2024",
                     "anchor": "#page=3",
                     "location": "p.3 Fig. 1e 后结构段，p.7 制备"
+                  },
+                  {
+                    "kind": "Yuan · 二元掩模的径向环区与金膜",
+                    "value": "100 个等宽径向区，金膜 100 nm",
+                    "conditions": "补表从中心往外列设计位值。主文制备段另列玻璃上的 5 nm 铬黏附层。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_summary",
+                    "source_id": "device-yuan_sol_pmc_si_2017",
+                    "location": "§1 Table S1，第 4 行 Dimension (N)、材料及二元透过率",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-yuan_sol_pmc_pdf_2017",
+                        "location": "主文 p.2 Materials and methods，N equally spaced zones",
+                        "anchor": "#page=2"
+                      },
+                      {
+                        "source_id": "device-yuan_sol_pmc_pdf_2017",
+                        "location": "主文 p.3 SOL sample preparation and fabrication",
+                        "anchor": "#page=3"
+                      }
+                    ]
                   }
                 ]
               },
@@ -13952,6 +14255,22 @@
                     "source_id": "device-jeon_grayscale_si_2026",
                     "location": "补件 p.21 Fig. S16a、c 右列，Eqs. S1–S2",
                     "anchor": "#page=21"
+                  },
+                  {
+                    "kind": "Yuan · 原始焦场数据入口",
+                    "value": "Dataset.zip 与 README.txt 已登记",
+                    "conditions": "正式图版给强度图。机构库的两个文件本次均返回 403，缺原始数组、像素尺度及频率归一化，MTF 数值留空。",
+                    "study_id": "yuan2017rgbsol",
+                    "record_id": "yuan2017rgbsol_summary",
+                    "source_id": "device-yuan_sol_pmc_pdf_2017",
+                    "location": "主文 p.7 Acknowledgements，作者数据 DOI",
+                    "anchor": "#page=7",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-yuan_sol_openaire_2017",
+                        "location": "数据记录的 e-Prints Soton 实例，两个 webresource/url"
+                      }
+                    ]
                   }
                 ]
               },

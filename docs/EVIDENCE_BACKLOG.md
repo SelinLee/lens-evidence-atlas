@@ -940,3 +940,7 @@ Ren 补件参考 1 接续 Wang 2017 的反射式近红外消色差超透镜。�
 2026-12-02 复核 Javed 2026 正式主文与补件，已将固定像面的明场和边缘增强靶图按偏振、组元及波长接入任务表。原始 PSF、固定像面 MTF、精确实物焦位、标定后的第五通道波长及效率积分圈仍缺。补表 S2 的 f Measured 列在模拟区。补表 S3 模拟焦位极差已按本库复算标明。[本批核验](JAVED_2026_REVIEW_2026-11-15.md#2026-12-02--固定像面标靶与独立轴扫)
 
 下一篇复核已有经典可见光器件 Yuan 2017（2026-11-22 查 Crossref 168 引，OpenAlex 190 引）。将 Fig. 5 的各色轴扫、共同面单色与 RGB 同时照明实拍关联到对应任务，核对焦斑宽度、中央焦斑能量比例的分母及误差。Javed 补件参考 7 的 Du 2025 已按原文完成资格复核，现有图证支持长焦深加偏振强度减法，继续保留在对照档案。[Yuan 原文 Fig. 5](https://www.nature.com/articles/lsa201736.pdf#page=6) · [Yuan 既有证据](ZHAO_YUAN_SUPEROSCILLATORY_EVIDENCE_2026-11-22.md) · [Du 资格核查](ACHROMATIC_COMPARISON_AUDIT_2026-11-29.md)
+
+2026-12-02 已复核 Yuan 2017 Fig. 5 的共同焦面、0.4λ 设计目标、逐色焦宽和能量比例，以及补图 S7 另一只四色模型。作者仓库登记的 Dataset.zip 与 README.txt 文件名现已明确，两个直链本次均返回 403。待核包内图号映射、各色轴向峰位、像素与功率校准、积分边界。[文件登记](https://api.openaire.eu/search/datasets?doi=10.5258%2FSOTON%2F394664&format=json) · [逐图核验](ZHAO_YUAN_SUPEROSCILLATORY_EVIDENCE_2026-11-22.md#2026-12-02--rgb-共同焦面与独立四色模拟)
+
+下一篇沿 Yuan 参考文献 15 复核 Zhao 2015（DOI 10.1038/srep15781，OpenAlex 2026-12-02 登记 125 引）。已有逐器件记录，应用表尚未收录。优先查多谱点共焦掩模与面向 STED 的双色实心斑／环斑分别验证到哪一步，以及原表中各配置是否满足现行比较条件。同期检索 Sun 等 2022 的 450–1400 nm 双同心区设计，OpenAlex 当日 40 引，暂留检索记录。[Zhao 原作](https://www.nature.com/articles/srep15781) · [Zhao 引用记录](https://api.openalex.org/works/https://doi.org/10.1038/srep15781) · [Sun 原作](https://doi.org/10.3788/COL202220.013601) · [Sun 引用记录](https://openalex.org/W3203478363)

@@ -1915,30 +1915,67 @@
     },
     "yuan2017rgbsol": {
       "source": "yuan_sol_vor_2017",
-      "record": "yuan2017rgbsol_532",
+      "record": "yuan2017rgbsol_simultaneous",
       "metrics": [
-        "wavelength_nm",
-        "fwhm_um",
-        "efficiency_at_lambda_pct"
+        "fixed_psf_plane_um",
+        "psf_protocol"
       ],
       "needs": [
+        {
+          "application": "beam",
+          "stage": "component",
+          "location": "主文 PDF p.6 Fig. 5d1–d3、e1–e4，补件 §2 光路",
+          "need": "在同一平面产生三色亚波长热点，验证单色场分布与三通道同时照明时的共面聚焦。",
+          "source": "yuan_sol_pmc_pdf_2017"
+        },
         {
           "application": "micro",
           "stage": "proposed",
           "location": "摘要末句，Fig. 5",
-          "need": "作者提出将多色亚波长热点用于空间分辨的非线性显微观察。"
+          "need": "作者提出将多色亚波长热点用于空间分辨的非线性显微观察。",
+          "source": "yuan_sol_pmc_pdf_2017"
         },
         {
           "application": "storage",
           "stage": "proposed",
           "location": "摘要末句",
-          "need": "作者提出将小焦斑用于数据存储。"
+          "need": "作者提出将小焦斑用于数据存储。",
+          "source": "yuan_sol_pmc_pdf_2017"
         },
         {
           "application": "processing_laser",
           "stage": "proposed",
           "location": "摘要末句",
-          "need": "作者提出光加工用途，此处指标对应焦斑表征。"
+          "need": "作者提出光加工用途，此处指标对应焦斑表征。",
+          "source": "yuan_sol_pmc_pdf_2017"
+        },
+        {
+          "application": "camera",
+          "stage": "proposed",
+          "source": "yuan_sol_pmc_pdf_2017",
+          "location": "主文 p.1 摘要末句、p.7 结论末段 photography",
+          "need": "作者展望多色亚波长聚焦用于摄影，本文的 RGB 实验拍摄焦斑。"
+        },
+        {
+          "application": "bio",
+          "stage": "proposed",
+          "source": "yuan_sol_pmc_pdf_2017",
+          "location": "主文 p.7 结论末段，retinal diagnostics、label-free biological imaging",
+          "need": "作者提出视网膜诊断和无标记生物成像，未提供对应样品图。"
+        },
+        {
+          "application": "spectroscopy",
+          "stage": "proposed",
+          "source": "yuan_sol_pmc_pdf_2017",
+          "location": "主文 p.7 讨论热点旁瓣、结论末段的 coherent Raman",
+          "need": "作者讨论空间分辨的非线性光谱用途，未给实际光谱或系统灵敏度。"
+        },
+        {
+          "application": "lithography",
+          "stage": "proposed",
+          "source": "yuan_sol_pmc_pdf_2017",
+          "location": "主文 p.7 左栏，光刻与激光能量密度的讨论",
+          "need": "作者讨论用于光刻，并用低损耗介质器件估计可承受光强。RGB 金膜掩模仅实测了热点。"
         }
       ]
     },
