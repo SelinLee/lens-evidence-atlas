@@ -1275,6 +1275,16 @@
       "volume": "28",
       "issue": "8",
       "locator": "12209–12218"
+    },
+    "10.1002/adma.201805555": {
+      "authors": "Sawant, R., Bhumkar, P., Zhu, A. Y., Ni, P., Capasso, F. & Genevet, P.",
+      "title": "Mitigating Chromatic Dispersion with Hybrid Optical Metasurfaces",
+      "venue": "Advanced Materials",
+      "short": "Adv. Mater.",
+      "year": 2019,
+      "volume": "31",
+      "issue": "3",
+      "locator": "1805555"
     }
   },
   "achromaticApplications": {
@@ -3860,6 +3870,38 @@
             "need": "作者提出显微成像用途，本文报告双面级联模型。"
           }
         ]
+      },
+      "sawant2019hybrid": {
+        "source": "sawant_hybrid_2019",
+        "record": "sawant2019hybrid_corrected",
+        "metrics": [
+          "lambda_min_nm",
+          "lambda_max_nm",
+          "simulated_dispersion_compensation_max_pct"
+        ],
+        "needs": [
+          {
+            "application": "beam",
+            "stage": "modeled",
+            "source": "sawant_hybrid_author_2019",
+            "location": "正式主文 p.3，式 (2) 及 Fig. 2 前的 600–800 nm 色散补偿段；正式主文 p.4 Fig. 2a、b，裸镜与混合镜的光线追迹焦距曲线",
+            "need": "以裸平凸镜为对照，计算径向相位梯度超表面能在多大程度上减小波长引起的焦距变化。"
+          },
+          {
+            "application": "camera",
+            "stage": "proposed",
+            "source": "sawant_hybrid_2019",
+            "location": "摘要与正式主文 p.1 末句；pp.3–4 式 (2) 与 Fig. 2",
+            "need": "作者提出用于需多色性能的成像光学，本文透镜部分给出轴上光线追迹。"
+          },
+          {
+            "application": "xr",
+            "stage": "proposed",
+            "source": "sawant_hybrid_2019",
+            "location": "摘要与正式主文 p.1 末句；pp.3–4 式 (2) 与 Fig. 2",
+            "need": "摘要提出增强现实光学元件用途，文中未建立近眼显示系统。"
+          }
+        ]
       }
     }
   },
@@ -4038,7 +4080,9 @@
       "device-li_dispersion_full_2017": "Li 等 · Optica 提供的正式全文",
       "device-li_dispersion_fig3_2017": "Li 等 · Fig. 3 与图注",
       "device-huang_widefield_abstract_2021": "Huang 等 · 出版方登记的作者摘要",
-      "device-tang_doublet_pdf_2020": "Tang 等 · 期刊排版全文"
+      "device-tang_doublet_pdf_2020": "Tang 等 · 期刊排版全文",
+      "device-sawant_hybrid_author_2019": "Sawant 等（2019）· 作者组期刊排版稿",
+      "device-sawant_hybrid_abstract_2019": "Sawant 等（2019）· 作者摘要存档"
     },
     "applications": [
       {
@@ -22769,6 +22813,16 @@
                     "anchor": "#page=5"
                   },
                   {
+                    "kind": "Sawant 2021 · 本库按实测校正率换算",
+                    "value": "端点焦距差之比 ≤ 0.20",
+                    "conditions": "600 与 800 nm，按轴向实测强度最大值取焦。分子为消色差混合镜的端点差，分母为裸平凸镜的端点差。由正文 §3 的 CAC ≥80% 及其公式换算，两个端点差的绝对长度待核。",
+                    "study_id": "sawant2021hybrid",
+                    "record_id": "sawant2021hybrid_lcam_summary",
+                    "source_id": "device-sawant_hybrid_pdf_2021",
+                    "location": "印刷 p.1408（馆藏 PDF p.5），Fig. 2b、c 下的 CAC 公式与 600、800 nm 端点说明",
+                    "anchor": "#page=5"
+                  },
+                  {
                     "kind": "Chen · 实物残余轴向焦移",
                     "value": "数十微米",
                     "conditions": "作者对七个谱点轴扫的文字描述。Fig. 3b 带内约 15 μm（混合镜）、约 300 μm（裸镜）是另一项模拟。",
@@ -23364,6 +23418,40 @@
                     "source_id": "device-chen_metacorrector_si_2018",
                     "location": "补件 p.4 Focusing efficiency measurement；峰值见主文 p.7805 Fig. 3a 对应段",
                     "anchor": "#page=4"
+                  }
+                ]
+              },
+              {
+                "id": "modeled-compensation",
+                "name": "光线追迹得到的色散补偿率",
+                "importance": "条件项",
+                "why": "在同一入射条件下比较加装超表面前后的轴向色散，判断设计减小了多少焦距变化。",
+                "requirement": "指定裸镜、工作波段、入射条件和补偿率定义。应用所需阈值待定。",
+                "basis": "作者用轴上平行光线追迹比较同一平凸镜的裸镜与加装相位梯度超表面的焦距曲线。",
+                "gap": "缺各波长及入射光线高度的原始焦距、补偿率公式和实测焦斑。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-sawant_hybrid_author_2019",
+                    "location": "正式主文 p.3，式 (2) 及 Fig. 2 前的 600–800 nm 色散补偿段",
+                    "anchor": "#page=3"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "Sawant 2019 · 轴上混合平凸镜模型",
+                    "value": "600–800 nm，最高约 94%",
+                    "conditions": "作者按离光轴不同高度追迹平行光线，对照裸镜，称带内补偿最高约 94%。缺少各高度的补偿率数表与计算公式。 绝对残余焦移、MTF 与聚焦效率待核。",
+                    "record_id": "sawant2019hybrid_corrected",
+                    "study_id": "sawant2019hybrid",
+                    "source_id": "device-sawant_hybrid_author_2019",
+                    "anchor": "#page=3",
+                    "location": "正式主文 p.3，式 (2) 及 Fig. 2 前的 600–800 nm 色散补偿段；p.4 Fig. 2a、b",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-sawant_hybrid_abstract_2019",
+                        "location": "PMID 30468543，resultList.result[0].abstractText 末三句，透镜与棱镜的验证方式"
+                      }
+                    ]
                   }
                 ]
               }

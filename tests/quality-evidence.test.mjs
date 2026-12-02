@@ -66,8 +66,8 @@ test('XR cutoff frequency is not MTF50, a dimensionless MTF value, display PPD o
 });
 test('literature domain and accessory selector use the shared data model and traceable unit-consistent points',()=>{
  const workspace=createWorkspace(load(),d),domain=workspace.domains.find(v=>v.id==='metalens');
- assert.equal(domain.name,'消色差超透镜与折超混合透镜（文献）');assert.equal(domain.category,'文献器件与计算成像');assert.equal(domain.rows.length,2230);
- const rows=filteredRows(domain,{module:'main',query:'',models:null,evidence:'research'});assert.equal(rows.length,1699);
+ assert.equal(domain.name,'消色差超透镜与折超混合透镜（文献）');assert.equal(domain.category,'文献器件与计算成像');assert.equal(domain.rows.length,2232);
+ const rows=filteredRows(domain,{module:'main',query:'',models:null,evidence:'research'});assert.equal(rows.length,1700);
  const ps=axisPoints(rows,'wavelength_nm','measured_focal_um');assert.equal(ps.length,30);
  for(const row of domain.rows)for(const value of Object.values(row.values)){assert.ok(workspace.sources.has(value.source));assert.ok(value.location);assert.ok(value.note);}
 });
@@ -176,4 +176,23 @@ test('Tang two-color offsets compare the same model series and field, preserving
  assert.throws(() => validateDevices(draft), /simulated lateral color context/);
  target.values.simulated_lateral_color_offset_um.reference_record = 'tang2020doublet_amd_n_10_473';
  assert.throws(() => validateDevices(draft), /simulated lateral color context/);
+});
+
+test('Sawant keeps the simulated 2019 maximum and the 2021 measured endpoint bound with their own controls', () => {
+  const hybrid = lens.rows.find(row => row.id === 'sawant2019hybrid_corrected');
+  const maximum = hybrid.values.simulated_dispersion_compensation_max_pct;
+  assert.deepEqual([maximum.value, maximum.approximate, maximum.basis, maximum.statistic],
+    [94, true, 'model', 'reported_maximum']);
+  const control = lens.rows.find(row => row.id === maximum.reference_record);
+  assert.equal(control.study_id, hybrid.study_id);
+  assert.ok(control.comparison_exclusion);
+  assert.equal(hybrid.values.measured_focal_um?.value ?? null, null);
+
+  const measured = lens.rows.find(row => row.id === 'sawant2021hybrid_lcam_summary');
+  const ratio = measured.values.focus_variation_protocol;
+  assert.deepEqual(ratio.sample_wavelengths_nm, [600, 800]);
+  assert.deepEqual(ratio.bound, {operator: 'lte', value: 0.2, unit: '1'});
+  assert.equal(ratio.calculation_origin, 'atlas');
+  assert.equal(ratio.basis, 'derived_from_measurement');
+  assert.equal(ratio.control_specimen_id, measured.values.chromatic.control_specimen_id);
 });

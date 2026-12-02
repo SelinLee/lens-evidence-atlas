@@ -2270,3 +2270,12 @@ Shrestha 2018 沿用一个文献编号。补图 S10 发散镜的十个虚焦场�
 - Tang 2015 和 Li 2018 的宽带超振荡实验继续留在待核队列。独立无头 Chrome 取得两文引文元数据与可区分两种装置的 2023 综述。下一篇沿可见光微孔透镜的实测焦面与色散对照核原作。[后续队列](EVIDENCE_BACKLOG.md)
 - 本地校验、474 项测试和构建通过。独立无头 Google Chrome 核 15 项应用读数与器件往返、50 个散点读数、双色配置排除及 311 个构建文件。Lin 公开版两份原件与指定目录 SHA-256 一致。公开站验收见本批 PR。
 - 继续读 Gao 2010 作者存档 Fig. 1B–F 与式 (1)。5 μm 纳米孔阵列的四波长轴扫有实测图，作者逐色列出的 12.5、11.5、9.3、8 μm 是 500、545、670、780 nm 的计算焦距。白光共同焦区由焦深覆盖这些不同焦位解释，未纳入比较。下一批沿近期一区实测原作的后续引用继续检索，优先核同一孔径的多色轴扫与固定面成像。[Gao 作者存档](https://pmc-oa-opendata.s3.amazonaws.com/PMC2955180.1/PMC2955180.1.xml) · [Lin 原作](https://doi.org/10.1038/s41377-024-01731-8)
+
+## 2026-12-02 · v0.3.166 · 可见红光折超混合镜与显微镜筛查
+
+- 新增 Sawant 2019，一种径向相位梯度混合平凸镜模型和一种裸镜对照。600–800 nm 模型补偿最高约 94%，实测折射角属于另一套棱镜。聚焦应用表收录模型结果，成像和增强现实列为展望。可见光筛选现有 59 篇、1054 条记录。[原文核查](SAWANT_2019_HYBRID.md)
+- Sawant 2021 的厘米级实物另补一个由实测结果换算的上界。按照 p.1408 的 CAC 定义，600 和 800 nm 的端点焦距差比值 ≤0.20，参照为裸平凸镜。逐色微米值待补。[实物数据与出处](SAWANT_HYBRID_REVIEW_2026-11-19.md)
+- Hao 等 2025 的双光子显微镜采用 920 nm 激发，500–560 nm 接收荧光。主文 Fig. 2c 和补图 S7c 对 520 nm 给出透过率；S4、S5 的成像传递函数对应激发光路。讨论把采用消色差设计实现多色成像列为展望。补件 `43074_2025_218_MOESM1_ESM.docx` 已从两个期刊入口取得，SHA-256 为 `e5650f7891542c6648900d4a5ff20f8fddf5384837aba47f5ae9dfcf09551a98`。此系统不计入可见光消色差比较。[Hao 原文 Discussion](https://link.springer.com/article/10.1186/s43074-025-00218-y) · [正式补件](https://static-content.springer.com/esm/art%3A10.1186%2Fs43074-025-00218-y/MediaObjects/43074_2025_218_MOESM1_ESM.docx)
+- 沿 Hao 参考 42 找到 Zhou 的正式 *ACS Nano* 论文及作者原稿。作者在稿件 p.14 将焦深增大归因于超透镜的色差，530 nm 用于单色比较。该显微镜亦排除。再沿 Zhou 参考 47、Liang 参考 95 找到上述混合镜。[Zhou 正刊](https://doi.org/10.1021/acsnano.5c14175) · [作者稿 p.14](https://arxiv.org/pdf/2509.16373#page=14)
+- Hao 参考 29 的 Moon 2025 是 RGB 光学设计。Lee 2026 是另一篇含 OLED 的 RGB 成像实物。2025 年 3 月升级版「期刊汇总」中，前者的 *Advanced Photonics Research* 位于第 7353 行（物理与天体物理三区），后者的 *Advanced Optical Materials* 位于第 3335 行（材料科学二区）。2026-12-02 OpenAlex 分别为 11、0 引，保留为后续引用跟踪候选。下一步追查 Lee 实物所引的可见光聚焦研究，优先核文献与器件均漏收的实测条件。[Moon 原文](https://doi.org/10.1002/adpr.202500107) · [Lee 作者组目录](https://cg.postech.ac.kr/publications) · [分区表](https://cce.ncepu.edu.cn/docs/2026-09/0e77800bf2744596a26e43c83acceed0.xlsx) · [Moon 引用计数](https://api.openalex.org/works/W4413415955) · [Lee 引用计数](https://api.openalex.org/works/W7239405541)
+- 本地校验、475 项测试及构建通过。独立无头 Google Chrome 从两项新应用结果回到对应器件，核了 4 次模型坐标读数、可见光总数及 312 个构建文件。2019 年作者摘要和 2021 年馆藏 PDF 均返回 200。2019 全文链接本机返回 403，全文依据来自可检索排版稿。[2019 作者摘要](https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1002%2Fadma.201805555&resultType=core&format=json)
