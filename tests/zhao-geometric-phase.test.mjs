@@ -32,3 +32,32 @@ test('Zhao 2015 retains the nominal plane, measured illumination and scaled mode
   assert.equal(axisPoints(rows,'wavelength_nm','simulated_focal_um').length,3);
   assert.equal(axisPoints(rows,'wavelength_nm','efficiency_at_lambda_pct').length,0);
 });
+
+test('Zhao application results link to the three-wavelength samples and preserve the common plane', () => {
+  const study = 'zhao2015geometricphase';
+  const read = file => JSON.parse(readFileSync(new URL('../data/' + file + '.json', import.meta.url)));
+  const card = read('achromatic_applications').studies[study];
+  assert.deepEqual(card.needs.map(({application, stage}) => [application, stage]), [
+    ['beam', 'component'], ['camera', 'proposed']
+  ]);
+  const task = read('application_requirements').applications.flatMap(app => app.tasks)
+    .find(item => item.id === 'visible-nir-three-wavelength-focus');
+  const results = task.metrics.flatMap(metric => metric.results).filter(result => result.study_id === study);
+  assert.equal(results.length, 14);
+  const rows = read('devices').domains.metalens.rows.filter(row => row.study_id === study);
+  const included = rows.filter(row => /_(?:multispectral|small_model|large_model)_/.test(row.id));
+  assert.deepEqual(new Set(results.map(result => result.record_id)), new Set(included.map(row => row.id)));
+  for (const row of included.filter(row => row.id.includes('_multispectral_'))) {
+    assert.equal(row.values.fixed_psf_plane_um.value, 9);
+    assert.equal(row.values.axial_scan_step_um.value, 0.5);
+    assert.equal(row.values.psf_protocol.evaluation_plane, 'fixed_physical_plane');
+    if (row.values.wavelength_nm) {
+      assert.equal(row.values.fwhm_x_um.value, null);
+      assert.equal(row.values.fwhm_x_um.source, 'zhao_geometric_fig5_2015');
+      assert.equal(row.values.measured_focal_um.value, null);
+    }
+  }
+  for (const row of rows.filter(row => /_(405_solid|532_ring)$/.test(row.id))) {
+    assert.equal(row.values.fixed_psf_plane_um.value, 10);
+  }
+});

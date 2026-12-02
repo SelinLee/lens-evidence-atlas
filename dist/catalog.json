@@ -2578,15 +2578,24 @@
         "source": "zhao_geometric_pdf_2015",
         "record": "zhao2015geometricphase_multispectral_overview",
         "metrics": [
-          "na",
+          "fixed_psf_plane_um",
+          "axial_scan_step_um",
           "chromatic"
         ],
         "needs": [
           {
-            "application": "unspecified",
-            "stage": "unspecified",
-            "location": "Fig. 4，三波长聚焦实验",
-            "need": "入选器件验证三波长聚焦。用于 STED 的元件属于另外的双色配置。"
+            "application": "beam",
+            "stage": "component",
+            "source": "zhao_geometric_pdf_2015",
+            "location": "pp.5–6 Figs. 4b–d、5a，p.8 Measurement",
+            "need": "同一实物在 532、632.8、785 nm 实测轴向焦场，并在共同的 9 μm 平面比较横向剖面。"
+          },
+          {
+            "application": "camera",
+            "stage": "proposed",
+            "source": "zhao_geometric_pdf_2015",
+            "location": "p.6 Phase holography for multi-wavelength focusing，式 (5) 前及 Fig. 5 讨论",
+            "need": "作者提出固定焦距多波长成像及消色差超分辨成像。原文给出焦场，未展示这只三色样片的靶件或样品像。"
           }
         ]
       },
@@ -3844,7 +3853,11 @@
       "device-edmund_usaf_1951_frequency_chart": "Edmund Optics · USAF 1951 组元频率表",
       "device-yuan_sol_pmc_pdf_2017": "Yuan 等 · PMC 期刊排印版",
       "device-yuan_sol_pmc_si_2017": "Yuan 等 · 正式补件",
-      "device-yuan_sol_openaire_2017": "OpenAIRE · 作者数据文件登记"
+      "device-yuan_sol_openaire_2017": "OpenAIRE · 作者数据文件登记",
+      "device-zhao_geometric_pdf_2015": "Zhao 等 · 正式论文",
+      "device-zhao_geometric_fig4_2015": "原图 4 · 三波长轴向场",
+      "device-zhao_geometric_fig5_2015": "原图 5 · 固定面剖面",
+      "device-zhao_geometric_fig6_2015": "原图 6 · 放大模型"
     },
     "applications": [
       {
@@ -18962,7 +18975,7 @@
           {
             "id": "visible-nir-three-wavelength-focus",
             "title": "用同一晶格聚焦可见光及近红外的三个指定波长",
-            "goal": "比较不同目标焦距的三波长晶格在设计波长和离设计波长的焦差、焦斑及重复优化表现。",
+            "goal": "比较不同目标焦距的三波长晶格在设计波长和离设计波长的焦差、焦斑及重复优化表现。 对有实物的设计，在同一接收面比较各色焦斑，并查证逐色最佳焦位。",
             "metrics": [
               {
                 "id": "evaluation",
@@ -19049,6 +19062,22 @@
                     "source_id": "device-hu_lattice_si_2016",
                     "location": "p.S20 Fig. S15c 从左第 7 幅，p.S21 Fig. S16",
                     "anchor": "#page=20"
+                  },
+                  {
+                    "kind": "Zhao · 实物与共同评价面",
+                    "value": "口径 20 μm，设计焦距 9 μm",
+                    "conditions": "金膜孔阵列。式 (5) 等权重叠加三个指定波长的复振幅；三色在同一物理平面比较。论文未给这项任务的通用离焦验收阈值。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_multispectral_overview",
+                    "source_id": "device-zhao_geometric_pdf_2015",
+                    "location": "主文 p.6 式 (5) 及其下方样片半径与焦距",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_fig4_2015",
+                        "location": "Fig. 4a，样片 SEM"
+                      }
+                    ]
                   }
                 ]
               },
@@ -19058,7 +19087,7 @@
                 "importance": "关键项",
                 "why": "指定参考焦面后才能区分跨带最大离焦、单谱点有符号焦移和设计焦距。",
                 "requirement": "按具体接收器焦深规定允许离焦；本研究分别以各自的设计焦距为目标。",
-                "gap": "缺逐波长数表和原始透射场，因此无法复算逐色偏差或误差符号。",
+                "gap": "缺逐波长数表和原始透射场，因此无法复算逐色偏差或误差符号。 Zhao 的小口径实物未逐色列出轴向峰位，三色残余焦差及其对焦宽的定量影响待核。",
                 "basis": "作者的器件验证方法及结果支持该指标的作用。",
                 "basisRefs": [
                   {
@@ -19088,6 +19117,119 @@
                     "source_id": "device-hu_lattice_si_2016",
                     "location": "pp.S20–S21 跨页正文与 Fig. S16",
                     "anchor": "#page=21"
+                  },
+                  {
+                    "kind": "Zhao · 实物轴向采样",
+                    "value": "z 步长 0.5 μm",
+                    "conditions": "金膜顶面为 z=0。样品沿 z 移动，以 100× 物镜和筒镜在 DataRay 相机上取横截面，中心剖面堆叠为轴向场。该步长描述采样；逐色峰位误差待核。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_multispectral_overview",
+                    "source_id": "device-zhao_geometric_pdf_2015",
+                    "location": "主文 p.8 Methods，Measurement 的光路、原点和步进",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_pdf_2015",
+                        "location": "主文 p.5 Fig. 3 后的纵向分布获取说明",
+                        "anchor": "#page=5"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Zhao · 532 nm 小口径实物轴扫",
+                    "value": "轴向分布图；精确峰位待核",
+                    "conditions": "口径 20 μm，正入射，Fig. 4b 右列沿 z 为 0–15 μm。白虚线标在设计面 9 μm，作者另指出有限孔径下该面强度与最大值有差别。逐色焦移保留空值。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_multispectral_0",
+                    "source_id": "device-zhao_geometric_pdf_2015",
+                    "location": "主文 p.6 多波长透镜段末与有限孔径讨论",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_fig4_2015",
+                        "location": "Fig. 4b 右列实测"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Zhao · 532 nm 大口径模型",
+                    "value": "轴上强度最大值位于 90 μm",
+                    "conditions": "作者将半径和设计焦距同时放大十倍，在相同几何 NA 下模拟 D=200 μm 的样片。峰位来自正文对三条模拟曲线的说明，放大设计的实物测量待核。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_large_model_0",
+                    "source_id": "device-zhao_geometric_pdf_2015",
+                    "location": "主文 p.7 Fig. 6 下方第一段，预定焦距与最大强度位置",
+                    "anchor": "#page=7",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_fig6_2015",
+                        "location": "Fig. 6a、d，x=y=0 轴上剖面"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Zhao · 632.8 nm 小口径实物轴扫",
+                    "value": "轴向分布图；精确峰位待核",
+                    "conditions": "口径 20 μm，正入射，Fig. 4c 右列沿 z 为 0–15 μm。白虚线标在设计面 9 μm，作者另指出有限孔径下该面强度与最大值有差别。逐色焦移保留空值。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_multispectral_1",
+                    "source_id": "device-zhao_geometric_pdf_2015",
+                    "location": "主文 p.6 多波长透镜段末与有限孔径讨论",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_fig4_2015",
+                        "location": "Fig. 4c 右列实测"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Zhao · 632.8 nm 大口径模型",
+                    "value": "轴上强度最大值位于 90 μm",
+                    "conditions": "作者将半径和设计焦距同时放大十倍，在相同几何 NA 下模拟 D=200 μm 的样片。峰位来自正文对三条模拟曲线的说明，放大设计的实物测量待核。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_large_model_1",
+                    "source_id": "device-zhao_geometric_pdf_2015",
+                    "location": "主文 p.7 Fig. 6 下方第一段，预定焦距与最大强度位置",
+                    "anchor": "#page=7",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_fig6_2015",
+                        "location": "Fig. 6b、e，x=y=0 轴上剖面"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Zhao · 785 nm 小口径实物轴扫",
+                    "value": "轴向分布图；精确峰位待核",
+                    "conditions": "口径 20 μm，正入射，Fig. 4d 右列沿 z 为 0–15 μm。白虚线标在设计面 9 μm，作者另指出有限孔径下该面强度与最大值有差别。逐色焦移保留空值。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_multispectral_2",
+                    "source_id": "device-zhao_geometric_pdf_2015",
+                    "location": "主文 p.6 多波长透镜段末与有限孔径讨论",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_fig4_2015",
+                        "location": "Fig. 4d 右列实测"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Zhao · 785 nm 大口径模型",
+                    "value": "轴上强度最大值位于 90 μm",
+                    "conditions": "作者将半径和设计焦距同时放大十倍，在相同几何 NA 下模拟 D=200 μm 的样片。峰位来自正文对三条模拟曲线的说明，放大设计的实物测量待核。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_large_model_2",
+                    "source_id": "device-zhao_geometric_pdf_2015",
+                    "location": "主文 p.7 Fig. 6 下方第一段，预定焦距与最大强度位置",
+                    "anchor": "#page=7",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_fig6_2015",
+                        "location": "Fig. 6c、f，x=y=0 轴上剖面"
+                      }
+                    ]
                   }
                 ]
               },
@@ -19097,7 +19239,7 @@
                 "importance": "关键项",
                 "why": "焦距接近时，焦斑仍可能随波长及设计焦距展宽。",
                 "requirement": "指定波长、评价面与剖面方向后确定最大允许 FWHM。",
-                "gap": "仅有模拟宽度图与 x 强度剖面；纵坐标没有逐点印数，保留图号。",
+                "gap": "仅有模拟宽度图与 x 强度剖面；纵坐标没有逐点印数，保留图号。 Zhao 的 Fig. 5 提供固定面归一化剖面，逐色宽度数表、二维原始焦斑和物方横向采样尺度待补。",
                 "basis": "作者的器件验证方法及结果支持该指标的作用。",
                 "basisRefs": [
                   {
@@ -19146,6 +19288,99 @@
                     "source_id": "device-hu_lattice_si_2016",
                     "location": "p.S7 Fig. S5c 左图相应焦距列与右图线型",
                     "anchor": "#page=7"
+                  },
+                  {
+                    "kind": "Zhao · 532 nm 固定面实测",
+                    "value": "z=9 μm 的归一化 x 向剖面",
+                    "conditions": "Fig. 5a 绿短虚线。横轴 x 为 −1 至 +1 μm，纵轴归一化强度为 0 至 1。论文未印出该色 FWHM 或报告逐色横向配准量。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_multispectral_0",
+                    "source_id": "device-zhao_geometric_fig5_2015",
+                    "location": "Fig. 5a，532 nm 绿短虚线",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_pdf_2015",
+                        "location": "主文 p.6 Fig. 5 图注及轴向场讨论",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Zhao · 532 nm 小口径模型",
+                    "value": "z=9 μm 的模拟 x 向剖面",
+                    "conditions": "同一标称几何的数值传播。Fig. 5b 绿短虚线与实物的 Fig. 5a 对照。该色模拟宽度数值待核。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_small_model_0",
+                    "source_id": "device-zhao_geometric_fig5_2015",
+                    "location": "Fig. 5b，532 nm 绿短虚线",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_fig4_2015",
+                        "location": "Fig. 4b 左列模型"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Zhao · 632.8 nm 固定面实测",
+                    "value": "z=9 μm 的归一化 x 向剖面",
+                    "conditions": "Fig. 5a 红长虚线。横轴 x 为 −1 至 +1 μm，纵轴归一化强度为 0 至 1。论文未印出该色 FWHM 或报告逐色横向配准量。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_multispectral_1",
+                    "source_id": "device-zhao_geometric_fig5_2015",
+                    "location": "Fig. 5a，632.8 nm 红长虚线",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_pdf_2015",
+                        "location": "主文 p.6 Fig. 5 图注及轴向场讨论",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Zhao · 632.8 nm 小口径模型",
+                    "value": "z=9 μm 的模拟 x 向剖面",
+                    "conditions": "同一标称几何的数值传播。Fig. 5b 红长虚线与实物的 Fig. 5a 对照。该色模拟宽度数值待核。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_small_model_1",
+                    "source_id": "device-zhao_geometric_fig5_2015",
+                    "location": "Fig. 5b，632.8 nm 红长虚线",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_fig4_2015",
+                        "location": "Fig. 4c 左列模型"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Zhao · 785 nm 固定面实测",
+                    "value": "z=9 μm 的归一化 x 向剖面",
+                    "conditions": "Fig. 5a 黑实线。横轴 x 为 −1 至 +1 μm，纵轴归一化强度为 0 至 1。论文未印出该色 FWHM 或报告逐色横向配准量。该点为近红外。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_multispectral_2",
+                    "source_id": "device-zhao_geometric_fig5_2015",
+                    "location": "Fig. 5a，785 nm 黑实线",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_pdf_2015",
+                        "location": "主文 p.6 Fig. 5 图注及轴向场讨论",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Zhao · 785 nm 小口径模型",
+                    "value": "z=9 μm 的模拟 x 向剖面",
+                    "conditions": "同一标称几何的数值传播。Fig. 5b 黑实线与实物的 Fig. 5a 对照。该色模拟宽度数值待核。",
+                    "study_id": "zhao2015geometricphase",
+                    "record_id": "zhao2015geometricphase_small_model_2",
+                    "source_id": "device-zhao_geometric_fig5_2015",
+                    "location": "Fig. 5b，785 nm 黑实线",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-zhao_geometric_fig4_2015",
+                        "location": "Fig. 4d 左列模型"
+                      }
+                    ]
                   }
                 ]
               },

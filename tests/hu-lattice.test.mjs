@@ -39,5 +39,6 @@ test('Hu seven-colour model aggregate preserves the strict bound and a numeric p
  assert.throws(() => validateDevices(draft),/simulated maximum focal error context/);
  const beam = catalog.applicationRequirements.applications.find(a => a.id === 'beam');
  const task = beam.tasks.find(t => t.id === 'visible-nir-three-wavelength-focus');
- assert.deepEqual(task.metrics.find(m=>m.id==='axial-error').results.map(r=>[r.record_id,r.anchor]),[['hu2016lattice_f3_summary','#page=21'],['hu2016lattice_f7_summary','#page=21']]);
+ const huResults = task.metrics.find(m => m.id === 'axial-error').results.filter(r => r.study_id === 'hu2016lattice');
+ assert.deepEqual(huResults.map(r => [r.record_id, r.anchor]),[['hu2016lattice_f3_summary','#page=21'],['hu2016lattice_f7_summary','#page=21']]);
 });
