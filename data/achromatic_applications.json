@@ -198,18 +198,33 @@
   "studies": {
     "shrestha2018": {
       "source": "shrestha_achromatic_2018",
-      "record": "shrestha2018_m1a",
+      "record": "shrestha2018_m1b",
       "metrics": [
-        "na",
-        "lambda_min_nm",
-        "lambda_max_nm"
+        "fixed_psf_plane_um",
+        "chromatic",
+        "strehl"
       ],
       "needs": [
         {
+          "application": "beam",
+          "stage": "component",
+          "source": "shrestha_pmc_pdf_2018",
+          "location": "pp.6–8 Figs. 3–5；补件 §X Fig. S10",
+          "need": "四只会聚实物做宽带轴扫和焦斑表征，另制一只发散镜测十个虚焦场。p.8 将单片封装到光纤端用于宽带准直列为展望。"
+        },
+        {
           "application": "camera",
+          "stage": "modeled",
+          "source": "shrestha_pmc_si_2018",
+          "location": "§VIII Fig. S8a–b 与主文 p.8 Discussion",
+          "need": "面向紧凑成像的两片镜组做了近轴计算和偶极焦场模拟。未展示镜组实物、靶像或系统 MTF。"
+        },
+        {
+          "application": "array",
           "stage": "proposed",
-          "location": "摘要首段及末段，Figs. 3–5",
-          "need": "面向小型宽带成像系统，以对偏振不敏感的近红外透射聚焦验证设计。"
+          "source": "shrestha_pmc_pdf_2018",
+          "location": "p.8 Discussion 右栏，light-field cameras、CMOS camera sensors",
+          "need": "作者提出将高 NA 微透镜阵列用于光场相机及 CMOS 传感器。未给出阵列成像演示。"
         }
       ]
     },

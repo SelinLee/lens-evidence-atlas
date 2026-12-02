@@ -154,6 +154,60 @@
       "checked_on": "2026-11-19"
     },
     {
+      "id": "shrestha_pmc_pdf_2018",
+      "title": "Shrestha 等 · PMC 正式主文 PDF",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6220161.1/PMC6220161.1.pdf",
+      "kind": "peer_reviewed_paper",
+      "scope": "与出版方正式版 SHA-256 相同，复核 pp.5–10，四只实物、Fig. 5 和光路。",
+      "checked_on": "2026-12-02",
+      "publication_source": "shrestha_achromatic_2018"
+    },
+    {
+      "id": "shrestha_pmc_si_2018",
+      "title": "Shrestha 等 · PMC 正式补件 DOCX",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6220161.1/41377_2018_78_MOESM1_ESM.docx",
+      "kind": "supplementary_material",
+      "scope": "与出版方 DOCX 同字节，核对 Table S1、§VII–VIII Figs. S7–S8 和 §X Fig. S10，含独立发散镜实测与双正镜组模拟。",
+      "checked_on": "2026-12-02",
+      "publication_source": "shrestha_achromatic_2018"
+    },
+    {
+      "id": "shrestha_pmc_fig3_2018",
+      "title": "PMC · Fig. 3 原图",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6220161.1/41377_2018_78_Fig3_HTML.jpg",
+      "kind": "publication_archive",
+      "scope": "c、d 中 M1A、M1B 的轴向场与共同目标面剖面。",
+      "checked_on": "2026-12-02",
+      "publication_source": "shrestha_achromatic_2018"
+    },
+    {
+      "id": "shrestha_pmc_fig4_2018",
+      "title": "PMC · Fig. 4 原图",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6220161.1/41377_2018_78_Fig4_HTML.jpg",
+      "kind": "publication_archive",
+      "scope": "b、c 为 M2、M3，注意图注数值孔径与 Table S1 略异。",
+      "checked_on": "2026-12-02",
+      "publication_source": "shrestha_achromatic_2018"
+    },
+    {
+      "id": "shrestha_pmc_fig5_2018",
+      "title": "PMC · Fig. 5 原图",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6220161.1/41377_2018_78_Fig5_HTML.jpg",
+      "kind": "publication_archive",
+      "scope": "a–b 为 M1B 五组剖面，c–f 比较轴向峰位、功率、宽度、Strehl。图例蓝、红、绿、黑分别对应 M1A、M1B、M2、M3。",
+      "checked_on": "2026-12-02",
+      "publication_source": "shrestha_achromatic_2018"
+    },
+    {
+      "id": "shrestha_pmc_inventory_2018",
+      "title": "PMC · PMC6220161.1 完整版本目录",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC6220161.1%2F",
+      "kind": "repository_metadata",
+      "scope": "共十个文件，五幅主图、一个补件 DOCX 及四个文章文件。未列原始 PSF 或逐波长数表。",
+      "checked_on": "2026-12-02",
+      "publication_source": "shrestha_achromatic_2018"
+    },
+    {
       "id": "kang_uv_visible_2026",
       "title": "Kang et al. (2026): High-Index, Low-Loss Optical Material Platforms for Ultra-Broadband Ultraviolet-to-Visible Achromatic Metalenses",
       "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.75854",
@@ -10545,8 +10599,8 @@
         {
           "id": "reported_effective_focal_um",
           "label": "作者报告的有效焦距 (μm)",
-          "definition": "作者按谱点列出的有效焦距，性质见协议。",
-          "conditions": "波长、构型和有效焦距的生成方式。",
+          "definition": "作者报告的系统有效焦距。注明逐谱点的测量或模型，或单独列出的系统近轴计算。",
+          "conditions": "注明镜组构型、焦距定义和来源。整组近轴有效焦距关联设计汇总，逐谱点峰位另列。",
           "numeric": true,
           "axis_bounds": {
             "min": 0
@@ -10555,6 +10609,10 @@
             {
               "source": "chen_metacorrector_pdf_2018",
               "location": "正式主文 p.7805 final hybrid lens 段"
+            },
+            {
+              "source": "shrestha_pmc_si_2018",
+              "location": "§VIII，Fig. S8 图注及近轴双薄透镜公式"
             }
           ]
         },
@@ -12039,6 +12097,38 @@
               "location": "p.6 RGB 小节，作者给出目标工作距离及目标 FWHM"
             }
           ]
+        },
+        {
+          "id": "design_virtual_focal_distance_um",
+          "label": "设计虚焦距绝对值 (μm)",
+          "definition": "发散镜设计虚焦点到镜面的名义距离，取正的距离大小。",
+          "conditions": "注明虚焦点的位置与符号约定。逐波长实测的虚焦位需要独立的数值出处。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "shrestha_pmc_si_2018",
+              "location": "§X Fig. S10 图注的 design focal length"
+            }
+          ]
+        },
+        {
+          "id": "inter_lens_spacing_um",
+          "label": "两镜间距 (μm)",
+          "definition": "组合镜组中作者指定的两片光学元件之间的轴向间隔。",
+          "conditions": "注明构型、间距参考和产生此值的测量或模型。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "shrestha_pmc_si_2018",
+              "location": "§VIII，双镜参数 s 及 Fig. S8 图注"
+            }
+          ]
         }
       ],
       "rows": [
@@ -12129,12 +12219,13 @@
               "value": "已核原文提供轴扫与 PSF/FWHM；未取得 MTF 或二维原始强度阵列",
               "source": "shrestha_achromatic_2018",
               "location": "PDF p.6 Fig. 3c；PDF p.8 Fig. 5；补件 §§VII–VIII",
-              "note": "正式主文和原刊 DOCX 未列 MTF 的坐标轴或逐频数据。保留检索范围、原始阵列和物方尺度缺口。",
+              "note": "Fig. 5 图版和 PMC 完整目录均已核过。缺二维原始 PSF、物方像素尺度、绝对空间频率与原始 MTF。",
               "basis": "unresolved",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "sourceIds": [
                 "shrestha_achromatic_2018",
-                "shrestha_achromatic_si_2018"
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_inventory_2018"
               ],
               "data_availability": {
                 "status": "no_mtf_in_checked_material",
@@ -12180,14 +12271,16 @@
               "location": "PDF p.6 Fig. 3c；PDF pp.9–10 Optical characterization",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
               ],
               "axial_scan_step_um": 1,
               "reference_plane": "device plane",
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200
             },
             "efficiency_at_lambda_pct": {
               "value": null,
@@ -12212,6 +12305,31 @@
                 5
               ],
               "iris_scale_kind": null
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3c 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -12292,7 +12410,7 @@
               "location": "PDF p.6 Fig. 3c，第 1 个波长面板，印字 λ = 1300 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -12301,7 +12419,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -12310,6 +12434,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3c 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -12390,7 +12539,7 @@
               "location": "PDF p.6 Fig. 3c，第 2 个波长面板，印字 λ = 1360 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -12399,7 +12548,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -12408,6 +12563,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3c 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -12488,7 +12668,7 @@
               "location": "PDF p.6 Fig. 3c，第 3 个波长面板，印字 λ = 1420 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -12497,7 +12677,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -12506,6 +12692,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3c 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -12586,7 +12797,7 @@
               "location": "PDF p.6 Fig. 3c，第 4 个波长面板，印字 λ = 1480 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -12595,7 +12806,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -12604,6 +12821,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3c 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -12684,7 +12926,7 @@
               "location": "PDF p.6 Fig. 3c，第 5 个波长面板，印字 λ = 1510 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -12693,7 +12935,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -12702,6 +12950,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3c 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -12782,7 +13055,7 @@
               "location": "PDF p.6 Fig. 3c，第 6 个波长面板，印字 λ = 1570 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -12791,7 +13064,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -12800,6 +13079,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3c 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -12880,7 +13184,7 @@
               "location": "PDF p.6 Fig. 3c，第 7 个波长面板，印字 λ = 1630 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -12889,7 +13193,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -12898,6 +13208,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3c 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -12978,7 +13313,7 @@
               "location": "PDF p.6 Fig. 3c，第 8 个波长面板，印字 λ = 1660 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -12987,7 +13322,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -12996,6 +13337,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3c 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -13086,12 +13452,13 @@
               "value": "已核原文提供轴扫与 PSF/FWHM；未取得 MTF 或二维原始强度阵列",
               "source": "shrestha_achromatic_2018",
               "location": "PDF p.6 Fig. 3d；PDF p.8 Fig. 5；补件 §§VII–VIII",
-              "note": "正式主文和原刊 DOCX 未列 MTF 的坐标轴或逐频数据。保留检索范围、原始阵列和物方尺度缺口。",
+              "note": "Fig. 5 图版和 PMC 完整目录均已核过。缺二维原始 PSF、物方像素尺度、绝对空间频率与原始 MTF。",
               "basis": "unresolved",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "sourceIds": [
                 "shrestha_achromatic_2018",
-                "shrestha_achromatic_si_2018"
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_inventory_2018"
               ],
               "data_availability": {
                 "status": "no_mtf_in_checked_material",
@@ -13147,14 +13514,16 @@
               "location": "PDF p.6 Fig. 3d；PDF pp.9–10 Optical characterization",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
               ],
               "axial_scan_step_um": 1,
               "reference_plane": "device plane",
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200
             },
             "efficiency_at_lambda_pct": {
               "value": null,
@@ -13179,6 +13548,31 @@
                 5
               ],
               "iris_scale_kind": null
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3d 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -13259,7 +13653,7 @@
               "location": "PDF p.6 Fig. 3d，第 1 个波长面板，印字 λ = 1200 nm；PDF p.8 Fig. 5a,b 同一波长；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。 Fig. 5b 同波长含实测水平、垂直截线和理论 Airy 对照，横轴 μm、纵轴归一化强度。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -13271,7 +13665,13 @@
                 "x",
                 "y"
               ],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -13280,6 +13680,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3d 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -13360,7 +13785,7 @@
               "location": "PDF p.6 Fig. 3d，第 2 个波长面板，印字 λ = 1250 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -13369,7 +13794,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -13378,6 +13809,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3d 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -13458,7 +13914,7 @@
               "location": "PDF p.6 Fig. 3d，第 3 个波长面板，印字 λ = 1300 nm；PDF p.8 Fig. 5a,b 同一波长；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。 Fig. 5b 同波长含实测水平、垂直截线和理论 Airy 对照，横轴 μm、纵轴归一化强度。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -13470,7 +13926,13 @@
                 "x",
                 "y"
               ],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -13479,6 +13941,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3d 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -13559,7 +14046,7 @@
               "location": "PDF p.6 Fig. 3d，第 4 个波长面板，印字 λ = 1350 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -13568,7 +14055,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -13577,6 +14070,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3d 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -13657,7 +14175,7 @@
               "location": "PDF p.6 Fig. 3d，第 5 个波长面板，印字 λ = 1400 nm；PDF p.8 Fig. 5a,b 同一波长；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。 Fig. 5b 同波长含实测水平、垂直截线和理论 Airy 对照，横轴 μm、纵轴归一化强度。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -13669,7 +14187,13 @@
                 "x",
                 "y"
               ],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -13678,6 +14202,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3d 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -13758,7 +14307,7 @@
               "location": "PDF p.6 Fig. 3d，第 6 个波长面板，印字 λ = 1450 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -13767,7 +14316,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -13776,6 +14331,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3d 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -13856,7 +14436,7 @@
               "location": "PDF p.6 Fig. 3d，第 7 个波长面板，印字 λ = 1500 nm；PDF p.8 Fig. 5a,b 同一波长；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。 Fig. 5b 同波长含实测水平、垂直截线和理论 Airy 对照，横轴 μm、纵轴归一化强度。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -13868,7 +14448,13 @@
                 "x",
                 "y"
               ],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -13877,6 +14463,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3d 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -13957,7 +14568,7 @@
               "location": "PDF p.6 Fig. 3d，第 8 个波长面板，印字 λ = 1550 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -13966,7 +14577,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -13975,6 +14592,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3d 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -14055,7 +14697,7 @@
               "location": "PDF p.6 Fig. 3d，第 9 个波长面板，印字 λ = 1600 nm；PDF p.8 Fig. 5a,b 同一波长；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。 Fig. 5b 同波长含实测水平、垂直截线和理论 Airy 对照，横轴 μm、纵轴归一化强度。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -14067,7 +14709,13 @@
                 "x",
                 "y"
               ],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -14076,6 +14724,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3d 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -14156,7 +14829,7 @@
               "location": "PDF p.6 Fig. 3d，第 10 个波长面板，印字 λ = 1650 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图为设计目标焦面。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -14165,7 +14838,13 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": 200,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 200,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig3_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -14174,6 +14853,31 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            },
+            "fixed_psf_plane_um": {
+              "value": 200,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.6 Fig. 3d 图注，target focal plane；补件 Table S1",
+              "note": "相对器件平面的共同设计面。该字段仅对应 Fig. 3 横向图，Fig. 5c 另给轴向焦距曲线。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_fig3_2018",
+                "shrestha_pmc_si_2018"
+              ],
+              "axis": "z",
+              "coordinate_origin": "device_plane"
             }
           }
         },
@@ -14264,12 +14968,13 @@
               "value": "已核原文提供轴扫与 PSF/FWHM；未取得 MTF 或二维原始强度阵列",
               "source": "shrestha_achromatic_2018",
               "location": "PDF p.7 Fig. 4b；PDF p.8 Fig. 5；补件 §§VII–VIII",
-              "note": "正式主文和原刊 DOCX 未列 MTF 的坐标轴或逐频数据。保留检索范围、原始阵列和物方尺度缺口。",
+              "note": "Fig. 5 图版和 PMC 完整目录均已核过。缺二维原始 PSF、物方像素尺度、绝对空间频率与原始 MTF。",
               "basis": "unresolved",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "sourceIds": [
                 "shrestha_achromatic_2018",
-                "shrestha_achromatic_si_2018"
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_inventory_2018"
               ],
               "data_availability": {
                 "status": "no_mtf_in_checked_material",
@@ -14297,12 +15002,16 @@
             "strehl": {
               "value": null,
               "source": "shrestha_achromatic_2018",
-              "location": "PDF p.8 Fig. 5f 正文与图注",
-              "note": "作者概述此器件带内 Strehl 大于 0.8，来源是实测焦斑分析。逐点数值、理想基准的等功率归一细节待补。",
+              "location": "p.8 Fig. 5f 绿色 M2 系列及左栏正文",
+              "note": "作者称各波长均大于 0.8。Fig. 5f 在 1.4 μm 的绿色方点中心略低于 0.8 刻度，覆盖刻度附近。缺原始峰值、精度和归一化数据，无法逐点确认该严格不等式。",
               "basis": "derived_from_measurement",
-              "checked_on": "2026-11-19",
-              "display": ">0.8（作者报告界限）",
-              "calculation_origin": "authors"
+              "checked_on": "2026-12-02",
+              "display": "正文 >0.8；1.4 μm 图点贴近界线",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig5_2018"
+              ]
             },
             "polarization": {
               "value": "透射、偏振无关（作者报告）",
@@ -14360,6 +15069,16 @@
                 5
               ],
               "iris_scale_kind": null
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -14443,7 +15162,7 @@
               "location": "PDF p.7 Fig. 4b，第 1 个波长面板，印字 λ = 1200 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -14452,7 +15171,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -14461,6 +15184,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -14544,7 +15277,7 @@
               "location": "PDF p.7 Fig. 4b，第 2 个波长面板，印字 λ = 1250 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -14553,7 +15286,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -14562,6 +15299,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -14645,7 +15392,7 @@
               "location": "PDF p.7 Fig. 4b，第 3 个波长面板，印字 λ = 1300 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -14654,7 +15401,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -14663,6 +15414,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -14746,7 +15507,7 @@
               "location": "PDF p.7 Fig. 4b，第 4 个波长面板，印字 λ = 1350 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -14755,7 +15516,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -14764,6 +15529,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -14847,7 +15622,7 @@
               "location": "PDF p.7 Fig. 4b，第 5 个波长面板，印字 λ = 1400 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -14856,7 +15631,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -14865,6 +15644,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -14948,7 +15737,7 @@
               "location": "PDF p.7 Fig. 4b，第 6 个波长面板，印字 λ = 1450 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -14957,7 +15746,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -14966,6 +15759,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -15049,7 +15852,7 @@
               "location": "PDF p.7 Fig. 4b，第 7 个波长面板，印字 λ = 1500 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -15058,7 +15861,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -15067,6 +15874,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -15150,7 +15967,7 @@
               "location": "PDF p.7 Fig. 4b，第 8 个波长面板，印字 λ = 1550 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -15159,7 +15976,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -15168,6 +15989,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -15251,7 +16082,7 @@
               "location": "PDF p.7 Fig. 4b，第 9 个波长面板，印字 λ = 1600 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -15260,7 +16091,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -15269,6 +16104,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -15352,7 +16197,7 @@
               "location": "PDF p.7 Fig. 4b，第 10 个波长面板，印字 λ = 1650 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -15361,7 +16206,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -15370,6 +16219,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -15460,12 +16319,13 @@
               "value": "已核原文提供轴扫与 PSF/FWHM；未取得 MTF 或二维原始强度阵列",
               "source": "shrestha_achromatic_2018",
               "location": "PDF p.7 Fig. 4c；PDF p.8 Fig. 5；补件 §§VII–VIII",
-              "note": "正式主文和原刊 DOCX 未列 MTF 的坐标轴或逐频数据。保留检索范围、原始阵列和物方尺度缺口。",
+              "note": "Fig. 5 图版和 PMC 完整目录均已核过。缺二维原始 PSF、物方像素尺度、绝对空间频率与原始 MTF。",
               "basis": "unresolved",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "sourceIds": [
                 "shrestha_achromatic_2018",
-                "shrestha_achromatic_si_2018"
+                "shrestha_pmc_pdf_2018",
+                "shrestha_pmc_inventory_2018"
               ],
               "data_availability": {
                 "status": "no_mtf_in_checked_material",
@@ -15540,6 +16400,16 @@
               "basis": "unresolved",
               "checked_on": "2026-11-19",
               "display": "Fig. 5f 未报告 M3"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -15623,7 +16493,7 @@
               "location": "PDF p.7 Fig. 4c，第 1 个波长面板，印字 λ = 1200 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -15632,7 +16502,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -15641,6 +16515,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -15724,7 +16608,7 @@
               "location": "PDF p.7 Fig. 4c，第 2 个波长面板，印字 λ = 1250 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -15733,7 +16617,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -15742,6 +16630,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -15825,7 +16723,7 @@
               "location": "PDF p.7 Fig. 4c，第 3 个波长面板，印字 λ = 1300 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -15834,7 +16732,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -15843,6 +16745,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -15926,7 +16838,7 @@
               "location": "PDF p.7 Fig. 4c，第 4 个波长面板，印字 λ = 1350 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -15935,7 +16847,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -15944,6 +16860,16 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
             }
           }
         },
@@ -16027,7 +16953,7 @@
               "location": "PDF p.7 Fig. 4c，第 5 个波长面板，印字 λ = 1400 nm；Methods pp.9–10",
               "note": "准直超连续光源经单色仪。100× 物镜和 200 mm 筒镜成像至 InGaAs 相机，从器件面沿 z 轴移动，典型轴扫步长 1 μm。以金纳米结构逐色定位校准继像光路色差。图示归一化强度，原始相机阵列和强度归一化分母未给。 x–z 剖面来自实测强度栈。横向图的固定面／逐点最佳面选择未明确。数字型最佳轴向焦位和焦斑宽度未取得。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-02",
               "measurement_axes": [
                 "x-z",
                 "x-y"
@@ -16036,7 +16962,11 @@
               "reference_plane": "device plane",
               "target_evaluation_plane_um": null,
               "xy_profile_directions": [],
-              "raw_psf_available": null
+              "raw_psf_available": null,
+              "sourceIds": [
+                "shrestha_achromatic_2018",
+                "shrestha_pmc_fig4_2018"
+              ]
             },
             "measured_focal_um": {
               "value": null,
@@ -16045,6 +16975,1350 @@
               "note": "已核实测强度图和轴位曲线。未取得与此谱点绑定的原始峰位数值。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 1,
+              "source": "shrestha_pmc_pdf_2018",
+              "location": "p.10 Optical characterization，3D far-field 采集段",
+              "note": "作者写 typically 1 μm，逐样片、逐谱点的实际步进与重复扫描误差待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "axis": "z",
+              "qualifier": "typical"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_diverging",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 实测发散镜 · 虚焦场汇总",
+          "module": "",
+          "variant": "发散式超透镜 · 实物虚焦场",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "diverging",
+          "visible_light_use": false,
+          "measurement_scope": "与 Table S1 四只会聚样片分开的第五只实物。",
+          "values": {
+            "diameter_um": {
+              "value": 100,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），图注与光路说明",
+              "note": "实制发散超透镜的名义直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_virtual_focal_distance_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），图注与光路说明",
+              "note": "作者以正的距离大小标注设计虚焦距，虚焦点位于光线反向延长线一侧。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），图注与光路说明",
+              "note": "图注明确给出 NA ~0.7。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.7"
+            },
+            "psf_protocol": {
+              "value": "朝样品移动物镜和相机，扫描虚焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），图注与光路说明",
+              "note": "左列 x–z 强度场横轴 0–90 μm，每行横向跨度 8 μm；右列 x–y。图注未给右列的精确评价面或各色取峰方法。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "发散镜虚焦场实测，作者报告工作带宽约 270 nm",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），图注与光路说明",
+              "note": "十个面板显示 1390 至 1660 nm 的轴向场及横向斑。相对参考波长的精确虚焦移、FWHM 与效率待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "sample_wavelengths_nm": [
+                1390,
+                1420,
+                1450,
+                1480,
+                1510,
+                1540,
+                1570,
+                1600,
+                1630,
+                1660
+              ],
+              "reported_bandwidth_nm": 270,
+              "approximate": true
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_diverging_1390",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 实测发散镜 · 1390 nm",
+          "module": "",
+          "variant": "发散式超透镜 · 实物虚焦场",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "diverging",
+          "visible_light_use": false,
+          "measurement_scope": "与 Table S1 四只会聚样片分开的第五只实物。",
+          "values": {
+            "diameter_um": {
+              "value": 100,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1390 nm 实测面板",
+              "note": "实制发散超透镜的名义直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_virtual_focal_distance_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1390 nm 实测面板",
+              "note": "作者以正的距离大小标注设计虚焦距，虚焦点位于光线反向延长线一侧。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1390 nm 实测面板",
+              "note": "图注明确给出 NA ~0.7。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.7"
+            },
+            "psf_protocol": {
+              "value": "朝样品移动物镜和相机，扫描虚焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1390 nm 实测面板",
+              "note": "左列 x–z 强度场横轴 0–90 μm，每行横向跨度 8 μm；右列 x–y。图注未给右列的精确评价面或各色取峰方法。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "发散镜虚焦场实测，作者报告工作带宽约 270 nm",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1390 nm 实测面板",
+              "note": "十个面板显示 1390 至 1660 nm 的轴向场及横向斑。相对参考波长的精确虚焦移、FWHM 与效率待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1390,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1390 nm 实测面板",
+              "note": "图内实印波长；十个面板属于同一发散实物。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1390 nm 实测面板",
+              "note": "虚焦点的逐波长最大值坐标未印出。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_diverging_1420",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 实测发散镜 · 1420 nm",
+          "module": "",
+          "variant": "发散式超透镜 · 实物虚焦场",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "diverging",
+          "visible_light_use": false,
+          "measurement_scope": "与 Table S1 四只会聚样片分开的第五只实物。",
+          "values": {
+            "diameter_um": {
+              "value": 100,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1420 nm 实测面板",
+              "note": "实制发散超透镜的名义直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_virtual_focal_distance_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1420 nm 实测面板",
+              "note": "作者以正的距离大小标注设计虚焦距，虚焦点位于光线反向延长线一侧。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1420 nm 实测面板",
+              "note": "图注明确给出 NA ~0.7。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.7"
+            },
+            "psf_protocol": {
+              "value": "朝样品移动物镜和相机，扫描虚焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1420 nm 实测面板",
+              "note": "左列 x–z 强度场横轴 0–90 μm，每行横向跨度 8 μm；右列 x–y。图注未给右列的精确评价面或各色取峰方法。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "发散镜虚焦场实测，作者报告工作带宽约 270 nm",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1420 nm 实测面板",
+              "note": "十个面板显示 1390 至 1660 nm 的轴向场及横向斑。相对参考波长的精确虚焦移、FWHM 与效率待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1420,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1420 nm 实测面板",
+              "note": "图内实印波长；十个面板属于同一发散实物。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1420 nm 实测面板",
+              "note": "虚焦点的逐波长最大值坐标未印出。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_diverging_1450",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 实测发散镜 · 1450 nm",
+          "module": "",
+          "variant": "发散式超透镜 · 实物虚焦场",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "diverging",
+          "visible_light_use": false,
+          "measurement_scope": "与 Table S1 四只会聚样片分开的第五只实物。",
+          "values": {
+            "diameter_um": {
+              "value": 100,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1450 nm 实测面板",
+              "note": "实制发散超透镜的名义直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_virtual_focal_distance_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1450 nm 实测面板",
+              "note": "作者以正的距离大小标注设计虚焦距，虚焦点位于光线反向延长线一侧。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1450 nm 实测面板",
+              "note": "图注明确给出 NA ~0.7。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.7"
+            },
+            "psf_protocol": {
+              "value": "朝样品移动物镜和相机，扫描虚焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1450 nm 实测面板",
+              "note": "左列 x–z 强度场横轴 0–90 μm，每行横向跨度 8 μm；右列 x–y。图注未给右列的精确评价面或各色取峰方法。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "发散镜虚焦场实测，作者报告工作带宽约 270 nm",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1450 nm 实测面板",
+              "note": "十个面板显示 1390 至 1660 nm 的轴向场及横向斑。相对参考波长的精确虚焦移、FWHM 与效率待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1450,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1450 nm 实测面板",
+              "note": "图内实印波长；十个面板属于同一发散实物。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1450 nm 实测面板",
+              "note": "虚焦点的逐波长最大值坐标未印出。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_diverging_1480",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 实测发散镜 · 1480 nm",
+          "module": "",
+          "variant": "发散式超透镜 · 实物虚焦场",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "diverging",
+          "visible_light_use": false,
+          "measurement_scope": "与 Table S1 四只会聚样片分开的第五只实物。",
+          "values": {
+            "diameter_um": {
+              "value": 100,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1480 nm 实测面板",
+              "note": "实制发散超透镜的名义直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_virtual_focal_distance_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1480 nm 实测面板",
+              "note": "作者以正的距离大小标注设计虚焦距，虚焦点位于光线反向延长线一侧。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1480 nm 实测面板",
+              "note": "图注明确给出 NA ~0.7。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.7"
+            },
+            "psf_protocol": {
+              "value": "朝样品移动物镜和相机，扫描虚焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1480 nm 实测面板",
+              "note": "左列 x–z 强度场横轴 0–90 μm，每行横向跨度 8 μm；右列 x–y。图注未给右列的精确评价面或各色取峰方法。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "发散镜虚焦场实测，作者报告工作带宽约 270 nm",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1480 nm 实测面板",
+              "note": "十个面板显示 1390 至 1660 nm 的轴向场及横向斑。相对参考波长的精确虚焦移、FWHM 与效率待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1480,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1480 nm 实测面板",
+              "note": "图内实印波长；十个面板属于同一发散实物。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1480 nm 实测面板",
+              "note": "虚焦点的逐波长最大值坐标未印出。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_diverging_1510",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 实测发散镜 · 1510 nm",
+          "module": "",
+          "variant": "发散式超透镜 · 实物虚焦场",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "diverging",
+          "visible_light_use": false,
+          "measurement_scope": "与 Table S1 四只会聚样片分开的第五只实物。",
+          "values": {
+            "diameter_um": {
+              "value": 100,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1510 nm 实测面板",
+              "note": "实制发散超透镜的名义直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_virtual_focal_distance_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1510 nm 实测面板",
+              "note": "作者以正的距离大小标注设计虚焦距，虚焦点位于光线反向延长线一侧。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1510 nm 实测面板",
+              "note": "图注明确给出 NA ~0.7。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.7"
+            },
+            "psf_protocol": {
+              "value": "朝样品移动物镜和相机，扫描虚焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1510 nm 实测面板",
+              "note": "左列 x–z 强度场横轴 0–90 μm，每行横向跨度 8 μm；右列 x–y。图注未给右列的精确评价面或各色取峰方法。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "发散镜虚焦场实测，作者报告工作带宽约 270 nm",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1510 nm 实测面板",
+              "note": "十个面板显示 1390 至 1660 nm 的轴向场及横向斑。相对参考波长的精确虚焦移、FWHM 与效率待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1510,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1510 nm 实测面板",
+              "note": "图内实印波长；十个面板属于同一发散实物。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1510 nm 实测面板",
+              "note": "虚焦点的逐波长最大值坐标未印出。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_diverging_1540",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 实测发散镜 · 1540 nm",
+          "module": "",
+          "variant": "发散式超透镜 · 实物虚焦场",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "diverging",
+          "visible_light_use": false,
+          "measurement_scope": "与 Table S1 四只会聚样片分开的第五只实物。",
+          "values": {
+            "diameter_um": {
+              "value": 100,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1540 nm 实测面板",
+              "note": "实制发散超透镜的名义直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_virtual_focal_distance_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1540 nm 实测面板",
+              "note": "作者以正的距离大小标注设计虚焦距，虚焦点位于光线反向延长线一侧。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1540 nm 实测面板",
+              "note": "图注明确给出 NA ~0.7。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.7"
+            },
+            "psf_protocol": {
+              "value": "朝样品移动物镜和相机，扫描虚焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1540 nm 实测面板",
+              "note": "左列 x–z 强度场横轴 0–90 μm，每行横向跨度 8 μm；右列 x–y。图注未给右列的精确评价面或各色取峰方法。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "发散镜虚焦场实测，作者报告工作带宽约 270 nm",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1540 nm 实测面板",
+              "note": "十个面板显示 1390 至 1660 nm 的轴向场及横向斑。相对参考波长的精确虚焦移、FWHM 与效率待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1540,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1540 nm 实测面板",
+              "note": "图内实印波长；十个面板属于同一发散实物。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1540 nm 实测面板",
+              "note": "虚焦点的逐波长最大值坐标未印出。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_diverging_1570",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 实测发散镜 · 1570 nm",
+          "module": "",
+          "variant": "发散式超透镜 · 实物虚焦场",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "diverging",
+          "visible_light_use": false,
+          "measurement_scope": "与 Table S1 四只会聚样片分开的第五只实物。",
+          "values": {
+            "diameter_um": {
+              "value": 100,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1570 nm 实测面板",
+              "note": "实制发散超透镜的名义直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_virtual_focal_distance_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1570 nm 实测面板",
+              "note": "作者以正的距离大小标注设计虚焦距，虚焦点位于光线反向延长线一侧。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1570 nm 实测面板",
+              "note": "图注明确给出 NA ~0.7。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.7"
+            },
+            "psf_protocol": {
+              "value": "朝样品移动物镜和相机，扫描虚焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1570 nm 实测面板",
+              "note": "左列 x–z 强度场横轴 0–90 μm，每行横向跨度 8 μm；右列 x–y。图注未给右列的精确评价面或各色取峰方法。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "发散镜虚焦场实测，作者报告工作带宽约 270 nm",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1570 nm 实测面板",
+              "note": "十个面板显示 1390 至 1660 nm 的轴向场及横向斑。相对参考波长的精确虚焦移、FWHM 与效率待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1570,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1570 nm 实测面板",
+              "note": "图内实印波长；十个面板属于同一发散实物。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1570 nm 实测面板",
+              "note": "虚焦点的逐波长最大值坐标未印出。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_diverging_1600",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 实测发散镜 · 1600 nm",
+          "module": "",
+          "variant": "发散式超透镜 · 实物虚焦场",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "diverging",
+          "visible_light_use": false,
+          "measurement_scope": "与 Table S1 四只会聚样片分开的第五只实物。",
+          "values": {
+            "diameter_um": {
+              "value": 100,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1600 nm 实测面板",
+              "note": "实制发散超透镜的名义直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_virtual_focal_distance_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1600 nm 实测面板",
+              "note": "作者以正的距离大小标注设计虚焦距，虚焦点位于光线反向延长线一侧。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1600 nm 实测面板",
+              "note": "图注明确给出 NA ~0.7。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.7"
+            },
+            "psf_protocol": {
+              "value": "朝样品移动物镜和相机，扫描虚焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1600 nm 实测面板",
+              "note": "左列 x–z 强度场横轴 0–90 μm，每行横向跨度 8 μm；右列 x–y。图注未给右列的精确评价面或各色取峰方法。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "发散镜虚焦场实测，作者报告工作带宽约 270 nm",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1600 nm 实测面板",
+              "note": "十个面板显示 1390 至 1660 nm 的轴向场及横向斑。相对参考波长的精确虚焦移、FWHM 与效率待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1600,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1600 nm 实测面板",
+              "note": "图内实印波长；十个面板属于同一发散实物。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1600 nm 实测面板",
+              "note": "虚焦点的逐波长最大值坐标未印出。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_diverging_1630",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 实测发散镜 · 1630 nm",
+          "module": "",
+          "variant": "发散式超透镜 · 实物虚焦场",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "diverging",
+          "visible_light_use": false,
+          "measurement_scope": "与 Table S1 四只会聚样片分开的第五只实物。",
+          "values": {
+            "diameter_um": {
+              "value": 100,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1630 nm 实测面板",
+              "note": "实制发散超透镜的名义直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_virtual_focal_distance_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1630 nm 实测面板",
+              "note": "作者以正的距离大小标注设计虚焦距，虚焦点位于光线反向延长线一侧。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1630 nm 实测面板",
+              "note": "图注明确给出 NA ~0.7。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.7"
+            },
+            "psf_protocol": {
+              "value": "朝样品移动物镜和相机，扫描虚焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1630 nm 实测面板",
+              "note": "左列 x–z 强度场横轴 0–90 μm，每行横向跨度 8 μm；右列 x–y。图注未给右列的精确评价面或各色取峰方法。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "发散镜虚焦场实测，作者报告工作带宽约 270 nm",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1630 nm 实测面板",
+              "note": "十个面板显示 1390 至 1660 nm 的轴向场及横向斑。相对参考波长的精确虚焦移、FWHM 与效率待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1630,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1630 nm 实测面板",
+              "note": "图内实印波长；十个面板属于同一发散实物。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1630 nm 实测面板",
+              "note": "虚焦点的逐波长最大值坐标未印出。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_diverging_1660",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 实测发散镜 · 1660 nm",
+          "module": "",
+          "variant": "发散式超透镜 · 实物虚焦场",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "diverging",
+          "visible_light_use": false,
+          "measurement_scope": "与 Table S1 四只会聚样片分开的第五只实物。",
+          "values": {
+            "diameter_um": {
+              "value": 100,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1660 nm 实测面板",
+              "note": "实制发散超透镜的名义直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_virtual_focal_distance_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1660 nm 实测面板",
+              "note": "作者以正的距离大小标注设计虚焦距，虚焦点位于光线反向延长线一侧。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1660 nm 实测面板",
+              "note": "图注明确给出 NA ~0.7。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.7"
+            },
+            "psf_protocol": {
+              "value": "朝样品移动物镜和相机，扫描虚焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1660 nm 实测面板",
+              "note": "左列 x–z 强度场横轴 0–90 μm，每行横向跨度 8 μm；右列 x–y。图注未给右列的精确评价面或各色取峰方法。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "发散镜虚焦场实测，作者报告工作带宽约 270 nm",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1660 nm 实测面板",
+              "note": "十个面板显示 1390 至 1660 nm 的轴向场及横向斑。相对参考波长的精确虚焦移、FWHM 与效率待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1660,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1660 nm 实测面板",
+              "note": "图内实印波长；十个面板属于同一发散实物。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §X Fig. S10（word/media/image13.png），1660 nm 实测面板",
+              "note": "虚焦点的逐波长最大值坐标未印出。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_doublet_model",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 两片会聚镜 · 近轴模型",
+          "module": "",
+          "variant": "双片宽带会聚镜组模型",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "doublet_model",
+          "visible_light_use": false,
+          "measurement_scope": "两片相同的 200 μm 会聚透镜构成的独立模型。",
+          "values": {
+            "diameter_um": {
+              "value": 200,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），图注、近轴公式和双镜参数",
+              "note": "两片镜各自的设计直径，模型使用相同孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "inter_lens_spacing_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），图注、近轴公式和双镜参数",
+              "note": "作者为两片相同焦距和口径的会聚镜设置轴向间隔 s。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "psf_protocol": {
+              "value": "双镜组偶极传播模型的 x–z 剖面",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），图注、近轴公式和双镜参数",
+              "note": "每片镜的设计焦距为 800 μm。Fig. S8b 的轴向坐标为 200–500 μm，色标 0–1，轴上强度最大值没有逐波长数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "两片分别校正色差的会聚镜组成镜组，模拟宽带焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），图注、近轴公式和双镜参数",
+              "note": "镜组的独立实测结果、两片的对准误差及端到端成像指标待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "reported_effective_focal_um": {
+              "value": 412,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），图注、近轴公式和双镜参数",
+              "note": "作者图注的近轴双薄透镜计算值。此值只用于整组模型，逐色的后焦距及轴向峰位待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "method": "paraxial_thin_lens_doublet",
+              "singlet_design_focal_um": 800,
+              "inter_lens_spacing_um": 50
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_doublet_model_1200",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 两片会聚镜 · 1200 nm 模拟",
+          "module": "",
+          "variant": "双片宽带会聚镜组模型",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "doublet_model",
+          "visible_light_use": false,
+          "measurement_scope": "两片相同的 200 μm 会聚透镜构成的独立模型。",
+          "values": {
+            "diameter_um": {
+              "value": 200,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1200 nm 面板",
+              "note": "两片镜各自的设计直径，模型使用相同孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "inter_lens_spacing_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1200 nm 面板",
+              "note": "作者为两片相同焦距和口径的会聚镜设置轴向间隔 s。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "psf_protocol": {
+              "value": "双镜组偶极传播模型的 x–z 剖面",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1200 nm 面板",
+              "note": "每片镜的设计焦距为 800 μm。Fig. S8b 的轴向坐标为 200–500 μm，色标 0–1，轴上强度最大值没有逐波长数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "两片分别校正色差的会聚镜组成镜组，模拟宽带焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1200 nm 面板",
+              "note": "镜组的独立实测结果、两片的对准误差及端到端成像指标待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1200,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1200 nm 面板",
+              "note": "Fig. S8b 的偶极模拟波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_doublet_model_1250",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 两片会聚镜 · 1250 nm 模拟",
+          "module": "",
+          "variant": "双片宽带会聚镜组模型",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "doublet_model",
+          "visible_light_use": false,
+          "measurement_scope": "两片相同的 200 μm 会聚透镜构成的独立模型。",
+          "values": {
+            "diameter_um": {
+              "value": 200,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1250 nm 面板",
+              "note": "两片镜各自的设计直径，模型使用相同孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "inter_lens_spacing_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1250 nm 面板",
+              "note": "作者为两片相同焦距和口径的会聚镜设置轴向间隔 s。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "psf_protocol": {
+              "value": "双镜组偶极传播模型的 x–z 剖面",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1250 nm 面板",
+              "note": "每片镜的设计焦距为 800 μm。Fig. S8b 的轴向坐标为 200–500 μm，色标 0–1，轴上强度最大值没有逐波长数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "两片分别校正色差的会聚镜组成镜组，模拟宽带焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1250 nm 面板",
+              "note": "镜组的独立实测结果、两片的对准误差及端到端成像指标待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1250,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1250 nm 面板",
+              "note": "Fig. S8b 的偶极模拟波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_doublet_model_1300",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 两片会聚镜 · 1300 nm 模拟",
+          "module": "",
+          "variant": "双片宽带会聚镜组模型",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "doublet_model",
+          "visible_light_use": false,
+          "measurement_scope": "两片相同的 200 μm 会聚透镜构成的独立模型。",
+          "values": {
+            "diameter_um": {
+              "value": 200,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1300 nm 面板",
+              "note": "两片镜各自的设计直径，模型使用相同孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "inter_lens_spacing_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1300 nm 面板",
+              "note": "作者为两片相同焦距和口径的会聚镜设置轴向间隔 s。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "psf_protocol": {
+              "value": "双镜组偶极传播模型的 x–z 剖面",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1300 nm 面板",
+              "note": "每片镜的设计焦距为 800 μm。Fig. S8b 的轴向坐标为 200–500 μm，色标 0–1，轴上强度最大值没有逐波长数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "两片分别校正色差的会聚镜组成镜组，模拟宽带焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1300 nm 面板",
+              "note": "镜组的独立实测结果、两片的对准误差及端到端成像指标待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1300,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1300 nm 面板",
+              "note": "Fig. S8b 的偶极模拟波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_doublet_model_1350",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 两片会聚镜 · 1350 nm 模拟",
+          "module": "",
+          "variant": "双片宽带会聚镜组模型",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "doublet_model",
+          "visible_light_use": false,
+          "measurement_scope": "两片相同的 200 μm 会聚透镜构成的独立模型。",
+          "values": {
+            "diameter_um": {
+              "value": 200,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1350 nm 面板",
+              "note": "两片镜各自的设计直径，模型使用相同孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "inter_lens_spacing_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1350 nm 面板",
+              "note": "作者为两片相同焦距和口径的会聚镜设置轴向间隔 s。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "psf_protocol": {
+              "value": "双镜组偶极传播模型的 x–z 剖面",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1350 nm 面板",
+              "note": "每片镜的设计焦距为 800 μm。Fig. S8b 的轴向坐标为 200–500 μm，色标 0–1，轴上强度最大值没有逐波长数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "两片分别校正色差的会聚镜组成镜组，模拟宽带焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1350 nm 面板",
+              "note": "镜组的独立实测结果、两片的对准误差及端到端成像指标待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1350,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1350 nm 面板",
+              "note": "Fig. S8b 的偶极模拟波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_doublet_model_1400",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 两片会聚镜 · 1400 nm 模拟",
+          "module": "",
+          "variant": "双片宽带会聚镜组模型",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "doublet_model",
+          "visible_light_use": false,
+          "measurement_scope": "两片相同的 200 μm 会聚透镜构成的独立模型。",
+          "values": {
+            "diameter_um": {
+              "value": 200,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1400 nm 面板",
+              "note": "两片镜各自的设计直径，模型使用相同孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "inter_lens_spacing_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1400 nm 面板",
+              "note": "作者为两片相同焦距和口径的会聚镜设置轴向间隔 s。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "psf_protocol": {
+              "value": "双镜组偶极传播模型的 x–z 剖面",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1400 nm 面板",
+              "note": "每片镜的设计焦距为 800 μm。Fig. S8b 的轴向坐标为 200–500 μm，色标 0–1，轴上强度最大值没有逐波长数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "两片分别校正色差的会聚镜组成镜组，模拟宽带焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1400 nm 面板",
+              "note": "镜组的独立实测结果、两片的对准误差及端到端成像指标待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1400,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1400 nm 面板",
+              "note": "Fig. S8b 的偶极模拟波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_doublet_model_1450",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 两片会聚镜 · 1450 nm 模拟",
+          "module": "",
+          "variant": "双片宽带会聚镜组模型",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "doublet_model",
+          "visible_light_use": false,
+          "measurement_scope": "两片相同的 200 μm 会聚透镜构成的独立模型。",
+          "values": {
+            "diameter_um": {
+              "value": 200,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1450 nm 面板",
+              "note": "两片镜各自的设计直径，模型使用相同孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "inter_lens_spacing_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1450 nm 面板",
+              "note": "作者为两片相同焦距和口径的会聚镜设置轴向间隔 s。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "psf_protocol": {
+              "value": "双镜组偶极传播模型的 x–z 剖面",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1450 nm 面板",
+              "note": "每片镜的设计焦距为 800 μm。Fig. S8b 的轴向坐标为 200–500 μm，色标 0–1，轴上强度最大值没有逐波长数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "两片分别校正色差的会聚镜组成镜组，模拟宽带焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1450 nm 面板",
+              "note": "镜组的独立实测结果、两片的对准误差及端到端成像指标待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1450,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1450 nm 面板",
+              "note": "Fig. S8b 的偶极模拟波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_doublet_model_1500",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 两片会聚镜 · 1500 nm 模拟",
+          "module": "",
+          "variant": "双片宽带会聚镜组模型",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "doublet_model",
+          "visible_light_use": false,
+          "measurement_scope": "两片相同的 200 μm 会聚透镜构成的独立模型。",
+          "values": {
+            "diameter_um": {
+              "value": 200,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1500 nm 面板",
+              "note": "两片镜各自的设计直径，模型使用相同孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "inter_lens_spacing_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1500 nm 面板",
+              "note": "作者为两片相同焦距和口径的会聚镜设置轴向间隔 s。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "psf_protocol": {
+              "value": "双镜组偶极传播模型的 x–z 剖面",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1500 nm 面板",
+              "note": "每片镜的设计焦距为 800 μm。Fig. S8b 的轴向坐标为 200–500 μm，色标 0–1，轴上强度最大值没有逐波长数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "两片分别校正色差的会聚镜组成镜组，模拟宽带焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1500 nm 面板",
+              "note": "镜组的独立实测结果、两片的对准误差及端到端成像指标待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1500,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1500 nm 面板",
+              "note": "Fig. S8b 的偶极模拟波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_doublet_model_1550",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 两片会聚镜 · 1550 nm 模拟",
+          "module": "",
+          "variant": "双片宽带会聚镜组模型",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "doublet_model",
+          "visible_light_use": false,
+          "measurement_scope": "两片相同的 200 μm 会聚透镜构成的独立模型。",
+          "values": {
+            "diameter_um": {
+              "value": 200,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1550 nm 面板",
+              "note": "两片镜各自的设计直径，模型使用相同孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "inter_lens_spacing_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1550 nm 面板",
+              "note": "作者为两片相同焦距和口径的会聚镜设置轴向间隔 s。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "psf_protocol": {
+              "value": "双镜组偶极传播模型的 x–z 剖面",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1550 nm 面板",
+              "note": "每片镜的设计焦距为 800 μm。Fig. S8b 的轴向坐标为 200–500 μm，色标 0–1，轴上强度最大值没有逐波长数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "两片分别校正色差的会聚镜组成镜组，模拟宽带焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1550 nm 面板",
+              "note": "镜组的独立实测结果、两片的对准误差及端到端成像指标待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1550,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1550 nm 面板",
+              "note": "Fig. S8b 的偶极模拟波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "shrestha2018_doublet_model_1600",
+          "achromatic_type": "continuous",
+          "model": "Shrestha 2018 · 两片会聚镜 · 1600 nm 模拟",
+          "module": "",
+          "variant": "双片宽带会聚镜组模型",
+          "evidence_type": "study",
+          "study_id": "shrestha2018",
+          "specimen_id": "doublet_model",
+          "visible_light_use": false,
+          "measurement_scope": "两片相同的 200 μm 会聚透镜构成的独立模型。",
+          "values": {
+            "diameter_um": {
+              "value": 200,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1600 nm 面板",
+              "note": "两片镜各自的设计直径，模型使用相同孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "inter_lens_spacing_um": {
+              "value": 50,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1600 nm 面板",
+              "note": "作者为两片相同焦距和口径的会聚镜设置轴向间隔 s。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "psf_protocol": {
+              "value": "双镜组偶极传播模型的 x–z 剖面",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1600 nm 面板",
+              "note": "每片镜的设计焦距为 800 μm。Fig. S8b 的轴向坐标为 200–500 μm，色标 0–1，轴上强度最大值没有逐波长数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "两片分别校正色差的会聚镜组成镜组，模拟宽带焦场",
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1600 nm 面板",
+              "note": "镜组的独立实测结果、两片的对准误差及端到端成像指标待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 1600,
+              "source": "shrestha_pmc_si_2018",
+              "location": "正式补件 §VIII Fig. S8（word/media/image10.png），b 中 1600 nm 面板",
+              "note": "Fig. S8b 的偶极模拟波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
             }
           }
         },

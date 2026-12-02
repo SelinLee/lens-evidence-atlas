@@ -1437,18 +1437,33 @@
     "studies": {
       "shrestha2018": {
         "source": "shrestha_achromatic_2018",
-        "record": "shrestha2018_m1a",
+        "record": "shrestha2018_m1b",
         "metrics": [
-          "na",
-          "lambda_min_nm",
-          "lambda_max_nm"
+          "fixed_psf_plane_um",
+          "chromatic",
+          "strehl"
         ],
         "needs": [
           {
+            "application": "beam",
+            "stage": "component",
+            "source": "shrestha_pmc_pdf_2018",
+            "location": "pp.6–8 Figs. 3–5；补件 §X Fig. S10",
+            "need": "四只会聚实物做宽带轴扫和焦斑表征，另制一只发散镜测十个虚焦场。p.8 将单片封装到光纤端用于宽带准直列为展望。"
+          },
+          {
             "application": "camera",
+            "stage": "modeled",
+            "source": "shrestha_pmc_si_2018",
+            "location": "§VIII Fig. S8a–b 与主文 p.8 Discussion",
+            "need": "面向紧凑成像的两片镜组做了近轴计算和偶极焦场模拟。未展示镜组实物、靶像或系统 MTF。"
+          },
+          {
+            "application": "array",
             "stage": "proposed",
-            "location": "摘要首段及末段，Figs. 3–5",
-            "need": "面向小型宽带成像系统，以对偏振不敏感的近红外透射聚焦验证设计。"
+            "source": "shrestha_pmc_pdf_2018",
+            "location": "p.8 Discussion 右栏，light-field cameras、CMOS camera sensors",
+            "need": "作者提出将高 NA 微透镜阵列用于光场相机及 CMOS 传感器。未给出阵列成像演示。"
           }
         ]
       },
@@ -3857,7 +3872,12 @@
       "device-zhao_geometric_pdf_2015": "Zhao 等 · 正式论文",
       "device-zhao_geometric_fig4_2015": "原图 4 · 三波长轴向场",
       "device-zhao_geometric_fig5_2015": "原图 5 · 固定面剖面",
-      "device-zhao_geometric_fig6_2015": "原图 6 · 放大模型"
+      "device-zhao_geometric_fig6_2015": "原图 6 · 放大模型",
+      "device-shrestha_pmc_pdf_2018": "Shrestha 等 · 正式主文",
+      "device-shrestha_pmc_si_2018": "Shrestha 等 · 正式补件",
+      "device-shrestha_pmc_fig3_2018": "Fig. 3 · M1A 与 M1B",
+      "device-shrestha_pmc_fig4_2018": "Fig. 4 · M2 与 M3",
+      "device-shrestha_pmc_fig5_2018": "Fig. 5 · 四只会聚镜的性能"
     },
     "applications": [
       {
@@ -14381,7 +14401,7 @@
                   }
                 ],
                 "requirement": "需报告轴向参考、扫描步长和探测光路校正。各波长的绝对焦位待取得作者数表。",
-                "gap": "20 μm 样片的图注焦面与逐色强度峰位采用不同取值方式。工作簿在 1400 nm 印零，精确归一化分母及绝对参考面仍缺。",
+                "gap": "20 μm 样片的图注焦面与逐色强度峰位采用不同取值方式。工作簿在 1400 nm 印零，精确归一化分母及绝对参考面仍缺。 Shrestha 的校准金结构用于测继像光路色差。图 3 的 x–y 图在共同设计面，图 4 未单列横向图的取面规则。",
                 "results": [
                   {
                     "kind": "实测波长 · 五种聚焦样品",
@@ -14766,6 +14786,598 @@
                         "anchor": "#page=16"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Shrestha · M1A 实物几何与设计波段",
+                    "value": "D=100 μm，设计 f=200 μm，1300–1650 nm",
+                    "conditions": "Table S1 的 M1A 行。名义 NA 为 0.24。Fig. 3 横向图取共同设计面 z=200 μm。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1a",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "Table S1，M1A 行，口径、焦距、NA 与 Operating Bandwidth 列",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.6 Fig. 3c 实测图与图注",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1A · 1300 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3c 第 1 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1a_1300",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3c 第 1 个波长印字，λ=1300 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1A · 1360 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3c 第 2 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1a_1360",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3c 第 2 个波长印字，λ=1360 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1A · 1420 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3c 第 3 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1a_1420",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3c 第 3 个波长印字，λ=1420 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1A · 1480 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3c 第 4 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1a_1480",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3c 第 4 个波长印字，λ=1480 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1A · 1510 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3c 第 5 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1a_1510",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3c 第 5 个波长印字，λ=1510 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1A · 1570 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3c 第 6 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1a_1570",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3c 第 6 个波长印字，λ=1570 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1A · 1630 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3c 第 7 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1a_1630",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3c 第 7 个波长印字，λ=1630 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1A · 1660 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3c 第 8 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。1660 nm 超出 Table S1 的 1650 nm 上限。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1a_1660",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3c 第 8 个波长印字，λ=1660 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B 实物几何与设计波段",
+                    "value": "D=100 μm，设计 f=200 μm，1200–1650 nm",
+                    "conditions": "Table S1 的 M1B 行。名义 NA 为 0.24。Fig. 3 横向图取共同设计面 z=200 μm。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "Table S1，M1B 行，口径、焦距、NA 与 Operating Bandwidth 列",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.6 Fig. 3d 实测图与图注",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1200 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3d 第 1 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1200",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3d 第 1 个波长印字，λ=1200 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1250 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3d 第 2 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1250",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3d 第 2 个波长印字，λ=1250 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1300 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3d 第 3 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1300",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3d 第 3 个波长印字，λ=1300 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1350 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3d 第 4 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1350",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3d 第 4 个波长印字，λ=1350 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1400 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3d 第 5 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1400",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3d 第 5 个波长印字，λ=1400 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1450 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3d 第 6 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1450",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3d 第 6 个波长印字，λ=1450 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1500 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3d 第 7 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1500",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3d 第 7 个波长印字，λ=1500 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1550 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3d 第 8 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1550",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3d 第 8 个波长印字，λ=1550 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1600 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3d 第 9 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1600",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3d 第 9 个波长印字，λ=1600 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1650 nm 实测",
+                    "value": "共同设计面 z=200 μm",
+                    "conditions": "Fig. 3d 第 10 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。图 3 横向图在共同目标面，Fig. 5c 焦位曲线另列。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1650",
+                    "source_id": "device-shrestha_pmc_fig3_2018",
+                    "location": "Fig. 3d 第 10 个波长印字，λ=1650 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 实物几何与设计波段",
+                    "value": "D=200 μm，设计 f=800 μm，1200–1650 nm",
+                    "conditions": "Table S1 的 M2 行。名义 NA 为 0.13（表）／0.12（图注）。两处印字各留出处，NA 单值待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "Table S1，M2 行，口径、焦距、NA 与 Operating Bandwidth 列",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.7 Fig. 4b 实测图与图注",
+                        "anchor": "#page=7"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 · 1200 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4b 第 1 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2_1200",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4b 第 1 个波长印字，λ=1200 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 · 1250 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4b 第 2 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2_1250",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4b 第 2 个波长印字，λ=1250 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 · 1300 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4b 第 3 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2_1300",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4b 第 3 个波长印字，λ=1300 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 · 1350 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4b 第 4 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2_1350",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4b 第 4 个波长印字，λ=1350 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 · 1400 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4b 第 5 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2_1400",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4b 第 5 个波长印字，λ=1400 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 · 1450 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4b 第 6 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2_1450",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4b 第 6 个波长印字，λ=1450 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 · 1500 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4b 第 7 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2_1500",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4b 第 7 个波长印字，λ=1500 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 · 1550 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4b 第 8 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2_1550",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4b 第 8 个波长印字，λ=1550 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 · 1600 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4b 第 9 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2_1600",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4b 第 9 个波长印字，λ=1600 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 · 1650 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4b 第 10 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2_1650",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4b 第 10 个波长印字，λ=1650 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M3 实物几何与设计波段",
+                    "value": "D=100 μm，设计 f=30 μm，1200–1400 nm",
+                    "conditions": "Table S1 的 M3 行。名义 NA 为 0.88（表）／0.85（图注）。两处印字各留出处，NA 单值待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m3",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "Table S1，M3 行，口径、焦距、NA 与 Operating Bandwidth 列",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.7 Fig. 4c 实测图与图注",
+                        "anchor": "#page=7"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M3 · 1200 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4c 第 1 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m3_1200",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4c 第 1 个波长印字，λ=1200 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M3 · 1250 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4c 第 2 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m3_1250",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4c 第 2 个波长印字，λ=1250 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M3 · 1300 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4c 第 3 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m3_1300",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4c 第 3 个波长印字，λ=1300 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M3 · 1350 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4c 第 4 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m3_1350",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4c 第 4 个波长印字，λ=1350 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M3 · 1400 nm 实测",
+                    "value": "x–z 与 x–y 实测场",
+                    "conditions": "Fig. 4c 第 5 个印字面板。器件面为起点，作者以轴向步进（通常 1 μm）记录强度栈，并校正继像光路自身的色差。右列为横截面，图注未指明各 x–y 图的取面规则。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m3_1400",
+                    "source_id": "device-shrestha_pmc_fig4_2018",
+                    "location": "Fig. 4c 第 5 个波长印字，λ=1400 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.10 Optical characterization，3D 轴扫与金纳米结构标定",
+                        "anchor": "#page=10"
+                      }
+                    ]
                   }
                 ]
               },
@@ -14787,7 +15399,7 @@
                   }
                 ],
                 "requirement": "先约定比较器件、谱点、分母和参考焦面，再设定容许焦移。",
-                "gap": "正文最大焦距变化的公式和归一化分母待核。百分数极差以百分点表示，无法换算为实际轴移 μm。",
+                "gap": "正文最大焦距变化的公式和归一化分母待核。百分数极差以百分点表示，无法换算为实际轴移 μm。 Shrestha 给出四只会聚镜的跨样片概括，未逐镜印出最大偏离、平均焦距与逐色峰位数表。",
                 "results": [
                   {
                     "kind": "一体式 20 μm，NA 0.27 · 正文最大焦距变化",
@@ -14981,6 +15593,86 @@
                         "source_id": "device-wang_reflect_si_2017",
                         "location": "补件 p.16 Note 6，先拍摄器件表面",
                         "anchor": "#page=16"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1A 测得的焦位与参照",
+                    "value": "Fig. 5c 焦距曲线，参照本镜的带内平均焦距",
+                    "conditions": "M1A 的实测轴向场见 Fig. 3c。作者对四只会聚镜总述最大焦距偏离各自均值为 2%–5%，未分配四只镜的各自百分数。Fig. 5c 横轴为波长 μm，纵轴为 Z（μm）；原始数表待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1a",
+                    "source_id": "device-shrestha_pmc_pdf_2018",
+                    "location": "主文 p.6 Fig. 5c 对应正文，maximum shift from the mean focal length",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_fig5_2018",
+                        "location": "Fig. 5c，M1A 系列"
+                      },
+                      {
+                        "source_id": "device-shrestha_pmc_fig3_2018",
+                        "location": "Fig. 3c，M1A"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B 测得的焦位与参照",
+                    "value": "Fig. 5c 焦距曲线，参照本镜的带内平均焦距",
+                    "conditions": "M1B 的实测轴向场见 Fig. 3d。作者对四只会聚镜总述最大焦距偏离各自均值为 2%–5%，未分配四只镜的各自百分数。Fig. 5c 横轴为波长 μm，纵轴为 Z（μm）；原始数表待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b",
+                    "source_id": "device-shrestha_pmc_pdf_2018",
+                    "location": "主文 p.6 Fig. 5c 对应正文，maximum shift from the mean focal length",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_fig5_2018",
+                        "location": "Fig. 5c，M1B 系列"
+                      },
+                      {
+                        "source_id": "device-shrestha_pmc_fig3_2018",
+                        "location": "Fig. 3d，M1B"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 测得的焦位与参照",
+                    "value": "Fig. 5c 焦距曲线，参照本镜的带内平均焦距",
+                    "conditions": "M2 的实测轴向场见 Fig. 4b。作者对四只会聚镜总述最大焦距偏离各自均值为 2%–5%，未分配四只镜的各自百分数。Fig. 5c 横轴为波长 μm，纵轴为 Z（μm）；原始数表待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2",
+                    "source_id": "device-shrestha_pmc_pdf_2018",
+                    "location": "主文 p.6 Fig. 5c 对应正文，maximum shift from the mean focal length",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_fig5_2018",
+                        "location": "Fig. 5c，M2 系列"
+                      },
+                      {
+                        "source_id": "device-shrestha_pmc_fig4_2018",
+                        "location": "Fig. 4b，M2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M3 测得的焦位与参照",
+                    "value": "Fig. 5c 焦距曲线，参照本镜的带内平均焦距",
+                    "conditions": "M3 的实测轴向场见 Fig. 4c。作者对四只会聚镜总述最大焦距偏离各自均值为 2%–5%，未分配四只镜的各自百分数。Fig. 5c 横轴为波长 μm，纵轴为 Z（μm）；原始数表待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m3",
+                    "source_id": "device-shrestha_pmc_pdf_2018",
+                    "location": "主文 p.6 Fig. 5c 对应正文，maximum shift from the mean focal length",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_fig5_2018",
+                        "location": "Fig. 5c，M3 系列"
+                      },
+                      {
+                        "source_id": "device-shrestha_pmc_fig4_2018",
+                        "location": "Fig. 4c，M3"
                       }
                     ]
                   }
@@ -15629,6 +16321,150 @@
                     "source_id": "device-wang_reflect_2017",
                     "location": "主文 p.6 Fig. 4c、图注与左栏 FWHM 段",
                     "anchor": "#page=6"
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1200 nm 双方向剖面",
+                    "value": "横向与纵向截线对照理想 Airy 斑",
+                    "conditions": "Fig. 5a、b 第 1 列。水平蓝线、垂直红线、理想 Airy 黑虚线，横坐标 μm，纵坐标为归一化强度。显微图标尺 5 μm。两方向 FWHM、该谱点的残余焦移及其对焦宽的影响待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1200",
+                    "source_id": "device-shrestha_pmc_fig5_2018",
+                    "location": "Fig. 5a、b 第 1 列，1200 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.8 Fig. 5 图注",
+                        "anchor": "#page=8"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1300 nm 双方向剖面",
+                    "value": "横向与纵向截线对照理想 Airy 斑",
+                    "conditions": "Fig. 5a、b 第 2 列。水平蓝线、垂直红线、理想 Airy 黑虚线，横坐标 μm，纵坐标为归一化强度。显微图标尺 5 μm。两方向 FWHM、该谱点的残余焦移及其对焦宽的影响待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1300",
+                    "source_id": "device-shrestha_pmc_fig5_2018",
+                    "location": "Fig. 5a、b 第 2 列，1300 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.8 Fig. 5 图注",
+                        "anchor": "#page=8"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1400 nm 双方向剖面",
+                    "value": "横向与纵向截线对照理想 Airy 斑",
+                    "conditions": "Fig. 5a、b 第 3 列。水平蓝线、垂直红线、理想 Airy 黑虚线，横坐标 μm，纵坐标为归一化强度。显微图标尺 5 μm。两方向 FWHM、该谱点的残余焦移及其对焦宽的影响待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1400",
+                    "source_id": "device-shrestha_pmc_fig5_2018",
+                    "location": "Fig. 5a、b 第 3 列，1400 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.8 Fig. 5 图注",
+                        "anchor": "#page=8"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1500 nm 双方向剖面",
+                    "value": "横向与纵向截线对照理想 Airy 斑",
+                    "conditions": "Fig. 5a、b 第 4 列。水平蓝线、垂直红线、理想 Airy 黑虚线，横坐标 μm，纵坐标为归一化强度。显微图标尺 5 μm。两方向 FWHM、该谱点的残余焦移及其对焦宽的影响待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1500",
+                    "source_id": "device-shrestha_pmc_fig5_2018",
+                    "location": "Fig. 5a、b 第 4 列，1500 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.8 Fig. 5 图注",
+                        "anchor": "#page=8"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B · 1600 nm 双方向剖面",
+                    "value": "横向与纵向截线对照理想 Airy 斑",
+                    "conditions": "Fig. 5a、b 第 5 列。水平蓝线、垂直红线、理想 Airy 黑虚线，横坐标 μm，纵坐标为归一化强度。显微图标尺 5 μm。两方向 FWHM、该谱点的残余焦移及其对焦宽的影响待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b_1600",
+                    "source_id": "device-shrestha_pmc_fig5_2018",
+                    "location": "Fig. 5a、b 第 5 列，1600 nm",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.8 Fig. 5 图注",
+                        "anchor": "#page=8"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1A 带内焦宽对照",
+                    "value": "Fig. 5e 实测 FWHM 与 λ/(2NA) 参考线",
+                    "conditions": "M1A 使用 800 nm 高的结构库，图中 FWHM 以 μm 表示。作者指出 M1A 有些波长的焦斑略宽于衍射参考。未印出逐波长 FWHM、误差或将焦宽变化归因于残余色差的定量对照。",
+                    "record_id": "shrestha2018_m1a",
+                    "study_id": "shrestha2018",
+                    "source_id": "device-shrestha_pmc_fig5_2018",
+                    "location": "Fig. 5e，蓝色 M1A 及直线参考",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 pp.7–8，实测焦斑宽度与参考公式",
+                        "anchor": "#page=7"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B 带内焦宽对照",
+                    "value": "Fig. 5e 实测 FWHM 与 λ/(2NA) 参考线",
+                    "conditions": "M1B 使用 1400 nm 高的结构库，图中 FWHM 以 μm 表示。作者概括采用 1400 nm 高结构库的镜片在工作波段内焦宽达到或接近衍射参考。未印出逐波长 FWHM、误差或将焦宽变化归因于残余色差的定量对照。",
+                    "record_id": "shrestha2018_m1b",
+                    "study_id": "shrestha2018",
+                    "source_id": "device-shrestha_pmc_fig5_2018",
+                    "location": "Fig. 5e，红色 M1B 及直线参考",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 pp.7–8，实测焦斑宽度与参考公式",
+                        "anchor": "#page=7"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 带内焦宽对照",
+                    "value": "Fig. 5e 实测 FWHM 与 λ/(2NA) 参考线",
+                    "conditions": "M2 使用 1400 nm 高的结构库，图中 FWHM 以 μm 表示。作者概括采用 1400 nm 高结构库的镜片在工作波段内焦宽达到或接近衍射参考。未印出逐波长 FWHM、误差或将焦宽变化归因于残余色差的定量对照。",
+                    "record_id": "shrestha2018_m2",
+                    "study_id": "shrestha2018",
+                    "source_id": "device-shrestha_pmc_fig5_2018",
+                    "location": "Fig. 5e，绿色 M2 及直线参考",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 pp.7–8，实测焦斑宽度与参考公式",
+                        "anchor": "#page=7"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M3 带内焦宽对照",
+                    "value": "Fig. 5e 实测 FWHM 与 λ/(2NA) 参考线",
+                    "conditions": "M3 使用 1400 nm 高的结构库，图中 FWHM 以 μm 表示。作者概括采用 1400 nm 高结构库的镜片在工作波段内焦宽达到或接近衍射参考。未印出逐波长 FWHM、误差或将焦宽变化归因于残余色差的定量对照。",
+                    "record_id": "shrestha2018_m3",
+                    "study_id": "shrestha2018",
+                    "source_id": "device-shrestha_pmc_fig5_2018",
+                    "location": "Fig. 5e，黑色 M3 及直线参考",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 pp.7–8，实测焦斑宽度与参考公式",
+                        "anchor": "#page=7"
+                      }
+                    ]
                   }
                 ]
               },
@@ -16072,6 +16908,85 @@
                     "source_id": "device-wang_reflect_2017",
                     "location": "主文 p.6 Fig. 4d 图注及左栏末段，三个 NA 与最大效率的对应次序",
                     "anchor": "#page=6"
+                  },
+                  {
+                    "kind": "Shrestha · M1A 实测聚焦效率",
+                    "value": "焦区功率／同口径裸石英处的参考功率",
+                    "conditions": "M1A 的效率在 Fig. 5d 给出曲线。分子在焦面用光阑取光。正文称圆半径为数倍 FWHM，Methods 给 3–5 倍 FWHM，未明确该倍数对应半径或直径。逐色设置、绝对功率与效率表待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1a",
+                    "source_id": "device-shrestha_pmc_pdf_2018",
+                    "location": "主文 p.10 Optical characterization，光阑、裸石英入射参考及 focused/incident",
+                    "anchor": "#page=10",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.7 承接 p.6 的效率定义，圆孔半径和 FWHM",
+                        "anchor": "#page=7"
+                      },
+                      {
+                        "source_id": "device-shrestha_pmc_fig5_2018",
+                        "location": "Fig. 5d，M1A 系列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B 实测聚焦效率",
+                    "value": "焦区功率／同口径裸石英处的参考功率",
+                    "conditions": "M1B 的效率在 Fig. 5d 给出曲线。分子在焦面用光阑取光。正文称圆半径为数倍 FWHM，Methods 给 3–5 倍 FWHM，未明确该倍数对应半径或直径。逐色设置、绝对功率与效率表待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b",
+                    "source_id": "device-shrestha_pmc_pdf_2018",
+                    "location": "主文 p.10 Optical characterization，光阑、裸石英入射参考及 focused/incident",
+                    "anchor": "#page=10",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.7 承接 p.6 的效率定义，圆孔半径和 FWHM",
+                        "anchor": "#page=7"
+                      },
+                      {
+                        "source_id": "device-shrestha_pmc_fig5_2018",
+                        "location": "Fig. 5d，M1B 系列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 实测聚焦效率",
+                    "value": "焦区功率／同口径裸石英处的参考功率",
+                    "conditions": "M2 的效率在 Fig. 5d 给出曲线。分子在焦面用光阑取光。正文称圆半径为数倍 FWHM，Methods 给 3–5 倍 FWHM，未明确该倍数对应半径或直径。逐色设置、绝对功率与效率表待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2",
+                    "source_id": "device-shrestha_pmc_pdf_2018",
+                    "location": "主文 p.10 Optical characterization，光阑、裸石英入射参考及 focused/incident",
+                    "anchor": "#page=10",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.7 承接 p.6 的效率定义，圆孔半径和 FWHM",
+                        "anchor": "#page=7"
+                      },
+                      {
+                        "source_id": "device-shrestha_pmc_fig5_2018",
+                        "location": "Fig. 5d，M2 系列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M3 效率装置的收集孔径",
+                    "value": "Fig. 5d 省略 M3",
+                    "conditions": "作者说明 M3 的 NA 超出测量装置，因此没有给出这只实物的聚焦效率。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m3",
+                    "source_id": "device-shrestha_pmc_fig5_2018",
+                    "location": "Fig. 5d 的三条曲线",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_pdf_2018",
+                        "location": "主文 p.8 Fig. 5 图注对 M3 的说明",
+                        "anchor": "#page=8"
+                      }
+                    ]
                   }
                 ]
               },
@@ -16304,11 +17219,16 @@
                     "source_id": "device-ndao_fishnet_pdf_2020",
                     "location": "pp.2、4–5，Strehl 定义及 Fig. 4f 左轴",
                     "anchor": "#page=5"
+                  },
+                  {
+                    "source_id": "device-shrestha_pmc_pdf_2018",
+                    "location": "主文 p.8 Fig. 5f 相邻正文对 M1B、M2 的判据",
+                    "anchor": "#page=8"
                   }
                 ],
                 "why": "在相同能量归一和对应焦面比较峰值，可以检验带内焦斑质量。",
-                "requirement": "注明理想参考、归一化能量范围和评价面。要求所有通道达标时还需各通道判据。",
-                "gap": "一篇论文的带内概括缺各点及重复样本统计，容许色差和任务阈值需另有出处。",
+                "requirement": "注明理想参考、归一化能量范围和评价面。要求所有通道达标时还需各通道判据。 Shrestha 以 Strehl 大于 0.8 说明焦斑达到其衍射极限判据。",
+                "gap": "一篇论文的带内概括缺各点及重复样本统计，容许色差和任务阈值需另有出处。 M2 在 1.4 μm 的绿色方点贴近判据线，正文的严格界限尚缺原始数表消歧。",
                 "results": [
                   {
                     "kind": "Ndao · 作者由实测归纳",
@@ -16319,6 +17239,70 @@
                     "source_id": "device-ndao_fishnet_pdf_2020",
                     "location": "p.2 正文首部实验 Strehl 概括，pp.4–5 定义与 Fig. 4f 左轴",
                     "anchor": "#page=5"
+                  },
+                  {
+                    "kind": "Shrestha · M1A 实测焦斑的 Strehl",
+                    "value": "由实测计算，给出曲线",
+                    "conditions": "M1A 只保留蓝色曲线及坐标。 原文未给原始二维焦斑和等功率归一细节。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1a",
+                    "source_id": "device-shrestha_pmc_pdf_2018",
+                    "location": "主文 p.8 Fig. 5f 图注及左栏首段",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_fig5_2018",
+                        "location": "Fig. 5f，图例见面板 c"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M1B 实测焦斑的 Strehl",
+                    "value": "正文报告带内 >0.8",
+                    "conditions": "红色曲线与作者的带内文字界限分别记录，没有将 0.8 录成单个谱点值。 原文未给原始二维焦斑和等功率归一细节。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m1b",
+                    "source_id": "device-shrestha_pmc_pdf_2018",
+                    "location": "主文 p.8 Fig. 5f 图注及左栏首段",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_fig5_2018",
+                        "location": "Fig. 5f，图例见面板 c"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M2 实测焦斑的 Strehl",
+                    "value": "正文报告带内 >0.8；1.4 μm 图点贴近 0.8",
+                    "conditions": "Fig. 5f 在 1.4 μm 的绿色方点中心略低于 0.8 刻度。缺原始数组与精度，无法核实每个谱点均严格达标。 原文未给原始二维焦斑和等功率归一细节。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m2",
+                    "source_id": "device-shrestha_pmc_pdf_2018",
+                    "location": "主文 p.8 Fig. 5f 图注及左栏首段",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_fig5_2018",
+                        "location": "Fig. 5f，图例见面板 c"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Shrestha · M3 实测焦斑的 Strehl",
+                    "value": "作者未给 M3 的 Strehl",
+                    "conditions": "作者在图注将省略归因于本研究对高 NA 镜的 Strehl 评价适用范围。 原文未给原始二维焦斑和等功率归一细节。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_m3",
+                    "source_id": "device-shrestha_pmc_pdf_2018",
+                    "location": "主文 p.8 Fig. 5f 图注及左栏首段",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-shrestha_pmc_fig5_2018",
+                        "location": "Fig. 5f，图例见面板 c"
+                      }
+                    ]
                   }
                 ]
               },
@@ -16872,6 +17856,229 @@
                         "anchor": "#page=8"
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "virtual-focus",
+                "name": "发散镜的虚焦点与反向扫描",
+                "importance": "关键项",
+                "why": "虚焦位置反映出射波前的发散程度。明确虚焦方向和距离才能跨波长比较。",
+                "requirement": "按任务指定虚焦点的参考位置和允许偏差。记录参考面、扫描方向、设计距离的符号或绝对值约定。",
+                "gap": "Shrestha 的虚焦场给出十个谱点的图，缺逐色峰位、误差及虚焦偏移对焦宽的影响。",
+                "basis": "据实际发散镜的轴向与横向虚焦场整理。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§X，Fig. S10 与图注"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "Shrestha · 发散实物的虚焦设计",
+                    "value": "D=100 μm，设计虚焦距绝对值 50 μm，NA≈0.7",
+                    "conditions": "§X 说明工作带宽约 270 nm。测量系统朝样品移动，以扫描发散波前的虚焦斑。设计距离取作者的正值大小，右列 x–y 斑的确切取面方式待核。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_diverging",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§X Fig. S10 图注，D、f、NA、工作带宽和扫描方向"
+                  },
+                  {
+                    "kind": "Shrestha · 1390 nm 发散实物虚焦场",
+                    "value": "实测 x–z 和 x–y 图",
+                    "conditions": "第 1 行。轴向图横坐标 0–90 μm，首行标出 8 μm 横向范围。红虚线可用于对照图像，缺该色最大值的精确虚焦位置。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_diverging_1390",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§X Fig. S10，word/media/image13.png 第 1 行，λ=1390 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1420 nm 发散实物虚焦场",
+                    "value": "实测 x–z 和 x–y 图",
+                    "conditions": "第 2 行。轴向图横坐标 0–90 μm，首行标出 8 μm 横向范围。红虚线可用于对照图像，缺该色最大值的精确虚焦位置。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_diverging_1420",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§X Fig. S10，word/media/image13.png 第 2 行，λ=1420 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1450 nm 发散实物虚焦场",
+                    "value": "实测 x–z 和 x–y 图",
+                    "conditions": "第 3 行。轴向图横坐标 0–90 μm，首行标出 8 μm 横向范围。红虚线可用于对照图像，缺该色最大值的精确虚焦位置。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_diverging_1450",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§X Fig. S10，word/media/image13.png 第 3 行，λ=1450 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1480 nm 发散实物虚焦场",
+                    "value": "实测 x–z 和 x–y 图",
+                    "conditions": "第 4 行。轴向图横坐标 0–90 μm，首行标出 8 μm 横向范围。红虚线可用于对照图像，缺该色最大值的精确虚焦位置。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_diverging_1480",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§X Fig. S10，word/media/image13.png 第 4 行，λ=1480 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1510 nm 发散实物虚焦场",
+                    "value": "实测 x–z 和 x–y 图",
+                    "conditions": "第 5 行。轴向图横坐标 0–90 μm，首行标出 8 μm 横向范围。红虚线可用于对照图像，缺该色最大值的精确虚焦位置。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_diverging_1510",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§X Fig. S10，word/media/image13.png 第 5 行，λ=1510 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1540 nm 发散实物虚焦场",
+                    "value": "实测 x–z 和 x–y 图",
+                    "conditions": "第 6 行。轴向图横坐标 0–90 μm，首行标出 8 μm 横向范围。红虚线可用于对照图像，缺该色最大值的精确虚焦位置。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_diverging_1540",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§X Fig. S10，word/media/image13.png 第 6 行，λ=1540 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1570 nm 发散实物虚焦场",
+                    "value": "实测 x–z 和 x–y 图",
+                    "conditions": "第 7 行。轴向图横坐标 0–90 μm，首行标出 8 μm 横向范围。红虚线可用于对照图像，缺该色最大值的精确虚焦位置。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_diverging_1570",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§X Fig. S10，word/media/image13.png 第 7 行，λ=1570 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1600 nm 发散实物虚焦场",
+                    "value": "实测 x–z 和 x–y 图",
+                    "conditions": "第 8 行。轴向图横坐标 0–90 μm，首行标出 8 μm 横向范围。红虚线可用于对照图像，缺该色最大值的精确虚焦位置。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_diverging_1600",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§X Fig. S10，word/media/image13.png 第 8 行，λ=1600 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1630 nm 发散实物虚焦场",
+                    "value": "实测 x–z 和 x–y 图",
+                    "conditions": "第 9 行。轴向图横坐标 0–90 μm，首行标出 8 μm 横向范围。红虚线可用于对照图像，缺该色最大值的精确虚焦位置。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_diverging_1630",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§X Fig. S10，word/media/image13.png 第 9 行，λ=1630 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1660 nm 发散实物虚焦场",
+                    "value": "实测 x–z 和 x–y 图",
+                    "conditions": "第 10 行。轴向图横坐标 0–90 μm，首行标出 8 μm 横向范围。红虚线可用于对照图像，缺该色最大值的精确虚焦位置。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_diverging_1660",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§X Fig. S10，word/media/image13.png 第 10 行，λ=1660 nm"
+                  }
+                ]
+              },
+              {
+                "id": "compound-focus",
+                "name": "多片组合的近轴焦距和逐色焦场",
+                "importance": "条件项",
+                "why": "单片焦距、元件间隔及系统主面影响镜组的有效焦距和后焦位置。",
+                "requirement": "登记镜片处方、间隔和焦距定义。有独立的逐色强度或成像证据时，再判断波长相关焦移或成像性能。",
+                "gap": "Shrestha 双镜模型缺实物轴扫、带内逐色峰位、像面配准及系统 MTF。",
+                "basis": "据作者的近轴公式、光线示意和偶极传播计算整理。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§VIII，近轴公式及 Fig. S8a、b"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "Shrestha · 双镜组近轴有效焦距",
+                    "value": "412 μm（作者近轴计算）",
+                    "conditions": "每片设计 D=200 μm、f=800 μm，间隔 s=50 μm。作者按 1/F=2/f−s/f² 给出整组有效焦距；模型中逐色最大强度的位置和镜组后焦距需另行核实。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_doublet_model",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§VIII 近轴公式、Fig. S8a 和图注，整组 focal length"
+                  },
+                  {
+                    "kind": "Shrestha · 1200 nm 双镜组模拟",
+                    "value": "偶极模型的轴向强度分布",
+                    "conditions": "Fig. S8b 第 1 行。两片相同正镜间隔 50 μm；图中轴向坐标从 200 到 500 μm。未给该色数值峰位、轴向参考原点或对应实物焦场。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_doublet_model_1200",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§VIII Fig. S8b，word/media/image10.png 第 1 行，λ=1200 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1250 nm 双镜组模拟",
+                    "value": "偶极模型的轴向强度分布",
+                    "conditions": "Fig. S8b 第 2 行。两片相同正镜间隔 50 μm；图中轴向坐标从 200 到 500 μm。未给该色数值峰位、轴向参考原点或对应实物焦场。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_doublet_model_1250",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§VIII Fig. S8b，word/media/image10.png 第 2 行，λ=1250 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1300 nm 双镜组模拟",
+                    "value": "偶极模型的轴向强度分布",
+                    "conditions": "Fig. S8b 第 3 行。两片相同正镜间隔 50 μm；图中轴向坐标从 200 到 500 μm。未给该色数值峰位、轴向参考原点或对应实物焦场。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_doublet_model_1300",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§VIII Fig. S8b，word/media/image10.png 第 3 行，λ=1300 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1350 nm 双镜组模拟",
+                    "value": "偶极模型的轴向强度分布",
+                    "conditions": "Fig. S8b 第 4 行。两片相同正镜间隔 50 μm；图中轴向坐标从 200 到 500 μm。未给该色数值峰位、轴向参考原点或对应实物焦场。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_doublet_model_1350",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§VIII Fig. S8b，word/media/image10.png 第 4 行，λ=1350 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1400 nm 双镜组模拟",
+                    "value": "偶极模型的轴向强度分布",
+                    "conditions": "Fig. S8b 第 5 行。两片相同正镜间隔 50 μm；图中轴向坐标从 200 到 500 μm。未给该色数值峰位、轴向参考原点或对应实物焦场。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_doublet_model_1400",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§VIII Fig. S8b，word/media/image10.png 第 5 行，λ=1400 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1450 nm 双镜组模拟",
+                    "value": "偶极模型的轴向强度分布",
+                    "conditions": "Fig. S8b 第 6 行。两片相同正镜间隔 50 μm；图中轴向坐标从 200 到 500 μm。未给该色数值峰位、轴向参考原点或对应实物焦场。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_doublet_model_1450",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§VIII Fig. S8b，word/media/image10.png 第 6 行，λ=1450 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1500 nm 双镜组模拟",
+                    "value": "偶极模型的轴向强度分布",
+                    "conditions": "Fig. S8b 第 7 行。两片相同正镜间隔 50 μm；图中轴向坐标从 200 到 500 μm。未给该色数值峰位、轴向参考原点或对应实物焦场。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_doublet_model_1500",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§VIII Fig. S8b，word/media/image10.png 第 7 行，λ=1500 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1550 nm 双镜组模拟",
+                    "value": "偶极模型的轴向强度分布",
+                    "conditions": "Fig. S8b 第 8 行。两片相同正镜间隔 50 μm；图中轴向坐标从 200 到 500 μm。未给该色数值峰位、轴向参考原点或对应实物焦场。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_doublet_model_1550",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§VIII Fig. S8b，word/media/image10.png 第 8 行，λ=1550 nm"
+                  },
+                  {
+                    "kind": "Shrestha · 1600 nm 双镜组模拟",
+                    "value": "偶极模型的轴向强度分布",
+                    "conditions": "Fig. S8b 第 9 行。两片相同正镜间隔 50 μm；图中轴向坐标从 200 到 500 μm。未给该色数值峰位、轴向参考原点或对应实物焦场。",
+                    "study_id": "shrestha2018",
+                    "record_id": "shrestha2018_doublet_model_1600",
+                    "source_id": "device-shrestha_pmc_si_2018",
+                    "location": "§VIII Fig. S8b，word/media/image10.png 第 9 行，λ=1600 nm"
                   }
                 ]
               }
