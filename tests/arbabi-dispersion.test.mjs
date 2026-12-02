@@ -11,8 +11,8 @@ const row=id=>rows.find(item=>item.id==='arbabi2017dispersion_'+id);
 const sweep=Array.from({length:15},(_,i)=>1450+10*i);
 
 test('Arbabi 2017 preserves seven measured spectra and separates the model libraries',()=>{
- assert.equal(rows.length,123);
- assert.equal(new Set(rows.map(item=>item.specimen_id)).size,18);
+ assert.equal(rows.length,124);
+ assert.equal(new Set(rows.map(item=>item.specimen_id)).size,19);
  assert.deepEqual(groupRows(rows).map(group=>group.paper),['device-arbabi_dispersion_2017']);
  assert.ok(rows.every(item=>!hasVisibleLight(lens,item)));
  const specimens=['small_hyper','small_ordinary','small_zero','small_positive','large_ordinary','large_sigma300','large_sigma50'];
@@ -54,4 +54,29 @@ test('Arbabi 500 μm methods retain fixed-plane image evidence and the reference
  assert.equal(efficiency.normalization_reference_wavelength_nm,1520);
  assert.deepEqual(efficiency.relative_efficiency_band_range_pct,[50,60]);
  for(const id of ['large_sigma300_summary','large_sigma50_summary'])assert.equal(row(id).values.efficiency_protocol,undefined);
+});
+
+test('Arbabi application results link to the measured mirror or the unresolved comparison',()=>{
+ const requirements=JSON.parse(readFileSync(new URL('../data/application_requirements.json',import.meta.url)));
+ const task=requirements.applications.find(app=>app.id==='beam').tasks.find(task=>task.id==='near-ir-achromatic-focus');
+ const readings=task.metrics.flatMap(metric=>metric.results).filter(result=>result.study_id==='arbabi2017dispersion');
+ assert.equal(readings.length,64);
+ const linked=new Set(readings.map(result=>result.record_id));
+ assert.equal(linked.size,53);
+ for(const wavelength of sweep){
+  for(const specimen of ['small_zero','large_sigma300','large_sigma50']){
+   const record=row(specimen+'_'+wavelength);
+   assert.ok(linked.has(record.id));
+   assert.equal(record.values.lattice_period_nm.value,740);
+   assert.equal(record.values.design_dispersion_weight_sigma_nm.value,specimen==='large_sigma50'?50:300);
+   if(specimen==='small_zero')assert.equal(record.values.na.calculation_origin,'atlas');
+   else assert.equal(record.values.fixed_psf_plane_um.value,850);
+  }
+ }
+ const bandwidth=row('large_bandwidth_comparison').values;
+ assert.deepEqual([bandwidth.operation_bandwidth_ratio.value,bandwidth.operation_bandwidth_ratio.criterion_operator,bandwidth.operation_bandwidth_ratio.criterion_value],[3,'>',0.6]);
+ assert.equal(bandwidth.chromatic_dispersion_reduction_factor.value,5);
+ assert.equal(bandwidth.efficiency_protocol,undefined);
+ assert.equal(row('large_efficiency').values.efficiency_collection_diameter_um.value,40);
+ assert.ok(!linked.has(row('large_ordinary_summary').id));
 });
