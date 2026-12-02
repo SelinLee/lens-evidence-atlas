@@ -2474,15 +2474,17 @@
         "source": "arbabi_dispersion_2017",
         "record": "arbabi2017dispersion_large_sigma300_summary",
         "metrics": [
-          "diameter_um",
-          "design_focal_um"
+          "fixed_psf_plane_um",
+          "chromatic",
+          "strehl"
         ],
         "needs": [
           {
-            "application": "unspecified",
-            "stage": "unspecified",
-            "location": "摘要，Fig. 5",
-            "need": "以低色散聚焦反射镜验证带宽扩展，未为该配置指定最终成像或检测终端。"
+            "application": "beam",
+            "stage": "component",
+            "source": "arbabi_dispersion_2017",
+            "location": "PDF pp.1、6–7，Fig. 5b、d–g 及 Conclusion；补件 S13–S14",
+            "need": "验证近红外反射镜在多个波长对固定接收面聚焦，并与普通衍射镜比较带宽。另测的衍射光栅及其效率属于独立实验。"
           }
         ]
       },
@@ -3877,7 +3879,12 @@
       "device-shrestha_pmc_si_2018": "Shrestha 等 · 正式补件",
       "device-shrestha_pmc_fig3_2018": "Fig. 3 · M1A 与 M1B",
       "device-shrestha_pmc_fig4_2018": "Fig. 4 · M2 与 M3",
-      "device-shrestha_pmc_fig5_2018": "Fig. 5 · 四只会聚镜的性能"
+      "device-shrestha_pmc_fig5_2018": "Fig. 5 · 四只会聚镜的性能",
+      "device-arbabi_dispersion_2017": "Arbabi 等 · Optica 正式版",
+      "device-arbabi_dispersion_si_2017": "Arbabi 等 · 正式补件",
+      "device-arbabi_dispersion_preprint_2017": "Arbabi 等 · 馆藏作者稿",
+      "device-arbabi_dispersion_thesis_2017": "Ehsan Arbabi · 博士论文",
+      "device-arbabi_dispersion_files_2017": "CaltechAUTHORS · 文件清单"
     },
     "applications": [
       {
@@ -15378,6 +15385,392 @@
                         "anchor": "#page=10"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Arbabi · 轴扫与中心剖面",
+                    "value": "1450–1590 nm，每 10 nm 一幅，共 15 幅",
+                    "conditions": "S10c 的红色竖虚线为设计 z=650 μm，S11c 为相应的一维轴向剖面。作者以 Fourier 变换上采样显示。缺实际 z 步进、三维原始样本及逐色最大值。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_summary",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c，15 行轴向场",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c，实测 z 剖面",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.1 右栏，Fourier up-sampling",
+                        "anchor": "#page=1"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm 的实测固定面",
+                    "value": "镜面外 z=850 μm，D=500 μm，NA≈0.28",
+                    "conditions": "Fig. S13b 的二维焦斑和 x 截线在十五个波长共享同一物理面。该列也给出轴向图。 对照镜见 S13a。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_summary",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 与 a 的固定面说明",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5f、g 及镜面到指定焦面的距离",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm 的实测固定面",
+                    "value": "镜面外 z=850 μm，D=500 μm，NA≈0.28",
+                    "conditions": "Fig. S13c 的二维焦斑和 x 截线在十五个波长共享同一物理面。S13c 仅给固定面结果，焦距误差另见 S14b。 对照镜见 S13a。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_summary",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 与 a 的固定面说明",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5f、g 及镜面到指定焦面的距离",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1450 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 1 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1450",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 1 行，λ=1450 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 1 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1460 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 2 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1460",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 2 行，λ=1460 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 2 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1470 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 3 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1470",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 3 行，λ=1470 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 3 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1480 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 4 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1480",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 4 行，λ=1480 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 4 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1490 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 5 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1490",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 5 行，λ=1490 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 5 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1500 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 6 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1500",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 6 行，λ=1500 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 6 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1510 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 7 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1510",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 7 行，λ=1510 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 7 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1520 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 8 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1520",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 8 行，λ=1520 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 8 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1530 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 9 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1530",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 9 行，λ=1530 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 9 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1540 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 10 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1540",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 10 行，λ=1540 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 10 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1550 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 11 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1550",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 11 行，λ=1550 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 11 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1560 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 12 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1560",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 12 行，λ=1560 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 12 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1570 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 13 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1570",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 13 行，λ=1570 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 13 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1580 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 14 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1580",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 14 行，λ=1580 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 14 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 240 μm 镜 · 1590 nm 实测",
+                    "value": "轴向 x–z 图和中心 z 截线",
+                    "conditions": "Fig. S10c 与 S11c 第 15 行，以 z=650 μm 为设计参照。Fig. 5b 另绘 f 随波长的曲线。该色的数值峰位、逐色误差与 FWHM 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_1590",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.14 Fig. S10c 第 15 行，λ=1590 nm",
+                    "anchor": "#page=14",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.15 Fig. S11c 第 15 行",
+                        "anchor": "#page=15"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5b 蓝色空心方点",
+                        "anchor": "#page=6"
+                      }
+                    ]
                   }
                 ]
               },
@@ -15675,6 +16068,43 @@
                         "location": "Fig. 4c，M3"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Arbabi · 作者报告的色散降低倍数",
+                    "value": "相对常规衍射镜降低 5 倍",
+                    "conditions": "摘要给出焦距色散的总体比较；作者未提供该倍数的回归区间、逐镜斜率或逐谱点焦差。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_bandwidth_comparison",
+                    "source_id": "device-arbabi_dispersion_2017",
+                    "location": "主文 p.1 （期刊 p.625）摘要，five-fold reduction",
+                    "anchor": "#page=1",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5c、d，相对 850 μm 的模拟和实测焦距误差",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm 实测带内焦移曲线",
+                    "value": "以设计面 850 μm 为零参考",
+                    "conditions": "S14a 纵轴为焦距误差（μm），横轴为波长（nm）。同图普通负色散镜作对照。作者未提供逐色带符号误差表和精确极差。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_summary",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.18 Fig. S14a 焦距误差曲线",
+                    "anchor": "#page=18"
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm 实测带内焦移曲线",
+                    "value": "以设计面 850 μm 为零参考",
+                    "conditions": "S14b 纵轴为焦距误差（μm），横轴为波长（nm）。同图普通负色散镜作对照。作者未提供逐色带符号误差表和精确极差。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_summary",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.18 Fig. S14b 焦距误差曲线",
+                    "anchor": "#page=18"
                   }
                 ]
               },
@@ -16465,6 +16895,533 @@
                         "anchor": "#page=7"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1450 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 1 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。本波长也是主文 Fig. 5f–g 展示的五个示例之一。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1450",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 1 行，与 S13a 的 λ=1450 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1450 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 1 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1450",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 1 行，与 S13a 的 λ=1450 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1460 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 2 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1460",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 2 行，与 S13a 的 λ=1460 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1460 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 2 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1460",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 2 行，与 S13a 的 λ=1460 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1470 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 3 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1470",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 3 行，与 S13a 的 λ=1470 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1470 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 3 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1470",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 3 行，与 S13a 的 λ=1470 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1480 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 4 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。本波长也是主文 Fig. 5f–g 展示的五个示例之一。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1480",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 4 行，与 S13a 的 λ=1480 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1480 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 4 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1480",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 4 行，与 S13a 的 λ=1480 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1490 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 5 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1490",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 5 行，与 S13a 的 λ=1490 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1490 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 5 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1490",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 5 行，与 S13a 的 λ=1490 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1500 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 6 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1500",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 6 行，与 S13a 的 λ=1500 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1500 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 6 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1500",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 6 行，与 S13a 的 λ=1500 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1510 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 7 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1510",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 7 行，与 S13a 的 λ=1510 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1510 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 7 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1510",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 7 行，与 S13a 的 λ=1510 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1520 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 8 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。本波长也是主文 Fig. 5f–g 展示的五个示例之一。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1520",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 8 行，与 S13a 的 λ=1520 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1520 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 8 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1520",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 8 行，与 S13a 的 λ=1520 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1530 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 9 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1530",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 9 行，与 S13a 的 λ=1530 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1530 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 9 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1530",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 9 行，与 S13a 的 λ=1530 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1540 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 10 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1540",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 10 行，与 S13a 的 λ=1540 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1540 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 10 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1540",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 10 行，与 S13a 的 λ=1540 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1550 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 11 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1550",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 11 行，与 S13a 的 λ=1550 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1550 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 11 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1550",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 11 行，与 S13a 的 λ=1550 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1560 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 12 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。本波长也是主文 Fig. 5f–g 展示的五个示例之一。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1560",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 12 行，与 S13a 的 λ=1560 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1560 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 12 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1560",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 12 行，与 S13a 的 λ=1560 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1570 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 13 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1570",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 13 行，与 S13a 的 λ=1570 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1570 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 13 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1570",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 13 行，与 S13a 的 λ=1570 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1580 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 14 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1580",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 14 行，与 S13a 的 λ=1580 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1580 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 14 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1580",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 14 行，与 S13a 的 λ=1580 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm · 1590 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13b 第 15 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。本波长也是主文 Fig. 5f–g 展示的五个示例之一。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_1590",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13b 第 15 行，与 S13a 的 λ=1590 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14a 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm · 1590 nm 共同焦面实测",
+                    "value": "z=850 μm 二维光斑与 x 向剖面",
+                    "conditions": "S13c 第 15 行，与 S13a 中同波长常规镜直接对照。光斑标尺 2λ，剖面 x 以 λ 为单位，归一化强度以 a.u. 显示。 逐色宽度和带符号峰位留空。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_1590",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.17 Fig. S13c 第 15 行，与 S13a 的 λ=1590 nm 行对齐",
+                    "anchor": "#page=17",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14b 相对共同面的焦距误差",
+                        "anchor": "#page=18"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 固定面的常规镜对照",
+                    "value": "作者称常规镜仅在 1500–1550 nm 范围内合焦",
+                    "conditions": "在相同的 850 μm 接收面比较普通镜与低色散实物。主文对常规镜的合焦判读未另列阈值；该波段与按 Strehl >0.6 比较的工作带宽分别记录。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_summary",
+                    "source_id": "device-arbabi_dispersion_2017",
+                    "location": "主文 p.7 （期刊 p.631）左栏开头，普通镜的固定面合焦范围",
+                    "anchor": "#page=7",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.17 Fig. S13a–b，同波长固定面成像斑",
+                        "anchor": "#page=17"
+                      }
+                    ]
                   }
                 ]
               },
@@ -16495,7 +17452,7 @@
                   }
                 ],
                 "requirement": "比较时声明焦圈半径、功率参考面、光谱采样和聚合规则。作者没有给特定产品的合格门槛。",
-                "gap": "20 μm 一体镜的工作簿与讨论段归属有差异。100 μm 空气间隔镜的 19% 是补件报告均值，九点等权均值约 18.25%。",
+                "gap": "20 μm 一体镜的工作簿与讨论段归属有差异。100 μm 空气间隔镜的 19% 是补件报告均值，九点等权均值约 18.25%。 Arbabi 的效率曲线未标设计权重 σ，各色光阑所在的实际焦面和入射功率序列待核。",
                 "results": [
                   {
                     "kind": "焦面功率积分半径",
@@ -16987,6 +17944,62 @@
                         "anchor": "#page=8"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Arbabi · 以普通镜中心波长为参考的实测",
+                    "value": "整带约为参考效率的 50%–60%",
+                    "conditions": "常规 500 μm 镜在 1520 nm 的虹膜内探测功率为归一化分母；分子为该谱点低色散镜的虹膜内功率。Fig. 5e 没有标 σ，不能归给指定权重。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_efficiency",
+                    "source_id": "device-arbabi_dispersion_2017",
+                    "location": "主文 p.7 （期刊 p.631）Experimental results，50%–60% 与参考镜",
+                    "anchor": "#page=7",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.1 右栏 Measurement procedure 的归一化公式",
+                        "anchor": "#page=1"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_preprint_2017",
+                        "location": "作者稿 Fig. 5e 图注与归一化参考",
+                        "anchor": "#page=16"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 测功光阑",
+                    "value": "2 mm 物理直径，约 40 μm 物方等效直径",
+                    "conditions": "反射光经 50×、NA 0.5 物镜和 200 mm 筒镜。翻转镜将光送到虹膜与 Thorlabs S122C 探测头；光阑对各波长是否固定在 850 μm 待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_efficiency",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.1 右栏 Measurement procedure，iris 与探测器",
+                    "anchor": "#page=1",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.12 Fig. S8a 镜片测量光路",
+                        "anchor": "#page=12"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 归一化参照的作者估计",
+                    "value": "常规镜在 1520 nm 的绝对效率约 80%–90%",
+                    "conditions": "作者由元胞图、光栅测量和先前工作估计这一范围，未给单镜直接入射功率标定。本库未将估计区间与归一化曲线相乘。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_efficiency",
+                    "source_id": "device-arbabi_dispersion_2017",
+                    "location": "主文 p.7 （期刊 p.631）Experimental results，estimated reference efficiency",
+                    "anchor": "#page=7",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_thesis_2017",
+                        "location": "学位论文 PDF p.119，Fig. 4.6 的效率归一化与估计",
+                        "anchor": "#page=119"
+                      }
+                    ]
                   }
                 ]
               },
@@ -17224,11 +18237,16 @@
                     "source_id": "device-shrestha_pmc_pdf_2018",
                     "location": "主文 p.8 Fig. 5f 相邻正文对 M1B、M2 的判据",
                     "anchor": "#page=8"
+                  },
+                  {
+                    "source_id": "device-arbabi_dispersion_2017",
+                    "location": "主文 p.7 （期刊 p.631）Conclusion 末段，Strehl ratio >0.6",
+                    "anchor": "#page=7"
                   }
                 ],
                 "why": "在相同能量归一和对应焦面比较峰值，可以检验带内焦斑质量。",
-                "requirement": "注明理想参考、归一化能量范围和评价面。要求所有通道达标时还需各通道判据。 Shrestha 以 Strehl 大于 0.8 说明焦斑达到其衍射极限判据。",
-                "gap": "一篇论文的带内概括缺各点及重复样本统计，容许色差和任务阈值需另有出处。 M2 在 1.4 μm 的绿色方点贴近判据线，正文的严格界限尚缺原始数表消歧。",
+                "requirement": "注明理想参考、归一化能量范围和评价面。要求所有通道达标时还需各通道判据。 Shrestha 以 Strehl 大于 0.8 说明焦斑达到其衍射极限判据。 Arbabi 2017 按 Strehl 严格大于 0.6 判定这组聚焦镜的工作带宽。",
+                "gap": "一篇论文的带内概括缺各点及重复样本统计，容许色差和任务阈值需另有出处。 M2 在 1.4 μm 的绿色方点贴近判据线，正文的严格界限尚缺原始数表消歧。 Arbabi 两种设计的阈值交点、插值规则，以及从二维 MTF 到无量纲积分的参考分母待核。",
                 "results": [
                   {
                     "kind": "Ndao · 作者由实测归纳",
@@ -17301,6 +18319,48 @@
                       {
                         "source_id": "device-shrestha_pmc_fig5_2018",
                         "location": "Fig. 5f，图例见面板 c"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm 的作者计算",
+                    "value": "归一化二维 MTF 体积积分所得 Strehl 曲线",
+                    "conditions": "S14c 给常规镜和本镜的无量纲 Strehl 对波长（nm）。S13 的固定面焦斑可定位，S14 图注未明确 MTF 的取面与完整归一化。已核材料缺原始 PSF、二维 MTF 数组及方向频率表。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_summary",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.18 Fig. S14c 及图注的二维 MTF 算法",
+                    "anchor": "#page=18",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_thesis_2017",
+                        "location": "博士论文 Fig. 4.A14，二维 MTF 积分说明",
+                        "anchor": "#page=143"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_files_2017",
+                        "location": "文件条目 optica46625s001.PDF 与 1701.07178.pdf"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm 的作者计算",
+                    "value": "归一化二维 MTF 体积积分所得 Strehl 曲线",
+                    "conditions": "S14d 给常规镜和本镜的无量纲 Strehl 对波长（nm）。S13 的固定面焦斑可定位，S14 图注未明确 MTF 的取面与完整归一化。已核材料缺原始 PSF、二维 MTF 数组及方向频率表。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_summary",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.18 Fig. S14d 及图注的二维 MTF 算法",
+                    "anchor": "#page=18",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_thesis_2017",
+                        "location": "博士论文 Fig. 4.A14，二维 MTF 积分说明",
+                        "anchor": "#page=143"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_files_2017",
+                        "location": "文件条目 optica46625s001.PDF 与 1701.07178.pdf"
                       }
                     ]
                   }
@@ -17387,6 +18447,40 @@
                         "source_id": "device-ren_metafiber_pmc_2022",
                         "location": "主文 p.7 Discussion，空间采样影响",
                         "anchor": "#page=7"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=300 nm 的设计权重",
+                    "value": "反转高斯 σ=300 nm，中心波长 1520 nm",
+                    "conditions": "设计在 1450–1590 nm 取八个波长，相邻间隔 20 nm，比较复反射系数向量。σ 描述优化权重，两种设计另用 10 nm 间隔的谱点检查聚焦。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_summary",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.1 Simulation and design，八维反射向量与 σ 的选择",
+                    "anchor": "#page=1",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）右栏，两种低色散镜的 σ",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · σ=50 nm 的设计权重",
+                    "value": "反转高斯 σ=50 nm，中心波长 1520 nm",
+                    "conditions": "设计在 1450–1590 nm 取八个波长，相邻间隔 20 nm，比较复反射系数向量。σ 描述优化权重，两种设计另用 10 nm 间隔的谱点检查聚焦。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma50_summary",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.1 Simulation and design，八维反射向量与 σ 的选择",
+                    "anchor": "#page=1",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）右栏，两种低色散镜的 σ",
+                        "anchor": "#page=6"
                       }
                     ]
                   }
@@ -17642,6 +18736,23 @@
                         "anchor": "#page=19"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Arbabi · 实际反射结构与小口径设计",
+                    "value": "D=240 μm，f=650 μm，几何 NA≈0.182",
+                    "conditions": "参考波长 1520 nm。NA 由本库用空气中的圆形瞳半径 120 μm 和设计焦距计算。镜面方柱高 725 nm、晶格周期 740 nm；有效 NA 待实测。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_summary",
+                    "source_id": "device-arbabi_dispersion_2017",
+                    "location": "主文 p.6 （期刊 p.630）Fig. 5a、b，口径与标称焦距",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.4 （期刊 p.628）Fig. 3 及左栏，单元高度、晶格周期与材料",
+                        "anchor": "#page=4"
+                      }
+                    ]
                   }
                 ]
               },
@@ -17854,6 +18965,57 @@
                         "source_id": "device-wang_reflect_2017",
                         "location": "主文 p.8 Numerical simulation，柱面近似",
                         "anchor": "#page=8"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 实际元胞库的小镜模型",
+                    "value": "D=240 μm、f=650 μm",
+                    "conditions": "轴向强度按传播场计算并取轴上最大值。 1450 至 1590 nm 的传播面板以 10 nm 间隔展示。作者逐色峰位数表待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_small_zero_model",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.13 Fig. S9c 传播面板",
+                    "anchor": "#page=13",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5a，240 μm 模型的模拟焦距",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 实际元胞库的大镜模型",
+                    "value": "D=500 μm、f=850 μm",
+                    "conditions": "返回轴向分布、850 μm 面焦斑及 x 剖面。 1450 至 1590 nm 的传播面板以 10 nm 间隔展示。作者逐色峰位数表待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_sigma300_model",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.16 Fig. S12b 传播面板",
+                    "anchor": "#page=16",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.6 （期刊 p.630）Fig. 5c，500 μm 模型相对 850 μm 的模拟焦距误差",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Arbabi · 假想元胞库模型",
+                    "value": "D=500 μm、f=850 μm",
+                    "conditions": "元胞可独立控制相位和色散。Fig. 2c 另示小口径镜所需的群延迟，Fig. 2e、g 对应本模型。 1450 至 1590 nm 的传播面板以 10 nm 间隔展示。作者逐色峰位数表待核。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_ideal_zero",
+                    "source_id": "device-arbabi_dispersion_si_2017",
+                    "location": "补件 p.7 Fig. S3c 传播面板",
+                    "anchor": "#page=7",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_2017",
+                        "location": "主文 p.3 （期刊 p.627）Fig. 2e、g 与图注",
+                        "anchor": "#page=3"
                       }
                     ]
                   }
@@ -18079,6 +19241,46 @@
                     "record_id": "shrestha2018_doublet_model_1600",
                     "source_id": "device-shrestha_pmc_si_2018",
                     "location": "§VIII Fig. S8b，word/media/image10.png 第 9 行，λ=1600 nm"
+                  }
+                ]
+              },
+              {
+                "id": "relative-bandwidth",
+                "name": "在指定对照和判据下的带宽改善",
+                "importance": "关键项",
+                "why": "带宽增益取决于性能阈值和对照镜，可用于判断在同一任务中能接受多少谱段。",
+                "requirement": "注明作者的性能判据、对照镜和适用器件，有交点或端点数表时再核各自带宽。",
+                "gap": "Arbabi 只给近三倍总体结论。两种权重对应的精确带宽和相应阈值交点待核。",
+                "basis": "按原文使用 Strehl 和普通反射镜评价工作带宽的方法整理。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-arbabi_dispersion_2017",
+                    "location": "主文 p.7 （期刊 p.631）Conclusion 末段，约三倍及 Strehl 判据",
+                    "anchor": "#page=7"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "Arbabi · 按作者判据的工作带宽",
+                    "value": "接近常规镜的 3 倍，Strehl > 0.6",
+                    "conditions": "同口径 500 μm、设计焦距 850 μm。摘要和结论给出总体改善，S14c、d 分列两只低色散镜与常规镜。作者没有分别列出严格阈值的端点或两个独立的倍数。",
+                    "study_id": "arbabi2017dispersion",
+                    "record_id": "arbabi2017dispersion_large_bandwidth_comparison",
+                    "source_id": "device-arbabi_dispersion_2017",
+                    "location": "主文 p.7 （期刊 p.631）Conclusion 末段，工作带宽与阈值",
+                    "anchor": "#page=7",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-arbabi_dispersion_si_2017",
+                        "location": "补件 p.18 Fig. S14c–d，红色常规镜及两种低色散镜",
+                        "anchor": "#page=18"
+                      },
+                      {
+                        "source_id": "device-arbabi_dispersion_preprint_2017",
+                        "location": "作者稿 p.8 末段，Extended Data Fig. 11 与阈值",
+                        "anchor": "#page=8"
+                      }
+                    ]
                   }
                 ]
               }
