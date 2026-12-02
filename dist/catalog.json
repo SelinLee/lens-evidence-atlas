@@ -1648,8 +1648,8 @@
             "application": "beam",
             "stage": "component",
             "source": "lin_spdc_pmc_pdf_2025",
-            "location": "pp.6–7，Fig. 3b–e 图注；补件 §3",
-            "need": "NA 0.9 实物以 x 偏振采集五个波长的焦斑，分别报告 x、y 向宽度和焦区能量。",
+            "location": "pp.6–7，Fig. 3b–e 图注；补件 §3；p.6 Discussion 及补件 Discussions 1、4 Tables S2–S4",
+            "need": "NA 0.9 实物以 x 偏振采集五个波长的焦斑，分别报告 x、y 向宽度和焦区能量。 该实物采用 11.6 μm 补偿层。补件另外计算了十种扩孔方案，逐配置的几何见聚焦应用需求表。",
             "record": "lin2025_na09_650",
             "metrics": [
               "diameter_um",
@@ -1658,7 +1658,8 @@
               "wavelength_nm",
               "fwhm_x_um",
               "fwhm_y_um",
-              "efficiency_at_lambda_pct"
+              "efficiency_at_lambda_pct",
+              "dispersion_compensation_layer_thickness_um"
             ]
           }
         ]
@@ -3836,7 +3837,7 @@
       },
       "tang2020doublet": {
         "source": "tang_doublet_2020",
-        "record": "tang2020doublet_amd",
+        "record": "tang2020doublet_rgb",
         "metrics": [
           "diameter_um",
           "na",
@@ -3848,8 +3849,8 @@
             "application": "beam",
             "stage": "modeled",
             "source": "tang_doublet_pdf_2020",
-            "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2",
-            "need": "验证不同波长、不同入射角的固定面聚焦，对比水平位置、宽度及焦区能量。"
+            "location": "§3 Fig. 5a–d，印刷 pp.12214–12215",
+            "need": "评估 473、532、632.8 nm 在 0°、10°、20° 入射下的固定面聚焦及轴向分布。独立三色双片的逐色横向偏移与效率未列表。"
           },
           {
             "application": "micro",
@@ -21903,6 +21904,129 @@
                     "anchor": "#page=11"
                   }
                 ]
+              },
+              {
+                "id": "aperture-scaling",
+                "name": "放大口径所需的色散补偿层厚度",
+                "importance": "条件项",
+                "why": "同一焦距和 NA 下，单元库及台阶折射率差会改变所需的台阶数和层厚，影响加工选择。",
+                "requirement": "明确目标波段、介质、口径、NA 与焦距，并区分计算所需层厚和实际加工取值。作者未给应用可接受的最大层厚。",
+                "gap": "S2–S4 为十个几何方案，缺各方案的逐波长焦位、MTF、效率及实物表征。",
+                "basis": "作者的等宽台阶设计与实验工艺说明。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-lin_spdc_pmc_supplement_2025",
+                    "location": "正式补件 Supplementary Discussion 4，Tables S2–S4 及 Discussion 1 等宽台阶方案"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "Lin 2025 · S2 第 1 行 · 本文单元库",
+                    "value": "口径 103.4 μm，台阶 23 级，补偿层 33.76 μm",
+                    "conditions": "本文单元库，NA 约 0.9，f=25 μm。650–1000 nm 连续设计，表列外半径 51.7 μm，口径按 2R 换算。该配置的原始逐色焦位和像质数据待核。",
+                    "record_id": "lin2025_scale_s2_1",
+                    "study_id": "lin2025",
+                    "source_id": "device-lin_spdc_pmc_supplement_2025",
+                    "location": "正式补件 Discussion 4，Table S2 数据第 1 行，f、N、R、h1 列"
+                  },
+                  {
+                    "kind": "Lin 2025 · S2 第 2 行 · 本文单元库",
+                    "value": "口径 205.2 μm，台阶 49 级，补偿层 68.99 μm",
+                    "conditions": "本文单元库，NA 约 0.9，f=50 μm。650–1000 nm 连续设计，表列外半径 102.6 μm，口径按 2R 换算。该配置的原始逐色焦位和像质数据待核。",
+                    "record_id": "lin2025_scale_s2_2",
+                    "study_id": "lin2025",
+                    "source_id": "device-lin_spdc_pmc_supplement_2025",
+                    "location": "正式补件 Discussion 4，Table S2 数据第 2 行，f、N、R、h1 列"
+                  },
+                  {
+                    "kind": "Lin 2025 · S2 第 3 行 · 本文单元库",
+                    "value": "口径 411.4 μm，台阶 103 级，补偿层 140.75 μm",
+                    "conditions": "本文单元库，NA 约 0.9，f=100 μm。650–1000 nm 连续设计，表列外半径 205.7 μm，口径按 2R 换算。该配置的原始逐色焦位和像质数据待核。",
+                    "record_id": "lin2025_scale_s2_3",
+                    "study_id": "lin2025",
+                    "source_id": "device-lin_spdc_pmc_supplement_2025",
+                    "location": "正式补件 Discussion 4，Table S2 数据第 3 行，f、N、R、h1 列"
+                  },
+                  {
+                    "kind": "Lin 2025 · S3 第 1 行 · 高色散单元库",
+                    "value": "口径 103.4 μm，台阶 5 级，补偿层 28.81 μm",
+                    "conditions": "高色散单元库，NA 约 0.9，f=25 μm。650–1000 nm 连续设计，表列外半径 51.7 μm，口径按 2R 换算。该配置的原始逐色焦位和像质数据待核。",
+                    "record_id": "lin2025_scale_s3_1",
+                    "study_id": "lin2025",
+                    "source_id": "device-lin_spdc_pmc_supplement_2025",
+                    "location": "正式补件 Discussion 4，Table S3 数据第 1 行，f、N、R、h1 列"
+                  },
+                  {
+                    "kind": "Lin 2025 · S3 第 2 行 · 高色散单元库",
+                    "value": "口径 208.6 μm，台阶 12 级，补偿层 65.74 μm",
+                    "conditions": "高色散单元库，NA 约 0.9，f=50 μm。650–1000 nm 连续设计，表列外半径 104.3 μm，口径按 2R 换算。该配置的原始逐色焦位和像质数据待核。",
+                    "record_id": "lin2025_scale_s3_2",
+                    "study_id": "lin2025",
+                    "source_id": "device-lin_spdc_pmc_supplement_2025",
+                    "location": "正式补件 Discussion 4，Table S3 数据第 2 行，f、N、R、h1 列"
+                  },
+                  {
+                    "kind": "Lin 2025 · S3 第 3 行 · 高色散单元库",
+                    "value": "口径 411.2 μm，台阶 26 级，补偿层 135.70 μm",
+                    "conditions": "高色散单元库，NA 约 0.9，f=100 μm。650–1000 nm 连续设计，表列外半径 205.6 μm，口径按 2R 换算。该配置的原始逐色焦位和像质数据待核。",
+                    "record_id": "lin2025_scale_s3_3",
+                    "study_id": "lin2025",
+                    "source_id": "device-lin_spdc_pmc_supplement_2025",
+                    "location": "正式补件 Discussion 4，Table S3 数据第 3 行，f、N、R、h1 列"
+                  },
+                  {
+                    "kind": "Lin 2025 · S4 第 1 行 · 本文单元库",
+                    "value": "口径 786.6 μm，台阶 207 级，补偿层 334.2 μm",
+                    "conditions": "本文单元库，油浸 NA 1.45，Δn=0.9，f=104 μm。650–1000 nm 连续设计，表列外半径 393.3 μm，口径按 2R 换算。该配置的原始逐色焦位和像质数据待核。",
+                    "record_id": "lin2025_scale_s4_1",
+                    "study_id": "lin2025",
+                    "source_id": "device-lin_spdc_pmc_supplement_2025",
+                    "location": "正式补件 Discussion 4，Table S4 数据第 1 行，f、N、R、h1 列及 Δn 列"
+                  },
+                  {
+                    "kind": "Lin 2025 · S4 第 2 行 · 本文单元库",
+                    "value": "口径 786.6 μm，台阶 207 级，补偿层 130.8 μm",
+                    "conditions": "本文单元库，油浸 NA 1.45，Δn=2.3，f=104 μm。650–1000 nm 连续设计，表列外半径 393.3 μm，口径按 2R 换算。该配置的原始逐色焦位和像质数据待核。",
+                    "record_id": "lin2025_scale_s4_2",
+                    "study_id": "lin2025",
+                    "source_id": "device-lin_spdc_pmc_supplement_2025",
+                    "location": "正式补件 Discussion 4，Table S4 数据第 2 行，f、N、R、h1 列及 Δn 列"
+                  },
+                  {
+                    "kind": "Lin 2025 · S4 第 3 行 · 高色散单元库",
+                    "value": "口径 789.6 μm，台阶 55 级，补偿层 330.9 μm",
+                    "conditions": "高色散单元库，油浸 NA 1.45，Δn=0.9，f=104 μm。650–1000 nm 连续设计，表列外半径 394.8 μm，口径按 2R 换算。该配置的原始逐色焦位和像质数据待核。",
+                    "record_id": "lin2025_scale_s4_3",
+                    "study_id": "lin2025",
+                    "source_id": "device-lin_spdc_pmc_supplement_2025",
+                    "location": "正式补件 Discussion 4，Table S4 数据第 3 行，f、N、R、h1 列及 Δn 列"
+                  },
+                  {
+                    "kind": "Lin 2025 · S4 第 4 行 · 高色散单元库",
+                    "value": "口径 789.6 μm，台阶 55 级，补偿层 129.5 μm",
+                    "conditions": "高色散单元库，油浸 NA 1.45，Δn=2.3，f=104 μm。650–1000 nm 连续设计，表列外半径 394.8 μm，口径按 2R 换算。该配置的原始逐色焦位和像质数据待核。",
+                    "record_id": "lin2025_scale_s4_4",
+                    "study_id": "lin2025",
+                    "source_id": "device-lin_spdc_pmc_supplement_2025",
+                    "location": "正式补件 Discussion 4，Table S4 数据第 4 行，f、N、R、h1 列及 Δn 列"
+                  },
+                  {
+                    "kind": "Lin 2025 · NA 0.9 实物加工取值",
+                    "value": "台阶设计总高 11.76 μm，加工取值 11.6 μm",
+                    "conditions": "40.2 μm 口径，设计焦距 9.7 μm。FIB 刻蚀精度约 0.1 μm。作者将这只镜片的效率差异归于台阶加工偏差，未将损失量定量分解到每一级台阶或残余色差。",
+                    "record_id": "lin2025_na09_650",
+                    "study_id": "lin2025",
+                    "source_id": "device-lin_spdc_pmc_supplement_2025",
+                    "location": "正式补件 Supplementary Discussion 1，Fig. S2 前的等宽方案、FIB 加工取值两段",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-lin_spdc_pmc_pdf_2025",
+                        "anchor": "#page=6",
+                        "location": "p.6 左栏末段；Fig. 3a 的 SEM 及实测与 FDTD 效率讨论"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -24483,7 +24607,7 @@
           {
             "id": "off-axis-multicolor-focus",
             "title": "比较同一场点的多波长焦斑与横向色差",
-            "goal": "在共同的观察面、给定的入射角下，对照两个颜色的横坐标、焦斑宽度及能量。",
+            "goal": "在同一入射角和共同观察面比较各色焦斑的位置、宽度和能量，并记录原作实际给出的场点。",
             "metrics": [
               {
                 "id": "plane",
@@ -24491,25 +24615,16 @@
                 "importance": "条件项",
                 "why": "共同评价面固定了比较横向位置及焦斑的轴向坐标。",
                 "requirement": "分别注明设计焦面、评价面与各波长最佳焦位。",
-                "gap": "两组三色或双色模型均缺逐波长最佳 z 原表。",
-                "basis": "以原作固定焦面的模拟设置与 Table 2 为依据。",
+                "gap": "逐色最佳 z、各场角的轴向残差与定位误差待核。",
+                "basis": "原作 Fig. 5 模拟了独立三色双片的离轴聚焦。",
                 "basisRefs": [
                   {
                     "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义"
+                    "location": "印刷 pp.12214–12215 §3 Fig. 5a–d，三色双片的三个场角与共同观察面",
+                    "anchor": "#page=7"
                   }
                 ],
                 "results": [
-                  {
-                    "kind": "Tang 2020 · 473、532 nm",
-                    "value": "设计 40 μm，共同观察面 40.2 μm",
-                    "conditions": "从后超表面量起。波长分别参与本配置的相位匹配。逐色最佳焦位及轴向残差未列表。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
-                    "anchor": "#page=6"
-                  },
                   {
                     "kind": "Tang 2020 · 473、532、632.8 nm",
                     "value": "设计 40 μm，共同观察面 40.2 μm",
@@ -24518,7 +24633,8 @@
                     "record_id": "tang2020doublet_rgb",
                     "source_id": "device-tang_doublet_pdf_2020",
                     "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
-                    "anchor": "#page=7"
+                    "anchor": "#page=7",
+                    "overview": "473、532、632.8 nm 的三色模型在 40.2 μm 处评价。"
                   }
                 ]
               },
@@ -24528,77 +24644,16 @@
                 "importance": "条件项",
                 "why": "不同颜色的焦斑在同一场点错位会影响彩色图像的配准。",
                 "requirement": "指定参考通道、场角、评价面和允许的横向偏差。",
-                "gap": "作者未规定允许的横向色差阈值、坐标误差或模型采样精度。",
-                "basis": "以原作固定焦面的模拟设置与 Table 2 为依据。",
+                "gap": "三色双片的同场点横向位置缺数表。Table 2 对应另一套双色双片。",
+                "basis": "原作 Fig. 5 模拟了独立三色双片的离轴聚焦。",
                 "basisRefs": [
                   {
                     "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2"
+                    "location": "印刷 pp.12214–12215 §3 Fig. 5a–d，三色双片的三个场角与共同观察面",
+                    "anchor": "#page=7"
                   }
                 ],
-                "results": [
-                  {
-                    "kind": "Tang 2020 · N. · 0°",
-                    "value": "Δx = 0 μm（按原表精度）",
-                    "conditions": "本库计算。532 nm 的 x 为 0 μm，473 nm 的 x 为 0 μm，取前者减后者；同一场点、同一模型系列。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_0_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行，两个 X position 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · N. · 10°",
-                    "value": "Δx = +0.33 μm",
-                    "conditions": "本库计算。532 nm 的 x 为 5.32 μm，473 nm 的 x 为 4.99 μm，取前者减后者；同一场点、同一模型系列。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_10_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行，两个 X position 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · N. · 20°",
-                    "value": "Δx = +0.48 μm",
-                    "conditions": "本库计算。532 nm 的 x 为 10.37 μm，473 nm 的 x 为 9.89 μm，取前者减后者；同一场点、同一模型系列。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_20_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行，两个 X position 列",
-                    "overview": "20°、同一双色设计的 N. 系列横向色差 +0.48 μm",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · S. · 0°",
-                    "value": "Δx = 0 μm（按原表精度）",
-                    "conditions": "本库计算。532 nm 的 x 为 0 μm，473 nm 的 x 为 0 μm，取前者减后者；同一场点、同一模型系列。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_s_0_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行，两个 X position 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · S. · 10°",
-                    "value": "Δx = +0.01 μm",
-                    "conditions": "本库计算。532 nm 的 x 为 5.57 μm，473 nm 的 x 为 5.56 μm，取前者减后者；同一场点、同一模型系列。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_s_10_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行，两个 X position 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · S. · 20°",
-                    "value": "Δx = +0.02 μm",
-                    "conditions": "本库计算。532 nm 的 x 为 11.23 μm，473 nm 的 x 为 11.21 μm，取前者减后者；同一场点、同一模型系列。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_s_20_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行，两个 X position 列",
-                    "anchor": "#page=7"
-                  }
-                ]
+                "results": []
               },
               {
                 "id": "width",
@@ -24606,136 +24661,16 @@
                 "importance": "条件项",
                 "why": "在相同角度对照不同颜色的焦斑展宽。",
                 "requirement": "分别规定方向、场点和模型或实测依据。",
-                "gap": "没有逐场点实测焦斑、方向 MTF 或 Strehl。",
-                "basis": "以原作固定焦面的模拟设置与 Table 2 为依据。",
+                "gap": "三色双片缺逐场点、逐色横向 FWHM、方向 MTF 和 Strehl 数表。",
+                "basis": "原作 Fig. 5 模拟了独立三色双片的离轴聚焦。",
                 "basisRefs": [
                   {
                     "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2"
+                    "location": "印刷 pp.12214–12215 §3 Fig. 5a–d，三色双片的三个场角与共同观察面",
+                    "anchor": "#page=7"
                   }
                 ],
-                "results": [
-                  {
-                    "kind": "Tang 2020 · N. · 0° · 473 nm",
-                    "value": "661.9 nm",
-                    "conditions": "水平 x 向，x 线偏振入射，取原表对应模型的 FWHM。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_0_473",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行，473 nm 的 FWHM 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · N. · 0° · 532 nm",
-                    "value": "855.5 nm",
-                    "conditions": "水平 x 向，x 线偏振入射，取原表对应模型的 FWHM。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_0_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行，532 nm 的 FWHM 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · N. · 10° · 473 nm",
-                    "value": "707.2 nm",
-                    "conditions": "水平 x 向，x 线偏振入射，取原表对应模型的 FWHM。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_10_473",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行，473 nm 的 FWHM 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · N. · 10° · 532 nm",
-                    "value": "977.7 nm",
-                    "conditions": "水平 x 向，x 线偏振入射，取原表对应模型的 FWHM。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_10_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行，532 nm 的 FWHM 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · N. · 20° · 473 nm",
-                    "value": "793.2 nm",
-                    "conditions": "水平 x 向，x 线偏振入射，取原表对应模型的 FWHM。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_20_473",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行，473 nm 的 FWHM 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · N. · 20° · 532 nm",
-                    "value": "881.3 nm",
-                    "conditions": "水平 x 向，x 线偏振入射，取原表对应模型的 FWHM。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_20_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行，532 nm 的 FWHM 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · S. · 0° · 473 nm",
-                    "value": "720.4 nm",
-                    "conditions": "水平 x 向，x 线偏振入射，取原表对应模型的 FWHM。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_s_0_473",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行，473 nm 的 FWHM 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · S. · 0° · 532 nm",
-                    "value": "812 nm",
-                    "conditions": "水平 x 向，x 线偏振入射，取原表对应模型的 FWHM。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_s_0_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行，532 nm 的 FWHM 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · S. · 10° · 473 nm",
-                    "value": "735.2 nm",
-                    "conditions": "水平 x 向，x 线偏振入射，取原表对应模型的 FWHM。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_s_10_473",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行，473 nm 的 FWHM 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · S. · 10° · 532 nm",
-                    "value": "825 nm",
-                    "conditions": "水平 x 向，x 线偏振入射，取原表对应模型的 FWHM。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_s_10_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行，532 nm 的 FWHM 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · S. · 20° · 473 nm",
-                    "value": "754.9 nm",
-                    "conditions": "水平 x 向，x 线偏振入射，取原表对应模型的 FWHM。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_s_20_473",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行，473 nm 的 FWHM 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · S. · 20° · 532 nm",
-                    "value": "842.7 nm",
-                    "conditions": "水平 x 向，x 线偏振入射，取原表对应模型的 FWHM。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_s_20_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行，532 nm 的 FWHM 列",
-                    "anchor": "#page=7"
-                  }
-                ]
+                "results": []
               },
               {
                 "id": "power",
@@ -24743,74 +24678,62 @@
                 "importance": "条件项",
                 "why": "入射倾角会改变进入焦区的能量比例。",
                 "requirement": "明确积分区域、分母、偏振及入射角，再定义最低效率。",
-                "gap": "本文未列焦圈半径以及 S. 系列的效率。",
-                "basis": "以原作固定焦面的模拟设置与 Table 2 为依据。",
+                "gap": "三色双片缺逐色逐角聚焦效率、积分半径、功率分母和误差。",
+                "basis": "原作 Fig. 5 模拟了独立三色双片的离轴聚焦。",
                 "basisRefs": [
                   {
                     "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义"
+                    "location": "印刷 pp.12214–12215 §3 Fig. 5a–d，三色双片的三个场角与共同观察面",
+                    "anchor": "#page=7"
+                  }
+                ],
+                "results": []
+              },
+              {
+                "id": "phase-error",
+                "name": "前后表面相位匹配误差",
+                "importance": "条件项",
+                "why": "同一波长在两面的相位匹配共同影响纵向焦场，独立列出可核对多焦斑与波长的对应关系。",
+                "requirement": "给出波长和表面，分别报告目标相位与实现相位之间的 RMSE 及其单位。可接受的相位误差上限待任务定义。",
+                "gap": "这套三色设计未给相位误差与残余焦移、FWHM 或能量损失之间的定量换算。",
+                "basis": "作者分别报告前三个设计波长在双面结构上的相位误差。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-tang_doublet_pdf_2020",
+                    "anchor": "#page=6",
+                    "location": "印刷 p.12214 §3，Fig. 5a–c 前后关于三色双片的 RMSE 段；p.12215 Fig. 5"
                   }
                 ],
                 "results": [
                   {
-                    "kind": "Tang 2020 · N. · 0° · 473 nm",
-                    "value": "11.64%",
-                    "conditions": "作者给出焦斑中能量除以入射能量。积分半径未说明。",
+                    "kind": "Tang 2020 · 473 nm · 双片相位匹配",
+                    "value": "前表面 67.71°，后表面 80.36°",
+                    "conditions": "三色模型，逐表面比较所需相位与单元实现相位。作者观察到仅 532 nm 的纵向分布呈单焦点；横向色差和轴向峰位差仍缺数表。",
                     "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_0_473",
+                    "record_id": "tang2020doublet_rgb_473",
                     "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行，473 nm 的 Efficiency 列",
-                    "anchor": "#page=7"
+                    "anchor": "#page=6",
+                    "location": "印刷 p.12214 §3 三色双片 RMSE 段，473 nm 前后表面；p.12215 Fig. 5a、d"
                   },
                   {
-                    "kind": "Tang 2020 · N. · 0° · 532 nm",
-                    "value": "10.27%",
-                    "conditions": "作者给出焦斑中能量除以入射能量。积分半径未说明。",
+                    "kind": "Tang 2020 · 532 nm · 双片相位匹配",
+                    "value": "前表面 29.4°，后表面 57.42°",
+                    "conditions": "三色模型，逐表面比较所需相位与单元实现相位。作者观察到仅 532 nm 的纵向分布呈单焦点；横向色差和轴向峰位差仍缺数表。",
                     "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_0_532",
+                    "record_id": "tang2020doublet_rgb_532",
                     "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行，532 nm 的 Efficiency 列",
-                    "anchor": "#page=7"
+                    "anchor": "#page=6",
+                    "location": "印刷 p.12214 §3 三色双片 RMSE 段，532 nm 前后表面；p.12215 Fig. 5b、d"
                   },
                   {
-                    "kind": "Tang 2020 · N. · 10° · 473 nm",
-                    "value": "10.15%",
-                    "conditions": "作者给出焦斑中能量除以入射能量。积分半径未说明。",
+                    "kind": "Tang 2020 · 632.8 nm · 双片相位匹配",
+                    "value": "前表面 67.71°，后表面 101.11°",
+                    "conditions": "三色模型，逐表面比较所需相位与单元实现相位。作者观察到仅 532 nm 的纵向分布呈单焦点；横向色差和轴向峰位差仍缺数表。",
                     "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_10_473",
+                    "record_id": "tang2020doublet_rgb_632p8",
                     "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行，473 nm 的 Efficiency 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · N. · 10° · 532 nm",
-                    "value": "8.06%",
-                    "conditions": "作者给出焦斑中能量除以入射能量。积分半径未说明。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_10_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行，532 nm 的 Efficiency 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · N. · 20° · 473 nm",
-                    "value": "8.53%",
-                    "conditions": "作者给出焦斑中能量除以入射能量。积分半径未说明。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_20_473",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行，473 nm 的 Efficiency 列",
-                    "anchor": "#page=7"
-                  },
-                  {
-                    "kind": "Tang 2020 · N. · 20° · 532 nm",
-                    "value": "7.06%",
-                    "conditions": "作者给出焦斑中能量除以入射能量。积分半径未说明。",
-                    "study_id": "tang2020doublet",
-                    "record_id": "tang2020doublet_amd_n_20_532",
-                    "source_id": "device-tang_doublet_pdf_2020",
-                    "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行，532 nm 的 Efficiency 列",
-                    "anchor": "#page=7"
+                    "anchor": "#page=6",
+                    "location": "印刷 p.12214 §3 三色双片 RMSE 段，632.8 nm 前后表面；p.12215 Fig. 5c、d"
                   }
                 ]
               }

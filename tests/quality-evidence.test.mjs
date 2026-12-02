@@ -66,8 +66,8 @@ test('XR cutoff frequency is not MTF50, a dimensionless MTF value, display PPD o
 });
 test('literature domain and accessory selector use the shared data model and traceable unit-consistent points',()=>{
  const workspace=createWorkspace(load(),d),domain=workspace.domains.find(v=>v.id==='metalens');
- assert.equal(domain.name,'消色差超透镜与折超混合透镜（文献）');assert.equal(domain.category,'文献器件与计算成像');assert.equal(domain.rows.length,2220);
- const rows=filteredRows(domain,{module:'main',query:'',models:null,evidence:'research'});assert.equal(rows.length,1705);
+ assert.equal(domain.name,'消色差超透镜与折超混合透镜（文献）');assert.equal(domain.category,'文献器件与计算成像');assert.equal(domain.rows.length,2230);
+ const rows=filteredRows(domain,{module:'main',query:'',models:null,evidence:'research'});assert.equal(rows.length,1699);
  const ps=axisPoints(rows,'wavelength_nm','measured_focal_um');assert.equal(ps.length,30);
  for(const row of domain.rows)for(const value of Object.values(row.values)){assert.ok(workspace.sources.has(value.source));assert.ok(value.location);assert.ok(value.note);}
 });
@@ -159,6 +159,8 @@ test('Shrestha separates ten measured virtual foci from the nine modeled doublet
 
 test('Tang two-color offsets compare the same model series and field, preserving the table sign', () => {
  const rows = lens.rows.filter(row => row.study_id === 'tang2020doublet');
+ const active = rows.filter(row => !row.comparison_exclusion);
+ assert.deepEqual(active.map(row => row.id), ['tang2020doublet_rgb', 'tang2020doublet_rgb_473', 'tang2020doublet_rgb_532', 'tang2020doublet_rgb_632p8']);
  const byId = new Map(rows.map(row => [row.id, row]));
  for (const [series, offsets] of [['n', [0, 0.33, 0.48]], ['s', [0, 0.01, 0.02]]]) {
   for (const [index, angle] of [0, 10, 20].entries()) {
