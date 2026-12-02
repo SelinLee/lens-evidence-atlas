@@ -209,3 +209,7 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 跨波长的模拟焦位极差可存入 `simulated_spectral_focus_span_um`。注明模型的焦位定义、波长列表、参与计算的记录，以及最大、最小值对应的记录。若按原表印字自行计算，使用 `basis: model` 和 `calculation_origin: atlas`。同一模型在指定开口的轴向强度分布位置分别用 `predicted_axial_intensity_position_um` 与 `simulated_axial_intensity_position_um` 保存公式预测与数值场计算，注明波长、开口和位置定义。实物与模型的照明直径均可用 `illuminated_aperture_diameter_um`，与图案尺寸分项列出。
 
 `design_transverse_fwhm_lambda` 保存作者用相应波长倍数给出的横向焦斑 FWHM 设计目标，注明波长集合、设计面及判据出处。实测和模拟宽度用各自的字段；把波长倍数换算为 μm 时，保留原始系数、使用的波长、换算者及原文的误差口径。
+
+模拟焦面横向位置使用 `simulated_focal_x_um`，以 μm 为单位保留有符号的 x 坐标、原点、观察面、模拟入射角和模型系列。`simulated_lateral_color_offset_um` 是同一器件、场点、模型系列和焦面中两个颜色的坐标差。保存参考谱点记录、参考波长及减法方向；原始横向位置和由其计算的色差分别可追溯。只有不同颜色分别调焦的结果时，固定面横向色差留空。
+
+同一论文在不同应用中使用不同配置时，可在该 `needs[]` 条目指定同篇的 `record` 和 `metrics`。选择该用途后展示该配置及其实际读数；论文总览继续以文献级代表配置为主，并提供指向用途配置的链接。

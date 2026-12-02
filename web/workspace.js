@@ -865,12 +865,13 @@ function renderApplicationPapers() {
   }) : [];
   const records = papers.map((p,index) => {
     const needs = p.needs.filter(n => !selected || (n.application === selected && (!state.stage || state.stage === n.stage)));
-    const needsHtml = needs.map(n => `<li><strong>${esc(data.categories[n.application].label)}</strong> · ${esc(stages[n.stage])}<p>${esc(n.need)} <a href="${esc(n.url ?? p.url)}" target="_blank" rel="noopener">${esc(n.location)} ↗</a></p></li>`).join('');
-    const readings = p.readings.map(m => `<div><dt>${esc(m.label)}</dt><dd><strong>${esc(m.text)}</strong><small>${esc(m.evidence)} · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.location)} ↗</a></small></dd></div>`).join('');
+    const configuration = (needs.length === 1 && needs[0].configuration) || p;
+    const needsHtml = needs.map(n => `<li><strong>${esc(data.categories[n.application].label)}</strong> · ${esc(stages[n.stage])}<p>${esc(n.need)} <a href="${esc(n.url ?? p.url)}" target="_blank" rel="noopener">${esc(n.location)} ↗</a>${n.configuration && needs.length > 1 ? ` · <a href="?domain=metalens#row-metalens-${esc(n.configuration.record)}">${esc(n.configuration.model)}</a>` : ''}</p></li>`).join('');
+    const readings = configuration.readings.map(m => `<div><dt>${esc(m.label)}</dt><dd><strong>${esc(m.text)}</strong><small>${esc(m.evidence)} · <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.location)} ↗</a></small></dd></div>`).join('');
     const categoryLinks = p.related.filter(row => selected ? data.categories[selected].domains.includes(row.domain) : row.domain === d.id)
       .map(row => `<a href="?domain=${esc(row.domain)}#row-${esc(row.domain)}-${esc(row.id)}">${esc(row.name)} · ${esc(row.model)}</a>`);
     return `<article class="application-paper"><h3><a href="?domain=metalens#paper-metalens-${esc(p.id)}">${esc(p.title)}</a></h3><small>${esc(p.label)}</small><ul>${needsHtml}</ul>
-      <details ${index===0?'open':''}><summary>论文指标 · ${esc(p.model)}</summary><dl>${readings}</dl><a href="?domain=metalens#row-metalens-${esc(p.record)}">完整测量条件与逐项出处 →</a>${categoryLinks.length?'<p>同篇应用记录　'+categoryLinks.join(' · ')+'</p>':''}</details></article>`;
+      <details ${index===0?'open':''}><summary>论文指标 · ${esc(configuration.model)}</summary><dl>${readings}</dl><a href="?domain=metalens#row-metalens-${esc(configuration.record)}">完整测量条件与逐项出处 →</a>${categoryLinks.length?'<p>同篇应用记录　'+categoryLinks.join(' · ')+'</p>':''}</details></article>`;
   }).join('');
   const chartLink = selected ? '<a href="#workspace">返回柱状图 ↑</a>' : '<a href="?domain=metalens&amp;mode=applications">查看全部应用分布 →</a>';
   const requirements = window.WORKSPACE_INDEX.requirementPages;

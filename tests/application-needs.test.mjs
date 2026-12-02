@@ -48,6 +48,7 @@ test('peer categories expose the same studies, scoped needs and sourced values a
 test('missing reviews, duplicate assignments and metrics borrowed from another paper fail the build',()=>{
   for (const change of [
     d=>delete d.studies.choi2025,
+    d=>{d.studies.lin2025.needs.find(n=>n.application==='beam').record='lin2019_unit_summary';},
     d=>d.studies.choi2025.needs.push(d.studies.choi2025.needs[0]),
     d=>{d.studies.choi2025.record='lin2019_unit_summary';},
     d=>d.studies.choi2025.metrics.push('absent'),

@@ -66,8 +66,8 @@ test('XR cutoff frequency is not MTF50, a dimensionless MTF value, display PPD o
 });
 test('literature domain and accessory selector use the shared data model and traceable unit-consistent points',()=>{
  const workspace=createWorkspace(load(),d),domain=workspace.domains.find(v=>v.id==='metalens');
- assert.equal(domain.name,'消色差超透镜与折超混合透镜（文献）');assert.equal(domain.category,'文献器件与计算成像');assert.equal(domain.rows.length,2199);
- const rows=filteredRows(domain,{module:'main',query:'',models:null,evidence:'research'});assert.equal(rows.length,1685);
+ assert.equal(domain.name,'消色差超透镜与折超混合透镜（文献）');assert.equal(domain.category,'文献器件与计算成像');assert.equal(domain.rows.length,2220);
+ const rows=filteredRows(domain,{module:'main',query:'',models:null,evidence:'research'});assert.equal(rows.length,1705);
  const ps=axisPoints(rows,'wavelength_nm','measured_focal_um');assert.equal(ps.length,30);
  for(const row of domain.rows)for(const value of Object.values(row.values)){assert.ok(workspace.sources.has(value.source));assert.ok(value.location);assert.ok(value.note);}
 });
@@ -155,4 +155,23 @@ test('Shrestha separates ten measured virtual foci from the nine modeled doublet
  assert.equal(readings.length, 79);
  assert.deepEqual(new Set(readings.map(r => r.record_id)), new Set(rows.map(r => r.id)));
  assert.match(specimens('m2')[0].values.strehl.note, /1.4 μm/);
+});
+
+test('Tang two-color offsets compare the same model series and field, preserving the table sign', () => {
+ const rows = lens.rows.filter(row => row.study_id === 'tang2020doublet');
+ const byId = new Map(rows.map(row => [row.id, row]));
+ for (const [series, offsets] of [['n', [0, 0.33, 0.48]], ['s', [0, 0.01, 0.02]]]) {
+  for (const [index, angle] of [0, 10, 20].entries()) {
+   const row = byId.get('tang2020doublet_amd_' + series + '_' + angle + '_532');
+   assert.equal(row.values.simulated_lateral_color_offset_um.value, offsets[index]);
+   assert.equal(row.values.simulated_focusing_efficiency_pct !== undefined, series === 'n');
+   assert.equal(row.values.measured_focal_um, undefined);
+  }
+ }
+ const draft = structuredClone(d);
+ const target = draft.domains.metalens.rows.find(row => row.id === 'tang2020doublet_amd_n_20_532');
+ target.values.simulated_lateral_color_offset_um.reference_record = 'tang2020doublet_amd_s_20_473';
+ assert.throws(() => validateDevices(draft), /simulated lateral color context/);
+ target.values.simulated_lateral_color_offset_um.reference_record = 'tang2020doublet_amd_n_10_473';
+ assert.throws(() => validateDevices(draft), /simulated lateral color context/);
 });

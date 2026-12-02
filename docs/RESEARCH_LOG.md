@@ -2254,3 +2254,11 @@ Shrestha 2018 沿用一个文献编号。补图 S10 发散镜的十个虚焦场�
 - 核实 Fröch 2023 的 76 幅直接探测 PSF、方向 MTF 与独立 RGB 继像结果。保留其全彩内窥成像演示，光学色差校正仍待证。沿其参考 43 核对 Liu 2021，确认不同颜色调整物距，作者明确仅校正单色像差。二者均未计入消色差应用表。[核对过程与原图入口](VISIBLE_ENDOSCOPE_AND_WIDE_FIELD_2026-12-02.md)
 - 检索延续 2026 年 Chen 等的引文链，另以 Crossref 查询 achromatic metalens visible、RGB achromatic metalens 和 multiwavelength achromatic metasurface lens，每式取前 65 条作候选线索。下一篇回查比较表中 Pu 等实物的原始图与焦面；单靠宽视场和三波长图不能判定光学校正。[待办](EVIDENCE_BACKLOG.md)
 - 本地校验、473 项测试及构建通过。独立无头 Google Chrome 核对了三条应用结果、同一模型的 6 次散点读数、8 个字段的引用往返、可见光筛选与 310 份发布文件。由应用表打开出版方登记的作者摘要并核对 DOI、波段、视场、NA 与效率下界。
+
+## 2026-12-02 · v0.3.164 · 同场点横向色差与实物聚焦效率
+
+- 检索 Crossref 的 achromatic metalens、achromatic refractive metasurface hybrid metalens、multiwavelength metalens lens visible achromat，各取相关度前 360 条，对照 DOI 及原文。新增 Tang 2020，此篇 OpenAlex 52 引、Crossref 46 引。共 20 条可见光比较记录与一条单色对照，包含两种离散消色差设计及三个更换间隔的模型。用途和需求表增加 26 项数值设计结果。可见光筛选合计 58 篇、1059 条记录。[逐项核验及原始表格](TANG_2020_OFF_AXIS_COLOR.md)
+- 从 Tang 的 Table 2 保留作者的两个系列，按同场点计算 532 nm 减 473 nm 的横向色差。20° 下 N. 为 +0.48 μm、S. 为 +0.02 μm。40 μm 设计焦面与 40.2 μm 共同观察面分别保存。各通道的最佳轴向焦位和实测值留空。显微成像只列为作者展望。
+- 复核指定目录中的 Lin 2025 Fig. 3 和补件 §3。聚焦应用表新增 NA 0.9 实物的五条双向 FWHM、五条实测及五条模拟效率。应用视图按实际用途显示对应配置与读数。650 nm 实物宽度 x/y 为 401/388 nm，效率 8.43%；同几何 FDTD 为 22.4%。[主文](https://pmc-oa-opendata.s3.amazonaws.com/PMC11880545.1/PMC11880545.1.pdf#page=7) · [补件](https://pmc-oa-opendata.s3.amazonaws.com/PMC11880545.1/41377_2024_1731_MOESM1_ESM.docx)
+- 筛查 Pu 2017 的多色长焦深和不同场点，并核 Tang 2019 的经典准入计数。下一篇回到 Tang 2015 宽带超振荡实物，检查各波长的峰位与激发条件。[待办](EVIDENCE_BACKLOG.md)
+- 本地校验、474 项测试及构建通过。独立无头 Google Chrome 逐项核对 41 条应用结果、24 条所关联的记录、67 次散点读数、8 组字段出处往返、可见光筛选与 311 个构建文件。Lin 的主文与补件同核读版 SHA-256 一致。Tang 的全文预览和排版 PDF 在检索端可读，独立 Chrome 访问 PDF 返回 403。公开站复核随本批 PR 记录。

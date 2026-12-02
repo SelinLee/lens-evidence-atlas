@@ -266,7 +266,7 @@ test('Lin broadband microscopy keeps the reported resolution on the NA 0.7 imagi
   assert.deepEqual([summary.values.diameter_um.value, summary.values.na.value], [60, .7]);
   assert.equal(result.value, '1.10 μm');
   assert.equal(summary.values.resolved_test_line_width_um.processing_stage, 'author_resolution_stage_unreported');
-  assert.deepEqual(publication.needs.map(n => [n.application,n.stage]), [['micro','demonstrated'],['array','proposed'],['bio','proposed']]);
+  assert.deepEqual(publication.needs.map(n => [n.application,n.stage]), [['micro','demonstrated'],['array','proposed'],['bio','proposed'],['beam','component']]);
   assert.equal(result.anchor, '#page=8');
   const linImages = images.results.filter(r => r.study_id === 'lin2025');
   assert.equal(linImages.length, 10);

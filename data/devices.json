@@ -5481,6 +5481,51 @@
       "scope": "2026-12-02，W3152674418 的 cited_by_count 为 65，满足经典文献准入条件。",
       "checked_on": "2026-12-02",
       "publication_source": "huang_widefield_2021"
+    },
+    {
+      "id": "tang_doublet_2020",
+      "title": "Tang et al. (2020) · Achromatic metasurface doublet with a wide incident angle for light focusing",
+      "url": "https://doi.org/10.1364/OE.392197",
+      "kind": "peer_reviewed_paper",
+      "scope": "Optics Express 28(8), 12209–12218。以两个或三个可见光波长验证级联双面的共同焦平面，全文使用数值模型。",
+      "checked_on": "2026-12-02",
+      "doi": "10.1364/OE.392197"
+    },
+    {
+      "id": "tang_doublet_pdf_2020",
+      "title": "Tang 2020 · 期刊排版 PDF",
+      "url": "https://www.researchgate.net/journal/Optics-Express-1094-4087/publication/340422466_Achromatic_metasurface_doublet_with_a_wide_incident_angle_for_light_focusing/links/6606a7c0390c214cfd2403a8/Achromatic-metasurface-doublet-with-a-wide-incident-angle-for-light-focusing.pdf",
+      "kind": "paper_full_text",
+      "scope": "ResearchGate 提供的期刊排版 PDF，10 页。检索端可读，独立本机 Chrome 取件返回 403。印刷 p.12215（PDF p.7）Table 2 同列 N.、S. 两组结果。",
+      "checked_on": "2026-12-02",
+      "publication_source": "tang_doublet_2020"
+    },
+    {
+      "id": "tang_doublet_text_2020",
+      "title": "Tang 2020 · 期刊全文预览",
+      "url": "https://www.researchgate.net/publication/340422466_Achromatic_metasurface_doublet_with_a_wide_incident_angle_for_light_focusing",
+      "kind": "paper_full_text",
+      "scope": "按同一正式页码交叉核对 Table 2 及 Figs. 4–6 图注。出版方提供的正文预览在检索端可读，本机访问返回 403。",
+      "checked_on": "2026-12-02",
+      "publication_source": "tang_doublet_2020"
+    },
+    {
+      "id": "tang_doublet_openalex_2020",
+      "title": "Tang 2020 · OpenAlex 引用计数",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1364/OE.392197",
+      "kind": "repository_metadata",
+      "scope": "W3014754005 的 cited_by_count 为 52，满足经典原作准入条件。",
+      "checked_on": "2026-12-02",
+      "publication_source": "tang_doublet_2020"
+    },
+    {
+      "id": "tang_doublet_crossref_2020",
+      "title": "Tang 2020 · 出版方摘要与 Crossref 引文计数",
+      "url": "https://api.crossref.org/works/10.1364/OE.392197",
+      "kind": "repository_metadata",
+      "scope": "message.abstract 明确说明数值验证与 20° 入射；is-referenced-by-count 为 46。",
+      "checked_on": "2026-12-02",
+      "publication_source": "tang_doublet_2020"
     }
   ],
   "domains": {
@@ -12364,6 +12409,32 @@
             {
               "source": "li_dispersion_full_2017",
               "location": "p.21423 Fig. 2b、c 的 M1 设计目标；p.21424 Fig. 3e–h 前的逐色模拟焦位"
+            }
+          ]
+        },
+        {
+          "id": "simulated_focal_x_um",
+          "label": "模拟焦斑横坐标 x (μm)",
+          "numeric": true,
+          "definition": "作者在模拟焦面坐标系中报告的有符号横向焦斑位置。",
+          "conditions": "按波长、入射角、评价面及模型系列保存原始符号和原点。",
+          "definition_refs": [
+            {
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，两个波长的 X position 列；p.12214 §3"
+            }
+          ]
+        },
+        {
+          "id": "simulated_lateral_color_offset_um",
+          "label": "模拟横向色差 Δx (μm；本库计算)",
+          "numeric": true,
+          "definition": "同一器件、同一模型及场点上，当前颜色的焦斑横坐标减去参考颜色的横坐标。",
+          "conditions": "给出方向、参考波长、对应记录和共同的横向坐标系。保留原表精度，正值表示当前颜色朝 +x 偏移。",
+          "definition_refs": [
+            {
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，两个波长的 X position 列；p.12214 §3"
             }
           ]
         }
@@ -250827,6 +250898,1991 @@
               "calculation_origin": "authors"
             }
           }
+        },
+        {
+          "id": "tang2020doublet_amd",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色双片 · 设计与共同面",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "473、532 nm 双波长主模型。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12212–12213 §2.2，Fig. 3a",
+              "note": "TiO₂ 方柱高度。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "lattice_period_nm": {
+              "value": 200,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12212–12213 §2.2，Fig. 3a",
+              "note": "方柱单元周期。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "material": {
+              "value": "TiO₂ 方柱 / BK7，双面级联",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "20 μm 厚 BK7 基底，前后面分别实现负、正光焦度。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "fixed_psf_plane_um": {
+              "value": 40.2,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "从后超表面量起的共同观察平面，未逐色列出轴向最佳焦位。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "z",
+              "coordinate_origin": "back metasurface"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "chromatic": {
+              "value": "473、532 nm 在 0°、10°、20° 同面比较",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "Figs. 3–4 为蓝绿双波长 AMD。Fig. 5 对应另一个 RGB 设计。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "后表面后的固定观察面，参见轴向场图",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "从后超表面量起的共同观察平面，未逐色列出轴向最佳焦位。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "z",
+              "coordinate_origin": "back metasurface",
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 40.2
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_amd_n_0_473",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色 N. · 0° · 473 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Table 2 独立波长、入射角和模型系列。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 473,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=473 nm 列组",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=473 nm 列组",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "共同焦面内的水平截线，N. 系列",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=473 nm 列组",
+              "note": "Table 2 汇总焦面横向结果。§3 给出 Fig. 4 观察面距后表面 40.2 μm，未分别给两列的轴向峰位或算法映射。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.6619,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=473 nm 列组 FWHM (nm)",
+              "note": "作者表值 661.9 nm，换算为 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "statistic": "simulated_transverse_fwhm",
+              "direction": "x"
+            },
+            "simulated_focal_x_um": {
+              "value": 0,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=473 nm 列组 X position (μm)",
+              "note": "焦面水平坐标，Table 2 以轴上场点的 X=0 为原点。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "x",
+              "coordinate_origin": "on_axis_focus",
+              "model_series": "n",
+              "comparison_plane": "table_2_focal_plane"
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 11.64,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=473 nm 列组 Efficiency (%)",
+              "note": "焦斑内集中能量 / 入射能量；作者未指定焦圈半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "denominator": "incident_light_energy"
+            },
+            "efficiency_protocol": {
+              "value": "焦斑能量 / 入射能量",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "积分边界、入射能量计量面积及网格步长待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "denominator": "incident_light_energy"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_amd_n_0_532",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色 N. · 0° · 532 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Table 2 独立波长、入射角和模型系列。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=532 nm 列组",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=532 nm 列组",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "共同焦面内的水平截线，N. 系列",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=532 nm 列组",
+              "note": "Table 2 汇总焦面横向结果。§3 给出 Fig. 4 观察面距后表面 40.2 μm，未分别给两列的轴向峰位或算法映射。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.8555,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=532 nm 列组 FWHM (nm)",
+              "note": "作者表值 855.5 nm，换算为 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "statistic": "simulated_transverse_fwhm",
+              "direction": "x"
+            },
+            "simulated_focal_x_um": {
+              "value": 0,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=532 nm 列组 X position (μm)",
+              "note": "焦面水平坐标，Table 2 以轴上场点的 X=0 为原点。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "x",
+              "coordinate_origin": "on_axis_focus",
+              "model_series": "n",
+              "comparison_plane": "table_2_focal_plane"
+            },
+            "simulated_lateral_color_offset_um": {
+              "value": 0.0,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=532 nm 列组 及同场点 473 nm 的 X position 列",
+              "note": "本库用同一系列及入射角的 X(532 nm) − X(473 nm) 计算。精度受原表限制；轴上两个印字零只代表表内相等。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "reference_wavelength_nm": 473,
+              "reference_record": "tang2020doublet_amd_n_0_473",
+              "direction": "x",
+              "formula": "x_current_um - x_reference_um",
+              "model_series": "n",
+              "comparison_plane": "table_2_focal_plane"
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 10.27,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 N. 行、λ=532 nm 列组 Efficiency (%)",
+              "note": "焦斑内集中能量 / 入射能量；作者未指定焦圈半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "denominator": "incident_light_energy"
+            },
+            "efficiency_protocol": {
+              "value": "焦斑能量 / 入射能量",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "积分边界、入射能量计量面积及网格步长待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "denominator": "incident_light_energy"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_amd_n_10_473",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色 N. · 10° · 473 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Table 2 独立波长、入射角和模型系列。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 473,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=473 nm 列组",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 10,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=473 nm 列组",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "共同焦面内的水平截线，N. 系列",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=473 nm 列组",
+              "note": "Table 2 汇总焦面横向结果。§3 给出 Fig. 4 观察面距后表面 40.2 μm，未分别给两列的轴向峰位或算法映射。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.7072,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=473 nm 列组 FWHM (nm)",
+              "note": "作者表值 707.2 nm，换算为 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "statistic": "simulated_transverse_fwhm",
+              "direction": "x"
+            },
+            "simulated_focal_x_um": {
+              "value": 4.99,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=473 nm 列组 X position (μm)",
+              "note": "焦面水平坐标，Table 2 以轴上场点的 X=0 为原点。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "x",
+              "coordinate_origin": "on_axis_focus",
+              "model_series": "n",
+              "comparison_plane": "table_2_focal_plane"
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 10.15,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=473 nm 列组 Efficiency (%)",
+              "note": "焦斑内集中能量 / 入射能量；作者未指定焦圈半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "denominator": "incident_light_energy"
+            },
+            "efficiency_protocol": {
+              "value": "焦斑能量 / 入射能量",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "积分边界、入射能量计量面积及网格步长待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "denominator": "incident_light_energy"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_amd_n_10_532",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色 N. · 10° · 532 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Table 2 独立波长、入射角和模型系列。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=532 nm 列组",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 10,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=532 nm 列组",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "共同焦面内的水平截线，N. 系列",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=532 nm 列组",
+              "note": "Table 2 汇总焦面横向结果。§3 给出 Fig. 4 观察面距后表面 40.2 μm，未分别给两列的轴向峰位或算法映射。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.9777,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=532 nm 列组 FWHM (nm)",
+              "note": "作者表值 977.7 nm，换算为 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "statistic": "simulated_transverse_fwhm",
+              "direction": "x"
+            },
+            "simulated_focal_x_um": {
+              "value": 5.32,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=532 nm 列组 X position (μm)",
+              "note": "焦面水平坐标，Table 2 以轴上场点的 X=0 为原点。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "x",
+              "coordinate_origin": "on_axis_focus",
+              "model_series": "n",
+              "comparison_plane": "table_2_focal_plane"
+            },
+            "simulated_lateral_color_offset_um": {
+              "value": 0.33,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=532 nm 列组 及同场点 473 nm 的 X position 列",
+              "note": "本库用同一系列及入射角的 X(532 nm) − X(473 nm) 计算。精度受原表限制；轴上两个印字零只代表表内相等。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "reference_wavelength_nm": 473,
+              "reference_record": "tang2020doublet_amd_n_10_473",
+              "direction": "x",
+              "formula": "x_current_um - x_reference_um",
+              "model_series": "n",
+              "comparison_plane": "table_2_focal_plane"
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 8.06,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 N. 行、λ=532 nm 列组 Efficiency (%)",
+              "note": "焦斑内集中能量 / 入射能量；作者未指定焦圈半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "denominator": "incident_light_energy"
+            },
+            "efficiency_protocol": {
+              "value": "焦斑能量 / 入射能量",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "积分边界、入射能量计量面积及网格步长待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "denominator": "incident_light_energy"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_amd_n_20_473",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色 N. · 20° · 473 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Table 2 独立波长、入射角和模型系列。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 473,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=473 nm 列组",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 20,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=473 nm 列组",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "共同焦面内的水平截线，N. 系列",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=473 nm 列组",
+              "note": "Table 2 汇总焦面横向结果。§3 给出 Fig. 4 观察面距后表面 40.2 μm，未分别给两列的轴向峰位或算法映射。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.7932,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=473 nm 列组 FWHM (nm)",
+              "note": "作者表值 793.2 nm，换算为 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "statistic": "simulated_transverse_fwhm",
+              "direction": "x"
+            },
+            "simulated_focal_x_um": {
+              "value": 9.89,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=473 nm 列组 X position (μm)",
+              "note": "焦面水平坐标，Table 2 以轴上场点的 X=0 为原点。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "x",
+              "coordinate_origin": "on_axis_focus",
+              "model_series": "n",
+              "comparison_plane": "table_2_focal_plane"
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 8.53,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=473 nm 列组 Efficiency (%)",
+              "note": "焦斑内集中能量 / 入射能量；作者未指定焦圈半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "denominator": "incident_light_energy"
+            },
+            "efficiency_protocol": {
+              "value": "焦斑能量 / 入射能量",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "积分边界、入射能量计量面积及网格步长待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "denominator": "incident_light_energy"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_amd_n_20_532",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色 N. · 20° · 532 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Table 2 独立波长、入射角和模型系列。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=532 nm 列组",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 20,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=532 nm 列组",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "共同焦面内的水平截线，N. 系列",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=532 nm 列组",
+              "note": "Table 2 汇总焦面横向结果。§3 给出 Fig. 4 观察面距后表面 40.2 μm，未分别给两列的轴向峰位或算法映射。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.8813,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=532 nm 列组 FWHM (nm)",
+              "note": "作者表值 881.3 nm，换算为 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "statistic": "simulated_transverse_fwhm",
+              "direction": "x"
+            },
+            "simulated_focal_x_um": {
+              "value": 10.37,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=532 nm 列组 X position (μm)",
+              "note": "焦面水平坐标，Table 2 以轴上场点的 X=0 为原点。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "x",
+              "coordinate_origin": "on_axis_focus",
+              "model_series": "n",
+              "comparison_plane": "table_2_focal_plane"
+            },
+            "simulated_lateral_color_offset_um": {
+              "value": 0.48,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=532 nm 列组 及同场点 473 nm 的 X position 列",
+              "note": "本库用同一系列及入射角的 X(532 nm) − X(473 nm) 计算。精度受原表限制；轴上两个印字零只代表表内相等。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "reference_wavelength_nm": 473,
+              "reference_record": "tang2020doublet_amd_n_20_473",
+              "direction": "x",
+              "formula": "x_current_um - x_reference_um",
+              "model_series": "n",
+              "comparison_plane": "table_2_focal_plane"
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 7.06,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 N. 行、λ=532 nm 列组 Efficiency (%)",
+              "note": "焦斑内集中能量 / 入射能量；作者未指定焦圈半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "denominator": "incident_light_energy"
+            },
+            "efficiency_protocol": {
+              "value": "焦斑能量 / 入射能量",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "积分边界、入射能量计量面积及网格步长待核。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "denominator": "incident_light_energy"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_amd_s_0_473",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色 S. · 0° · 473 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Table 2 独立波长、入射角和模型系列。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 473,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行、λ=473 nm 列组",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行、λ=473 nm 列组",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "共同焦面内的水平截线，S. 系列",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行、λ=473 nm 列组",
+              "note": "Table 2 汇总焦面横向结果。§3 给出 Fig. 4 观察面距后表面 40.2 μm，未分别给两列的轴向峰位或算法映射。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.7204,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行、λ=473 nm 列组 FWHM (nm)",
+              "note": "作者表值 720.4 nm，换算为 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "statistic": "simulated_transverse_fwhm",
+              "direction": "x"
+            },
+            "simulated_focal_x_um": {
+              "value": 0,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行、λ=473 nm 列组 X position (μm)",
+              "note": "焦面水平坐标，Table 2 以轴上场点的 X=0 为原点。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "x",
+              "coordinate_origin": "on_axis_focus",
+              "model_series": "s",
+              "comparison_plane": "table_2_focal_plane"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_amd_s_0_532",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色 S. · 0° · 532 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Table 2 独立波长、入射角和模型系列。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行、λ=532 nm 列组",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行、λ=532 nm 列组",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "共同焦面内的水平截线，S. 系列",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行、λ=532 nm 列组",
+              "note": "Table 2 汇总焦面横向结果。§3 给出 Fig. 4 观察面距后表面 40.2 μm，未分别给两列的轴向峰位或算法映射。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.812,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行、λ=532 nm 列组 FWHM (nm)",
+              "note": "作者表值 812 nm，换算为 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "statistic": "simulated_transverse_fwhm",
+              "direction": "x"
+            },
+            "simulated_focal_x_um": {
+              "value": 0,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行、λ=532 nm 列组 X position (μm)",
+              "note": "焦面水平坐标，Table 2 以轴上场点的 X=0 为原点。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "x",
+              "coordinate_origin": "on_axis_focus",
+              "model_series": "s",
+              "comparison_plane": "table_2_focal_plane"
+            },
+            "simulated_lateral_color_offset_um": {
+              "value": 0.0,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，0° 的 S. 行、λ=532 nm 列组 及同场点 473 nm 的 X position 列",
+              "note": "本库用同一系列及入射角的 X(532 nm) − X(473 nm) 计算。精度受原表限制；轴上两个印字零只代表表内相等。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "reference_wavelength_nm": 473,
+              "reference_record": "tang2020doublet_amd_s_0_473",
+              "direction": "x",
+              "formula": "x_current_um - x_reference_um",
+              "model_series": "s",
+              "comparison_plane": "table_2_focal_plane"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_amd_s_10_473",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色 S. · 10° · 473 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Table 2 独立波长、入射角和模型系列。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 473,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行、λ=473 nm 列组",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 10,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行、λ=473 nm 列组",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "共同焦面内的水平截线，S. 系列",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行、λ=473 nm 列组",
+              "note": "Table 2 汇总焦面横向结果。§3 给出 Fig. 4 观察面距后表面 40.2 μm，未分别给两列的轴向峰位或算法映射。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.7352,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行、λ=473 nm 列组 FWHM (nm)",
+              "note": "作者表值 735.2 nm，换算为 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "statistic": "simulated_transverse_fwhm",
+              "direction": "x"
+            },
+            "simulated_focal_x_um": {
+              "value": 5.56,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行、λ=473 nm 列组 X position (μm)",
+              "note": "焦面水平坐标，Table 2 以轴上场点的 X=0 为原点。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "x",
+              "coordinate_origin": "on_axis_focus",
+              "model_series": "s",
+              "comparison_plane": "table_2_focal_plane"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_amd_s_10_532",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色 S. · 10° · 532 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Table 2 独立波长、入射角和模型系列。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行、λ=532 nm 列组",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 10,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行、λ=532 nm 列组",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "共同焦面内的水平截线，S. 系列",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行、λ=532 nm 列组",
+              "note": "Table 2 汇总焦面横向结果。§3 给出 Fig. 4 观察面距后表面 40.2 μm，未分别给两列的轴向峰位或算法映射。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.825,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行、λ=532 nm 列组 FWHM (nm)",
+              "note": "作者表值 825 nm，换算为 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "statistic": "simulated_transverse_fwhm",
+              "direction": "x"
+            },
+            "simulated_focal_x_um": {
+              "value": 5.57,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行、λ=532 nm 列组 X position (μm)",
+              "note": "焦面水平坐标，Table 2 以轴上场点的 X=0 为原点。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "x",
+              "coordinate_origin": "on_axis_focus",
+              "model_series": "s",
+              "comparison_plane": "table_2_focal_plane"
+            },
+            "simulated_lateral_color_offset_um": {
+              "value": 0.01,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，10° 的 S. 行、λ=532 nm 列组 及同场点 473 nm 的 X position 列",
+              "note": "本库用同一系列及入射角的 X(532 nm) − X(473 nm) 计算。精度受原表限制；轴上两个印字零只代表表内相等。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "reference_wavelength_nm": 473,
+              "reference_record": "tang2020doublet_amd_s_10_473",
+              "direction": "x",
+              "formula": "x_current_um - x_reference_um",
+              "model_series": "s",
+              "comparison_plane": "table_2_focal_plane"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_amd_s_20_473",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色 S. · 20° · 473 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Table 2 独立波长、入射角和模型系列。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 473,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行、λ=473 nm 列组",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 20,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行、λ=473 nm 列组",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "共同焦面内的水平截线，S. 系列",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行、λ=473 nm 列组",
+              "note": "Table 2 汇总焦面横向结果。§3 给出 Fig. 4 观察面距后表面 40.2 μm，未分别给两列的轴向峰位或算法映射。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.7549,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行、λ=473 nm 列组 FWHM (nm)",
+              "note": "作者表值 754.9 nm，换算为 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "statistic": "simulated_transverse_fwhm",
+              "direction": "x"
+            },
+            "simulated_focal_x_um": {
+              "value": 11.21,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行、λ=473 nm 列组 X position (μm)",
+              "note": "焦面水平坐标，Table 2 以轴上场点的 X=0 为原点。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "x",
+              "coordinate_origin": "on_axis_focus",
+              "model_series": "s",
+              "comparison_plane": "table_2_focal_plane"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_amd_s_20_532",
+          "study_id": "tang2020doublet",
+          "specimen_id": "amd",
+          "model": "Tang 2020 · 双色 S. · 20° · 532 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Table 2 独立波长、入射角和模型系列。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行、λ=532 nm 列组",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 20,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行、λ=532 nm 列组",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "共同焦面内的水平截线，S. 系列",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义；印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行、λ=532 nm 列组",
+              "note": "Table 2 汇总焦面横向结果。§3 给出 Fig. 4 观察面距后表面 40.2 μm，未分别给两列的轴向峰位或算法映射。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.8427,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行、λ=532 nm 列组 FWHM (nm)",
+              "note": "作者表值 842.7 nm，换算为 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "statistic": "simulated_transverse_fwhm",
+              "direction": "x"
+            },
+            "simulated_focal_x_um": {
+              "value": 11.23,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行、λ=532 nm 列组 X position (μm)",
+              "note": "焦面水平坐标，Table 2 以轴上场点的 X=0 为原点。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "x",
+              "coordinate_origin": "on_axis_focus",
+              "model_series": "s",
+              "comparison_plane": "table_2_focal_plane"
+            },
+            "simulated_lateral_color_offset_um": {
+              "value": 0.02,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12215（PDF p.7）Table 2，20° 的 S. 行、λ=532 nm 列组 及同场点 473 nm 的 X position 列",
+              "note": "本库用同一系列及入射角的 X(532 nm) − X(473 nm) 计算。精度受原表限制；轴上两个印字零只代表表内相等。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "reference_wavelength_nm": 473,
+              "reference_record": "tang2020doublet_amd_s_20_473",
+              "direction": "x",
+              "formula": "x_current_um - x_reference_um",
+              "model_series": "s",
+              "comparison_plane": "table_2_focal_plane"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_rgb",
+          "study_id": "tang2020doublet",
+          "specimen_id": "apo",
+          "model": "Tang 2020 · 三色复消色差双片",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "独立的三波长单元匹配结果。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给半径 15 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 15,
+              "formula": "2 * radius_um"
+            },
+            "design_focal_um": {
+              "value": 40,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "从后超表面到轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.35,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "作者给出的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12212–12213 §2.2，Fig. 3a",
+              "note": "TiO₂ 方柱高度。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "lattice_period_nm": {
+              "value": 200,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12212–12213 §2.2，Fig. 3a",
+              "note": "方柱单元周期。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "material": {
+              "value": "TiO₂ 方柱 / BK7，双面级联",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12211、12213 §§2.1–2.2，半径、后表面至设计面距离及基底",
+              "note": "20 μm 厚 BK7 基底，前后面分别实现负、正光焦度。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "fixed_psf_plane_um": {
+              "value": 40.2,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
+              "note": "从后超表面量起的共同观察平面，未逐色列出轴向最佳焦位。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "z",
+              "coordinate_origin": "back metasurface"
+            },
+            "chromatic": {
+              "value": "473、532、632.8 nm 三色设计，Fig. 5d 比较三个入射角",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
+              "note": "作者仅称 532 nm 沿传播方向呈单焦点。没有将 Table 2 的双色宽度、位置及效率移入本设计。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "polarization": {
+              "value": "x 线偏振",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12213–12214 §3，Fig. 4a–d 及 Table 2 前的共同面、横向截线与能量定义",
+              "note": "§3 中入射波的设定。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "后表面后的固定观察面，参见轴向场图",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
+              "note": "从后超表面量起的共同观察平面，未逐色列出轴向最佳焦位。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "z",
+              "coordinate_origin": "back metasurface",
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 40.2
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_rgb_473",
+          "study_id": "tang2020doublet",
+          "specimen_id": "apo",
+          "model": "Tang 2020 · 三色双片 · 473 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 5d 三个场角下的传播方向分布，逐色峰位未列表。",
+          "values": {
+            "wavelength_nm": {
+              "value": 473,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "fixed_psf_plane_um": {
+              "value": 40.2,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
+              "note": "从后超表面量起的共同观察平面，未逐色列出轴向最佳焦位。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "z",
+              "coordinate_origin": "back metasurface"
+            },
+            "psf_protocol": {
+              "value": "传播方向场图，0°、10°、20°",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
+              "note": "保留三个场角及共同观察面。逐场方向 FWHM、效率、MTF 留空。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 40.2
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_rgb_532",
+          "study_id": "tang2020doublet",
+          "specimen_id": "apo",
+          "model": "Tang 2020 · 三色双片 · 532 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 5d 三个场角下的传播方向分布，逐色峰位未列表。",
+          "values": {
+            "wavelength_nm": {
+              "value": 532,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "fixed_psf_plane_um": {
+              "value": 40.2,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
+              "note": "从后超表面量起的共同观察平面，未逐色列出轴向最佳焦位。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "z",
+              "coordinate_origin": "back metasurface"
+            },
+            "psf_protocol": {
+              "value": "传播方向场图，0°、10°、20°",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
+              "note": "保留三个场角及共同观察面。逐场方向 FWHM、效率、MTF 留空。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 40.2
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_rgb_632p8",
+          "study_id": "tang2020doublet",
+          "specimen_id": "apo",
+          "model": "Tang 2020 · 三色双片 · 632.8 nm",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 5d 三个场角下的传播方向分布，逐色峰位未列表。",
+          "values": {
+            "wavelength_nm": {
+              "value": 632.8,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "fixed_psf_plane_um": {
+              "value": 40.2,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
+              "note": "从后超表面量起的共同观察平面，未逐色列出轴向最佳焦位。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "axis": "z",
+              "coordinate_origin": "back metasurface"
+            },
+            "psf_protocol": {
+              "value": "传播方向场图，0°、10°、20°",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
+              "note": "保留三个场角及共同观察面。逐场方向 FWHM、效率、MTF 留空。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 40.2
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_spacer_10",
+          "study_id": "tang2020doublet",
+          "specimen_id": "spacer_10",
+          "model": "Tang 2020 · BK7 10 μm · 双色容差模型",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 6a 改变双片间隔的标量角谱模型。",
+          "values": {
+            "simulated_incidence_deg": {
+              "value": 20,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12215–12216 §4，Fig. 6a 及厚度、材料段",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "material": {
+              "value": "BK7 10 μm",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12215–12216 §4，Fig. 6a 及厚度、材料段",
+              "note": "采用 Fig. 4 中双色镜两表面的已实现相位。两色的新焦位未列表。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "chromatic": {
+              "value": "473、532 nm 随间隔更换后的焦场",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12215–12216 §4，Fig. 6a 及厚度、材料段",
+              "note": "共焦面可随间隔改变。图中场斑未估算成绝对焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_spacer_30",
+          "study_id": "tang2020doublet",
+          "specimen_id": "spacer_30",
+          "model": "Tang 2020 · BK7 30 μm · 双色容差模型",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 6a 改变双片间隔的标量角谱模型。",
+          "values": {
+            "simulated_incidence_deg": {
+              "value": 20,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12215–12216 §4，Fig. 6a 及厚度、材料段",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "material": {
+              "value": "BK7 30 μm",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12215–12216 §4，Fig. 6a 及厚度、材料段",
+              "note": "采用 Fig. 4 中双色镜两表面的已实现相位。两色的新焦位未列表。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "chromatic": {
+              "value": "473、532 nm 随间隔更换后的焦场",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12215–12216 §4，Fig. 6a 及厚度、材料段",
+              "note": "共焦面可随间隔改变。图中场斑未估算成绝对焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_spacer_air",
+          "study_id": "tang2020doublet",
+          "specimen_id": "spacer_air",
+          "model": "Tang 2020 · 空气间隔 · 双色容差模型",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 6a 改变双片间隔的标量角谱模型。",
+          "values": {
+            "simulated_incidence_deg": {
+              "value": 20,
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12215–12216 §4，Fig. 6a 及厚度、材料段",
+              "note": "入射波矢相对光轴的角度大小。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "material": {
+              "value": "空气间隔",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12215–12216 §4，Fig. 6a 及厚度、材料段",
+              "note": "采用 Fig. 4 中双色镜两表面的已实现相位。两色的新焦位未列表。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "chromatic": {
+              "value": "473、532 nm 随间隔更换后的焦场",
+              "source": "tang_doublet_pdf_2020",
+              "location": "pp.12215–12216 §4，Fig. 6a 及厚度、材料段",
+              "note": "共焦面可随间隔改变。图中场斑未估算成绝对焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "tang2020doublet_thick_control",
+          "study_id": "tang2020doublet",
+          "specimen_id": "thick_control",
+          "model": "Tang 2020 · 厚玻璃 · 473 nm 单色放大方案",
+          "module": "",
+          "variant": "玻璃双面级联 TiO₂ 方柱模型",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "厚 500 μm 的单波长设计，用于讨论加工可行性。",
+          "values": {
+            "wavelength_nm": {
+              "value": 473,
+              "source": "tang_doublet_pdf_2020",
+              "location": "p.12216 §4，Fig. 6c 及末段",
+              "note": "离散设计波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "tang_doublet_pdf_2020",
+              "location": "p.12216 §4，Fig. 6c 及末段",
+              "note": "作者给半径 300 μm，直径由本库换算。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "radius_um": 300
+            },
+            "design_focal_um": {
+              "value": 300,
+              "source": "tang_doublet_pdf_2020",
+              "location": "p.12216 §4，Fig. 6c 及末段",
+              "note": "后表面到设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            }
+          },
+          "comparison_exclusion": "作者只在 473 nm 给出模型，未模拟该厚基底的多色结果。"
         }
       ],
       "scope": "72 项研究、241 个器件／测量／系统配置、1143 条比较记录。可按连续波段与离散设计波长筛选。",

@@ -76,6 +76,23 @@ export function validateDevices(d,catalog){
   if(k==='axial_scan_step_um' && Number.isFinite(v.value) &&
     (!(v.value>0) || v.axis!=='z' || !['reported_configuration','measured','model','modeled'].includes(v.basis) ||
      (r.values.psf_protocol?.axial_step_um!==undefined && r.values.psf_protocol.axial_step_um!==v.value)))errors.push('axial scan sampling context');
+  if(k==='simulated_focal_x_um' && Number.isFinite(v.value)){
+   if(v.basis!=='model' || v.calculation_origin!=='authors' || v.axis!=='x' || !v.coordinate_origin ||
+    !v.model_series || !v.comparison_plane || !(r.values.wavelength_nm?.value>0) ||
+    !Number.isFinite(r.values.simulated_incidence_deg?.value))errors.push('simulated focal x context');
+  }
+  if(k==='simulated_lateral_color_offset_um' && Number.isFinite(v.value)){
+   const reference=c.rows.find(row=>row.id===v.reference_record);
+   const x=r.values.simulated_focal_x_um, referenceX=reference?.values.simulated_focal_x_um;
+   if(v.basis!=='model' || v.calculation_origin!=='atlas' || v.direction!=='x' ||
+    !Number.isFinite(x?.value) || !Number.isFinite(referenceX?.value) ||
+    reference.study_id!==r.study_id || !r.specimen_id || reference.specimen_id!==r.specimen_id ||
+    reference.values.simulated_incidence_deg?.value!==r.values.simulated_incidence_deg?.value ||
+    reference.values.wavelength_nm?.value!==v.reference_wavelength_nm || v.reference_wavelength_nm===r.values.wavelength_nm?.value ||
+    x.model_series!==referenceX.model_series || v.model_series!==x.model_series ||
+    x.coordinate_origin!==referenceX.coordinate_origin || x.comparison_plane!==referenceX.comparison_plane ||
+    v.comparison_plane!==x.comparison_plane || Math.abs(x.value-referenceX.value-v.value)>1e-9)errors.push('simulated lateral color context');
+  }
   if(k==='fixed_psf_plane_um' && Number.isFinite(v.value)){
    const protocol=r.values.psf_protocol;
    if(!v.coordinate_origin || !v.axis || protocol?.evaluation_plane!=='fixed_physical_plane' ||
