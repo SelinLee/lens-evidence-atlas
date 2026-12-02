@@ -2291,6 +2291,14 @@ Shrestha 2018 沿用一个文献编号。补图 S10 发散镜的十个虚焦场�
 - 查漏以近期正式在线日期为准，在 Crossref 对 2026-10-01 至 2026-12-03 的期刊论文分别检索题名 achromatic metalens、chromatic aberration metasurface、achromatic hybrid lens，各取至多 90 项。返回 46、90、90 项，本次去重后 208 个 DOI。借此新收 Lee 等近期 Optica 原作。另核 10.1103/3ss4-c6dw，作者研究光栅将离散颜色衍射到同一远场角度，未归入聚焦器件。[Crossref](https://api.crossref.org/works?query.title=achromatic%20metalens&filter=type:journal-article,from-online-pub-date:2026-10-01,until-online-pub-date:2026-12-03&rows=90) · [光栅原作](https://doi.org/10.1103/3ss4-c6dw)
 - Lee 2026 新增 1 篇、1 只 10 mm 的 SiN 目镜、11 条测量与系统配置记录。已核 3 个激光焦场、宽谱 OLED、3 个滤光通道及合成、2 个模型眼光阑和管镜对照。近眼任务新增 11 项可往返的结果。作者稿确认离散共焦设计和实测次焦点，逐色绝对峰位与轴向残余量仍缺。[原始图表与数据入口](LEE_2026_VR_VISOR.md)
 - Cao 2024 追加油菜细胞独立样本，并在显微应用表关联 3 幅字符实拍、650 nm 归一化参照、RGB 合成与细胞成像，共 6 项。细胞实拍的光谱、标尺与成像模式待补。[显微样本](CAO_GRAPHENE_REVIEW_2026-11-19.md)
-- 经典线索沿 Li 2018 的重刊原图和 107 条后续引用复核。记录 Li、Zhang、Park 和 Lin 各自的测量边界。跟进 10.1364/PRJ.606863，作者摘要给出 850–1300 nm，归入近红外检索记录。下一篇接 Lin 2015 的 Fig. 4 与补件。[筛选依据](TANG_2020_OFF_AXIS_COLOR.md) · [近红外器件作者摘要](https://api.crossref.org/works/10.1364/PRJ.606863) · [Lin 原作](https://doi.org/10.1038/ncomms9433)
+- 经典线索沿 Li 2018 的重刊原图和 107 条后续引用复核。记录 Li、Zhang、Park 和 Zheng 各自的测量边界。跟进 10.1364/PRJ.606863，作者摘要给出 850–1300 nm，归入近红外检索记录。下一篇接 Zheng 2015 的 Fig. 4 与补件。[筛选依据](TANG_2020_OFF_AXIS_COLOR.md) · [近红外器件作者摘要](https://api.crossref.org/works/10.1364/PRJ.606863) · [Zheng 原作](https://doi.org/10.1038/ncomms9433)
 - 本地通过数据校验、477 项测试及构建。独立无头 Google Chrome 逐一核对 17 条应用结果的原文与器件链接、34 次散点读数，确认无实测焦距时横轴波长不会生成虚构焦距点。可见光筛选为 60 篇、1066 条记录。
 - 本机直开 Lee 作者稿取得完整 PDF 并核对 SHA-256。Optica 正式入口返回核验页。Cao 的作者摘要可直读，Wiley 原刊与 Fig. 5 图注页返回 403。
+
+## 2026-12-03-02 · Zheng 等三环 GO 器件的白光焦区
+
+- 按正式署名更正上一批的“Lin 2015”简称。Zheng 和 Jia 为共同第一作者，Han Lin 为第三作者。核对 DOI、期刊卷号和用户指定的本地参考目录，新增经典原作 1 篇。OpenAlex 为 249 引，Crossref 为 160 引，查询日为 2026-12-03。[署名与版本](https://doi.org/10.1038/ncomms9433)
+- Fig. 4b–d 的三环器件为可见光色差抑制设计；记录白光下作者拟合的横向宽度 577 nm、轴向宽度 1.56 μm。Fig. 4a 的另一只实物在 450–1500 nm 测得带内平均聚焦效率 >32%，保留为独立底稿。两者均缺逐色实测焦距。光束聚焦用途表与透射可见光任务同批更新，增加首环条件与两个方向的实测拟合结果。[证据与原图](ZHENG_2015_GRAPHENE_WHITE_LIGHT.md)
+- 续查直接引用本篇的 Cao 等 ACS Nano 2024 研究。作者摘要确认空间复用五焦点与宽谱变倍拍摄，出版社补件目录列有其它波长的焦斑和焦距数据；下批优先核同一焦级的分色轴向结果。另核 Lee 2026 所引 Wirth-Singh 等大口径双片，原作限定 633 nm 单色设计、632.8 nm 激光测试；保留为近眼单色对照。[Cao 原作与补件](https://doi.org/10.1021/acsnano.4c13213) · [Wirth-Singh 原作](https://doi.org/10.1038/s41377-024-01674-0)
+- 本地通过数据校验、479 项测试及构建。独立无头 Google Chrome 逐项核对应用表的三条结果、两项白光宽度及膜厚在两种筛选状态下的六次数值读数，并核对正式全文和补件的 SHA-256。可见光筛选现为 61 篇、1067 条记录。
+- 从 Semantic Scholar 取回本篇的 169 条后续引用，发现 Han Lin 为第一作者的另一篇 2020 原作（该索引当日 74 引）。Fig. 5 用白光看一级和二级衍射像；Discussion 将不同波长同位聚焦明确列为下一步。此篇留在筛选记录。[后续引用](https://api.semanticscholar.org/graph/v1/paper/DOI:10.1038/ncomms9433/citations?limit=500&fields=externalIds,title,citationCount,year) · [Lin 2020 正式全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC7421448/)
