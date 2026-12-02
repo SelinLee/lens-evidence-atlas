@@ -1301,6 +1301,15 @@
       "year": 2015,
       "volume": "6",
       "locator": "8433"
+    },
+    "10.1038/s41377-020-0335-7": {
+      "authors": "McClung, A., Mansouree, M. & Arbabi, A.",
+      "title": "At-will chromatic dispersion by prescribing light trajectories with cascaded metasurfaces",
+      "venue": "Light: Science & Applications",
+      "short": "Light Sci. Appl.",
+      "year": 2020,
+      "volume": "9",
+      "locator": "93"
     }
   },
   "achromaticApplications": {
@@ -3956,6 +3965,24 @@
             "need": "作者说明可见光色差对多波长成像很重要。该样品演示了白光焦斑，未给出物体图像。"
           }
         ]
+      },
+      "mcclung2020": {
+        "source": "mcclung_cascade_2020",
+        "record": "mcclung2020_radial",
+        "metrics": [
+          "diameter_um",
+          "design_focal_um",
+          "simulated_spectral_focus_span_um"
+        ],
+        "needs": [
+          {
+            "application": "beam",
+            "stage": "modeled",
+            "source": "mcclung_cascade_si_2020",
+            "location": "正式补件 p.4 Fig. S3a–g，pp.15–16；主文 Fig. 3",
+            "need": "用两片相位面调节光线的光学群程，比较扭转与径向双层透镜的模拟焦距和焦斑。径向设计在 450–650 nm 给出带内焦移上界与固定面强度图。"
+          }
+        ]
       }
     }
   },
@@ -4145,7 +4172,9 @@
       "device-zheng_go_full_2015": "Zheng、Jia 等 · 氧化石墨烯透镜期刊全文",
       "device-zheng_go_sup_2015": "Zheng、Jia 等 · 正式补件",
       "device-shi_multicolor_nus_2018": "Shi 等，Nano Letters 正文",
-      "device-shi_multicolor_original_si_2018": "Shi 等，ACS 原始补充材料"
+      "device-shi_multicolor_original_si_2018": "Shi 等，ACS 原始补充材料",
+      "device-mcclung_cascade_paper_2020": "McClung 等 · 期刊正文",
+      "device-mcclung_cascade_si_2020": "McClung 等 · 正式补充材料"
     },
     "applications": [
       {
@@ -22844,6 +22873,146 @@
                     "conditions": "同一白光焦斑，作者拟合 Fig. 4c 的轴向截线。缺少不同波长的实测主峰和参考面。",
                     "study_id": "zheng2015graphene",
                     "record_id": "zheng2015graphene_white_focus"
+                  }
+                ]
+              },
+              {
+                "id": "bilayer-dispersion",
+                "name": "双层透镜的带内残余焦差与固定面焦斑",
+                "importance": "关键项",
+                "why": "带内焦差限制各色最佳面之间的距离，固定面强度图单独显示接收面上的成斑表现。",
+                "basis": "原作比较两种双层设计、相同环孔的单层对照与斜入射工况。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-mcclung_cascade_paper_2020",
+                    "location": "主文 PDF p.4 Fig. 3c–g，焦距曲线与强度图",
+                    "anchor": "#page=4"
+                  },
+                  {
+                    "source_id": "device-mcclung_cascade_si_2020",
+                    "location": "正式补件 pp.15–16，Design of bilayer apochromat，模型比较与焦移上界",
+                    "anchor": "#page=16"
+                  }
+                ],
+                "requirement": "接收端需指定允许的焦移、工作波段与离轴角；作者给出的是设计达到的数值。",
+                "gap": "缺实物透镜、逐波长焦位数表、原始光场、MTF、Strehl、积分功率与聚焦效率。",
+                "results": [
+                  {
+                    "kind": "作者模拟 · 450–650 nm 焦距变化",
+                    "value": "<5 μm",
+                    "conditions": "径向双层镜，环形入瞳外径 600 μm、内径 300 μm，设计焦距 1 mm。作者报告匹配中心 NA 的单层对照在同带约 500 μm，该对照设计焦距为 1.4 mm。",
+                    "study_id": "mcclung2020",
+                    "record_id": "mcclung2020_radial",
+                    "source_id": "device-mcclung_cascade_si_2020",
+                    "location": "补件 p.16 Eq. (S2) 前后，两种模型的带内焦距变化",
+                    "anchor": "#page=16",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-mcclung_cascade_si_2020",
+                        "location": "正式补件 p.4 Fig. S3g，完整曲线与放大图",
+                        "anchor": "#page=4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "作者设计 · 中心波长有效 NA",
+                    "value": "0.21（550 nm）",
+                    "conditions": "两层间有 1 mm 厚、n=1.46 的均匀基底。作者说明有效 NA 随波长增加，各色焦斑在同一 Δf=0 面比较。",
+                    "study_id": "mcclung2020",
+                    "record_id": "mcclung2020_radial_550",
+                    "source_id": "device-mcclung_cascade_si_2020",
+                    "location": "补件 p.16，中心波长 NA；Fig. S3c、d",
+                    "anchor": "#page=16"
+                  },
+                  {
+                    "kind": "作者模拟 · 扭转双层镜的焦场",
+                    "value": "520、530、540、550、560、570、580 nm",
+                    "conditions": "七组轴向和横向强度分布，入射环孔外径 600 μm，层距 500 μm，设计焦距 1 mm。曲线缺逐色焦位原数表。",
+                    "study_id": "mcclung2020",
+                    "record_id": "mcclung2020_twisted",
+                    "source_id": "device-mcclung_cascade_si_2020",
+                    "location": "正式补件 p.3 Fig. S2a，七行印字和 1 mm 设计面",
+                    "anchor": "#page=3"
+                  },
+                  {
+                    "kind": "作者模拟 · 离轴焦斑",
+                    "value": "0.1°（550 nm）",
+                    "conditions": "同一径向镜在设计焦面比较斜入射强度图。该入射角未定义系统视场极限。",
+                    "study_id": "mcclung2020",
+                    "record_id": "mcclung2020_radial_550_oblique",
+                    "source_id": "device-mcclung_cascade_si_2020",
+                    "location": "正式补件 p.4 Fig. S3d 最右侧，斜入射强度图及图注",
+                    "anchor": "#page=4"
+                  },
+                  {
+                    "kind": "作者模拟 · 固定面焦斑 · 450 nm",
+                    "value": "Δf = 0 μm",
+                    "conditions": "450 nm，径向双层镜共同设计焦面距第二层 1 mm。轴向图另示光强随离焦变化，各色模拟峰位的数表及实测焦位待补。",
+                    "study_id": "mcclung2020",
+                    "record_id": "mcclung2020_radial_450",
+                    "source_id": "device-mcclung_cascade_si_2020",
+                    "location": "正式补件 p.4 Fig. S3d 中 450 nm 正入射行与图注",
+                    "anchor": "#page=4"
+                  },
+                  {
+                    "kind": "作者模拟 · 固定面焦斑 · 500 nm",
+                    "value": "Δf = 0 μm",
+                    "conditions": "500 nm，径向双层镜共同设计焦面距第二层 1 mm。轴向图另示光强随离焦变化，各色模拟峰位的数表及实测焦位待补。",
+                    "study_id": "mcclung2020",
+                    "record_id": "mcclung2020_radial_500",
+                    "source_id": "device-mcclung_cascade_si_2020",
+                    "location": "正式补件 p.4 Fig. S3d 中 500 nm 正入射行与图注",
+                    "anchor": "#page=4"
+                  },
+                  {
+                    "kind": "作者模拟 · 固定面焦斑 · 550 nm",
+                    "value": "Δf = 0 μm",
+                    "conditions": "550 nm，径向双层镜共同设计焦面距第二层 1 mm。轴向图另示光强随离焦变化，各色模拟峰位的数表及实测焦位待补。",
+                    "study_id": "mcclung2020",
+                    "record_id": "mcclung2020_radial_550",
+                    "source_id": "device-mcclung_cascade_si_2020",
+                    "location": "正式补件 p.4 Fig. S3d 中 550 nm 正入射行与图注",
+                    "anchor": "#page=4"
+                  },
+                  {
+                    "kind": "作者模拟 · 固定面焦斑 · 600 nm",
+                    "value": "Δf = 0 μm",
+                    "conditions": "600 nm，径向双层镜共同设计焦面距第二层 1 mm。轴向图另示光强随离焦变化，各色模拟峰位的数表及实测焦位待补。",
+                    "study_id": "mcclung2020",
+                    "record_id": "mcclung2020_radial_600",
+                    "source_id": "device-mcclung_cascade_si_2020",
+                    "location": "正式补件 p.4 Fig. S3d 中 600 nm 正入射行与图注",
+                    "anchor": "#page=4"
+                  },
+                  {
+                    "kind": "作者模拟 · 固定面焦斑 · 650 nm",
+                    "value": "Δf = 0 μm",
+                    "conditions": "650 nm，径向双层镜共同设计焦面距第二层 1 mm。轴向图另示光强随离焦变化，各色模拟峰位的数表及实测焦位待补。",
+                    "study_id": "mcclung2020",
+                    "record_id": "mcclung2020_radial_650",
+                    "source_id": "device-mcclung_cascade_si_2020",
+                    "location": "正式补件 p.4 Fig. S3d 中 650 nm 正入射行与图注",
+                    "anchor": "#page=4"
+                  },
+                  {
+                    "kind": "作者模型 · 焦距色散驻点",
+                    "value": "494.1 nm",
+                    "conditions": "径向双层镜在该波长满足 df/dλ=0。两处驻点约束曲线形状，未报告其绝对焦位。",
+                    "study_id": "mcclung2020",
+                    "record_id": "mcclung2020_radial_stationary_494p1",
+                    "source_id": "device-mcclung_cascade_paper_2020",
+                    "location": "主文 PDF p.4 Fig. 3g 图注，径向双层镜的两个驻点",
+                    "anchor": "#page=4"
+                  },
+                  {
+                    "kind": "作者模型 · 焦距色散驻点",
+                    "value": "604.5 nm",
+                    "conditions": "径向双层镜在该波长满足 df/dλ=0。两处驻点约束曲线形状，未报告其绝对焦位。",
+                    "study_id": "mcclung2020",
+                    "record_id": "mcclung2020_radial_stationary_604p5",
+                    "source_id": "device-mcclung_cascade_paper_2020",
+                    "location": "主文 PDF p.4 Fig. 3g 图注，径向双层镜的两个驻点",
+                    "anchor": "#page=4"
                   }
                 ]
               }

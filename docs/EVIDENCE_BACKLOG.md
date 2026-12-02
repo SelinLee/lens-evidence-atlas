@@ -987,3 +987,9 @@ Shrestha 2018 原作参考 47 指向 Arbabi 2017（QUALITY-001at）。2026-12-02
 - Shi 2018 已补同篇漏收的高 NA 模拟配置，并将四个实测焦位与波长参考焦差、最佳面 Strehl 和效率接到应用表。仍缺 MAM 在同一固定面的各色 PSF 原始数组与 MTF。[原文核查](SHI_2018_VISIBLE_MULTI_WAVELENGTH_REVIEW_2026-11-20.md)
 - Wu 2025 依现行分区与被引门槛转为可追溯底稿；可在被引量超过 50 时重审。[分区与计数](WU_HYBRID_REVIEW_2026-11-18.md)
 - Cao 2024 五焦点器件的 ACS 补件登记已定位到单个文件。2026-12-03 用独立无头 Chrome 核到 Figshare 公开目录，原始文件两条下载路径均返回 403。取得同一焦级的逐色焦位或作者明确的光学校正依据后再判定。下一批沿可见光实测原作的引文检查未收 DOI，优先核同一镜片、同一光路的 RGB 焦位。[正式补件](https://doi.org/10.1021/acsnano.4c13213.s002) · [文件登记](https://widgets.figshare.com/public/articles/28054646/versions/1/files)
+
+### 2026-12-03 · 双层消色差透镜与后续引用
+
+- McClung 等 2020 可见光原作已录。一个论文编号关联两种双层设计和三种单层对照。模拟透镜仍缺实测焦位、MTF、Strehl 与效率。[证据与定位](MCCLUNG_2020_VISIBLE_BILAYERS.md)
+- 由本篇的 56 条后续引用追到 Hou 等的 450–650 nm 设计。作者预印本明示为数值模拟。2025 中科院大类物理与天体物理二区，2026-12-03 Crossref 17 引、OpenAlex 21 引，暂存检索清单。[Hou 正式版](https://doi.org/10.1063/5.0240728) · [作者预印本](https://arxiv.org/abs/2407.19249) · [武汉大学期刊分区](https://topj.lib.whu.edu.cn/show.asp?cat=zk&id=678) · [分区表版本](https://m.ais.cn/journal/database/752) · [Crossref](https://api.crossref.org/works/10.1063/5.0240728) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1063/5.0240728)
+- 优先接续 Hu 2023 已制成器件的可见光谱点和应用证据。先查 Fig. 3、Fig. S16 的样品对应、焦面与功率分母，同文色散对照另列。[Hu 原作](https://doi.org/10.1038/s41467-023-42268-5)

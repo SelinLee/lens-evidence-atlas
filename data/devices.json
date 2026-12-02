@@ -5652,6 +5652,42 @@
       "scope": "2026-12-03 查询 cited_by_count = 249。经典原作准入，Crossref 同日 160 引。",
       "checked_on": "2026-12-03",
       "publication_source": "zheng_go_2015"
+    },
+    {
+      "id": "mcclung_cascade_2020",
+      "title": "McClung et al. (2020) · At-will chromatic dispersion by prescribing light trajectories with cascaded metasurfaces",
+      "url": "https://doi.org/10.1038/s41377-020-0335-7",
+      "kind": "peer_reviewed_paper",
+      "scope": "Light: Science & Applications 9, 93，2020-05-27 在线发表。光学程设计用于控制双层透镜的焦距色散；Fig. 3 两款透镜均为模型。",
+      "checked_on": "2026-12-03",
+      "doi": "10.1038/s41377-020-0335-7"
+    },
+    {
+      "id": "mcclung_cascade_paper_2020",
+      "title": "McClung 等 · 期刊正文（PMC 原版 PDF）",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7253474.1/PMC7253474.1.pdf",
+      "kind": "paper_full_text",
+      "scope": "核对 pp.3–5、Fig. 3a–g、Figs. 4–5 与 p.8 Data availability。两种透镜与实制偏折器分开。",
+      "checked_on": "2026-12-03",
+      "publication_source": "mcclung_cascade_2020"
+    },
+    {
+      "id": "mcclung_cascade_si_2020",
+      "title": "McClung 等 · 正式补充材料",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7253474.1/41377_2020_335_MOESM1_ESM.pdf",
+      "kind": "supplementary_material",
+      "scope": "核对 pp.2–4 Figs. S1–S3 与 pp.15–16 Design of bilayer apochromat。五个固定面强度分布、一个斜入射工况、两种模型的带内焦距变化。",
+      "checked_on": "2026-12-03",
+      "publication_source": "mcclung_cascade_2020"
+    },
+    {
+      "id": "mcclung_cascade_openalex_2020",
+      "title": "McClung 等 · OpenAlex 引用记录",
+      "url": "https://api.openalex.org/works/W3032080094",
+      "kind": "repository_metadata",
+      "scope": "2026-12-03 查询 cited_by_count 为 63，同日 Crossref is-referenced-by-count 为 56。",
+      "checked_on": "2026-12-03",
+      "publication_source": "mcclung_cascade_2020"
     }
   ],
   "domains": {
@@ -12788,6 +12824,38 @@
             {
               "source": "shi_multicolor_original_si_2018",
               "location": "正式补件 p.6 Fig. S7，MAM 表面与轴向强度最大值定义"
+            }
+          ]
+        },
+        {
+          "id": "annular_pupil_inner_diameter_um",
+          "label": "环形入瞳内径 (μm)",
+          "definition": "入射面环形通光区域内边界的直径。",
+          "conditions": "同时注明外径和入射面，区分遮挡区域与有效通光环。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a、e，原图 300 μm 箭头"
+            }
+          ]
+        },
+        {
+          "id": "dispersion_stationary_wavelength_nm",
+          "label": "焦距色散驻点波长 (nm)",
+          "definition": "作者给出焦距对波长的一阶导数为零的波长。",
+          "conditions": "记录导数判据、焦距曲线与配置；焦距值或多色精确共焦需要独立证据。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3g 与图注，焦距对波长的两个驻点"
             }
           ]
         }
@@ -256179,6 +256247,1438 @@
             }
           },
           "comparison_exclusion": "a₁ = 3.3 μm 样品按宽谱聚焦强度优化和测量。缺少该样品的轴向色差校正依据。"
+        },
+        {
+          "id": "mcclung2020_twisted",
+          "study_id": "mcclung2020",
+          "specimen_id": "twisted",
+          "model": "McClung 2020 · 扭转双层镜（模拟）",
+          "module": "",
+          "variant": "扭转双层镜（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "相位面间距 500 μm，Fig. 3c 比较扭转双层镜与单层环孔对照。",
+          "values": {
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 p.3 设计段，环孔内半径 150 μm、外半径 300 μm；补件 p.15 对两款设计的共同几何说明",
+              "note": "内径由作者标明的入口内半径 150 μm 取两倍得到。几何换算：2 × 150 μm = 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_paper_2020",
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            },
+            "inter_lens_spacing_um": {
+              "value": 500,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 500 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "chromatic": {
+              "value": "扭转双层模型；Fig. 3c 模拟焦移曲线，S2a 给七个场分布",
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3a–d 与补件 p.3 Fig. S2a",
+              "note": "利用两层间方位偏转均衡不同光线的光学群程，第一层引入 N=750 的螺旋相位，第二层消去螺旋相位并聚焦。Δf 曲线没有逐波长数表。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_paper_2020",
+                "mcclung_cascade_si_2020"
+              ]
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_radial",
+          "study_id": "mcclung2020",
+          "specimen_id": "radial",
+          "model": "McClung 2020 · 径向双层复消色差镜（模拟）",
+          "module": "",
+          "variant": "径向双层复消色差镜（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "相位面间距 1 mm，在 450–650 nm 比较径向双层镜与同环孔、匹配中心有效 NA 的单层对照。",
+          "values": {
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射侧环形通光区的内径；内半径 150 μm，外半径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 1000 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "lambda_min_nm": {
+              "value": 450,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 pp.15–16，Design of bilayer apochromat，450–650 nm 段",
+              "note": "作者明确给出的径向双层模型的连续校正带。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "lambda_max_nm": {
+              "value": 650,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 pp.15–16，Design of bilayer apochromat，450–650 nm 段",
+              "note": "作者明确给出的径向双层模型的连续校正带。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "focus_variation_protocol": {
+              "value": "450–650 nm 模拟焦距的带内变化",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 pp.15–16，Design of bilayer apochromat 末段、Eq. (S2) 与 Fig. S3g",
+              "note": "作者以焦距曲线比较径向双层与同环孔单层对照，两个设计的名义焦距分别为 1.0 和 1.4 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_spectral_focus_span_um": {
+              "value": null,
+              "source": "mcclung_cascade_si_2020",
+              "location": "补件 p.16 Eq. (S2) 后一句；p.4 Fig. S3g",
+              "note": "作者报告整个工作带内焦距变化小于 5 μm，曲线未附精确端点值或各色峰位。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "display": "<5 μm（作者模拟，450–650 nm）",
+              "bound": {
+                "operator": "lt",
+                "value": 5,
+                "unit": "μm"
+              },
+              "sample_band_nm": [
+                450,
+                650
+              ]
+            },
+            "chromatic": {
+              "value": "径向双层复消色差；两个焦距色散驻点",
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3f–g 图注；补件 pp.15–16",
+              "note": "驻点表示 df/dλ=0。补件定义三色同焦设计；两处驻点及图中的五个强度图波长各有独立含义。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_paper_2020",
+                "mcclung_cascade_si_2020"
+              ]
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_twisted_520",
+          "study_id": "mcclung2020",
+          "specimen_id": "twisted",
+          "model": "McClung 2020 · 扭转双层镜 · 520 nm（模拟）",
+          "module": "",
+          "variant": "扭转双层镜 · 520 nm（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一配置的单色模型强度图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 520,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 1 行，520 nm",
+              "note": "作者模拟强度图中标注的真空波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "轴向与横向模拟强度图",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 1 行，520 nm",
+              "note": "轴向强度图按图中光轴取样；横向图以任意单位显示。逐色最佳焦位、数值 FWHM、Strehl 与原始二维数组待补。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "intensity_units": "a.u."
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 p.3 设计段，环孔内半径 150 μm、外半径 300 μm；补件 p.15 对两款设计的共同几何说明",
+              "note": "内径由作者标明的入口内半径 150 μm 取两倍得到。几何换算：2 × 150 μm = 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_paper_2020",
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 500,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 500 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_twisted_530",
+          "study_id": "mcclung2020",
+          "specimen_id": "twisted",
+          "model": "McClung 2020 · 扭转双层镜 · 530 nm（模拟）",
+          "module": "",
+          "variant": "扭转双层镜 · 530 nm（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一配置的单色模型强度图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 530,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 2 行，530 nm",
+              "note": "作者模拟强度图中标注的真空波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "轴向与横向模拟强度图",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 2 行，530 nm",
+              "note": "轴向强度图按图中光轴取样；横向图以任意单位显示。逐色最佳焦位、数值 FWHM、Strehl 与原始二维数组待补。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "intensity_units": "a.u."
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 p.3 设计段，环孔内半径 150 μm、外半径 300 μm；补件 p.15 对两款设计的共同几何说明",
+              "note": "内径由作者标明的入口内半径 150 μm 取两倍得到。几何换算：2 × 150 μm = 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_paper_2020",
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 500,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 500 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_twisted_540",
+          "study_id": "mcclung2020",
+          "specimen_id": "twisted",
+          "model": "McClung 2020 · 扭转双层镜 · 540 nm（模拟）",
+          "module": "",
+          "variant": "扭转双层镜 · 540 nm（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一配置的单色模型强度图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 540,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 3 行，540 nm",
+              "note": "作者模拟强度图中标注的真空波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "轴向与横向模拟强度图",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 3 行，540 nm",
+              "note": "轴向强度图按图中光轴取样；横向图以任意单位显示。逐色最佳焦位、数值 FWHM、Strehl 与原始二维数组待补。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "intensity_units": "a.u."
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 p.3 设计段，环孔内半径 150 μm、外半径 300 μm；补件 p.15 对两款设计的共同几何说明",
+              "note": "内径由作者标明的入口内半径 150 μm 取两倍得到。几何换算：2 × 150 μm = 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_paper_2020",
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 500,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 500 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_twisted_550",
+          "study_id": "mcclung2020",
+          "specimen_id": "twisted",
+          "model": "McClung 2020 · 扭转双层镜 · 550 nm（模拟）",
+          "module": "",
+          "variant": "扭转双层镜 · 550 nm（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一配置的单色模型强度图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 550,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 4 行，550 nm",
+              "note": "作者模拟强度图中标注的真空波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "轴向与横向模拟强度图",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 4 行，550 nm",
+              "note": "轴向强度图按图中光轴取样；横向图以任意单位显示。逐色最佳焦位、数值 FWHM、Strehl 与原始二维数组待补。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "intensity_units": "a.u."
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 p.3 设计段，环孔内半径 150 μm、外半径 300 μm；补件 p.15 对两款设计的共同几何说明",
+              "note": "内径由作者标明的入口内半径 150 μm 取两倍得到。几何换算：2 × 150 μm = 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_paper_2020",
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 500,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 500 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_twisted_560",
+          "study_id": "mcclung2020",
+          "specimen_id": "twisted",
+          "model": "McClung 2020 · 扭转双层镜 · 560 nm（模拟）",
+          "module": "",
+          "variant": "扭转双层镜 · 560 nm（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一配置的单色模型强度图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 560,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 5 行，560 nm",
+              "note": "作者模拟强度图中标注的真空波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "轴向与横向模拟强度图",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 5 行，560 nm",
+              "note": "轴向强度图按图中光轴取样；横向图以任意单位显示。逐色最佳焦位、数值 FWHM、Strehl 与原始二维数组待补。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "intensity_units": "a.u."
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 p.3 设计段，环孔内半径 150 μm、外半径 300 μm；补件 p.15 对两款设计的共同几何说明",
+              "note": "内径由作者标明的入口内半径 150 μm 取两倍得到。几何换算：2 × 150 μm = 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_paper_2020",
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 500,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 500 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_twisted_570",
+          "study_id": "mcclung2020",
+          "specimen_id": "twisted",
+          "model": "McClung 2020 · 扭转双层镜 · 570 nm（模拟）",
+          "module": "",
+          "variant": "扭转双层镜 · 570 nm（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一配置的单色模型强度图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 570,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 6 行，570 nm",
+              "note": "作者模拟强度图中标注的真空波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "轴向与横向模拟强度图",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 6 行，570 nm",
+              "note": "轴向强度图按图中光轴取样；横向图以任意单位显示。逐色最佳焦位、数值 FWHM、Strehl 与原始二维数组待补。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "intensity_units": "a.u."
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 p.3 设计段，环孔内半径 150 μm、外半径 300 μm；补件 p.15 对两款设计的共同几何说明",
+              "note": "内径由作者标明的入口内半径 150 μm 取两倍得到。几何换算：2 × 150 μm = 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_paper_2020",
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 500,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 500 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_twisted_580",
+          "study_id": "mcclung2020",
+          "specimen_id": "twisted",
+          "model": "McClung 2020 · 扭转双层镜 · 580 nm（模拟）",
+          "module": "",
+          "variant": "扭转双层镜 · 580 nm（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一配置的单色模型强度图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 580,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 7 行，580 nm",
+              "note": "作者模拟强度图中标注的真空波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "轴向与横向模拟强度图",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.3 Fig. S2a，从上至下第 7 行，580 nm",
+              "note": "轴向强度图按图中光轴取样；横向图以任意单位显示。逐色最佳焦位、数值 FWHM、Strehl 与原始二维数组待补。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "intensity_units": "a.u."
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 p.3 设计段，环孔内半径 150 μm、外半径 300 μm；补件 p.15 对两款设计的共同几何说明",
+              "note": "内径由作者标明的入口内半径 150 μm 取两倍得到。几何换算：2 × 150 μm = 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_paper_2020",
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 500,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 500 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3d 与 p.3 圆对称环孔设计段",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_radial_450",
+          "study_id": "mcclung2020",
+          "specimen_id": "radial",
+          "model": "McClung 2020 · 径向双层镜 · 450 nm（模拟）",
+          "module": "",
+          "variant": "径向双层镜 · 450 nm（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一配置的单色模型强度图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 450,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d，从上至下第 1 行，450 nm",
+              "note": "作者模拟强度图中标注的真空波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "轴向与横向模拟强度图",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d，从上至下第 1 行，450 nm",
+              "note": "横向图取 Δf=0 的共同设计面；归一强度标为任意单位。逐色轴峰、FWHM、Strehl 与原始二维数组待补。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "intensity_units": "a.u.",
+              "evaluation_plane": "共同设计焦面 Δf=0",
+              "evaluation_plane_um": 1000
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射侧环形通光区的内径；内半径 150 μm，外半径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 1000 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_radial_500",
+          "study_id": "mcclung2020",
+          "specimen_id": "radial",
+          "model": "McClung 2020 · 径向双层镜 · 500 nm（模拟）",
+          "module": "",
+          "variant": "径向双层镜 · 500 nm（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一配置的单色模型强度图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 500,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d，从上至下第 2 行，500 nm",
+              "note": "作者模拟强度图中标注的真空波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "轴向与横向模拟强度图",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d，从上至下第 2 行，500 nm",
+              "note": "横向图取 Δf=0 的共同设计面；归一强度标为任意单位。逐色轴峰、FWHM、Strehl 与原始二维数组待补。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "intensity_units": "a.u.",
+              "evaluation_plane": "共同设计焦面 Δf=0",
+              "evaluation_plane_um": 1000
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射侧环形通光区的内径；内半径 150 μm，外半径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 1000 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_radial_550",
+          "study_id": "mcclung2020",
+          "specimen_id": "radial",
+          "model": "McClung 2020 · 径向双层镜 · 550 nm（模拟）",
+          "module": "",
+          "variant": "径向双层镜 · 550 nm（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一配置的单色模型强度图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 550,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d，从上至下第 3 行，550 nm",
+              "note": "作者模拟强度图中标注的真空波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "轴向与横向模拟强度图",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d，从上至下第 3 行，550 nm",
+              "note": "横向图取 Δf=0 的共同设计面；归一强度标为任意单位。逐色轴峰、FWHM、Strehl 与原始二维数组待补。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "intensity_units": "a.u.",
+              "evaluation_plane": "共同设计焦面 Δf=0",
+              "evaluation_plane_um": 1000
+            },
+            "na": {
+              "value": 0.21,
+              "source": "mcclung_cascade_si_2020",
+              "location": "补件 p.16，中心波长有效 NA；正式补件 p.4 Fig. S3d，从上至下第 3 行，550 nm",
+              "note": "仅 550 nm 的有效 NA。入射环形孔径固定，有效 NA 随波长而变。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射侧环形通光区的内径；内半径 150 μm，外半径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 1000 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_radial_600",
+          "study_id": "mcclung2020",
+          "specimen_id": "radial",
+          "model": "McClung 2020 · 径向双层镜 · 600 nm（模拟）",
+          "module": "",
+          "variant": "径向双层镜 · 600 nm（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一配置的单色模型强度图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 600,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d，从上至下第 4 行，600 nm",
+              "note": "作者模拟强度图中标注的真空波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "轴向与横向模拟强度图",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d，从上至下第 4 行，600 nm",
+              "note": "横向图取 Δf=0 的共同设计面；归一强度标为任意单位。逐色轴峰、FWHM、Strehl 与原始二维数组待补。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "intensity_units": "a.u.",
+              "evaluation_plane": "共同设计焦面 Δf=0",
+              "evaluation_plane_um": 1000
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射侧环形通光区的内径；内半径 150 μm，外半径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 1000 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_radial_650",
+          "study_id": "mcclung2020",
+          "specimen_id": "radial",
+          "model": "McClung 2020 · 径向双层镜 · 650 nm（模拟）",
+          "module": "",
+          "variant": "径向双层镜 · 650 nm（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一配置的单色模型强度图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 650,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d，从上至下第 5 行，650 nm",
+              "note": "作者模拟强度图中标注的真空波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "轴向与横向模拟强度图",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d，从上至下第 5 行，650 nm",
+              "note": "横向图取 Δf=0 的共同设计面；归一强度标为任意单位。逐色轴峰、FWHM、Strehl 与原始二维数组待补。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "intensity_units": "a.u.",
+              "evaluation_plane": "共同设计焦面 Δf=0",
+              "evaluation_plane_um": 1000
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射侧环形通光区的内径；内半径 150 μm，外半径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 1000 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_radial_550_oblique",
+          "study_id": "mcclung2020",
+          "specimen_id": "radial",
+          "model": "McClung 2020 · 径向双层镜 · 550 nm · 0.1°（模拟）",
+          "module": "",
+          "variant": "径向双层镜 · 550 nm · 0.1°（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一径向双层镜的斜入射横向强度，独立于正入射图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 550,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d 最右侧，550 nm、0.1°标注；补件 p.16 窄视场段",
+              "note": "作者选用 550 nm 的斜入射波。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 0.1,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d 最右侧，550 nm、0.1°标注；补件 p.16 窄视场段",
+              "note": "入射角相对光轴，图中未给方位角。作者称该设计视场窄。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "psf_protocol": {
+              "value": "0.1° 入射，横向强度图出现不对称展宽",
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3d 最右侧，550 nm、0.1°标注；补件 p.16 窄视场段",
+              "note": "图注说明横向图取 Δf=0。仅有归一化图像，缺少定量离轴峰位、MTF 或视场极限。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射侧环形通光区的内径；内半径 150 μm，外半径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 1000 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_radial_stationary_494p1",
+          "study_id": "mcclung2020",
+          "specimen_id": "radial",
+          "model": "McClung 2020 · 径向双层镜 · 色散驻点 494.1 nm（模型）",
+          "module": "",
+          "variant": "径向双层镜 · 色散驻点 494.1 nm（模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "连续焦距色散曲线的一阶驻点。",
+          "values": {
+            "dispersion_stationary_wavelength_nm": {
+              "value": 494.1,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3g 图注；主文 p.5 两处驻点段",
+              "note": "径向双层设计满足 df/dλ=0 的波长；作者未列该点的绝对焦距或残余焦差。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "criterion": "df/dλ=0"
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射侧环形通光区的内径；内半径 150 μm，外半径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 1000 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_radial_stationary_604p5",
+          "study_id": "mcclung2020",
+          "specimen_id": "radial",
+          "model": "McClung 2020 · 径向双层镜 · 色散驻点 604.5 nm（模型）",
+          "module": "",
+          "variant": "径向双层镜 · 色散驻点 604.5 nm（模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "连续焦距色散曲线的一阶驻点。",
+          "values": {
+            "dispersion_stationary_wavelength_nm": {
+              "value": 604.5,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3g 图注；主文 p.5 两处驻点段",
+              "note": "径向双层设计满足 df/dλ=0 的波长；作者未列该点的绝对焦距或残余焦差。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "criterion": "df/dλ=0"
+            },
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射环形通光区的外径，内边界直径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "入射侧环形通光区的内径；内半径 150 μm，外半径 300 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "mcclung_cascade_si_2020"
+              ]
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "两个相位面之间折射率 n=1.46 的均匀基底，图示轴向厚度 1000 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3a，正式补件 pp.15–16，Design of bilayer apochromat",
+              "note": "从第二片出射面起算的设计焦距，原文 1 mm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "original_unit": "mm"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "mcclung2020_annular_twist_control",
+          "study_id": "mcclung2020",
+          "specimen_id": "annular_twist_control",
+          "model": "McClung 2020 · 扭转镜的单层环孔对照（模拟）",
+          "module": "",
+          "variant": "扭转镜的单层环孔对照（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "单独保存对照模型的几何和作者报告值。",
+          "values": {
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3e",
+              "note": "图示入射面的外径。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 PDF p.4 Fig. 3e",
+              "note": "出射面至设计焦面的标注。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_paper_2020",
+              "location": "主文 p.3 环孔内半径 150 μm 及 matching annular aperture 对照段；p.4 Fig. 3e",
+              "note": "主文及补件确认对照与对应双层设计采用相同环形孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            }
+          },
+          "comparison_exclusion": "作者用于比较色散的单层模型；本配置未作跨波长光学校正。"
+        },
+        {
+          "id": "mcclung2020_circular_control",
+          "study_id": "mcclung2020",
+          "specimen_id": "circular_control",
+          "model": "McClung 2020 · 单层圆孔对照（模拟）",
+          "module": "",
+          "variant": "单层圆孔对照（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "单独保存对照模型的几何和作者报告值。",
+          "values": {
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_si_2020",
+              "location": "补件 p.3 Fig. S2b",
+              "note": "图示入射面的外径。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1000,
+              "source": "mcclung_cascade_si_2020",
+              "location": "补件 p.3 Fig. S2b",
+              "note": "出射面至设计焦面的标注。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            }
+          },
+          "comparison_exclusion": "作者用于比较色散的单层模型；本配置未作跨波长光学校正。"
+        },
+        {
+          "id": "mcclung2020_annular_radial_control",
+          "study_id": "mcclung2020",
+          "specimen_id": "annular_radial_control",
+          "model": "McClung 2020 · 径向镜的单层环孔对照（模拟）",
+          "module": "",
+          "variant": "径向镜的单层环孔对照（模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "单独保存对照模型的几何和作者报告值。",
+          "values": {
+            "diameter_um": {
+              "value": 600,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3e–g 与 p.16 Eq. (S2)",
+              "note": "图示入射面的外径。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 1400,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3e–g 与 p.16 Eq. (S2)",
+              "note": "出射面至设计焦面的标注。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "annular_pupil_inner_diameter_um": {
+              "value": 300,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3e–g 与 p.16 Eq. (S2)",
+              "note": "主文及补件确认对照与对应双层设计采用相同环形孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.21,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3e–g 与 p.16 Eq. (S2)",
+              "note": "该单层设计在 550 nm 匹配径向双层镜的有效 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "reference_wavelength_nm": 550
+            },
+            "simulated_spectral_focus_span_um": {
+              "value": 500,
+              "source": "mcclung_cascade_si_2020",
+              "location": "正式补件 p.4 Fig. S3e–g 与 p.16 Eq. (S2)",
+              "note": "作者给出 450–650 nm 内约 500 μm 的焦距变化。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "approximate": true,
+              "display": "约 500 μm（单层对照，模拟）",
+              "sample_band_nm": [
+                450,
+                650
+              ]
+            }
+          },
+          "comparison_exclusion": "作者用于比较色散的单层模型；本配置未作跨波长光学校正。"
         }
       ],
       "scope": "72 项研究、241 个器件／测量／系统配置、1143 条比较记录。可按连续波段与离散设计波长筛选。",
