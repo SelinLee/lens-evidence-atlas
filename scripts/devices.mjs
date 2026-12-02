@@ -406,6 +406,14 @@ export function validateDevices(d,catalog){
   if(!(simulatedFocal.value>0)||simulatedFocal.basis!=='model'||simulatedFocal.calculation_origin!=='authors'||
    !(fromAxialScan||tableWithDesignOnly)||!protocol?.value||Number.isFinite(r.values.measured_focal_um?.value))errors.push('simulated focal context');
  }
+ const designOffset=r.values.simulated_focal_offset_from_design_um;
+ if(designOffset){
+  const design=r.values.design_focal_um?.value, focus=simulatedFocal?.value;
+  if(designOffset.basis!=='model'||designOffset.calculation_origin!=='atlas'||
+   designOffset.formula!=='simulated_focal_um - design_focal_um'||!(design>0)||!(focus>0)||
+   designOffset.reference_focal_um!==design||!Number.isFinite(designOffset.value)||
+   Math.abs(designOffset.value-(focus-design))>1e-9)errors.push('simulated focal offset from design');
+ }
  const simulatedSecondary=r.values.simulated_secondary_axial_peak_um;
  if(Number.isFinite(simulatedSecondary?.value) && (
   simulatedSecondary.value<=0 || simulatedSecondary.basis!=='model' || simulatedSecondary.calculation_origin!=='authors' ||
