@@ -8,13 +8,14 @@
 
 ## 当前执行范围 — 2026-12-02
 
-恢复后先补可见光消色差超透镜及折超混合透镜的漏收原作，优先有实测的器件。当前先核下表 QUALITY-LIN-RGB-2016，再沿可见光原作的引文和近期一区期刊目录排查。纯微波、太赫兹和红外条目保留在后续队列。手机和 VR/AR 数据保留。详见[维护目标](LOCAL_RESEARCH_GOAL.md)。以下新队列覆盖原全领域优先顺序；后面的旧Q0/Q1仅作历史记录，未完成项不等于已验收。旧光片002f未提交草稿保留，不继续自动执行。运行状态仍遵从会话的暂停/恢复指令。
+优先补可见光消色差超透镜及折超混合透镜的漏收原作，优先有实测的器件。本批已补 QUALITY-LIN-RGB-2016，下批沿可见光原作的引文和近期一区期刊目录排查。纯微波、太赫兹和红外条目保留在后续队列。手机和 VR/AR 数据保留。详见[维护目标](LOCAL_RESEARCH_GOAL.md)。以下新队列覆盖原全领域优先顺序；后面的旧Q0/Q1仅作历史记录，未完成项不等于已验收。旧光片002f未提交草稿保留，不继续自动执行。运行状态仍遵从会话的暂停/恢复指令。
 
 2026-11-19 按原始光学校正证据复核既有 55 篇。正式标题和摘要用于初筛，正文图表或补件证据同样有效。最终移出 9 篇。条目中的先前发布数据为历史检查点。[逐篇复核](ACHROMATIC_ELIGIBILITY_AUDIT_2026-11-19.md)
 
 | 稳定任务 | 状态 | 范围和验收 |
 | --- | --- | --- |
-| QUALITY-LIN-RGB-2016 三色共焦的交织硅纳米天线透镜 | queued | 2026-12-02 对照正式 DOI，当前器件库缺此研究。OpenAlex 150 引、Crossref 143 引，符合经典条件。恢复后先录轴向器件：Fig. 1 的设计与 Fig. 2b 的实测显示 480、550、620 nm 共享镜后 100 μm 焦面，各色还有额外轴向焦点。分类为离散 RGB，另核逐色峰位差和固定面焦斑；Fig. 3–4 的横向分色器件单独判定。[作者原文 Fig. 1–2](https://creol.ucf.edu/kik/wp-content/uploads/sites/86/2025/10/2016-lin-nlett.pdf#page=2) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1021/acs.nanolett.6b03505) · [Crossref](https://api.crossref.org/works/10.1021/acs.nanolett.6b03505) |
+| QUALITY-LIN-RGB-2016 三色共焦的交织硅纳米天线透镜 | done | 同一原作录入 6 条可见光比较记录，5 条横向分色及普通色散对照留在底稿。12 项聚焦及成像结果进入应用表。精确轴向峰位、红蓝焦宽、MTF 与绝对聚焦效率仍缺。[逐项核查](LIN_INTERLEAVED_RGB_2016.md) |
+| QUALITY-VISIBLE-WIDEFIELD 可见光宽视场漏项 | queued | 优先沿 2026 年 Chen 等文献的 Table 1 和 refs. 22–40 对照有实测的原作。已发现 Huang 2021 双层消色差镜（470–650 nm，60°），仅有模拟，核对全文章图后可作设计记录。2026-12-02 OpenAlex 65 引、Crossref 58 引。Chen 2026 本文亦为模拟，期刊 Nanophotonics 在 2025 年表“大类分区”第 3438 行为二区，OpenAlex 0 引，本次仅作引文入口。[Chen 正文及参考文献](https://doi.org/10.1002/nap2.70228) · [Huang 原作](https://doi.org/10.1364/OE.422126) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1364/OE.422126) · [Crossref](https://api.crossref.org/works/10.1364/OE.422126) · [2025 年分区表](https://cce.ncepu.edu.cn/docs/2026-09/0e77800bf2744596a26e43c83acceed0.xlsx) |
 | DEMAND-001 三类应用需求试点 | done | 热成像、远心测量和微透镜的任务、判定依据、实测条件、原文定位及网页入口。 |
 | FOCUS-001 两类指标词典与任务依据 | in_progress | 定义、单位、测量口径、必要条件、出处；原文排序/编辑整理/未建立明确区分；候选规格不冒充成像质量 |
 | FOCUS-002 先进型号检索与逐格补证 | in_progress | 按检索截止日期覆盖跨品牌先进手机与AR/VR设备，记录纳排/地区/代际/独立实测缺口；手机逐模组、XR逐显示模式；单元格绑定定位证据 |
