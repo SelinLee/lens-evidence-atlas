@@ -14,6 +14,8 @@
 
 | 稳定任务 | 状态 | 范围和验收 |
 | --- | --- | --- |
+| QUALITY-SAWANT-2019 混合平凸镜 | in_progress | 光线追迹与棱镜实测已区分。Wiley 补件 S6、Fig. S5.2 的模型几何及逐光线焦距原表待核。[逐项记录](SAWANT_2019_HYBRID.md) |
+| QUALITY-VISIBLE-MICROSCOPE-2025 显微镜及同团队 RGB 双层镜 | screened | Hao 的 500–560 nm 为荧光收集，Zhou 将展宽归因于色差，两者排除。Moon 2025 和 Lee 2026 确有 RGB 校正，期刊与被引计数尚未达准入条件。接续筛查 Lee 的可见光实物引文。[原始材料与筛查路径](RESEARCH_LOG.md#2026-12-02--v03166--可见红光折超混合镜与显微镜筛查) |
 | QUALITY-LIN-2025-SPDC 扩孔设计与加工厚度 | done | 录入补表 S2–S4 十种设计的口径、NA、焦距、层厚、台阶数等。聚焦需求表可按行往返；40.2 μm 实物有独立的加工厚度来源。十种设计缺实测焦场和逐色残差。[原表复核](LIN_2025_SPDC_TARGET_EVIDENCE_2026-11-30.md) |
 | QUALITY-TANG-2020 三色双片与双色底稿 | done | Fig. 5 三色模型保留 4 行及 6 个相位 RMSE。Fig. 4／Table 2／Fig. 6a 仅双色，16 条记录回到底稿，应用和比较不再导出这些配置。原始横向色差算式仍可追溯。[原文定位与算式](TANG_2020_OFF_AXIS_COLOR.md) |
 | QUALITY-VISIBLE-NANOHOLES 可见光微孔聚焦实物 | screened | 沿 Hu 2016 的引文及纳米孔阵列原作，核查 2014 微孔镜与 2010 纳米孔阵列的轴向对照。2026-12-02 OpenAlex／Crossref：2014 微孔镜 20／17 引，2010 阵列 133／119 引。2014 文章仅作引文线索。2010 阵列 Fig. 1B–F 与式 (1) 明确将共同焦区归于焦深覆盖了不同波长的焦位，保留筛查。[作者存档正文](https://pmc-oa-opendata.s3.amazonaws.com/PMC2955180.1/PMC2955180.1.xml) [2014 计数](https://api.openalex.org/works/https://doi.org/10.1038/srep05586) · [Crossref](https://api.crossref.org/works/10.1038/srep05586) · [2010 计数](https://api.openalex.org/works/https://doi.org/10.1021/nl1022892) · [Crossref](https://api.crossref.org/works/10.1021/nl1022892)。[2014 原作](https://www.nature.com/articles/srep05586) · [2010 原作](https://pubs.acs.org/doi/10.1021/nl1022892) |
