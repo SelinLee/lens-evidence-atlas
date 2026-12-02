@@ -393,8 +393,8 @@
       "title": "Lin 等 2025 · PMC 正式补件 DOCX",
       "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11880545.1/41377_2024_1731_MOESM1_ESM.docx",
       "kind": "supplementary_material",
-      "scope": "与出版社及指定目录同一补件的存档入口。Discussion 3、Figs. S4–S6 及 word/media/image54–56.png 给出两套光路、NA 0.7 焦斑与原始标靶图。SHA-256 50c22a1ceaf13c8d1c925639773ecc80d1dab451f5f9318bd182f53edbc2e8af。",
-      "checked_on": "2026-12-01",
+      "scope": "与出版社及指定目录同一补件的存档入口。Discussion 3、Figs. S4–S6 及 word/media/image54–56.png 给出两套光路、NA 0.7 焦斑与原始标靶图。SHA-256 50c22a1ceaf13c8d1c925639773ecc80d1dab451f5f9318bd182f53edbc2e8af。 已按正式 DOCX 核对 Discussion 1 的加工取值及 Discussion 4 Tables S1–S4 的两种单元库、十行扩孔设计几何。",
+      "checked_on": "2026-12-02",
       "publication_source": "lin_spdc_2025"
     },
     {
@@ -12435,6 +12435,102 @@
             {
               "source": "tang_doublet_pdf_2020",
               "location": "印刷 p.12215（PDF p.7）Table 2，两个波长的 X position 列；p.12214 §3"
+            }
+          ]
+        },
+        {
+          "id": "dispersion_compensation_layer_thickness_um",
+          "label": "色散补偿层厚度 (μm)",
+          "definition": "光程色散补偿结构从最薄区至最厚区的轴向高度差。",
+          "conditions": "注明层、设计或加工取值。基底、纳米单元和封装各有自己的厚度。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 4，Tables S2–S4，Total thickness of the steps"
+            }
+          ]
+        },
+        {
+          "id": "compensation_step_width_um",
+          "label": "色散补偿层等宽台阶的径向宽度 (μm)",
+          "definition": "中央区之外等宽环形台阶在半径方向的宽度 Δr。",
+          "conditions": "说明中心区、环宽定义及工况。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 4，Tables S2–S4，Identical step width"
+            }
+          ]
+        },
+        {
+          "id": "innermost_step_radius_um",
+          "label": "中央色散补偿区半径 (μm)",
+          "definition": "从光轴到第一条色散补偿台阶边界的半径 r₁。",
+          "conditions": "区分中央半径、外圈等宽台阶与透镜外半径。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 4，Tables S2–S4，r1"
+            }
+          ]
+        },
+        {
+          "id": "step_refractive_index_contrast",
+          "label": "色散补偿台阶折射率差 Δn",
+          "definition": "色散补偿台阶与填充材料的折射率差。",
+          "conditions": "注明设计材料与波段，保留作者采用的近似值。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 4，Tables S2–S4，Table S4 的 Δn 列及表后材料段"
+            }
+          ]
+        },
+        {
+          "id": "front_surface_phase_rmse_deg",
+          "label": "前表面相位剖面 RMSE (°)",
+          "definition": "前表面的目标相位与设计实现相位之间的均方根误差。",
+          "conditions": "给定透镜配置、表面和波长，按作者相位剖面口径计算，单位为度。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12214 §3，Fig. 5a–c 前后关于三色双片的 RMSE 段；p.12215 Fig. 5"
+            }
+          ]
+        },
+        {
+          "id": "back_surface_phase_rmse_deg",
+          "label": "后表面相位剖面 RMSE (°)",
+          "definition": "后表面的目标相位与设计实现相位之间的均方根误差。",
+          "conditions": "给定透镜配置、表面和波长，按作者相位剖面口径计算，单位为度。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12214 §3，Fig. 5a–c 前后关于三色双片的 RMSE 段；p.12215 Fig. 5"
             }
           ]
         }
@@ -36576,6 +36672,14 @@
               "axial_scan_step_um": null,
               "reference_plane": null,
               "evaluation_plane_um": null
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 11.6,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 1，Fig. S2 前的等宽方案、FIB 加工取值两段，experimental total thickness 句",
+              "note": "等宽六区的五个高度增量为 1.9、2.2、2.4、2.5、2.6 μm，作者按约 0.1 μm FIB 加工精度选取。独立截面计量误差未报告。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -36752,6 +36856,14 @@
               "axial_scan_step_um": null,
               "reference_plane": null,
               "evaluation_plane_um": null
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 11.6,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 1，Fig. S2 前的等宽方案、FIB 加工取值两段，experimental total thickness 句",
+              "note": "等宽六区的五个高度增量为 1.9、2.2、2.4、2.5、2.6 μm，作者按约 0.1 μm FIB 加工精度选取。独立截面计量误差未报告。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -36928,6 +37040,14 @@
               "axial_scan_step_um": null,
               "reference_plane": null,
               "evaluation_plane_um": null
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 11.6,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 1，Fig. S2 前的等宽方案、FIB 加工取值两段，experimental total thickness 句",
+              "note": "等宽六区的五个高度增量为 1.9、2.2、2.4、2.5、2.6 μm，作者按约 0.1 μm FIB 加工精度选取。独立截面计量误差未报告。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -37104,6 +37224,14 @@
               "axial_scan_step_um": null,
               "reference_plane": null,
               "evaluation_plane_um": null
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 11.6,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 1，Fig. S2 前的等宽方案、FIB 加工取值两段，experimental total thickness 句",
+              "note": "等宽六区的五个高度增量为 1.9、2.2、2.4、2.5、2.6 μm，作者按约 0.1 μm FIB 加工精度选取。独立截面计量误差未报告。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -37280,6 +37408,14 @@
               "axial_scan_step_um": null,
               "reference_plane": null,
               "evaluation_plane_um": null
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 11.6,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 1，Fig. S2 前的等宽方案、FIB 加工取值两段，experimental total thickness 句",
+              "note": "等宽六区的五个高度增量为 1.9、2.2、2.4、2.5、2.6 μm，作者按约 0.1 μm FIB 加工精度选取。独立截面计量误差未报告。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -217451,6 +217587,14 @@
               "checked_on": "2026-11-30",
               "calculation_origin": "authors",
               "denominator": "incident_power_on_metalens"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 11.76,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 1，Fig. S2 前的等宽方案、FIB 加工取值两段，设计总高句",
+              "note": "等宽六区的五个高度增量为 1.89、2.22、2.42、2.57、2.66 μm，作者给出设计总高。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -217533,6 +217677,14 @@
               "checked_on": "2026-11-30",
               "calculation_origin": "authors",
               "denominator": "incident_power_on_metalens"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 11.76,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 1，Fig. S2 前的等宽方案、FIB 加工取值两段，设计总高句",
+              "note": "等宽六区的五个高度增量为 1.89、2.22、2.42、2.57、2.66 μm，作者给出设计总高。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -217615,6 +217767,14 @@
               "checked_on": "2026-11-30",
               "calculation_origin": "authors",
               "denominator": "incident_power_on_metalens"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 11.76,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 1，Fig. S2 前的等宽方案、FIB 加工取值两段，设计总高句",
+              "note": "等宽六区的五个高度增量为 1.89、2.22、2.42、2.57、2.66 μm，作者给出设计总高。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -217697,6 +217857,14 @@
               "checked_on": "2026-11-30",
               "calculation_origin": "authors",
               "denominator": "incident_power_on_metalens"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 11.76,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 1，Fig. S2 前的等宽方案、FIB 加工取值两段，设计总高句",
+              "note": "等宽六区的五个高度增量为 1.89、2.22、2.42、2.57、2.66 μm，作者给出设计总高。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -217779,6 +217947,14 @@
               "checked_on": "2026-11-30",
               "calculation_origin": "authors",
               "denominator": "incident_power_on_metalens"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 11.76,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Supplementary Discussion 1，Fig. S2 前的等宽方案、FIB 加工取值两段，设计总高句",
+              "note": "等宽六区的五个高度增量为 1.89、2.22、2.42、2.57、2.66 μm，作者给出设计总高。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -218631,6 +218807,1195 @@
               "note": "这是作者对 NA 0.7 标靶图的归因。定量的残余轴向焦移、横向配准及像差分解仍缺；成像任务是否固定像面待核。",
               "basis": "unresolved",
               "checked_on": "2026-12-01"
+            }
+          }
+        },
+        {
+          "id": "lin2025_scale_s2_1",
+          "study_id": "lin2025",
+          "specimen_id": "scale_s2_1",
+          "model": "Lin 2025 · 本文单元库，NA 约 0.9，f=25 μm",
+          "variant": "SPDC 扩孔几何设计",
+          "achromatic_type": "continuous",
+          "module": "",
+          "evidence_type": "study",
+          "measurement_scope": "按等宽色散补偿台阶计算设计几何。原表只给尺寸与台阶参数，该配置的逐色残差、PSF、MTF 和效率未报告。",
+          "values": {
+            "diameter_um": {
+              "value": 103.4,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 1 行，Radius R",
+              "note": "表列外半径 51.7 μm，本库乘 2 得到名义设计口径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "original_radius_um": 51.7,
+              "calculation_origin": "atlas"
+            },
+            "na": {
+              "value": 0.9,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 表题及表前段",
+              "note": "表题为约 0.9。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.9"
+            },
+            "design_focal_um": {
+              "value": 25,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 1 行，Focal Length f",
+              "note": "该放大设计的名义焦距。逐色最佳焦位未给数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_min_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "包括可见红光和近红外的连续目标波段，仅作设计范围。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_max_nm": {
+              "value": 1000,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "该几何设计无对应的实测光谱。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 33.76,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 1 行，Total thickness of the steps h1",
+              "note": "色散补偿台阶总高。表中原印 33.76 μm，不含基底、单元、填充盖层或整镜封装。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "innermost_step_radius_um": {
+              "value": 10.3,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 1 行，r1",
+              "note": "中央区外缘半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "compensation_step_width_um": {
+              "value": 1.8,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 1 行，Identical step width Δr",
+              "note": "外圈台阶的等宽径向尺寸。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "radial_unit_count": {
+              "value": 23,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 1 行，Total steps N",
+              "note": "计数对象为该 SPDC 层的径向台阶，索引与几何沿用作者原表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lattice_period_nm": {
+              "value": 300,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Periodicity",
+              "note": "原表单位 μm，本库换算至 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "height_nm": {
+              "value": 500,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Height",
+              "note": "单元库结构高度，原表以 μm 给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "material": {
+              "value": "本文单元库",
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Materials 及 ΔΦmeta 行",
+              "note": "S1 的本文库标作 GaN，最大相位色散 2.20π。实物的 Fig. 3a 明说顶层结构为转移 c-Si、台阶为 GaN，两处命名保留各自层级。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "lin_spdc_pmc_supplement_2025",
+                "lin_spdc_pmc_pdf_2025"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lin2025_scale_s2_2",
+          "study_id": "lin2025",
+          "specimen_id": "scale_s2_2",
+          "model": "Lin 2025 · 本文单元库，NA 约 0.9，f=50 μm",
+          "variant": "SPDC 扩孔几何设计",
+          "achromatic_type": "continuous",
+          "module": "",
+          "evidence_type": "study",
+          "measurement_scope": "按等宽色散补偿台阶计算设计几何。原表只给尺寸与台阶参数，该配置的逐色残差、PSF、MTF 和效率未报告。",
+          "values": {
+            "diameter_um": {
+              "value": 205.2,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 2 行，Radius R",
+              "note": "表列外半径 102.6 μm，本库乘 2 得到名义设计口径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "original_radius_um": 102.6,
+              "calculation_origin": "atlas"
+            },
+            "na": {
+              "value": 0.9,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 表题及表前段",
+              "note": "表题为约 0.9。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.9"
+            },
+            "design_focal_um": {
+              "value": 50,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 2 行，Focal Length f",
+              "note": "该放大设计的名义焦距。逐色最佳焦位未给数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_min_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "包括可见红光和近红外的连续目标波段，仅作设计范围。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_max_nm": {
+              "value": 1000,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "该几何设计无对应的实测光谱。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 68.99,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 2 行，Total thickness of the steps h1",
+              "note": "色散补偿台阶总高。表中原印 68.99 μm，不含基底、单元、填充盖层或整镜封装。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "innermost_step_radius_um": {
+              "value": 14.4,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 2 行，r1",
+              "note": "中央区外缘半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "compensation_step_width_um": {
+              "value": 1.8,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 2 行，Identical step width Δr",
+              "note": "外圈台阶的等宽径向尺寸。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "radial_unit_count": {
+              "value": 49,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 2 行，Total steps N",
+              "note": "计数对象为该 SPDC 层的径向台阶，索引与几何沿用作者原表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lattice_period_nm": {
+              "value": 300,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Periodicity",
+              "note": "原表单位 μm，本库换算至 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "height_nm": {
+              "value": 500,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Height",
+              "note": "单元库结构高度，原表以 μm 给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "material": {
+              "value": "本文单元库",
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Materials 及 ΔΦmeta 行",
+              "note": "S1 的本文库标作 GaN，最大相位色散 2.20π。实物的 Fig. 3a 明说顶层结构为转移 c-Si、台阶为 GaN，两处命名保留各自层级。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "lin_spdc_pmc_supplement_2025",
+                "lin_spdc_pmc_pdf_2025"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lin2025_scale_s2_3",
+          "study_id": "lin2025",
+          "specimen_id": "scale_s2_3",
+          "model": "Lin 2025 · 本文单元库，NA 约 0.9，f=100 μm",
+          "variant": "SPDC 扩孔几何设计",
+          "achromatic_type": "continuous",
+          "module": "",
+          "evidence_type": "study",
+          "measurement_scope": "按等宽色散补偿台阶计算设计几何。原表只给尺寸与台阶参数，该配置的逐色残差、PSF、MTF 和效率未报告。",
+          "values": {
+            "diameter_um": {
+              "value": 411.4,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 3 行，Radius R",
+              "note": "表列外半径 205.7 μm，本库乘 2 得到名义设计口径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "original_radius_um": 205.7,
+              "calculation_origin": "atlas"
+            },
+            "na": {
+              "value": 0.9,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 表题及表前段",
+              "note": "表题为约 0.9。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.9"
+            },
+            "design_focal_um": {
+              "value": 100,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 3 行，Focal Length f",
+              "note": "该放大设计的名义焦距。逐色最佳焦位未给数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_min_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "包括可见红光和近红外的连续目标波段，仅作设计范围。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_max_nm": {
+              "value": 1000,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "该几何设计无对应的实测光谱。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 140.75,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 3 行，Total thickness of the steps h1",
+              "note": "色散补偿台阶总高。表中原印 140.75 μm，不含基底、单元、填充盖层或整镜封装。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "innermost_step_radius_um": {
+              "value": 20.3,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 3 行，r1",
+              "note": "中央区外缘半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "compensation_step_width_um": {
+              "value": 1.8,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 3 行，Identical step width Δr",
+              "note": "外圈台阶的等宽径向尺寸。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "radial_unit_count": {
+              "value": 103,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S2 数据第 3 行，Total steps N",
+              "note": "计数对象为该 SPDC 层的径向台阶，索引与几何沿用作者原表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lattice_period_nm": {
+              "value": 300,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Periodicity",
+              "note": "原表单位 μm，本库换算至 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "height_nm": {
+              "value": 500,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Height",
+              "note": "单元库结构高度，原表以 μm 给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "material": {
+              "value": "本文单元库",
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Materials 及 ΔΦmeta 行",
+              "note": "S1 的本文库标作 GaN，最大相位色散 2.20π。实物的 Fig. 3a 明说顶层结构为转移 c-Si、台阶为 GaN，两处命名保留各自层级。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "lin_spdc_pmc_supplement_2025",
+                "lin_spdc_pmc_pdf_2025"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lin2025_scale_s3_1",
+          "study_id": "lin2025",
+          "specimen_id": "scale_s3_1",
+          "model": "Lin 2025 · 高色散单元库，NA 约 0.9，f=25 μm",
+          "variant": "SPDC 扩孔几何设计",
+          "achromatic_type": "continuous",
+          "module": "",
+          "evidence_type": "study",
+          "measurement_scope": "按等宽色散补偿台阶计算设计几何。原表只给尺寸与台阶参数，该配置的逐色残差、PSF、MTF 和效率未报告。",
+          "values": {
+            "diameter_um": {
+              "value": 103.4,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 1 行，Radius R",
+              "note": "表列外半径 51.7 μm，本库乘 2 得到名义设计口径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "original_radius_um": 51.7,
+              "calculation_origin": "atlas"
+            },
+            "na": {
+              "value": 0.9,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 表题及表前段",
+              "note": "表题为约 0.9。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.9"
+            },
+            "design_focal_um": {
+              "value": 25,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 1 行，Focal Length f",
+              "note": "该放大设计的名义焦距。逐色最佳焦位未给数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_min_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "包括可见红光和近红外的连续目标波段，仅作设计范围。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_max_nm": {
+              "value": 1000,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "该几何设计无对应的实测光谱。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 28.81,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 1 行，Total thickness of the steps h1",
+              "note": "色散补偿台阶总高。表中原印 28.81 μm，不含基底、单元、填充盖层或整镜封装。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "innermost_step_radius_um": {
+              "value": 19.2,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 1 行，r1",
+              "note": "中央区外缘半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "compensation_step_width_um": {
+              "value": 6.5,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 1 行，Identical step width Δr",
+              "note": "外圈台阶的等宽径向尺寸。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "radial_unit_count": {
+              "value": 5,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 1 行，Total steps N",
+              "note": "计数对象为该 SPDC 层的径向台阶，索引与几何沿用作者原表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lattice_period_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Periodicity",
+              "note": "原表单位 μm，本库换算至 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "height_nm": {
+              "value": 1400,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Height",
+              "note": "单元库结构高度，原表以 μm 给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "material": {
+              "value": "高色散单元库",
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Materials 及 ΔΦmeta 行",
+              "note": "S1 的高色散库标作 c-Si，最大相位色散 7.00π。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "lin_spdc_pmc_supplement_2025"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lin2025_scale_s3_2",
+          "study_id": "lin2025",
+          "specimen_id": "scale_s3_2",
+          "model": "Lin 2025 · 高色散单元库，NA 约 0.9，f=50 μm",
+          "variant": "SPDC 扩孔几何设计",
+          "achromatic_type": "continuous",
+          "module": "",
+          "evidence_type": "study",
+          "measurement_scope": "按等宽色散补偿台阶计算设计几何。原表只给尺寸与台阶参数，该配置的逐色残差、PSF、MTF 和效率未报告。",
+          "values": {
+            "diameter_um": {
+              "value": 208.6,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 2 行，Radius R",
+              "note": "表列外半径 104.3 μm，本库乘 2 得到名义设计口径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "original_radius_um": 104.3,
+              "calculation_origin": "atlas"
+            },
+            "na": {
+              "value": 0.9,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 表题及表前段",
+              "note": "表题为约 0.9。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.9"
+            },
+            "design_focal_um": {
+              "value": 50,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 2 行，Focal Length f",
+              "note": "该放大设计的名义焦距。逐色最佳焦位未给数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_min_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "包括可见红光和近红外的连续目标波段，仅作设计范围。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_max_nm": {
+              "value": 1000,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "该几何设计无对应的实测光谱。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 65.74,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 2 行，Total thickness of the steps h1",
+              "note": "色散补偿台阶总高。表中原印 65.74 μm，不含基底、单元、填充盖层或整镜封装。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "innermost_step_radius_um": {
+              "value": 26.3,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 2 行，r1",
+              "note": "中央区外缘半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "compensation_step_width_um": {
+              "value": 6.5,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 2 行，Identical step width Δr",
+              "note": "外圈台阶的等宽径向尺寸。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "radial_unit_count": {
+              "value": 12,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 2 行，Total steps N",
+              "note": "计数对象为该 SPDC 层的径向台阶，索引与几何沿用作者原表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lattice_period_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Periodicity",
+              "note": "原表单位 μm，本库换算至 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "height_nm": {
+              "value": 1400,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Height",
+              "note": "单元库结构高度，原表以 μm 给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "material": {
+              "value": "高色散单元库",
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Materials 及 ΔΦmeta 行",
+              "note": "S1 的高色散库标作 c-Si，最大相位色散 7.00π。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "lin_spdc_pmc_supplement_2025"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lin2025_scale_s3_3",
+          "study_id": "lin2025",
+          "specimen_id": "scale_s3_3",
+          "model": "Lin 2025 · 高色散单元库，NA 约 0.9，f=100 μm",
+          "variant": "SPDC 扩孔几何设计",
+          "achromatic_type": "continuous",
+          "module": "",
+          "evidence_type": "study",
+          "measurement_scope": "按等宽色散补偿台阶计算设计几何。原表只给尺寸与台阶参数，该配置的逐色残差、PSF、MTF 和效率未报告。",
+          "values": {
+            "diameter_um": {
+              "value": 411.2,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 3 行，Radius R",
+              "note": "表列外半径 205.6 μm，本库乘 2 得到名义设计口径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "original_radius_um": 205.6,
+              "calculation_origin": "atlas"
+            },
+            "na": {
+              "value": 0.9,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 表题及表前段",
+              "note": "表题为约 0.9。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "display": "约 0.9"
+            },
+            "design_focal_um": {
+              "value": 100,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 3 行，Focal Length f",
+              "note": "该放大设计的名义焦距。逐色最佳焦位未给数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_min_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "包括可见红光和近红外的连续目标波段，仅作设计范围。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_max_nm": {
+              "value": 1000,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "该几何设计无对应的实测光谱。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 135.7,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 3 行，Total thickness of the steps h1",
+              "note": "色散补偿台阶总高。表中原印 135.70 μm，不含基底、单元、填充盖层或整镜封装。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "innermost_step_radius_um": {
+              "value": 36.6,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 3 行，r1",
+              "note": "中央区外缘半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "compensation_step_width_um": {
+              "value": 6.5,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 3 行，Identical step width Δr",
+              "note": "外圈台阶的等宽径向尺寸。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "radial_unit_count": {
+              "value": 26,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S3 数据第 3 行，Total steps N",
+              "note": "计数对象为该 SPDC 层的径向台阶，索引与几何沿用作者原表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lattice_period_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Periodicity",
+              "note": "原表单位 μm，本库换算至 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "height_nm": {
+              "value": 1400,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Height",
+              "note": "单元库结构高度，原表以 μm 给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "material": {
+              "value": "高色散单元库",
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Materials 及 ΔΦmeta 行",
+              "note": "S1 的高色散库标作 c-Si，最大相位色散 7.00π。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "lin_spdc_pmc_supplement_2025"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lin2025_scale_s4_1",
+          "study_id": "lin2025",
+          "specimen_id": "scale_s4_1",
+          "model": "Lin 2025 · 本文单元库，油浸 NA 1.45，Δn=0.9，f=104 μm",
+          "variant": "SPDC 扩孔几何设计",
+          "achromatic_type": "continuous",
+          "module": "",
+          "evidence_type": "study",
+          "measurement_scope": "按等宽色散补偿台阶计算设计几何。原表只给尺寸与台阶参数，该配置的逐色残差、PSF、MTF 和效率未报告。",
+          "values": {
+            "diameter_um": {
+              "value": 786.6,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 1 行，Radius R",
+              "note": "表列外半径 393.3 μm，本库乘 2 得到名义设计口径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "original_radius_um": 393.3,
+              "calculation_origin": "atlas"
+            },
+            "na": {
+              "value": 1.45,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 表题及表前段",
+              "note": "作者注明油浸条件。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 104,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 1 行，Focal Length f",
+              "note": "该放大设计的名义焦距。逐色最佳焦位未给数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_min_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "包括可见红光和近红外的连续目标波段，仅作设计范围。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_max_nm": {
+              "value": 1000,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "该几何设计无对应的实测光谱。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 334.2,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 1 行，Total thickness of the steps h1",
+              "note": "色散补偿台阶总高。表中原印 334.2 μm，不含基底、单元、填充盖层或整镜封装。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "innermost_step_radius_um": {
+              "value": 20.7,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 1 行，r1",
+              "note": "中央区外缘半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "compensation_step_width_um": {
+              "value": 1.8,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 1 行，Identical step width Δr",
+              "note": "外圈台阶的等宽径向尺寸。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "radial_unit_count": {
+              "value": 207,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 1 行，Total steps N",
+              "note": "计数对象为该 SPDC 层的径向台阶，索引与几何沿用作者原表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lattice_period_nm": {
+              "value": 300,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Periodicity",
+              "note": "原表单位 μm，本库换算至 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "height_nm": {
+              "value": 500,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Height",
+              "note": "单元库结构高度，原表以 μm 给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "material": {
+              "value": "本文单元库",
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Materials 及 ΔΦmeta 行",
+              "note": "S1 的本文库标作 GaN，最大相位色散 2.20π。实物的 Fig. 3a 明说顶层结构为转移 c-Si、台阶为 GaN，两处命名保留各自层级。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "lin_spdc_pmc_supplement_2025",
+                "lin_spdc_pmc_pdf_2025"
+              ]
+            },
+            "step_refractive_index_contrast": {
+              "value": 0.9,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 1 行，Δn",
+              "note": "台阶与填充介质的设计折射率差。S4 表后讨论折射率对厚度的影响。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "lin2025_scale_s4_2",
+          "study_id": "lin2025",
+          "specimen_id": "scale_s4_2",
+          "model": "Lin 2025 · 本文单元库，油浸 NA 1.45，Δn=2.3，f=104 μm",
+          "variant": "SPDC 扩孔几何设计",
+          "achromatic_type": "continuous",
+          "module": "",
+          "evidence_type": "study",
+          "measurement_scope": "按等宽色散补偿台阶计算设计几何。原表只给尺寸与台阶参数，该配置的逐色残差、PSF、MTF 和效率未报告。",
+          "values": {
+            "diameter_um": {
+              "value": 786.6,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 2 行，Radius R",
+              "note": "表列外半径 393.3 μm，本库乘 2 得到名义设计口径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "original_radius_um": 393.3,
+              "calculation_origin": "atlas"
+            },
+            "na": {
+              "value": 1.45,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 表题及表前段",
+              "note": "作者注明油浸条件。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 104,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 2 行，Focal Length f",
+              "note": "该放大设计的名义焦距。逐色最佳焦位未给数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_min_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "包括可见红光和近红外的连续目标波段，仅作设计范围。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_max_nm": {
+              "value": 1000,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "该几何设计无对应的实测光谱。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 130.8,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 2 行，Total thickness of the steps h1",
+              "note": "色散补偿台阶总高。表中原印 130.8 μm，不含基底、单元、填充盖层或整镜封装。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "innermost_step_radius_um": {
+              "value": 20.7,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 2 行，r1",
+              "note": "中央区外缘半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "compensation_step_width_um": {
+              "value": 1.8,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 2 行，Identical step width Δr",
+              "note": "外圈台阶的等宽径向尺寸。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "radial_unit_count": {
+              "value": 207,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 2 行，Total steps N",
+              "note": "计数对象为该 SPDC 层的径向台阶，索引与几何沿用作者原表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lattice_period_nm": {
+              "value": 300,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Periodicity",
+              "note": "原表单位 μm，本库换算至 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "height_nm": {
+              "value": 500,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Height",
+              "note": "单元库结构高度，原表以 μm 给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "material": {
+              "value": "本文单元库",
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 Our meta-atoms 列，Materials 及 ΔΦmeta 行",
+              "note": "S1 的本文库标作 GaN，最大相位色散 2.20π。实物的 Fig. 3a 明说顶层结构为转移 c-Si、台阶为 GaN，两处命名保留各自层级。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "lin_spdc_pmc_supplement_2025",
+                "lin_spdc_pmc_pdf_2025"
+              ]
+            },
+            "step_refractive_index_contrast": {
+              "value": 2.3,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 2 行，Δn",
+              "note": "台阶与填充介质的设计折射率差。S4 表后讨论折射率对厚度的影响。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "lin2025_scale_s4_3",
+          "study_id": "lin2025",
+          "specimen_id": "scale_s4_3",
+          "model": "Lin 2025 · 高色散单元库，油浸 NA 1.45，Δn=0.9，f=104 μm",
+          "variant": "SPDC 扩孔几何设计",
+          "achromatic_type": "continuous",
+          "module": "",
+          "evidence_type": "study",
+          "measurement_scope": "按等宽色散补偿台阶计算设计几何。原表只给尺寸与台阶参数，该配置的逐色残差、PSF、MTF 和效率未报告。",
+          "values": {
+            "diameter_um": {
+              "value": 789.6,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 3 行，Radius R",
+              "note": "表列外半径 394.8 μm，本库乘 2 得到名义设计口径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "original_radius_um": 394.8,
+              "calculation_origin": "atlas"
+            },
+            "na": {
+              "value": 1.45,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 表题及表前段",
+              "note": "作者注明油浸条件。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 104,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 3 行，Focal Length f",
+              "note": "该放大设计的名义焦距。逐色最佳焦位未给数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_min_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "包括可见红光和近红外的连续目标波段，仅作设计范围。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_max_nm": {
+              "value": 1000,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "该几何设计无对应的实测光谱。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 330.9,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 3 行，Total thickness of the steps h1",
+              "note": "色散补偿台阶总高。表中原印 330.9 μm，不含基底、单元、填充盖层或整镜封装。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "innermost_step_radius_um": {
+              "value": 37.3,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 3 行，r1",
+              "note": "中央区外缘半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "compensation_step_width_um": {
+              "value": 6.5,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 3 行，Identical step width Δr",
+              "note": "外圈台阶的等宽径向尺寸。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "radial_unit_count": {
+              "value": 55,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 3 行，Total steps N",
+              "note": "计数对象为该 SPDC 层的径向台阶，索引与几何沿用作者原表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lattice_period_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Periodicity",
+              "note": "原表单位 μm，本库换算至 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "height_nm": {
+              "value": 1400,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Height",
+              "note": "单元库结构高度，原表以 μm 给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "material": {
+              "value": "高色散单元库",
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Materials 及 ΔΦmeta 行",
+              "note": "S1 的高色散库标作 c-Si，最大相位色散 7.00π。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "lin_spdc_pmc_supplement_2025"
+              ]
+            },
+            "step_refractive_index_contrast": {
+              "value": 0.9,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 3 行，Δn",
+              "note": "台阶与填充介质的设计折射率差。S4 表后讨论折射率对厚度的影响。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          }
+        },
+        {
+          "id": "lin2025_scale_s4_4",
+          "study_id": "lin2025",
+          "specimen_id": "scale_s4_4",
+          "model": "Lin 2025 · 高色散单元库，油浸 NA 1.45，Δn=2.3，f=104 μm",
+          "variant": "SPDC 扩孔几何设计",
+          "achromatic_type": "continuous",
+          "module": "",
+          "evidence_type": "study",
+          "measurement_scope": "按等宽色散补偿台阶计算设计几何。原表只给尺寸与台阶参数，该配置的逐色残差、PSF、MTF 和效率未报告。",
+          "values": {
+            "diameter_um": {
+              "value": 789.6,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 4 行，Radius R",
+              "note": "表列外半径 394.8 μm，本库乘 2 得到名义设计口径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "original_radius_um": 394.8,
+              "calculation_origin": "atlas"
+            },
+            "na": {
+              "value": 1.45,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 表题及表前段",
+              "note": "作者注明油浸条件。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 104,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 4 行，Focal Length f",
+              "note": "该放大设计的名义焦距。逐色最佳焦位未给数表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_min_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "包括可见红光和近红外的连续目标波段，仅作设计范围。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lambda_max_nm": {
+              "value": 1000,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4 首段，650–1000 nm 扩孔设计波段",
+              "note": "该几何设计无对应的实测光谱。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "dispersion_compensation_layer_thickness_um": {
+              "value": 129.5,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 4 行，Total thickness of the steps h1",
+              "note": "色散补偿台阶总高。表中原印 129.5 μm，不含基底、单元、填充盖层或整镜封装。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "innermost_step_radius_um": {
+              "value": 37.3,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 4 行，r1",
+              "note": "中央区外缘半径。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "compensation_step_width_um": {
+              "value": 6.5,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 4 行，Identical step width Δr",
+              "note": "外圈台阶的等宽径向尺寸。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "radial_unit_count": {
+              "value": 55,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 4 行，Total steps N",
+              "note": "计数对象为该 SPDC 层的径向台阶，索引与几何沿用作者原表。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lattice_period_nm": {
+              "value": 650,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Periodicity",
+              "note": "原表单位 μm，本库换算至 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "height_nm": {
+              "value": 1400,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Height",
+              "note": "单元库结构高度，原表以 μm 给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "material": {
+              "value": "高色散单元库",
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S1 的 High dispersion meta-atoms 列，Materials 及 ΔΦmeta 行",
+              "note": "S1 的高色散库标作 c-Si，最大相位色散 7.00π。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "lin_spdc_pmc_supplement_2025"
+              ]
+            },
+            "step_refractive_index_contrast": {
+              "value": 2.3,
+              "source": "lin_spdc_pmc_supplement_2025",
+              "location": "正式补件 Discussion 4，Table S4 数据第 4 行，Δn",
+              "note": "台阶与填充介质的设计折射率差。S4 表后讨论折射率对厚度的影响。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
             }
           }
         },
@@ -251009,7 +252374,7 @@
               "evaluation_plane_um": 40.2
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_amd_n_0_473",
@@ -251133,7 +252498,7 @@
               "denominator": "incident_light_energy"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_amd_n_0_532",
@@ -251272,7 +252637,7 @@
               "denominator": "incident_light_energy"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_amd_n_10_473",
@@ -251396,7 +252761,7 @@
               "denominator": "incident_light_energy"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_amd_n_10_532",
@@ -251535,7 +252900,7 @@
               "denominator": "incident_light_energy"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_amd_n_20_473",
@@ -251659,7 +253024,7 @@
               "denominator": "incident_light_energy"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_amd_n_20_532",
@@ -251798,7 +253163,7 @@
               "denominator": "incident_light_energy"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_amd_s_0_473",
@@ -251902,7 +253267,7 @@
               "comparison_plane": "table_2_focal_plane"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_amd_s_0_532",
@@ -252021,7 +253386,7 @@
               "comparison_plane": "table_2_focal_plane"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_amd_s_10_473",
@@ -252125,7 +253490,7 @@
               "comparison_plane": "table_2_focal_plane"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_amd_s_10_532",
@@ -252244,7 +253609,7 @@
               "comparison_plane": "table_2_focal_plane"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_amd_s_20_473",
@@ -252348,7 +253713,7 @@
               "comparison_plane": "table_2_focal_plane"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_amd_s_20_532",
@@ -252467,7 +253832,7 @@
               "comparison_plane": "table_2_focal_plane"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_rgb",
@@ -252622,6 +253987,24 @@
               "calculation_origin": "authors",
               "evaluation_plane": "fixed_physical_plane",
               "evaluation_plane_um": 40.2
+            },
+            "front_surface_phase_rmse_deg": {
+              "value": 67.71,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12214 §3，三色双片 RMSE 段；p.12215 Fig. 5a，473 nm 的前表面值",
+              "note": "作者比较所需相位与单元实现相位，报告度数。图中三种入射角用于后续的焦场计算，相位剖面误差按表面和波长给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "back_surface_phase_rmse_deg": {
+              "value": 80.36,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12214 §3，三色双片 RMSE 段；p.12215 Fig. 5a，473 nm 的后表面值",
+              "note": "作者比较所需相位与单元实现相位，报告度数。图中三种入射角用于后续的焦场计算，相位剖面误差按表面和波长给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
             }
           },
           "achromatic_type": "discrete"
@@ -252667,6 +254050,24 @@
               "calculation_origin": "authors",
               "evaluation_plane": "fixed_physical_plane",
               "evaluation_plane_um": 40.2
+            },
+            "front_surface_phase_rmse_deg": {
+              "value": 29.4,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12214 §3，三色双片 RMSE 段；p.12215 Fig. 5b，532 nm 的前表面值",
+              "note": "作者比较所需相位与单元实现相位，报告度数。图中三种入射角用于后续的焦场计算，相位剖面误差按表面和波长给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "back_surface_phase_rmse_deg": {
+              "value": 57.42,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12214 §3，三色双片 RMSE 段；p.12215 Fig. 5b，532 nm 的后表面值",
+              "note": "作者比较所需相位与单元实现相位，报告度数。图中三种入射角用于后续的焦场计算，相位剖面误差按表面和波长给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
             }
           },
           "achromatic_type": "discrete"
@@ -252712,6 +254113,24 @@
               "calculation_origin": "authors",
               "evaluation_plane": "fixed_physical_plane",
               "evaluation_plane_um": 40.2
+            },
+            "front_surface_phase_rmse_deg": {
+              "value": 67.71,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12214 §3，三色双片 RMSE 段；p.12215 Fig. 5c，632.8 nm 的前表面值",
+              "note": "作者比较所需相位与单元实现相位，报告度数。图中三种入射角用于后续的焦场计算，相位剖面误差按表面和波长给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "back_surface_phase_rmse_deg": {
+              "value": 101.11,
+              "source": "tang_doublet_pdf_2020",
+              "location": "印刷 p.12214 §3，三色双片 RMSE 段；p.12215 Fig. 5c，632.8 nm 的后表面值",
+              "note": "作者比较所需相位与单元实现相位，报告度数。图中三种入射角用于后续的焦场计算，相位剖面误差按表面和波长给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
             }
           },
           "achromatic_type": "discrete"
@@ -252756,7 +254175,7 @@
               "calculation_origin": "authors"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_spacer_30",
@@ -252798,7 +254217,7 @@
               "calculation_origin": "authors"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_spacer_air",
@@ -252840,7 +254259,7 @@
               "calculation_origin": "authors"
             }
           },
-          "achromatic_type": "discrete"
+          "comparison_exclusion": "Fig. 4、Table 2 或 Fig. 6a 的配置只对 473、532 nm 共同设计。三色共焦由另一枚 Fig. 5 双片实现。"
         },
         {
           "id": "tang2020doublet_thick_control",
