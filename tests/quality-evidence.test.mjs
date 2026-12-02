@@ -14,7 +14,7 @@ test('research entries require study identity, scope, per-cell provenance and ev
  }
 });
 test('Shrestha nominal geometry and reported NA conflicts remain distinct from measured curves',()=>{
- const rows=lens.rows.filter(r=>r.study_id==='shrestha2018'&&!r.values.wavelength_nm);assert.equal(rows.length,4);
+ const rows=lens.rows.filter(r=>r.study_id==='shrestha2018' && ['m1a','m1b','m2','m3'].includes(r.specimen_id) && !r.values.wavelength_nm);assert.equal(rows.length,4);
  const byId=new Map(rows.map(r=>[r.id,r]));
  for(const [id,diameter,focal,lo,hi] of [['m1a',100,200,1300,1650],['m1b',100,200,1200,1650],['m2',200,800,1200,1650],['m3',100,30,1200,1400]]){
   const values=byId.get('shrestha2018_'+id).values;
@@ -66,8 +66,8 @@ test('XR cutoff frequency is not MTF50, a dimensionless MTF value, display PPD o
 });
 test('literature domain and accessory selector use the shared data model and traceable unit-consistent points',()=>{
  const workspace=createWorkspace(load(),d),domain=workspace.domains.find(v=>v.id==='metalens');
- assert.equal(domain.name,'消色差超透镜与折超混合透镜（文献）');assert.equal(domain.category,'文献器件与计算成像');assert.equal(domain.rows.length,2154);
- const rows=filteredRows(domain,{module:'main',query:'',models:null,evidence:'research'});assert.equal(rows.length,1652);
+ assert.equal(domain.name,'消色差超透镜与折超混合透镜（文献）');assert.equal(domain.category,'文献器件与计算成像');assert.equal(domain.rows.length,2175);
+ const rows=filteredRows(domain,{module:'main',query:'',models:null,evidence:'research'});assert.equal(rows.length,1673);
  const ps=axisPoints(rows,'wavelength_nm','measured_focal_um');assert.equal(ps.length,30);
  for(const row of domain.rows)for(const value of Object.values(row.values)){assert.ok(workspace.sources.has(value.source));assert.ok(value.location);assert.ok(value.note);}
 });
@@ -75,7 +75,7 @@ test('literature domain and accessory selector use the shared data model and tra
 test('Shrestha retains the exact 33 measured wavelength labels without treating figures as raw focal data', () => {
  const workspace = createWorkspace(load(), d);
  const domain = workspace.domains.find(candidate => candidate.id === 'metalens');
- const rows = domain.rows.filter(row => row.study_id === 'shrestha2018');
+ const rows = domain.rows.filter(row => row.study_id === 'shrestha2018' && ['m1a','m1b','m2','m3'].includes(row.specimen_id));
  assert.equal(rows.length, 37);
  assert.equal(new Set(rows.map(row => row.specimen_id)).size, 4);
  assert.equal(workspace.sources.get('device-shrestha_achromatic_si_2018').publication_source, 'device-shrestha_achromatic_2018');
@@ -130,4 +130,29 @@ test("Wang ANN spectral mean keeps the author's range and unknown measurement li
  chart.source = supplier;
  delete selected.domains.metalens.rows[0].values.measured_focal_band_mean_um.spectral_sample_scope;
  assert.throws(()=>validateDevices(selected),/spectral focal mean context/);
+});
+
+test('Shrestha separates ten measured virtual foci from the nine modeled doublet fields', () => {
+ const study = 'shrestha2018';
+ const domain = createWorkspace(load(), d).domains.find(a => a.id === 'metalens');
+ const rows = domain.rows.filter(row => row.study_id === study);
+ const specimens = key => rows.filter(row => row.specimen_id === key);
+ const waves = group => group.flatMap(row => row.values.wavelength_nm?.value ?? []);
+ const virtual = specimens('diverging'), doublet = specimens('doublet_model');
+ assert.deepEqual(waves(virtual), [1390,1420,1450,1480,1510,1540,1570,1600,1630,1660]);
+ assert.deepEqual(waves(doublet), [1200,1250,1300,1350,1400,1450,1500,1550,1600]);
+ assert.ok(virtual.every(r => r.values.design_virtual_focal_distance_um.value === 50 && !r.values.design_focal_um));
+ assert.equal(doublet[0].values.reported_effective_focal_um.value, 412);
+ assert.ok(doublet.slice(1).every(r => !r.values.reported_effective_focal_um && r.values.wavelength_nm.basis === 'model'));
+ assert.ok(doublet.every(r => r.values.inter_lens_spacing_um.value === 50));
+ assert.equal(axisPoints(rows, 'wavelength_nm', 'measured_focal_um').length, 0);
+ assert.equal(axisPoints(rows, 'wavelength_nm', 'fixed_psf_plane_um').length, 18);
+ assert.equal(axisPoints(rows, 'wavelength_nm', 'axial_scan_step_um').length, 33);
+ assert.equal(new Set(rows.map(r => r.paper)).size, 1);
+ assert.equal(filteredRows(domain,{visible:true,models:null}).filter(r => r.study_id === study).length, 0);
+ const reqs = JSON.parse(fs.readFileSync(new URL('../data/application_requirements.json', import.meta.url)));
+ const readings = reqs.applications.flatMap(a => a.tasks.flatMap(t => t.metrics.flatMap(m => m.results))).filter(r => r.study_id === study);
+ assert.equal(readings.length, 79);
+ assert.deepEqual(new Set(readings.map(r => r.record_id)), new Set(rows.map(r => r.id)));
+ assert.match(specimens('m2')[0].values.strehl.note, /1.4 μm/);
 });
