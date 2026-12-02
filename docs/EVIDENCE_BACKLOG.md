@@ -993,3 +993,9 @@ Shrestha 2018 原作参考 47 指向 Arbabi 2017（QUALITY-001at）。2026-12-02
 - McClung 等 2020 可见光原作已录。一个论文编号关联两种双层设计和三种单层对照。模拟透镜仍缺实测焦位、MTF、Strehl 与效率。[证据与定位](MCCLUNG_2020_VISIBLE_BILAYERS.md)
 - 由本篇的 56 条后续引用追到 Hou 等的 450–650 nm 设计。作者预印本明示为数值模拟。2025 中科院大类物理与天体物理二区，2026-12-03 Crossref 17 引、OpenAlex 21 引，暂存检索清单。[Hou 正式版](https://doi.org/10.1063/5.0240728) · [作者预印本](https://arxiv.org/abs/2407.19249) · [武汉大学期刊分区](https://topj.lib.whu.edu.cn/show.asp?cat=zk&id=678) · [分区表版本](https://m.ais.cn/journal/database/752) · [Crossref](https://api.crossref.org/works/10.1063/5.0240728) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1063/5.0240728)
 - 优先接续 Hu 2023 已制成器件的可见光谱点和应用证据。先查 Fig. 3、Fig. S16 的样品对应、焦面与功率分母，同文色散对照另列。[Hu 原作](https://doi.org/10.1038/s41467-023-42268-5)
+
+### 2026-12-03 · Hu 两个版本的成像测量
+
+QUALITY-001x 补入早期 NA 0.083 与 NA 0.164 期刊版的逐色标靶。前者明确固定物面和像面，后者明确固定镜头和 CMOS 的场景是日夜切换。待获取两版实物身份说明、期刊版逐色拍靶的调焦记录、逐色峰位和带采样信息的原始 PSF。继续沿 Hu 原作的前后向引用核对未入库可见原作。[图号与器件](HU_2023_REVIEW_2026-11-15.md#2026-12-03--两个版本的实物与拍靶焦面)
+
+同日由 Hu 参考文献 25 找到 Sun 等 2022，OpenAlex 40 引、Crossref 39 引。参考文献 43 是近红外模拟，参考文献 44 的波前编码成像工作为 OpenAlex 31 引、Crossref 29 引。三篇均未加入可见光比较。Hu 的后续引用在 Semantic Scholar 返回 95 条，未逐篇核完。Ma 2025 的消色差镜范围为 850–1800 nm，Xin 2025 验证的是 4.9–8.3 GHz 天线，均转后续波段队列。下一篇先查 Hu 参考文献 16 的 Li 2021，核实偏振切换的每个焦点随可见波长是否保持在共同位置，以及被引是否达到经典准入条件。[Sun 2022 引用记录](https://api.openalex.org/works/W3203478363) · [后续引用](https://api.semanticscholar.org/graph/v1/paper/DOI:10.1038/s41467-023-42268-5/citations?limit=300&fields=externalIds,title,citationCount,year) · [Ma 原作](https://doi.org/10.1002/lpor.202500222) · [Xin 原作](https://doi.org/10.1002/adom.202500438) · [Li 原作](https://doi.org/10.1002/lpor.202100198)
