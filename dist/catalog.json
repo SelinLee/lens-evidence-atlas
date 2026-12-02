@@ -1255,6 +1255,16 @@
       "volume": "25",
       "issue": "18",
       "locator": "21419–21427"
+    },
+    "10.1364/oe.422126": {
+      "authors": "Huang, Z., Qin, M., Guo, X., Yang, C. & Li, S.",
+      "title": "Achromatic and wide-field metalens in the visible region",
+      "venue": "Optics Express",
+      "short": "Opt. Express",
+      "year": 2021,
+      "volume": "29",
+      "issue": "9",
+      "locator": "13542–13551"
     }
   },
   "achromaticApplications": {
@@ -3777,6 +3787,25 @@
             "need": "设计将三个可见光波长聚焦到同一轴上位置的模型。作者比较三色焦位、焦斑及聚焦功率，未演示终端成像。"
           }
         ]
+      },
+      "huang2021widefield": {
+        "source": "huang_widefield_2021",
+        "record": "huang2021widefield_doublet",
+        "metrics": [
+          "na",
+          "lambda_min_nm",
+          "lambda_max_nm",
+          "fov_deg"
+        ],
+        "needs": [
+          {
+            "application": "camera",
+            "stage": "modeled",
+            "source": "huang_widefield_abstract_2021",
+            "location": "message.abstract，第 3 句（双层结构、波段、视场和数值验证）",
+            "need": "用双层超透镜在可见光波段和宽视场内进行消色差成像。作者验证的是数值设计，摘要仅将相机和显微镜列作应用背景。"
+          }
+        ]
       }
     }
   },
@@ -3953,7 +3982,8 @@
       "device-lin_interleaved_2016": "Lin 等 · Nano Letters 主文",
       "device-lin_interleaved_si_2016": "Lin 等 · 正式补件",
       "device-li_dispersion_full_2017": "Li 等 · Optica 提供的正式全文",
-      "device-li_dispersion_fig3_2017": "Li 等 · Fig. 3 与图注"
+      "device-li_dispersion_fig3_2017": "Li 等 · Fig. 3 与图注",
+      "device-huang_widefield_abstract_2021": "Huang 等 · 出版方登记的作者摘要"
     },
     "applications": [
       {
@@ -8792,6 +8822,92 @@
                         "location": "作者稿 p.7 Fig. 5e 右下"
                       }
                     ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "wide-field-visible-design",
+            "title": "评估宽视场可见光消色差成像设计",
+            "goal": "在给定波段、视场和数值孔径下评估镜头色差及正入射光的聚焦效率。",
+            "metrics": [
+              {
+                "id": "band-field",
+                "name": "设计波段与视场",
+                "importance": "条件项",
+                "why": "波段与视场界定目标在哪些颜色和角度内成像。",
+                "requirement": "分别给出任务所需波段、视场及允许的焦移或色偏。",
+                "gap": "待核评价面、场点、逐色残差和任务容差。",
+                "basis": "Huang 等报告的双层镜数值设计及工作条件。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-huang_widefield_abstract_2021",
+                    "location": "message.abstract，第 3 句（双层结构、波段、视场和数值验证）"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "Huang 2021 · 连续带数值设计",
+                    "value": "470–650 nm，视场 60°",
+                    "conditions": "作者以双层模型验证宽视场可见光消色差成像。摘要未给共同像面的位置、逐色最佳焦位或视场边缘的色偏。",
+                    "study_id": "huang2021widefield",
+                    "record_id": "huang2021widefield_doublet",
+                    "source_id": "device-huang_widefield_abstract_2021",
+                    "location": "message.abstract，第 3 句（双层结构、波段、视场和数值验证）",
+                    "overview": "470–650 nm、60° 视场的双层镜数值设计"
+                  }
+                ]
+              },
+              {
+                "id": "aperture",
+                "name": "设计数值孔径",
+                "importance": "条件项",
+                "why": "数值孔径影响分辨能力和离焦容差。",
+                "requirement": "任务所需 NA 需结合物距、视场及分辨率确定。",
+                "gap": "摘要未给实物口径、焦距或实拍分辨率。",
+                "basis": "Huang 等报告的双层镜数值设计及工作条件。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-huang_widefield_abstract_2021",
+                    "location": "message.abstract，第 4 句（数值孔径、正入射平均聚焦效率）"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "Huang 2021 · 双层模型",
+                    "value": "NA 0.61",
+                    "conditions": "此值对应同一可见光双层设计。摘要未报告实物测量。",
+                    "study_id": "huang2021widefield",
+                    "record_id": "huang2021widefield_doublet",
+                    "source_id": "device-huang_widefield_abstract_2021",
+                    "location": "message.abstract，第 4 句（数值孔径、正入射平均聚焦效率）"
+                  }
+                ]
+              },
+              {
+                "id": "on-axis-power",
+                "name": "正入射平均聚焦效率",
+                "importance": "条件项",
+                "why": "正入射效率描述轴上光束有多少功率进入规定焦区。",
+                "requirement": "指定焦区、入射功率分母及光谱权重后才能对照任务要求。",
+                "gap": "摘要未定义积分范围、分母、光谱取样及权重，也未给任务门槛。",
+                "basis": "Huang 等报告的双层镜数值设计及工作条件。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-huang_widefield_abstract_2021",
+                    "location": "message.abstract，第 4 句（数值孔径、正入射平均聚焦效率）"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "Huang 2021 · 模拟平均值的严格下界",
+                    "value": ">50%",
+                    "conditions": "作者只在正入射条件下给出平均聚焦效率的下界。逐色、离轴及实测效率留空。",
+                    "study_id": "huang2021widefield",
+                    "record_id": "huang2021widefield_doublet",
+                    "source_id": "device-huang_widefield_abstract_2021",
+                    "location": "message.abstract，第 4 句（数值孔径、正入射平均聚焦效率）"
                   }
                 ]
               }
