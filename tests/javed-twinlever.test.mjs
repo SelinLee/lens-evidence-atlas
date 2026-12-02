@@ -5,8 +5,8 @@ const data=JSON.parse(fs.readFileSync(new URL('../data/devices.json',import.meta
 const waves=[488,510,532,555,576,598,610,633];
 
 test('2026 original text belongs to one publication and separates the fabricated pupil configurations, imaging system and three models',()=>{
- assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,47);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,6);assert.equal(groupRows(rows).length,1);assert.ok(rows.every(r=>hasVisibleLight(lens,r)&&r.paper==='device-javed_twinlever_2026'));
- assert.equal(rows.filter(r=>r.specimen_id==='full_pupil').length,17);assert.equal(rows.filter(r=>r.specimen_id==='quarter_pupil').length,9);assert.equal(atlas.sources.get('device-javed_twinlever_pmc_2026').publication_source,'device-javed_twinlever_2026');assert.equal(atlas.sources.get('device-javed_twinlever_2026').bibliography.locator,'e77477');assert.equal(atlas.sources.get('device-javed_twinlever_2026').bibliography.volume,undefined);
+ assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,68);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,9);assert.equal(groupRows(rows).length,1);assert.ok(rows.every(r=>hasVisibleLight(lens,r)&&r.paper==='device-javed_twinlever_2026'));
+ assert.equal(rows.filter(r=>r.specimen_id==='full_pupil').length,17);assert.equal(rows.filter(r=>r.specimen_id==='quarter_pupil').length,9);assert.equal(atlas.sources.get('device-javed_twinlever_pmc_2026').publication_source,'device-javed_twinlever_2026');assert.equal(atlas.sources.get('device-javed_twinlever_2026').bibliography.locator,'e77477');assert.equal(atlas.sources.get('device-javed_twinlever_2026').bibliography.volume,'13');
  for(const r of rows)for(const v of Object.values(r.values))for(const id of valueSources(v))assert.ok(atlas.sources.has(id));
 });
 test('distributed design limits, axial centroid and maximum-intensity plane never become an ordinary scalar focal length, measured focus or zero chromatic shift',()=>{
@@ -36,9 +36,49 @@ test('truncating one millimetre device is a pupil change rather than a fabricate
 test('small simulated devices and a fixed simulation observation plane stay outside fabricated-lens geometry and measured focal positions',()=>{
  const m=get('model40');assert.equal(m.diameter_um.value,40);assert.equal(m.diameter_um.basis,'model');assert.equal(m.design_focal_um.value,null);assert.match(m.design_focal_um.note,/61.125μm.*不是单一设计焦距/);
  for(const id of ['model20_distributed','model20_conventional']){const v=get(id);assert.equal(v.diameter_um.value,20);assert.equal(v.na.value,.33);assert.equal(v.design_focal_um.value,28.19);assert.equal(v.design_focal_um.basis,'model');assert.equal(v.height_nm,undefined);assert.equal(v.measured_focal_um,undefined);}
- assert.equal(axisPoints(rows,'diameter_um','design_focal_um').length,18);
+ assert.equal(axisPoints(rows,'diameter_um','design_focal_um').length,20);
 });
 test('readable primary prose, delayed official figure loading and recovered supplements, and the bounded data search keep distinct evidence scopes',()=>{
  const s=atlas.sources.get('device-javed_twinlever_pmc_2026');assert.match(s.scope,/203.*62167字符/);assert.match(s.scope,/等待文章DOM.*43图像元素/);assert.match(s.scope,/已视觉核Fig.2–6/);assert.match(s.scope,/前批未取得\/读取SI.*新云200取得PDF\/SI/);assert.equal(atlas.sources.get('device-javed_twinlever_fig4_2026').publication_source,'device-javed_twinlever_2026');assert.equal(atlas.sources.get('device-javed_twinlever_fig6_2026').publication_source,'device-javed_twinlever_2026');
  const m=get('full_summary').mtf_curve;for(const k of ['raw_psf','author_numeric_mtf','atlas_recomputed_mtf'])assert.equal(m[k],null);assert.match(m.note,/DataCite精确关联0.*GitHub.*0/);assert.match(m.note,/未联系作者.*未估图或复算/);
+});
+
+test('fixed-plane target images link both polarization channels to their actual chart elements and evidence', () => {
+ const requirements = JSON.parse(fs.readFileSync(new URL('../data/application_requirements.json', import.meta.url)));
+ const results = requirements.applications.flatMap(a => a.tasks.flatMap(t => t.metrics.flatMap(m => m.results))).filter(r => r.study_id === 'javed2026');
+ assert.deepEqual(new Set(results.map(r => r.record_id)), new Set(rows.filter(r => !r.comparison_exclusion).map(r => r.id)));
+ for (const [mode, group, element, frequency] of [['rcp', 5, 4, 45.3], ['lcp', 4, 2, 17.95]]) {
+  for (const wavelength of waves) {
+   const id = 'chart_' + mode + '_' + (wavelength === 576 ? 'wave_conflict' : wavelength);
+   const v = get(id);
+   assert.equal(v.wavelength_nm.value, wavelength === 576 ? null : wavelength);
+   assert.equal(v.psf_protocol.evaluation_plane, 'fixed_image_plane');
+   assert.equal(v.test_pattern_frequency_lpmm.value, frequency);
+   assert.equal(v.test_pattern_frequency_lpmm.target_group, group);
+   assert.equal(v.test_pattern_frequency_lpmm.target_element, element);
+   assert.equal(v.resolved_test_frequency_lpmm, undefined);
+   const application = results.find(r => r.record_id === 'javed2026_' + id);
+   assert.ok(application.supportingRefs.some(ref => ref.source_id === 'device-edmund_usaf_1951_frequency_chart'));
+  }
+ }
+});
+
+test('modeled spectral span and intensity centroids retain their source and calculation method', () => {
+ for (const [model, expected] of [['distributed', 4.06], ['conventional', 3.92]]) {
+  const v = get('model20_' + model + '_spectral_span').simulated_spectral_focus_span_um;
+  const positions = v.sample_records.map(id => rows.find(r => r.id === id).values.simulated_focal_um.value);
+  assert.equal(positions.length, 8);
+  assert.equal(Number((Math.max(...positions) - Math.min(...positions)).toFixed(2)), expected);
+  assert.equal(v.value, expected);
+  assert.equal(v.calculation_origin, 'atlas');
+ }
+ for (const [pupil, prediction, simulation] of [[40, 53, 56.2], [30, 42.3, 41.7], [20, 31.5, 27.2]]) {
+  const v = get('aperture_model_40_' + pupil);
+  assert.equal(v.wavelength_nm.value, 633);
+  assert.equal(v.illuminated_aperture_diameter_um.value, pupil);
+  assert.equal(v.predicted_axial_intensity_position_um.value, prediction);
+  assert.equal(v.simulated_axial_intensity_position_um.value, simulation);
+  assert.equal(v.simulated_axial_intensity_position_um.basis, 'model');
+  assert.equal(v.measured_focal_um, undefined);
+ }
 });

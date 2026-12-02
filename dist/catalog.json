@@ -184,7 +184,9 @@
       "venue": "Advanced Science",
       "short": "Adv. Sci.",
       "year": 2026,
-      "locator": "e77477"
+      "locator": "e77477",
+      "volume": "13",
+      "issue": "66"
     },
     "10.1002/lpor.202300729": {
       "authors": "Li, J. et al.",
@@ -2014,23 +2016,32 @@
       },
       "javed2026": {
         "source": "javed_twinlever_2026",
-        "record": "javed2026_imaging_lcp",
+        "record": "javed2026_chart_lcp_633",
         "metrics": [
-          "wavelength_nm",
-          "chromatic"
+          "test_pattern_frequency_lpmm",
+          "wavelength_nm"
         ],
         "needs": [
           {
             "application": "edge",
             "stage": "demonstrated",
-            "location": "摘要，§3.2 与 Figs. 4–6",
-            "need": "固定像面切换偏振，实现明场观察或边缘增强成像，容忍一定的轴向失准。"
+            "source": "javed_twinlever_pdf_2026",
+            "location": "主文 pp.8–9 Figs. 4e、5c 与固定像面实验段，补件 p.10 Fig. S6c",
+            "need": "切换入射圆偏振，在固定像面拍摄两组 USAF 靶纹。右旋为明场，左旋为边缘增强。"
+          },
+          {
+            "application": "beam",
+            "stage": "component",
+            "source": "javed_twinlever_pdf_2026",
+            "location": "主文 pp.7–10 Figs. 4a–d、5a–b、6",
+            "need": "比较全孔与缩束轴扫的焦场。全孔右旋输入单独给出焦斑宽度范围和 633 nm 聚焦效率。"
           },
           {
             "application": "micro",
             "stage": "proposed",
-            "location": "摘要末句",
-            "need": "作者将这种双模式光学读出用于显微观察列为发展方向。"
+            "source": "javed_twinlever_pdf_2026",
+            "location": "主文 p.1 摘要末句，pp.8–9 实拍目标",
+            "need": "作者提出用于显微等成像应用，系统验证对象为分辨率标靶。"
           }
         ]
       },
@@ -3790,7 +3801,10 @@
       "device-ren_metafiber_si_2022": "Ren 等 · 正式补充材料",
       "device-ren_metafiber_author_thesis_2024": "Li · 作者学位论文实验章节",
       "device-wang_reflect_2017": "Wang 等 · 反射式宽带消色差器件正式主文",
-      "device-wang_reflect_si_2017": "Wang 等 · 反射式消色差正式补件"
+      "device-wang_reflect_si_2017": "Wang 等 · 反射式消色差正式补件",
+      "device-javed_twinlever_pdf_2026": "Javed 等 · 可见光双模式透镜正式主文",
+      "device-javed_twinlever_si_2026": "Javed 等 · 正式补充材料",
+      "device-edmund_usaf_1951_frequency_chart": "Edmund Optics · USAF 1951 组元频率表"
     },
     "applications": [
       {
@@ -17303,6 +17317,295 @@
                         "location": "作者稿 p.4 Fig. 3b，偏振轨迹与焦距等值线"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Javed · 实物设计与轴扫参考",
+                    "value": "1 mm 图案，设计下限 250 μm、跨度约 1100 μm",
+                    "conditions": "分布相位设计 fmin、fdof 描述不同径向位置的预设焦距。实物用轴向最大强度位置寻焦，原始轴扫和每个波长的实测峰位待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_full_summary",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.6 §3.2 开头，1 mm 样片的 fmin 和 fdof",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.7 §3.2，焦面的实验定义",
+                        "anchor": "#page=7"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 488 nm 全孔右旋实测",
+                    "value": "圆形主焦斑及纵向剖面",
+                    "conditions": "图内标记 488 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_rcp_488",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4a、c–d 第 1 个谱点",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 510 nm 全孔右旋实测",
+                    "value": "圆形主焦斑及纵向剖面",
+                    "conditions": "图内标记 510 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_rcp_510",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4a、c–d 第 2 个谱点",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 532 nm 全孔右旋实测",
+                    "value": "圆形主焦斑及纵向剖面",
+                    "conditions": "图内标记 532 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_rcp_532",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4a、c–d 第 3 个谱点",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 555 nm 全孔右旋实测",
+                    "value": "圆形主焦斑及纵向剖面",
+                    "conditions": "图内标记 555 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_rcp_555",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4a、c–d 第 4 个谱点",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 第 5 通道（575/576 nm） 全孔右旋实测",
+                    "value": "圆形主焦斑及纵向剖面",
+                    "conditions": "主文像图标 576 nm，补件全孔装置列 575 nm，此通道的中心波长待标定。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_rcp_576",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4a、c–d 第 5 个谱点",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 598 nm 全孔右旋实测",
+                    "value": "圆形主焦斑及纵向剖面",
+                    "conditions": "图内标记 598 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_rcp_598",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4a、c–d 第 6 个谱点",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 610 nm 全孔右旋实测",
+                    "value": "圆形主焦斑及纵向剖面",
+                    "conditions": "图内标记 610 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_rcp_610",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4a、c–d 第 7 个谱点",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 633 nm 全孔右旋实测",
+                    "value": "圆形主焦斑及纵向剖面",
+                    "conditions": "图内标记 633 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_rcp_633",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4a、c–d 第 8 个谱点",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 488 nm 全孔左旋实测",
+                    "value": "涡旋焦环及纵向剖面",
+                    "conditions": "图内标记 488 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_lcp_488",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5a–b 第 1 个谱点",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 510 nm 全孔左旋实测",
+                    "value": "涡旋焦环及纵向剖面",
+                    "conditions": "图内标记 510 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_lcp_510",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5a–b 第 2 个谱点",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 532 nm 全孔左旋实测",
+                    "value": "涡旋焦环及纵向剖面",
+                    "conditions": "图内标记 532 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_lcp_532",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5a–b 第 3 个谱点",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 555 nm 全孔左旋实测",
+                    "value": "涡旋焦环及纵向剖面",
+                    "conditions": "图内标记 555 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_lcp_555",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5a–b 第 4 个谱点",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 第 5 通道（575/576 nm） 全孔左旋实测",
+                    "value": "涡旋焦环及纵向剖面",
+                    "conditions": "主文像图标 576 nm，补件全孔装置列 575 nm，此通道的中心波长待标定。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_lcp_576",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5a–b 第 5 个谱点",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 598 nm 全孔左旋实测",
+                    "value": "涡旋焦环及纵向剖面",
+                    "conditions": "图内标记 598 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_lcp_598",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5a–b 第 6 个谱点",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 610 nm 全孔左旋实测",
+                    "value": "涡旋焦环及纵向剖面",
+                    "conditions": "图内标记 610 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_lcp_610",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5a–b 第 7 个谱点",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 633 nm 全孔左旋实测",
+                    "value": "涡旋焦环及纵向剖面",
+                    "conditions": "图内标记 633 nm。 横向强度与 x–z 轴扫可定位至该谱点。焦区沿轴延伸，精确焦位与参考面距离待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_lcp_633",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5a–b 第 8 个谱点",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a，选色及全孔收光装置",
+                        "anchor": "#page=10"
+                      }
+                    ]
                   }
                 ]
               },
@@ -17625,6 +17928,23 @@
                     "record_id": "wang2022ann_summary",
                     "source_id": "device-wang_ann_fig4_2022",
                     "location": "Fig. 4 图注末句"
+                  },
+                  {
+                    "kind": "Javed · 全孔右旋 · 实测带内范围",
+                    "value": "约 1.24–1.28 μm",
+                    "conditions": "在各波长轴向强度最大面测横向 FWHM。主文另给模拟范围 0.84–0.93 μm，逐色数表和误差待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_full_summary",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.7 §3.2，Fig. 4b 前后文字",
+                    "anchor": "#page=7",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 Fig. 4a–d",
+                        "anchor": "#page=8"
+                      }
+                    ]
                   }
                 ]
               },
@@ -17832,6 +18152,392 @@
                     "source_id": "device-aiello_varifocal_original_si_2019",
                     "anchor": "#page=15",
                     "location": "ACS 补件 p.15（S14）Fig. S13 和 §SIV Db 橙线"
+                  },
+                  {
+                    "kind": "Javed · 633 nm 全孔右旋 · 作者报告的实测峰值",
+                    "value": "19%",
+                    "conditions": "所用分母为总入射光功率，分子为焦斑内的功率。焦圈边界、分母参考面及固定像面效率待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_rcp_633",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.7 右栏 Fig. 4b 讨论，效率定义和 633 nm 峰值",
+                    "anchor": "#page=7",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 Fig. 4b",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a 偏振光路",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "pupil",
+                "name": "改变照明口径后的轴向强度分布",
+                "importance": "关键项",
+                "why": "缩小照明开口可改变轴向强度峰位及峰宽，影响共同焦面上可收集的光。",
+                "requirement": "比较相同器件、波长和照明条件，给出扫描参考面、寻峰方式和有效口径。",
+                "gap": "实物图缺逐色 z 坐标、照明光斑直径实测及固定面功率；表 S2 的小尺寸模型另有计算位置。",
+                "basis": "按全孔和四分之一孔径的实物轴扫及作者分布相位模型整理。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.10 Fig. 6 及图注",
+                    "anchor": "#page=10"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "Javed · 同一实物 · 缩束照明",
+                    "value": "名义有效口径 250 μm（本库换算）",
+                    "conditions": "作者令照明直径 Da=D/4，由 1 mm 图案得 250 μm；焦峰向器件移动，焦深缩短。逐色位移数值待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_quarter_summary",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 右栏，Da=D/4 和轴向影响",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6b 加入凸透镜缩束",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 488 nm 缩束实验",
+                    "value": "纵向焦场与归一化轴向强度",
+                    "conditions": "实物保持 1 mm，Da=D/4。Fig. 6a 横向为 μm、轴向为 mm；6b 为归一化强度。逐色最佳 z、位移量及偏振归属待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_quarter_488",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.10 Fig. 6a–b 第 1 列",
+                    "anchor": "#page=10",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6b",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 510 nm 缩束实验",
+                    "value": "纵向焦场与归一化轴向强度",
+                    "conditions": "实物保持 1 mm，Da=D/4。Fig. 6a 横向为 μm、轴向为 mm；6b 为归一化强度。逐色最佳 z、位移量及偏振归属待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_quarter_510",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.10 Fig. 6a–b 第 2 列",
+                    "anchor": "#page=10",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6b",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 532 nm 缩束实验",
+                    "value": "纵向焦场与归一化轴向强度",
+                    "conditions": "实物保持 1 mm，Da=D/4。Fig. 6a 横向为 μm、轴向为 mm；6b 为归一化强度。逐色最佳 z、位移量及偏振归属待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_quarter_532",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.10 Fig. 6a–b 第 3 列",
+                    "anchor": "#page=10",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6b",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 555 nm 缩束实验",
+                    "value": "纵向焦场与归一化轴向强度",
+                    "conditions": "实物保持 1 mm，Da=D/4。Fig. 6a 横向为 μm、轴向为 mm；6b 为归一化强度。逐色最佳 z、位移量及偏振归属待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_quarter_555",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.10 Fig. 6a–b 第 4 列",
+                    "anchor": "#page=10",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6b",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 第 5 通道（575/576 nm） 缩束实验",
+                    "value": "纵向焦场与归一化轴向强度",
+                    "conditions": "实物保持 1 mm，Da=D/4。Fig. 6a 横向为 μm、轴向为 mm；6b 为归一化强度。逐色最佳 z、位移量及偏振归属待核。 图 6 标 575 nm，§5.2 列 576 nm。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_quarter_wave_conflict",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.10 Fig. 6a–b 第 5 列",
+                    "anchor": "#page=10",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6b",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 598 nm 缩束实验",
+                    "value": "纵向焦场与归一化轴向强度",
+                    "conditions": "实物保持 1 mm，Da=D/4。Fig. 6a 横向为 μm、轴向为 mm；6b 为归一化强度。逐色最佳 z、位移量及偏振归属待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_quarter_598",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.10 Fig. 6a–b 第 6 列",
+                    "anchor": "#page=10",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6b",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 610 nm 缩束实验",
+                    "value": "纵向焦场与归一化轴向强度",
+                    "conditions": "实物保持 1 mm，Da=D/4。Fig. 6a 横向为 μm、轴向为 mm；6b 为归一化强度。逐色最佳 z、位移量及偏振归属待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_quarter_610",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.10 Fig. 6a–b 第 7 列",
+                    "anchor": "#page=10",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6b",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 633 nm 缩束实验",
+                    "value": "纵向焦场与归一化轴向强度",
+                    "conditions": "实物保持 1 mm，Da=D/4。Fig. 6a 横向为 μm、轴向为 mm；6b 为归一化强度。逐色最佳 z、位移量及偏振归属待核。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_quarter_633",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.10 Fig. 6a–b 第 8 列",
+                    "anchor": "#page=10",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6b",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 633 nm · 40 μm 模型 · 开口 40 μm",
+                    "value": "预测 53.0 μm，数值模拟 56.2 μm",
+                    "conditions": "Table S2 表头为 Simulations。主文称两种位置近似轴向强度分布的中心。公式预测与模拟场的读数均来自同一开口行，未归入实物的最大强度焦位。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_aperture_model_40_40",
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.6 Table S2，D=40、Da=40 μm 行，f Predicted 和 f Measured 列",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.6 §3.1 末段，633 nm 和 center of mass 说明",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 633 nm · 40 μm 模型 · 开口 30 μm",
+                    "value": "预测 42.3 μm，数值模拟 41.7 μm",
+                    "conditions": "Table S2 表头为 Simulations。主文称两种位置近似轴向强度分布的中心。公式预测与模拟场的读数均来自同一开口行，未归入实物的最大强度焦位。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_aperture_model_40_30",
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.6 Table S2，D=40、Da=30 μm 行，f Predicted 和 f Measured 列",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.6 §3.1 末段，633 nm 和 center of mass 说明",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 633 nm · 40 μm 模型 · 开口 20 μm",
+                    "value": "预测 31.5 μm，数值模拟 27.2 μm",
+                    "conditions": "Table S2 表头为 Simulations。主文称两种位置近似轴向强度分布的中心。公式预测与模拟场的读数均来自同一开口行，未归入实物的最大强度焦位。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_aperture_model_40_20",
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.6 Table S2，D=40、Da=20 μm 行，f Predicted 和 f Measured 列",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.6 §3.1 末段，633 nm 和 center of mass 说明",
+                        "anchor": "#page=6"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "modeled-focus",
+                "name": "分布相位模型的逐色焦位及带内跨度",
+                "importance": "条件项",
+                "why": "将焦点相对设计面的偏差与多色焦点之间的距离分别量化，便于和实物寻焦条件对应。",
+                "requirement": "注明模型尺寸、NA、参考面、寻峰方式、波长及所用公式。",
+                "gap": "公开数表属于 20 μm 模型，1 mm 实物的逐色峰位及其峰峰差待核。",
+                "basis": "逐色焦位取作者表列；峰峰差由本库从同一模型各色焦位计算。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.11 Table S3 与 Fig. S7",
+                    "anchor": "#page=11"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "Javed · 40 μm 方形模型 · 观察面",
+                    "value": "z=61.125 μm",
+                    "conditions": "全孔视图在 488、524、596、633 nm 展示圆斑和涡旋。此坐标标记模型的横截面观察位置。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_model40",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.6 §3.1，Fig. 3 的观测面与模拟波长",
+                    "anchor": "#page=6",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.7 Fig. 3a–d",
+                        "anchor": "#page=7"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 分布相位模拟与对照共同设置",
+                    "value": "口径 20 μm、NA 0.33、设计焦距 28.19 μm",
+                    "conditions": "主文 §2.1 在设计波长 560 nm 定义这组模型。八个模拟谱点见补表 S3。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_model20_distributed",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.4 §2.1 模型比较段，设计波长及几何",
+                    "anchor": "#page=4",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.11 Fig. S7 图注",
+                        "anchor": "#page=11"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 488 nm · 20 μm 分布相位模拟",
+                    "value": "27.61 μm",
+                    "conditions": "轴向强度主峰位置。作者另列 Focal Shift 0.58 μm，参考公式未单列。表中 554 nm 属于该模型的谱点。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_model20_distributed_488",
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.11 Table S3，Our Designed Metalens 区块，488 nm 列的 Focal plane、Focal Shift 行",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "Javed · 510 nm · 20 μm 分布相位模拟",
+                    "value": "27.29 μm",
+                    "conditions": "轴向强度主峰位置。作者另列 Focal Shift 0.90 μm，参考公式未单列。表中 554 nm 属于该模型的谱点。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_model20_distributed_510",
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.11 Table S3，Our Designed Metalens 区块，510 nm 列的 Focal plane、Focal Shift 行",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "Javed · 532 nm · 20 μm 分布相位模拟",
+                    "value": "27.69 μm",
+                    "conditions": "轴向强度主峰位置。作者另列 Focal Shift 0.50 μm，参考公式未单列。表中 554 nm 属于该模型的谱点。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_model20_distributed_532",
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.11 Table S3，Our Designed Metalens 区块，532 nm 列的 Focal plane、Focal Shift 行",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "Javed · 554 nm · 20 μm 分布相位模拟",
+                    "value": "28.50 μm",
+                    "conditions": "轴向强度主峰位置。作者另列 Focal Shift 0.31 μm，参考公式未单列。表中 554 nm 属于该模型的谱点。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_model20_distributed_554",
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.11 Table S3，Our Designed Metalens 区块，554 nm 列的 Focal plane、Focal Shift 行",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "Javed · 576 nm · 20 μm 分布相位模拟",
+                    "value": "27.02 μm",
+                    "conditions": "轴向强度主峰位置。作者另列 Focal Shift 1.17 μm，参考公式未单列。表中 554 nm 属于该模型的谱点。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_model20_distributed_576",
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.11 Table S3，Our Designed Metalens 区块，576 nm 列的 Focal plane、Focal Shift 行",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "Javed · 598 nm · 20 μm 分布相位模拟",
+                    "value": "25.72 μm",
+                    "conditions": "轴向强度主峰位置。作者另列 Focal Shift 2.47 μm，参考公式未单列。表中 554 nm 属于该模型的谱点。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_model20_distributed_598",
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.11 Table S3，Our Designed Metalens 区块，598 nm 列的 Focal plane、Focal Shift 行",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "Javed · 610 nm · 20 μm 分布相位模拟",
+                    "value": "24.49 μm",
+                    "conditions": "轴向强度主峰位置。作者另列 Focal Shift 3.69 μm，参考公式未单列。表中 554 nm 属于该模型的谱点。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_model20_distributed_610",
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.11 Table S3，Our Designed Metalens 区块，610 nm 列的 Focal plane、Focal Shift 行",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "Javed · 633 nm · 20 μm 分布相位模拟",
+                    "value": "24.44 μm",
+                    "conditions": "轴向强度主峰位置。作者另列 Focal Shift 3.75 μm，参考公式未单列。表中 554 nm 属于该模型的谱点。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_model20_distributed_633",
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.11 Table S3，Our Designed Metalens 区块，633 nm 列的 Focal plane、Focal Shift 行",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "Javed · 八色模型跨度 · 本库复算",
+                    "value": "4.06 μm",
+                    "conditions": "分布相位模型为 554 nm 的 28.50 减 633 nm 的 24.44 μm。相同谱点普通双曲对照为 488 nm 的 25.39 减 633 nm 的 21.47 μm，得 3.92 μm。两者均按各自八个模拟焦位求极差。实物的带内焦移仍缺。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_model20_distributed_spectral_span",
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.11 Table S3，两个器件区块的 Focal plane 行及八个波长列",
+                    "anchor": "#page=11"
                   }
                 ]
               }
@@ -20761,6 +21467,447 @@
                     "source_id": "device-zhang_onchip_si_2025",
                     "location": "补件 p.29 Note 11、Fig. S22a/b；原刊 p.5 右栏给 5 μm",
                     "anchor": "#page=29"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "edge",
+        "category_id": "edge",
+        "name": "边缘增强成像",
+        "tasks": [
+          {
+            "id": "polarization-switched-target",
+            "title": "固定像面的明场与边缘增强标靶成像",
+            "goal": "检验同一元件切换入射偏振后能否在固定像面显示靶纹及其边缘，并保留逐色取像条件。",
+            "metrics": [
+              {
+                "id": "chart",
+                "name": "实拍靶纹及物方空间频率",
+                "importance": "关键项",
+                "why": "已知物方频率可以说明每种模式实际展示了哪一级细节。",
+                "requirement": "比较两种模式的极限时需相同组元、场点、曝光及对比度判据。",
+                "gap": "两种偏振采用不同组元。每幅图的极限组元、对比度数表、物方采样及靶片标定待核。",
+                "basis": "原文给出 USAF 1951 组元，名义物方频率取通用组元表。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 右栏末段，G5E4 与 G4E2",
+                    "anchor": "#page=8"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "Javed · 488 nm 右旋明场",
+                    "value": "G5E4 · 45.3 lp/mm",
+                    "conditions": "图内标记 488 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_rcp_488",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4e 第 1 幅，图标 488 nm",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 4 行、Group 5 列"
+                      }
+                    ],
+                    "overview": "1 mm 实物在固定像面拍到右旋明场的该组元。"
+                  },
+                  {
+                    "kind": "Javed · 510 nm 右旋明场",
+                    "value": "G5E4 · 45.3 lp/mm",
+                    "conditions": "图内标记 510 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_rcp_510",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4e 第 2 幅，图标 510 nm",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 4 行、Group 5 列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 532 nm 右旋明场",
+                    "value": "G5E4 · 45.3 lp/mm",
+                    "conditions": "图内标记 532 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_rcp_532",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4e 第 3 幅，图标 532 nm",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 4 行、Group 5 列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 555 nm 右旋明场",
+                    "value": "G5E4 · 45.3 lp/mm",
+                    "conditions": "图内标记 555 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_rcp_555",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4e 第 4 幅，图标 555 nm",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 4 行、Group 5 列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 第 5 通道（575/576 nm） 右旋明场",
+                    "value": "G5E4 · 45.3 lp/mm",
+                    "conditions": "主文像图标 576 nm，补件全孔装置列 575 nm，此通道的中心波长待标定。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_rcp_wave_conflict",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4e 第 5 幅，图标 576 nm",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 4 行、Group 5 列"
+                      },
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a 全孔设置的 575 nm 及 S6c 成像光路",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 598 nm 右旋明场",
+                    "value": "G5E4 · 45.3 lp/mm",
+                    "conditions": "图内标记 598 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_rcp_598",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4e 第 6 幅，图标 598 nm",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 4 行、Group 5 列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 610 nm 右旋明场",
+                    "value": "G5E4 · 45.3 lp/mm",
+                    "conditions": "图内标记 610 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_rcp_610",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4e 第 7 幅，图标 610 nm",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 4 行、Group 5 列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 633 nm 右旋明场",
+                    "value": "G5E4 · 45.3 lp/mm",
+                    "conditions": "图内标记 633 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_rcp_633",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.8 Fig. 4e 第 8 幅，图标 633 nm",
+                    "anchor": "#page=8",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 4 行、Group 5 列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 488 nm 左旋边缘增强",
+                    "value": "G4E2 · 17.95 lp/mm",
+                    "conditions": "图内标记 488 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_lcp_488",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5c 第 1 幅，图标 488 nm",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 2 行、Group 4 列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 510 nm 左旋边缘增强",
+                    "value": "G4E2 · 17.95 lp/mm",
+                    "conditions": "图内标记 510 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_lcp_510",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5c 第 2 幅，图标 510 nm",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 2 行、Group 4 列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 532 nm 左旋边缘增强",
+                    "value": "G4E2 · 17.95 lp/mm",
+                    "conditions": "图内标记 532 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_lcp_532",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5c 第 3 幅，图标 532 nm",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 2 行、Group 4 列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 555 nm 左旋边缘增强",
+                    "value": "G4E2 · 17.95 lp/mm",
+                    "conditions": "图内标记 555 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_lcp_555",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5c 第 4 幅，图标 555 nm",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 2 行、Group 4 列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 第 5 通道（575/576 nm） 左旋边缘增强",
+                    "value": "G4E2 · 17.95 lp/mm",
+                    "conditions": "主文像图标 576 nm，补件全孔装置列 575 nm，此通道的中心波长待标定。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_lcp_wave_conflict",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5c 第 5 幅，图标 576 nm",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 2 行、Group 4 列"
+                      },
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6a 全孔设置的 575 nm 及 S6c 成像光路",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 598 nm 左旋边缘增强",
+                    "value": "G4E2 · 17.95 lp/mm",
+                    "conditions": "图内标记 598 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_lcp_598",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5c 第 6 幅，图标 598 nm",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 2 行、Group 4 列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 610 nm 左旋边缘增强",
+                    "value": "G4E2 · 17.95 lp/mm",
+                    "conditions": "图内标记 610 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_lcp_610",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5c 第 7 幅，图标 610 nm",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 2 行、Group 4 列"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 633 nm 左旋边缘增强",
+                    "value": "G4E2 · 17.95 lp/mm",
+                    "conditions": "图内标记 633 nm。 固定像面，名义物方频率取标准组元对照。作者未给判读阈值、极限分辨率或逐色 MTF。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_chart_lcp_633",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 Fig. 5c 第 8 幅，图标 633 nm",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.8 正文右栏末段，两种入射偏振各自使用的组元",
+                        "anchor": "#page=8"
+                      },
+                      {
+                        "source_id": "device-edmund_usaf_1951_frequency_chart",
+                        "location": "Technical Information，Element 2 行、Group 4 列"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "plane",
+                "name": "固定像面与偏振切换",
+                "importance": "条件项",
+                "why": "共同像面上的多波长实拍能检验读出时是否需要逐色重调焦。",
+                "requirement": "注明照明光谱、偏振、靶片、像面、视场和读出光路。",
+                "gap": "固定像面的绝对 z、逐色横向像移、场角和边缘传递函数待核。",
+                "basis": "按论文的固定像面成像说明与实验光路整理。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-javed_twinlever_si_2026",
+                    "location": "补件 p.10 Fig. S6c",
+                    "anchor": "#page=10"
+                  }
+                ],
+                "results": [
+                  {
+                    "kind": "Javed · 右旋实拍光路",
+                    "value": "固定像面 · 明场",
+                    "conditions": "照明端使用 10× 物镜，靶光由透镜收集并经管镜送至 sCMOS，四分之一波片与线偏振片选择检出通道。作者逐色在固定像面拍摄，仅展示焦区。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_imaging_rcp",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 左栏首段，fixed image plane",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.11 §5.2 标靶光路",
+                        "anchor": "#page=11"
+                      },
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6c",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Javed · 左旋实拍光路",
+                    "value": "固定像面 · 边缘增强",
+                    "conditions": "照明端使用 10× 物镜，靶光由透镜收集并经管镜送至 sCMOS，四分之一波片与线偏振片选择检出通道。作者逐色在固定像面拍摄，仅展示焦区。",
+                    "study_id": "javed2026",
+                    "record_id": "javed2026_imaging_lcp",
+                    "source_id": "device-javed_twinlever_pdf_2026",
+                    "location": "主文 p.9 左栏首段，fixed image plane",
+                    "anchor": "#page=9",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-javed_twinlever_pdf_2026",
+                        "location": "主文 p.11 §5.2 标靶光路",
+                        "anchor": "#page=11"
+                      },
+                      {
+                        "source_id": "device-javed_twinlever_si_2026",
+                        "location": "补件 p.10 Fig. S6c",
+                        "anchor": "#page=10"
+                      }
+                    ]
                   }
                 ]
               }
