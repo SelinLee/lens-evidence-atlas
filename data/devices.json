@@ -5364,6 +5364,42 @@
       "url": "https://www.edmundoptics.ca/f/1951-usaf-glass-slide-resolution-targets/12064",
       "checked_on": "2026-12-02",
       "scope": "Technical Information 的 1951 USAF 通用频率表，Group 5／Element 4 为 45.3 lp/mm，Group 4／Element 2 为 17.95 lp/mm。用于组元对照，Javed 未说明所用靶具型号或实测制造公差。"
+    },
+    {
+      "id": "lin_interleaved_2016",
+      "title": "Lin et al. (2016) · Photonic Multitasking Interleaved Si Nanoantenna Phased Array",
+      "url": "https://creol.ucf.edu/kik/wp-content/uploads/sites/86/2025/10/2016-lin-nlett.pdf",
+      "kind": "peer_reviewed_paper",
+      "scope": "Nano Letters 16, 7671–7676。作者团队 CREOL 存档正式版。Fig. 2 实测可见光三色同轴共焦，Fig. 4 为另一只横向分色镜。入选经典原作，OpenAlex 150 引、Crossref 143 引。",
+      "checked_on": "2026-12-02",
+      "doi": "10.1021/acs.nanolett.6b03505"
+    },
+    {
+      "id": "lin_interleaved_si_2016",
+      "title": "Lin 等 · Supporting Information（Hasman 实验室存档）",
+      "url": "https://hasman.technion.ac.il/files/2017/11/nl6b03505_si_001.pdf",
+      "kind": "supplement",
+      "scope": "nl6b03505_si_001.pdf，S1 焦斑及相对功率，S4 普通镜对照，S5–S7 两只实物镜成像。",
+      "checked_on": "2026-12-02",
+      "publication_source": "lin_interleaved_2016"
+    },
+    {
+      "id": "lin_interleaved_openalex_2016",
+      "title": "OpenAlex · Lin 2016 引用记录",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1021/acs.nanolett.6b03505",
+      "kind": "repository_metadata",
+      "scope": "cited_by_count = 150，2026-12-02 查询，作为经典原作入选依据。",
+      "checked_on": "2026-12-02",
+      "publication_source": "lin_interleaved_2016"
+    },
+    {
+      "id": "lin_interleaved_crossref_2016",
+      "title": "Crossref · Lin 2016 书目信息及引用记录",
+      "url": "https://api.crossref.org/works/10.1021/acs.nanolett.6b03505",
+      "kind": "repository_metadata",
+      "scope": "is-referenced-by-count = 143，2026-12-02 查询。出版卷期及正式 DOI。",
+      "checked_on": "2026-12-02",
+      "publication_source": "lin_interleaved_2016"
     }
   ],
   "domains": {
@@ -12218,6 +12254,22 @@
             {
               "source": "arbabi_dispersion_2017",
               "location": "PDF p.1 摘要，focusing mirror 与 regular diffractive element 的五倍比较"
+            }
+          ]
+        },
+        {
+          "id": "shared_axial_branch_plane_um",
+          "label": "多焦点器件的共同轴向焦面 (μm)",
+          "numeric": true,
+          "definition": "各离散波长均有多个焦点时，作者从轴向测量识别出的共同焦点分支相对镜面的轴向位置。",
+          "conditions": "注明波长、共同分支、坐标原点和近似程度。逐色峰位和残余焦移须由独立轴向数据确定。",
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF pp.2–3，Fig. 2b 三行，共同焦面段"
             }
           ]
         }
@@ -249193,6 +249245,686 @@
               "checked_on": "2026-12-02"
             }
           }
+        },
+        {
+          "id": "lin2016interleaved_axial",
+          "study_id": "lin2016interleaved",
+          "specimen_id": "axial",
+          "model": "Lin 2016 · 三色共轴器件",
+          "module": "",
+          "variant": "共轴交织硅纳米天线",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "三个子镜设计与实物验证，同一作者原作的仪器、样品与书目汇总。",
+          "values": {
+            "diameter_um": {
+              "value": 96,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673），Fig. 2 右栏焦斑与有效孔径段",
+              "note": "三只子透镜在共同孔径上交织；作者与同口径普通镜对比。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.43,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673），Fig. 2 右栏焦斑与有效孔径段",
+              "note": "作者报告的器件 NA，三个子镜均跨越整个孔径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 100,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.2（p.7672），Fig. 1a、式 (1) 及 Fig. 2 前一段",
+              "note": "三个子镜分别在各自的设计波长取同一目标焦距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "三个离散波长各有三个轴向焦点，其中一支在镜后约 100 μm 处重合",
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF pp.2–3，Fig. 1a 及实测 Fig. 2b 三行",
+              "note": "作者以 x–z 强度图确认同一点共焦。缺逐色峰位及误差表，无法量化三色残余焦移。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "sample_wavelengths_nm": [
+                480,
+                550,
+                620
+              ],
+              "reference_plane": "axial MML",
+              "sourceIds": [
+                "lin_interleaved_2016",
+                "lin_interleaved_si_2016"
+              ]
+            },
+            "polarization": {
+              "value": "正文描述为垂直入射 LCP，Methods 的光源设置写为 RCP",
+              "source": "lin_interleaved_2016",
+              "location": "主文 pp.2、5（印刷 pp.7672、7675），轴向 MML 描述与 Optical Characterization",
+              "note": "超连续激光经滤光、线偏振片和宽带四分之一波片；侧别和手性约定待确认。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "lin2016interleaved_axial_480",
+          "study_id": "lin2016interleaved",
+          "specimen_id": "axial",
+          "model": "Lin 2016 · 480 nm · 共焦分支实测",
+          "module": "",
+          "variant": "共轴交织硅纳米天线",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 2b 单色轴扫，各色还各有两个额外焦点。",
+          "values": {
+            "diameter_um": {
+              "value": 96,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673），Fig. 2 右栏焦斑与有效孔径段",
+              "note": "三只子透镜在共同孔径上交织；作者与同口径普通镜对比。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.43,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673），Fig. 2 右栏焦斑与有效孔径段",
+              "note": "作者报告的器件 NA，三个子镜均跨越整个孔径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 100,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.2（p.7672），Fig. 1a、式 (1) 及 Fig. 2 前一段",
+              "note": "三个子镜分别在各自的设计波长取同一目标焦距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 480,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673）Fig. 2b 第 1 行，480 nm 的 x–z 强度图",
+              "note": "准直光束、逐色轴向扫描，CCD 记录透射强度。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "三个离散波长各有三个轴向焦点，其中一支在镜后约 100 μm 处重合",
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673）Fig. 2b 第 1 行，480 nm 的 x–z 强度图",
+              "note": "作者以 x–z 强度图确认同一点共焦。缺逐色峰位及误差表，无法量化三色残余焦移。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "sample_wavelengths_nm": [
+                480,
+                550,
+                620
+              ],
+              "reference_plane": "axial MML",
+              "sourceIds": [
+                "lin_interleaved_2016",
+                "lin_interleaved_si_2016"
+              ]
+            },
+            "polarization": {
+              "value": "正文描述为垂直入射 LCP，Methods 的光源设置写为 RCP",
+              "source": "lin_interleaved_2016",
+              "location": "主文 pp.2、5（印刷 pp.7672、7675），轴向 MML 描述与 Optical Characterization",
+              "note": "超连续激光经滤光、线偏振片和宽带四分之一波片；侧别和手性约定待确认。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "shared_axial_branch_plane_um": {
+              "value": 100,
+              "display": "约 100",
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673）Fig. 2b 第 1 行，480 nm 的 x–z 强度图；前页正文最后一段",
+              "note": "作者对各色共有的一条分支报告此焦面。每色还有两个轴向焦点，图中未标各峰的精确 z 坐标。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "coordinate_origin": "axial MML",
+              "axis": "z"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "lin2016interleaved_axial_550",
+          "study_id": "lin2016interleaved",
+          "specimen_id": "axial",
+          "model": "Lin 2016 · 550 nm · 共焦分支实测",
+          "module": "",
+          "variant": "共轴交织硅纳米天线",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 2b 单色轴扫，各色还各有两个额外焦点。",
+          "values": {
+            "diameter_um": {
+              "value": 96,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673），Fig. 2 右栏焦斑与有效孔径段",
+              "note": "三只子透镜在共同孔径上交织；作者与同口径普通镜对比。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.43,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673），Fig. 2 右栏焦斑与有效孔径段",
+              "note": "作者报告的器件 NA，三个子镜均跨越整个孔径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 100,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.2（p.7672），Fig. 1a、式 (1) 及 Fig. 2 前一段",
+              "note": "三个子镜分别在各自的设计波长取同一目标焦距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 550,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673）Fig. 2b 第 2 行，550 nm 的 x–z 强度图",
+              "note": "准直光束、逐色轴向扫描，CCD 记录透射强度。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "三个离散波长各有三个轴向焦点，其中一支在镜后约 100 μm 处重合",
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673）Fig. 2b 第 2 行，550 nm 的 x–z 强度图",
+              "note": "作者以 x–z 强度图确认同一点共焦。缺逐色峰位及误差表，无法量化三色残余焦移。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "sample_wavelengths_nm": [
+                480,
+                550,
+                620
+              ],
+              "reference_plane": "axial MML",
+              "sourceIds": [
+                "lin_interleaved_2016",
+                "lin_interleaved_si_2016"
+              ]
+            },
+            "polarization": {
+              "value": "正文描述为垂直入射 LCP，Methods 的光源设置写为 RCP",
+              "source": "lin_interleaved_2016",
+              "location": "主文 pp.2、5（印刷 pp.7672、7675），轴向 MML 描述与 Optical Characterization",
+              "note": "超连续激光经滤光、线偏振片和宽带四分之一波片；侧别和手性约定待确认。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "psf_protocol": {
+              "value": "镜后 z=100 μm 的二维实测焦斑及沿 x 的强度截线",
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 pp.1–2 §S1，Fig. S1b、c（沿 x 的剖面）",
+              "note": "Fig. 2a 插图给出二维测量，S1c 实心点为测量；像素尺寸和原始二维数组待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 100,
+              "sourceIds": [
+                "lin_interleaved_si_2016",
+                "lin_interleaved_2016"
+              ]
+            },
+            "fixed_psf_plane_um": {
+              "value": 100,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3 Fig. 2a 插图及图注",
+              "note": "测量面从镜面沿透射方向量起。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "coordinate_origin": "axial MML",
+              "axis": "z"
+            },
+            "fwhm_x_um": {
+              "value": 0.683,
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 pp.1–2 §S1，Fig. S1b、c（沿 x 的剖面）",
+              "note": "补件正文给实测 683 nm，Fig. S1c 为 x 截线；主文 p.7673 也给出同一数值。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "direction": "x",
+              "sourceIds": [
+                "lin_interleaved_si_2016",
+                "lin_interleaved_2016"
+              ]
+            },
+            "shared_axial_branch_plane_um": {
+              "value": 100,
+              "display": "约 100",
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673）Fig. 2b 第 2 行，550 nm 的 x–z 强度图；前页正文最后一段",
+              "note": "作者对各色共有的一条分支报告此焦面。每色还有两个轴向焦点，图中未标各峰的精确 z 坐标。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "coordinate_origin": "axial MML",
+              "axis": "z"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "lin2016interleaved_axial_620",
+          "study_id": "lin2016interleaved",
+          "specimen_id": "axial",
+          "model": "Lin 2016 · 620 nm · 共焦分支实测",
+          "module": "",
+          "variant": "共轴交织硅纳米天线",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 2b 单色轴扫，各色还各有两个额外焦点。",
+          "values": {
+            "diameter_um": {
+              "value": 96,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673），Fig. 2 右栏焦斑与有效孔径段",
+              "note": "三只子透镜在共同孔径上交织；作者与同口径普通镜对比。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.43,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673），Fig. 2 右栏焦斑与有效孔径段",
+              "note": "作者报告的器件 NA，三个子镜均跨越整个孔径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 100,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.2（p.7672），Fig. 1a、式 (1) 及 Fig. 2 前一段",
+              "note": "三个子镜分别在各自的设计波长取同一目标焦距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 620,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673）Fig. 2b 第 3 行，620 nm 的 x–z 强度图",
+              "note": "准直光束、逐色轴向扫描，CCD 记录透射强度。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "三个离散波长各有三个轴向焦点，其中一支在镜后约 100 μm 处重合",
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673）Fig. 2b 第 3 行，620 nm 的 x–z 强度图",
+              "note": "作者以 x–z 强度图确认同一点共焦。缺逐色峰位及误差表，无法量化三色残余焦移。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "sample_wavelengths_nm": [
+                480,
+                550,
+                620
+              ],
+              "reference_plane": "axial MML",
+              "sourceIds": [
+                "lin_interleaved_2016",
+                "lin_interleaved_si_2016"
+              ]
+            },
+            "polarization": {
+              "value": "正文描述为垂直入射 LCP，Methods 的光源设置写为 RCP",
+              "source": "lin_interleaved_2016",
+              "location": "主文 pp.2、5（印刷 pp.7672、7675），轴向 MML 描述与 Optical Characterization",
+              "note": "超连续激光经滤光、线偏振片和宽带四分之一波片；侧别和手性约定待确认。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "shared_axial_branch_plane_um": {
+              "value": 100,
+              "display": "约 100",
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673）Fig. 2b 第 3 行，620 nm 的 x–z 强度图；前页正文最后一段",
+              "note": "作者对各色共有的一条分支报告此焦面。每色还有两个轴向焦点，图中未标各峰的精确 z 坐标。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "approximate": true,
+              "coordinate_origin": "axial MML",
+              "axis": "z"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "lin2016interleaved_axial_model_550",
+          "study_id": "lin2016interleaved",
+          "specimen_id": "axial",
+          "model": "Lin 2016 · 550 nm · 作者传播计算",
+          "module": "",
+          "variant": "共轴交织硅纳米天线",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "S1 同一轴向设计在指定平面的模拟结果与对照镜。",
+          "values": {
+            "diameter_um": {
+              "value": 96,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673），Fig. 2 右栏焦斑与有效孔径段",
+              "note": "三只子透镜在共同孔径上交织；作者与同口径普通镜对比。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.43,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673），Fig. 2 右栏焦斑与有效孔径段",
+              "note": "作者报告的器件 NA，三个子镜均跨越整个孔径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 100,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.2（p.7672），Fig. 1a、式 (1) 及 Fig. 2 前一段",
+              "note": "三个子镜分别在各自的设计波长取同一目标焦距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "wavelength_nm": {
+              "value": 550,
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 pp.1–2 §S1，Fig. S1b、c（沿 x 的剖面）",
+              "note": "Fresnel 传播模型的输入波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "psf_protocol": {
+              "value": "Fresnel 近似传播到镜后 100 μm，取中心 x 截线",
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 pp.1–2 §S1，Fig. S1b、c（沿 x 的剖面）",
+              "note": "以同口径、同焦距单功能镜作对照。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "evaluation_plane": "fixed_physical_plane",
+              "evaluation_plane_um": 100
+            },
+            "fixed_psf_plane_um": {
+              "value": 100,
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 pp.1–2 §S1，Fig. S1b、c（沿 x 的剖面）",
+              "note": "作者计算所用的物理平面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "coordinate_origin": "axial MML",
+              "axis": "z"
+            },
+            "simulated_psf_fwhm_x_um": {
+              "value": 0.64,
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 pp.1–2 §S1，Fig. S1b、c（沿 x 的剖面）",
+              "note": "作者给模拟全宽 640 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "direction": "x",
+              "statistic": "FWHM",
+              "calculation_origin": "authors"
+            },
+            "efficiency_protocol": {
+              "value": "峰强、主瓣功率、含背景全焦面的功率比分别为 0.12、0.12、0.31",
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 p.2 Fig. S1b、e 下方，空间复用损失段",
+              "note": "每项分母均为非复用全孔径对照镜的相应量。主瓣边界和全平面窗口未数值化，缺入射功率和绝对聚焦效率。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "lin2016interleaved_lcd",
+          "study_id": "lin2016interleaved",
+          "specimen_id": "axial",
+          "model": "Lin 2016 · iPhone 6 LCD 像素 · 共同像面成像",
+          "module": "",
+          "variant": "共轴交织硅纳米天线",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "有限物距、线偏振 LCD 自发光，显微物镜收集真实倒像。",
+          "values": {
+            "diameter_um": {
+              "value": 96,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673），Fig. 2 右栏焦斑与有效孔径段",
+              "note": "三只子透镜在共同孔径上交织；作者与同口径普通镜对比。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "na": {
+              "value": 0.43,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.3（印刷 p.7673），Fig. 2 右栏焦斑与有效孔径段",
+              "note": "作者报告的器件 NA，三个子镜均跨越整个孔径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 100,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.2（p.7672），Fig. 1a、式 (1) 及 Fig. 2 前一段",
+              "note": "三个子镜分别在各自的设计波长取同一目标焦距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "RGB 像素同一物面，三色在同一像面形成倒像",
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 pp.8–9 §S6，Fig. S6b–e",
+              "note": "S6c 三色像对应 f=100 μm；S6d 红绿及 S6e 绿蓝双通道像分别对应 f=87、117 μm。这三个 f 是作者给各像面标注的等效焦距。显示通道的中心波长待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "display_pixel_size_um": {
+              "value": 20,
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 p.8 §S6 物距和缩小倍率，p.9 Fig. S6b、c 及图注",
+              "note": "作者描述为 20 μm 量级，iPhone 6 面板为被摄目标。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "display": "约 20",
+              "approximate": true
+            },
+            "imaging_object_distance_mm": {
+              "value": 1,
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 p.8 §S6 物距和缩小倍率，p.9 Fig. S6b、c 及图注",
+              "note": "LCD 盖板决定物距，作者给出约 1 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02",
+              "display": "约 1",
+              "approximate": true,
+              "target": "iPhone 6 LCD",
+              "reference": "object to axial MML"
+            },
+            "imaging_magnification_abs": {
+              "value": 0.16666666666666666,
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 p.8 §S6 物距和缩小倍率，p.9 Fig. S6b、c 及图注",
+              "note": "作者给出缩小 6 倍，倒像，取绝对放大率。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-02",
+              "display": "1/6",
+              "target": "iPhone 6 LCD",
+              "object_distance_mm": 1
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "lin2016interleaved_selector_480",
+          "study_id": "lin2016interleaved",
+          "specimen_id": "selector",
+          "model": "Lin 2016 · 480 nm · 横向分色镜",
+          "module": "",
+          "variant": "横向分色交织硅纳米天线",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "独立器件，按设计实现横向色散。",
+          "values": {
+            "wavelength_nm": {
+              "value": 480,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.4（印刷 p.7674）Fig. 4b 第 1 行",
+              "note": "单色准直光扫描 x–z 面。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 100,
+              "source": "lin_interleaved_2016",
+              "location": "主文 p.4 横向移轴相位式及 Fig. 4b",
+              "note": "三子镜分别针对各自波长设计到同一轴向坐标。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "同一轴向面内按波长分开",
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.4（印刷 p.7674）Fig. 4b 第 1 行；Fig. 4c",
+              "note": "设计的横向坐标分别为 +10、0、−10 μm（480、550、620 nm）。逐色实测质心未列表。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "comparison_exclusion": "该器件把 RGB 有意引导至同一轴向面内不同横向位置。"
+        },
+        {
+          "id": "lin2016interleaved_selector_550",
+          "study_id": "lin2016interleaved",
+          "specimen_id": "selector",
+          "model": "Lin 2016 · 550 nm · 横向分色镜",
+          "module": "",
+          "variant": "横向分色交织硅纳米天线",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "独立器件，按设计实现横向色散。",
+          "values": {
+            "wavelength_nm": {
+              "value": 550,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.4（印刷 p.7674）Fig. 4b 第 2 行",
+              "note": "单色准直光扫描 x–z 面。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 100,
+              "source": "lin_interleaved_2016",
+              "location": "主文 p.4 横向移轴相位式及 Fig. 4b",
+              "note": "三子镜分别针对各自波长设计到同一轴向坐标。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "同一轴向面内按波长分开",
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.4（印刷 p.7674）Fig. 4b 第 2 行；Fig. 4c",
+              "note": "设计的横向坐标分别为 +10、0、−10 μm（480、550、620 nm）。逐色实测质心未列表。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "comparison_exclusion": "该器件把 RGB 有意引导至同一轴向面内不同横向位置。"
+        },
+        {
+          "id": "lin2016interleaved_selector_620",
+          "study_id": "lin2016interleaved",
+          "specimen_id": "selector",
+          "model": "Lin 2016 · 620 nm · 横向分色镜",
+          "module": "",
+          "variant": "横向分色交织硅纳米天线",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "独立器件，按设计实现横向色散。",
+          "values": {
+            "wavelength_nm": {
+              "value": 620,
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.4（印刷 p.7674）Fig. 4b 第 3 行",
+              "note": "单色准直光扫描 x–z 面。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            },
+            "design_focal_um": {
+              "value": 100,
+              "source": "lin_interleaved_2016",
+              "location": "主文 p.4 横向移轴相位式及 Fig. 4b",
+              "note": "三子镜分别针对各自波长设计到同一轴向坐标。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "同一轴向面内按波长分开",
+              "source": "lin_interleaved_2016",
+              "location": "主文 PDF p.4（印刷 p.7674）Fig. 4b 第 3 行；Fig. 4c",
+              "note": "设计的横向坐标分别为 +10、0、−10 μm（480、550、620 nm）。逐色实测质心未列表。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "comparison_exclusion": "该器件把 RGB 有意引导至同一轴向面内不同横向位置。"
+        },
+        {
+          "id": "lin2016interleaved_selector_image",
+          "study_id": "lin2016interleaved",
+          "specimen_id": "selector",
+          "model": "Lin 2016 · 横向分色镜 · 字母 S 成像",
+          "module": "",
+          "variant": "横向分色交织硅纳米天线",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 4c 同时三色照明及 Fig. 5b、c 标靶成像。",
+          "values": {
+            "chromatic": {
+              "value": "三色字母 S 在共同像面横向分开",
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 pp.9–10 §S7，Fig. S7b–e；主文 pp.4–5 Fig. 5b、c",
+              "note": "4 μm 为字母目标宽度。S7b 为拍摄图；Fig. 5c 为分通道截取、扣除串扰后的结果。",
+              "basis": "measured",
+              "checked_on": "2026-12-02",
+              "sourceIds": [
+                "lin_interleaved_si_2016",
+                "lin_interleaved_2016"
+              ]
+            }
+          },
+          "comparison_exclusion": "该器件把 RGB 有意引导至同一轴向面内不同横向位置。"
+        },
+        {
+          "id": "lin2016interleaved_control",
+          "study_id": "lin2016interleaved",
+          "specimen_id": "control",
+          "model": "Lin 2016 · 单功能镜 · 逐色重新对焦",
+          "module": "",
+          "variant": "普通单功能硅纳米天线透镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "补件单功能镜对照，独立于轴向 MML 和横向分色 MML。",
+          "values": {
+            "chromatic": {
+              "value": "针对 550 nm 优化，三色像面和放大率均随波长改变",
+              "source": "lin_interleaved_si_2016",
+              "location": "补件 pp.5–7 Fig. S4c–g 及正文",
+              "note": "480、550、620 nm 逐色成像，不同物像共轭。",
+              "basis": "measured",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "comparison_exclusion": "单色优化的普通色散对照。"
         }
       ],
       "scope": "72 项研究、241 个器件／测量／系统配置、1143 条比较记录。可按连续波段与离散设计波长筛选。",

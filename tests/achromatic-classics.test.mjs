@@ -101,3 +101,27 @@ test('Ji microwave lens preserves band mean and single-frequency peak without as
  assert.equal(peak.efficiency_at_lambda_pct.value,82.3);
  assert.equal(peak.frequency_thz.original_frequency_ghz,11.2);
 });
+
+test('Lin 2016 separates the shared RGB branch, model widths, LCD image and lateral splitter',()=>{
+ const study=rows.filter(r=>r.study_id==='lin2016interleaved');
+ const included=study.filter(r=>!r.comparison_exclusion);
+ assert.equal(included.length,6);
+ assert.ok(included.every(r=>r.achromatic_type==='discrete'&&r.visible_light_use));
+ assert.equal(study.filter(r=>r.comparison_exclusion).length,5);
+ const waveRows=included.filter(r=>r.values.shared_axial_branch_plane_um);
+ assert.deepEqual(waveRows.map(r=>r.values.wavelength_nm.value),[480,550,620]);
+ for(const {values} of waveRows){
+  assert.equal(values.shared_axial_branch_plane_um.value,100);
+  assert.equal(values.shared_axial_branch_plane_um.approximate,true);
+  for(const id of ['measured_focal_um','focus_variation_um','efficiency_at_lambda_pct','fwhm_y_um'])assert.equal(values[id],undefined);
+ }
+ const measured=waveRows[1].values,modeled=get('lin2016interleaved_axial_model_550').values;
+ assert.equal(measured.fwhm_x_um.value,.683);
+ assert.equal(measured.fwhm_x_um.basis,'measured');
+ assert.equal(modeled.simulated_psf_fwhm_x_um.value,.640);
+ assert.equal(modeled.simulated_psf_fwhm_x_um.basis,'model');
+ assert.equal(modeled.fixed_psf_plane_um.value,measured.fixed_psf_plane_um.value);
+ const lcd=get('lin2016interleaved_lcd').values;
+ assert.equal(lcd.imaging_magnification_abs.value,1/6);
+ assert.equal(lcd.wavelength_nm,undefined);
+});
