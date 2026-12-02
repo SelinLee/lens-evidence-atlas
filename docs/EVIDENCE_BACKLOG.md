@@ -14,11 +14,13 @@
 
 | 稳定任务 | 状态 | 范围和验收 |
 | --- | --- | --- |
+| QUALITY-TANG-2020 可见光双色横向色差 | done | Table 2 两个模型系列中，473、532 nm 在三个相同场点的焦斑位置、宽度及 N. 行效率已录入，可复算六个同场横向色差。三色镜和厚度变体单列，逐色轴向峰位与实验仍缺。[原文定位与算式](TANG_2020_OFF_AXIS_COLOR.md) |
+| QUALITY-PU-2017 三束光的宽视场镜 | screened | Pu 2017 Fig. 4c 同见三束光，三色各自的入射角不同，作者明确记录轴向质心随波长移动，由长焦深解释共同截面。排除该镜。接续核 Tang 2015（任务 QUALITY-001de）的同面条件。[核查](TANG_2020_OFF_AXIS_COLOR.md) |
 | QUALITY-LI-DISPERSION-2017 离散三色的可见光色散模型 | done | §3 Fig. 3 逐色焦位、焦宽、理论参考及效率已入库，本库依原值算相对设计焦面和极差。普通镜和 M2–M5 分开归档。[逐项核查](LI_DISPERSION_VISIBLE_2017.md) |
 | QUALITY-CASCADE-LC-2024 级联液晶 PB 透镜 | screened | 原文明示三层液晶盒的连续取向采用光配向，1:1 成像写入的相位像素为 8×8 μm。原作验证了多波长光学共焦，但实物结构不属于本库的超透镜或折超混合镜。Fig. 4c 的共同面是 1064、632.8、532.8 nm，Fig. 4f 的 405 nm 为调强实验。保留检索记录。[原作 Methods 与 Fig. 4、5](https://www.nature.com/articles/s42005-024-01601-0) |
 | QUALITY-MOFIE-2023 全彩光纤内窥镜 | screened | Fröch 2023 补件 S3–S5 有三色继像、19 个波长和 4 个场角的直接 PSF 及方向 MTF。逐色焦位或同面光学校正依据待核，暂缓纳入。其参考 43（Liu 2021）在不同波长调整物距，原文 p.113 明确仅校正单色像差，排除。[两篇原文位置与工况](VISIBLE_ENDOSCOPE_AND_WIDE_FIELD_2026-12-02.md) |
 | QUALITY-LIN-RGB-2016 三色共焦的交织硅纳米天线透镜 | done | 同一原作录入 6 条可见光比较记录，5 条横向分色及普通色散对照留在底稿。12 项聚焦及成像结果进入应用表。精确轴向峰位、红蓝焦宽、MTF 与绝对聚焦效率仍缺。[逐项核查](LIN_INTERLEAVED_RGB_2016.md) |
-| QUALITY-VISIBLE-WIDEFIELD 可见光宽视场漏项 | queued | 优先沿 2026 年 Chen 等文献的 Table 1 和 refs. 22–40 对照有实测的原作。已发现 Huang 2021 双层消色差镜（470–650 nm，60°），本批按作者摘要收录设计，待取全文核口径、焦距、焦面、场点和效率定义。下一篇先核 Table 1 / ref. 39 的 Pu 等实制宽视场镜，跟踪不同颜色的焦面关系。[本批结果](VISIBLE_ENDOSCOPE_AND_WIDE_FIELD_2026-12-02.md) 2026-12-02 OpenAlex 65 引、Crossref 58 引。Chen 2026 本文亦为模拟，期刊 Nanophotonics 在 2025 年表“大类分区”第 3438 行为二区，OpenAlex 0 引，本次仅作引文入口。[Chen 正文及参考文献](https://doi.org/10.1002/nap2.70228) · [Huang 原作](https://doi.org/10.1364/OE.422126) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1364/OE.422126) · [Crossref](https://api.crossref.org/works/10.1364/OE.422126) · [2025 年分区表](https://cce.ncepu.edu.cn/docs/2026-09/0e77800bf2744596a26e43c83acceed0.xlsx) |
+| QUALITY-VISIBLE-WIDEFIELD 可见光宽视场漏项 | queued | 优先沿 2026 年 Chen 等文献的 Table 1 和 refs. 22–40 对照有实测的原作。已发现 Huang 2021 双层消色差镜（470–650 nm，60°），本批按作者摘要收录设计，待取全文核口径、焦距、焦面、场点和效率定义。Table 1 / ref. 39 的 Pu 等实制宽视场镜已核，见 QUALITY-PU-2017。[本批结果](VISIBLE_ENDOSCOPE_AND_WIDE_FIELD_2026-12-02.md) 2026-12-02 OpenAlex 65 引、Crossref 58 引。Chen 2026 本文亦为模拟，期刊 Nanophotonics 在 2025 年表“大类分区”第 3438 行为二区，OpenAlex 0 引，本次仅作引文入口。[Chen 正文及参考文献](https://doi.org/10.1002/nap2.70228) · [Huang 原作](https://doi.org/10.1364/OE.422126) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1364/OE.422126) · [Crossref](https://api.crossref.org/works/10.1364/OE.422126) · [2025 年分区表](https://cce.ncepu.edu.cn/docs/2026-09/0e77800bf2744596a26e43c83acceed0.xlsx) |
 | DEMAND-001 三类应用需求试点 | done | 热成像、远心测量和微透镜的任务、判定依据、实测条件、原文定位及网页入口。 |
 | FOCUS-001 两类指标词典与任务依据 | in_progress | 定义、单位、测量口径、必要条件、出处；原文排序/编辑整理/未建立明确区分；候选规格不冒充成像质量 |
 | FOCUS-002 先进型号检索与逐格补证 | in_progress | 按检索截止日期覆盖跨品牌先进手机与AR/VR设备，记录纳排/地区/代际/独立实测缺口；手机逐模组、XR逐显示模式；单元格绑定定位证据 |

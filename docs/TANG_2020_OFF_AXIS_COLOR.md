@@ -1,0 +1,28 @@
+# Tang 2020 的同场点横向色差
+
+Dongliang Tang、Long Chen、Jia Liu、Xiaohu Zhang，*Achromatic metasurface doublet with a wide incident angle for light focusing*，Optics Express 28，12209–12218（2020），DOI `10.1364/OE.392197`。2026-12-02 OpenAlex 为 52 引，Crossref 为 46 引，经经典原作路径纳入。检索宽视场可见光消色差工作时发现该 DOI；从本篇参考 34 又回到此前排查的 Pu 2017。指定参考目录和现有数据库均未收录 Tang 2020。所有器件结果均来自模型。[出版社](https://doi.org/10.1364/OE.392197) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1364/OE.392197) · [Crossref](https://api.crossref.org/works/10.1364/OE.392197)
+
+## 能量和色差在哪个面比较
+
+主设计的半径为 15 μm，口径换算为 30 μm，NA 为 0.35。TiO₂ 方柱高 600 nm、周期 200 nm，分别排布在 20 μm 厚的 BK7 玻璃两面。设计焦面在后表面后 40 μm。作者以 CST 求场，在后表面后 0.2 μm 提取场分布并用标量角谱法传播，Fig. 4 的共同观察面位于后表面后 40.2 μm。0°、10°、20° 为入射波矢相对光轴的倾角；入射为 x 线偏振。由这两个面的距离不能求出逐波长最佳焦位差。[期刊全文 §§2.1–3、Figs. 1–4](https://www.researchgate.net/publication/340422466_Achromatic_metasurface_doublet_with_a_wide_incident_angle_for_light_focusing)
+
+Table 2 直接列出 473、532 nm 的水平 FWHM、焦面 x 坐标，N. 行另列效率。表头分别称 N. 为 numerical、S. 为 simulated；未逐行给算法映射及独立最佳 z，库中保留原标记。下表为本库由同场点同系列两列计算的横向色差。符号统一取绿色 532 nm 的横坐标减蓝色 473 nm 的横坐标。
+
+| 入射角 | N. 的蓝、绿 x（μm） | N. 的 Δx（μm） | S. 的蓝、绿 x（μm） | S. 的 Δx（μm） |
+| --- | --- | ---: | --- | ---: |
+| 0° | 0，0 | 0 | 0，0 | 0 |
+| 10° | 4.99，5.32 | +0.33 | 5.56，5.57 | +0.01 |
+| 20° | 9.89，10.37 | +0.48 | 11.21，11.23 | +0.02 |
+
+轴上零取自原表印字精度。20° 的 N. 行在蓝、绿光下分别报告水平 FWHM 793.2、881.3 nm，聚焦效率 8.53%、7.06%。原文定义效率为焦斑内能量占入射能量的比例，未列焦圈形状尺寸。作者讨论离轴泄漏、单元透射下降及相位失配可能影响效率；这些因素对每一个波长的独立贡献没有分解。光强阵列、逐色轴向峰值、方向 MTF、Strehl 和实测效率待原始证据。检索端同时核对出版方全文预览及排版 PDF 的 Table 2 行列，本机无头 Chrome 访问 ResearchGate 返回 403。[Table 2 与 Fig. 5，PDF p.7](https://www.researchgate.net/journal/Optics-Express-1094-4087/publication/340422466_Achromatic_metasurface_doublet_with_a_wide_incident_angle_for_light_focusing/links/6606a7c0390c214cfd2403a8/Achromatic-metasurface-doublet-with-a-wide-incident-angle-for-light-focusing.pdf#page=7)
+
+## 还有哪些配置
+
+- Fig. 5 另用三种波长匹配前后两面的相位，构成独立的蓝绿红设计。作者评估 473、532、632.8 nm 在 40.2 μm 共同面的聚焦，指出仅 532 nm 沿传播方向呈现单一焦斑。各色最佳 z、独立轴向误差及逐色效率留空。
+- Fig. 6a 将玻璃厚度改为 10 或 30 μm，另测试空气间隔。固定 20° 入射，双波长模型在新的焦面聚焦。Fig. 6c 的 500 μm 厚基底只在 473 nm 求解，单列为对照。Fig. 6b 的 SNR 是加入相位噪声的强度参数，不能填为成像系统的信噪比。[正文 §4 与 Fig. 6，PDF p.8](https://www.researchgate.net/journal/Optics-Express-1094-4087/publication/340422466_Achromatic_metasurface_doublet_with_a_wide_incident_angle_for_light_focusing/links/6606a7c0390c214cfd2403a8/Achromatic-metasurface-doublet-with-a-wide-incident-angle-for-light-focusing.pdf#page=8)
+
+## 同批来源复核
+
+Lin 2025 的 NA 0.9 实物和 NA 0.7 成像透镜沿用一个文献编号。原主文 Fig. 3b–e 对前者按波长分列实测轴向场图、横截面及水平、垂直宽度。补件 Supplementary Discussion 3 第一段给出入射功率分母和半径 3×FWHM 的圆孔，以及前者五个波长的 FDTD 效率和实测效率。原文没有交代两个方向宽度不等时选哪个宽度计算焦圈，也未逐色列表实测最佳焦距。本批在聚焦任务内补入五条实测双向焦宽、五条实测效率及五条模拟效率。650、700 nm 位于可见区，其余三个波长为同一实物的近红外测点。用途表的聚焦条目指向 NA 0.9，标靶任务仍指向 NA 0.7。核读本地参考目录的原件并视觉复核 Fig. 3。[Lin 主文，PDF p.7](https://pmc-oa-opendata.s3.amazonaws.com/PMC11880545.1/PMC11880545.1.pdf#page=7) · [补件 §3](https://pmc-oa-opendata.s3.amazonaws.com/PMC11880545.1/41377_2024_1731_MOESM1_ESM.docx)
+
+Pu 2017 的 Fig. 4b、c 用 632.8、532、490 nm 三束光，在 0°、32°、80° 不同入射角下观察到 z = 7.5 μm 截面上的三处焦斑。原文 §3 明确指出红光换绿光时轴向质心后移，并用长焦深解释三斑同面可见。保留为筛查记录。Tang 2020 的参考 16 确有另一套三色超振荡设计，2026-12-02 OpenAlex 49 引、Crossref 47 引。参考 13 的 Tang 2015 有宽带超振荡实物，OpenAlex 248 引、Crossref 241 引，接续核其逐色寻焦条件与焦面是否校正。[Pu 原文及 Fig. 4](https://www.researchgate.net/publication/321507987_Nanoapertures_with_ordered_rotations_symmetry_transformation_and_wide-angle_flat_lensing) · [Tang 2019 的引用入口](https://api.openalex.org/works/https://doi.org/10.1364/OE.27.012308) · [Tang 2019 Crossref](https://api.crossref.org/works/10.1364/OE.27.012308) · [Tang 2015 原作](https://doi.org/10.1002/lpor.201500182) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1002/lpor.201500182) · [Crossref](https://api.crossref.org/works/10.1002/lpor.201500182)
