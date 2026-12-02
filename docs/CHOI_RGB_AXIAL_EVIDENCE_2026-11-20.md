@@ -56,3 +56,15 @@ p.21 图注列 G6E2、E3、E4 与 450、532、635 nm，按文字次序配对时�
 固定八帧时三幅图的 PSNR 均上升，而 SC 在前两幅略增。固定已校正的算法，从八帧增加到二十四帧时，三幅图的 SC 均下降。论文的“约 32%”是作者概括，逐幅记录使用原图印字。正式 Fig. 5 PNG 为 3810945 字节，SHA-256 为 `dc864817ee5745c6e272911cbba7cc056d4e74ff4bb4ebd8f6352bcc793b84ff`。[期刊原图](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_Fig5_HTML.png)
 
 补件 Fig. S12a 标出 1、1.8、3.5、7、14、28 cycles/mm 六档条纹输入和两种重建实拍。Eq. S31 先对水平截线上的亮峰、暗谷分别平均，再以两者之差除以和求 Michelson 对比度。作者使用最大视场区域裁切，未给精确场角、每档输出对比度数表、统一的分辨阈值或角频率标定。应用表保留 Fig. S12b 曲线入口及上述频率，输出值留空。[原件 pp.29–30](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=29)
+
+## 2026-12-02 · 各色最佳面上的实物与理想模型
+
+独立无头 Google Chrome 取得出版者 Fig. 3 原图，2166 × 2411 像素，943559 字节，SHA-256 为 `e36042705fdd793512771300abba661b2a2ed3c26d73b036cce99881ab85e066`。图 d 的三列印有实测 x 向半高全宽、Strehl 比和效率。Fig. 3b 是三色实测轴扫，c 与 d 分别在各色最佳焦面观察，a 是模拟。排版稿 p.4 逐点给出优化理想透镜的 FDTD 宽度。两组都对应同一设计，口径 1 cm，设计 NA 0.70，名义焦距约 5.1 mm。[正式 Fig. 3 原图](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_Fig3_HTML.png) · [主文](https://doi.org/10.1038/s41563-025-02121-0) · [补件 Note 12](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=24)
+
+| 波长（nm） | 实测 x 向 FWHM（μm） | 理想镜 FDTD（μm） | 本库计算的相对宽度差 | 作者 Strehl 比 | 实测聚焦效率 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 450 | 0.4821 | 0.336 | +43.48% | 0.71 | 10.05% |
+| 532 | 0.4732 | 0.4029 | +17.45% | 0.83 | 10.64% |
+| 635 | 0.5565 | 0.469 | +18.66% | 0.75 | 9.51% |
+
+相对宽度差用实测减模拟，再除以同色模拟宽度。蓝光的相对差最大，红光的绝对实测宽度最大。作者提及制作误差和入射照明不均。孤立残余色差对固定像面焦斑或 MTF 的贡献，仍需同面测量或独立的误差对照。红光偏离设计焦距的幅值 5.77 μm 来自轴扫正文，蓝、绿缺对应偏差，三色峰峰差继续留空。补件给出激光表征装置，实测功率的分母与积分边界仍待核。[主文 Fig. 3 与光学表征](https://www.nature.com/articles/s41563-025-02121-0) · [原始补件 Note 10](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=20)
