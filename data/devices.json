@@ -5616,6 +5616,42 @@
       "scope": "message.type 为 journal-article，published-online 为 2026-11-20。查核当日卷期页字段待刊。",
       "checked_on": "2026-12-03",
       "publication_source": "lee_vr_2026"
+    },
+    {
+      "id": "zheng_go_2015",
+      "title": "Zheng et al. (2015) · Highly efficient and ultra-broadband graphene oxide ultrathin lenses with three-dimensional subwavelength focusing",
+      "url": "https://doi.org/10.1038/ncomms9433",
+      "kind": "peer_reviewed_paper",
+      "scope": "Nature Communications 6, 8433。2015-09-22 发表于原刊，Zheng 与 Jia 共同第一作者。首环半径改变了器件的设计目标。",
+      "checked_on": "2026-12-03",
+      "doi": "10.1038/ncomms9433"
+    },
+    {
+      "id": "zheng_go_full_2015",
+      "title": "Zheng 等 · 期刊全文（PMC）",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4595752.1/PMC4595752.1.pdf",
+      "kind": "paper_full_text",
+      "scope": "核对 p.4 Fig. 4a、b–d 以及 pp.5–6 正文和 Methods。白光焦斑和宽谱效率来自不同三环样品。",
+      "checked_on": "2026-12-03",
+      "publication_source": "zheng_go_2015"
+    },
+    {
+      "id": "zheng_go_sup_2015",
+      "title": "Zheng 等 · 正式 Supplementary Information",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4595752.1/ncomms9433-s1.pdf",
+      "kind": "supplementary_material",
+      "scope": "补件 p.13 Fig. S13 比较三个首环半径的聚焦强度。p.18 Eqs. (9–11) 的波长无关量是横向波矢分量。",
+      "checked_on": "2026-12-03",
+      "publication_source": "zheng_go_2015"
+    },
+    {
+      "id": "zheng_go_openalex_2015",
+      "title": "Zheng 等 · OpenAlex 引用计数",
+      "url": "https://api.openalex.org/works/W2227790815",
+      "kind": "repository_metadata",
+      "scope": "2026-12-03 查询 cited_by_count = 249。经典原作准入，Crossref 同日 160 引。",
+      "checked_on": "2026-12-03",
+      "publication_source": "zheng_go_2015"
     }
   ],
   "domains": {
@@ -12687,6 +12723,54 @@
             {
               "source": "lee_vr_author_2026",
               "location": "作者稿 pp.6–7，目标焦面 PSF 与纵向扫描两段；p.9 Fig. 2a、b；p.14 Optical Measurements – PSF"
+            }
+          ]
+        },
+        {
+          "id": "first_zone_radius_um",
+          "label": "第一环带半径 (μm)",
+          "definition": "作者用于定义环带位置的第一环半径 a₁。",
+          "conditions": "注明结构与环数。清孔径需要完整器件的独立测量或设计尺寸。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF pp.2–3 Eq. (1) 与环带参数说明，p.4 Fig. 4 图注"
+            }
+          ]
+        },
+        {
+          "id": "polychromatic_lateral_focus_fwhm_um",
+          "label": "多色光焦斑横向 FWHM (μm)",
+          "definition": "同时多波长照明下，实测合成光强横截线的半高全宽。",
+          "conditions": "注明光源、方向和拟合方法，保留光谱或像素标定缺口。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4d，p.6 左栏报告两条拟合半高全宽的句子"
+            }
+          ]
+        },
+        {
+          "id": "polychromatic_axial_focus_fwhm_um",
+          "label": "多色光焦斑轴向 FWHM (μm)",
+          "definition": "同时多波长照明下，实测合成光强沿光轴剖面的半高全宽。",
+          "conditions": "注明光源和拟合方法。各波长最佳焦位及焦移需有分色轴扫依据。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4d，p.6 左栏报告两条拟合半高全宽的句子"
             }
           ]
         }
@@ -255637,6 +255721,218 @@
               "checked_on": "2026-12-03"
             }
           }
+        },
+        {
+          "id": "zheng2015graphene_white_focus",
+          "study_id": "zheng2015graphene",
+          "specimen_id": "white_a1_1p2",
+          "model": "Zheng 2015 · 可见白光焦斑 · 首环 1.2 μm",
+          "module": "",
+          "variant": "可见白光焦斑 · 首环 1.2 μm",
+          "evidence_type": "study",
+          "measurement_scope": "三环可见光色差抑制设计。作者报告白光在共同焦区聚焦，分色最佳焦位和光谱范围待补。",
+          "visible_light_use": true,
+          "values": {
+            "first_zone_radius_um": {
+              "value": 1.2,
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4b–d 及图注，p.6 左栏白光实验段",
+              "note": "原文几何参数 a₁，第一条还原氧化石墨烯环的半径。N = 3 为环数。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "rings": 3,
+              "sourceIds": [
+                "zheng_go_full_2015",
+                "zheng_go_2015"
+              ]
+            },
+            "material": {
+              "value": "三条光还原氧化石墨烯环，写在玻璃基底的氧化石墨烯薄膜上",
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.2 Fig. 1a、b 及制备段；p.4 Fig. 4 图注",
+              "note": "局部光还原同时改变折射率、消光系数和膜厚，调控相位与振幅。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "height_nm": {
+              "value": 200,
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF pp.1–2，初始 GO 膜厚；补件 p.1 Fig. S1，轮廓仪",
+              "note": "原始 GO 膜平均厚度约 200 nm；激光还原后各环局部厚度不同。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "display": "约 200 nm（初始 GO 膜）",
+              "sourceIds": [
+                "zheng_go_full_2015",
+                "zheng_go_sup_2015"
+              ]
+            },
+            "illumination": {
+              "value": "非相干白光，组成光谱和带端待补",
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4b–d 及图注，p.6 左栏白光实验段",
+              "note": "Fig. 4b–d 记录一次白光照明下的横向及轴向光强。Fig. 4a 的超连续光扫描对应另一种几何。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "chromatic": {
+              "value": "选择首环半径，使可见光焦位变化小于焦深",
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.6 左栏，讨论通过选择首环半径控制可见光焦移的段落",
+              "note": "作者将 a₁ = 1.2 μm、N = 3 的器件用于可见光色差抑制。白光实物验证限于综合焦斑。未给逐色主峰或以微米表示的色差上限。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "focus_variation_protocol": {
+              "value": "可见光各色主峰相对位置及参考波长待核",
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.6 左栏，讨论通过选择首环半径控制可见光焦移的段落",
+              "note": "横、轴向图来自同一白光照明。图中轴向坐标是强度采样位置，1.56 μm 表示拟合宽度。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "沿实测白光横向及轴向截面的虚线取样并拟合",
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4b–d 及图注，p.6 左栏白光实验段",
+              "note": "Fig. 4b、c 的标尺均为 1 μm。Fig. 4d 横向位置使用下轴，轴向位置使用上轴，强度单位为 a.u.；缺输入光谱、拟合函数、原始点阵。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "polychromatic_lateral_focus_fwhm_um": {
+              "value": 0.577,
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4d，p.6 左栏报告两条拟合半高全宽的句子，b 的红色截线",
+              "note": "作者报告横向半高全宽 577 nm，换算为 0.577 μm。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "polychromatic_axial_focus_fwhm_um": {
+              "value": 1.56,
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4d，p.6 左栏报告两条拟合半高全宽的句子，c 的蓝色截线",
+              "note": "作者由白光轴向强度拟合得到 1.56 μm。分色主峰跨度需要独立测量。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "mtf_curve": {
+              "value": "原文 Fig. 4 提供实测强度剖面和拟合曲线",
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4b–d 及图注，p.6 左栏白光实验段",
+              "note": "未取得 MTF 数表、可供复算的原始二维 PSF、横向色移、Strehl 或该器件的聚焦效率。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            }
+          },
+          "achromatic_type": "continuous"
+        },
+        {
+          "id": "zheng2015graphene_broadband_focus",
+          "study_id": "zheng2015graphene",
+          "specimen_id": "broad_a1_3p3",
+          "model": "Zheng 2015 · 宽谱强度与效率样品 · 首环 3.3 μm",
+          "module": "",
+          "variant": "宽谱强度与效率样品 · 首环 3.3 μm",
+          "evidence_type": "study",
+          "measurement_scope": "同文不同三环样品。Fig. 4a 衡量各波长聚焦能力与功率，未提供跨谱点色焦移。",
+          "visible_light_use": true,
+          "values": {
+            "first_zone_radius_um": {
+              "value": 3.3,
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4a 与图注，pp.5–6 跨可见及近红外的聚焦实验",
+              "note": "原文几何参数 a₁，第一条还原氧化石墨烯环的半径。N = 3 为环数。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "rings": 3,
+              "sourceIds": [
+                "zheng_go_full_2015",
+                "zheng_go_2015"
+              ]
+            },
+            "material": {
+              "value": "三条光还原氧化石墨烯环，写在玻璃基底的氧化石墨烯薄膜上",
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.2 Fig. 1a、b 及制备段；p.4 Fig. 4 图注",
+              "note": "局部光还原同时改变折射率、消光系数和膜厚，调控相位与振幅。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "height_nm": {
+              "value": 200,
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF pp.1–2，初始 GO 膜厚；补件 p.1 Fig. S1，轮廓仪",
+              "note": "原始 GO 膜平均厚度约 200 nm；激光还原后各环局部厚度不同。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "display": "约 200 nm（初始 GO 膜）",
+              "sourceIds": [
+                "zheng_go_full_2015",
+                "zheng_go_sup_2015"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 450,
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4a 与图注，pp.5–6 跨可见及近红外的聚焦实验",
+              "note": "图注给出的实测宽谱短波端。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "lambda_max_nm": {
+              "value": 1500,
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4a 与图注，pp.5–6 跨可见及近红外的聚焦实验",
+              "note": "图注给出的实测宽谱长波端。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "作者报告逐波长的横向焦斑宽度约为 0.8 μm",
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4a 与图注，pp.5–6 跨可见及近红外的聚焦实验",
+              "note": "Fig. 4a 的黑点为实测，黑线为理论；横坐标为波长。图注说明以重抽样求误差，未给每个点的原始数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "efficiency_band_mean_pct": {
+              "value": null,
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.4 Fig. 4a 与图注，pp.5–6 跨可见及近红外的聚焦实验",
+              "note": "正文报告整个实测带的平均绝对聚焦效率高于 32%。谱权重及积分边界待补。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-03",
+              "display": ">32%（带内平均）",
+              "bound": {
+                "operator": "gt",
+                "value": 32,
+                "unit": "%"
+              },
+              "calculation_origin": "authors"
+            },
+            "efficiency_protocol": {
+              "value": "焦区内功率除以入射到透镜之前的总功率",
+              "source": "zheng_go_full_2015",
+              "location": "期刊 PDF p.6 左栏开头，Fig. 4a 效率定义",
+              "note": "焦区积分几何、加权方式和逐点数表待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "focus_variation_protocol": {
+              "value": "S13 按第一环半径优化宽谱聚焦强度",
+              "source": "zheng_go_sup_2015",
+              "location": "补件 p.13 Fig. S13，红色曲线与图注",
+              "note": "纵轴是聚焦强度，横轴是波长。该样品的各色焦位和共面性未得到核实。",
+              "basis": "model",
+              "checked_on": "2026-12-03"
+            }
+          },
+          "comparison_exclusion": "a₁ = 3.3 μm 样品按宽谱聚焦强度优化和测量。缺少该样品的轴向色差校正依据。"
         }
       ],
       "scope": "72 项研究、241 个器件／测量／系统配置、1143 条比较记录。可按连续波段与离散设计波长筛选。",

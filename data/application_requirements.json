@@ -180,7 +180,9 @@
     "device-cao_graphene_fig5_2024": "Cao 等 · 正式 Fig. 5 图注",
     "device-cao_graphene_crossref_2024": "Cao 等 · 作者摘要（Crossref）",
     "device-cao_graphene_2024": "Cao 等 · 原刊",
-    "device-lee_vr_author_2026": "Lee 等 · 三色 VR 目镜作者稿"
+    "device-lee_vr_author_2026": "Lee 等 · 三色 VR 目镜作者稿",
+    "device-zheng_go_full_2015": "Zheng、Jia 等 · 氧化石墨烯透镜期刊全文",
+    "device-zheng_go_sup_2015": "Zheng、Jia 等 · 正式补件"
   },
   "applications": [
     {
@@ -18585,6 +18587,66 @@
                       "location": "p.6 左栏末段；Fig. 3a 的 SEM 及实测与 FDTD 效率讨论"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "id": "polychromatic-focus",
+              "name": "白光焦斑的横向与轴向宽度",
+              "importance": "条件项",
+              "why": "宽谱照明下的横向宽度描述光斑大小，轴向宽度描述光强沿光轴的分布。判断色焦移还需分色扫描。",
+              "requirement": "注明入射光谱、环带几何与取样方向。该原作以焦位变化小于焦深为设计条件，未给独立的应用宽度阈值。",
+              "basis": "Zheng 等测量同一三环器件的白光焦场，并对两个正交方向的强度剖面作拟合。",
+              "basisRefs": [
+                {
+                  "source_id": "device-zheng_go_full_2015",
+                  "anchor": "#page=4",
+                  "location": "期刊 PDF p.4 Fig. 4b–d 及图注，p.6 左栏白光实验段"
+                },
+                {
+                  "source_id": "device-zheng_go_full_2015",
+                  "anchor": "#page=6",
+                  "location": "期刊 PDF p.6 左栏，讨论通过选择首环半径控制可见光焦移的段落"
+                }
+              ],
+              "gap": "缺白光源光谱、逐色轴向峰位及焦移、绝对焦距、MTF、Strehl、该白光样品的效率和原始数组。",
+              "results": [
+                {
+                  "source_id": "device-zheng_go_full_2015",
+                  "anchor": "#page=6",
+                  "location": "期刊 PDF p.6 左栏，讨论通过选择首环半径控制可见光焦移的段落；p.4 Fig. 4b–d 图注",
+                  "kind": "Zheng · 三环可见光焦区设计",
+                  "value": "首环半径 1.2 μm，3 环",
+                  "conditions": "作者以可见光焦位变化小于焦深为设计条件。清孔径、器件 NA、名义焦距及实际逐色焦位待补。",
+                  "study_id": "zheng2015graphene",
+                  "record_id": "zheng2015graphene_white_focus",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-zheng_go_sup_2015",
+                      "location": "补件 p.13 Fig. S13 对照第一环半径，纵轴为模拟聚焦强度",
+                      "anchor": "#page=13"
+                    }
+                  ]
+                },
+                {
+                  "source_id": "device-zheng_go_full_2015",
+                  "anchor": "#page=4",
+                  "location": "期刊 PDF p.4 Fig. 4d，p.6 左栏报告两条拟合半高全宽的句子，Fig. 4b 红色截线",
+                  "kind": "Zheng · 白光横向焦斑",
+                  "value": "577 nm",
+                  "conditions": "非相干白光照射同一只三环 GO 透镜。作者拟合 Fig. 4b 的横向截线，输入光谱和拟合参数待核。",
+                  "study_id": "zheng2015graphene",
+                  "record_id": "zheng2015graphene_white_focus"
+                },
+                {
+                  "source_id": "device-zheng_go_full_2015",
+                  "anchor": "#page=4",
+                  "location": "期刊 PDF p.4 Fig. 4d，p.6 左栏报告两条拟合半高全宽的句子，Fig. 4c 蓝色截线",
+                  "kind": "Zheng · 白光轴向焦斑",
+                  "value": "1.56 μm",
+                  "conditions": "同一白光焦斑，作者拟合 Fig. 4c 的轴向截线。缺少不同波长的实测主峰和参考面。",
+                  "study_id": "zheng2015graphene",
+                  "record_id": "zheng2015graphene_white_focus"
                 }
               ]
             }
