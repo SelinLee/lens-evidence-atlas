@@ -24,3 +24,9 @@ Fig. 1a–d 给出部分强度共振（partial intensity resonance, PIR）设计
 ## 2026-11-29 作者专利归属核验
 
 本机独立无头 Chrome 取得第一作者曹桂源的 CN114967127B，SHA-256 `cae306698f56e2cd80ea2213a2a8578b10dbc4251e4e87a8276047feb4c18b71`。说明书 [0067]–[0068] 的设计计算例为 450／1300／2300 nm、直径 360 μm、焦距 300 μm。期刊的实际样片分别使用 450／550／650 nm 和 850／1310／1550 nm。专利 Fig. 5–6 的算例参数留在本笔记。期刊口径和逐谱点峰位未由该专利补证，本机取原刊 Fig. 2 与 Fig. 4 的出版图仍为 403。[专利原件](https://patentimages.storage.googleapis.com/dd/bf/dd/5069092032ee55/CN114967127B.pdf) · [期刊](https://doi.org/10.1002/lpor.202401542)
+
+## 2026-12-03 · 银膜字符与油菜细胞
+
+Fig. 5a–b3 给出激光刻蚀银膜字符 E 在 450、550、650 nm 的三次成像。图注注明 Fig. 5c1 的截线以 650 nm 结果为归一化参照，Fig. 5c2 为三通道合成。作者摘要另明确报告油菜（Brassica napus）细胞的实际成像。该生物样本的照明波长、尺度与光路仍待核；荧光显微镜属于作者展望。应用需求表现在能逐色跳至字符记录，并从细胞任务跳至独立样本。[同篇作者摘要和原文入口](https://api.crossref.org/works/10.1002/lpor.202401542) · [正式 Fig. 5 图注](https://www.researchgate.net/figure/Imaging-capability-of-the-three-wavelength-achromatic-GML-a-A-sample-character-E-on-a_fig5_385648612)
+
+本批独立无头 Chrome 核对原始出处时，Crossref 的作者摘要返回 200，含细胞样本名。Wiley 的正式入口和重刊 Fig. 5 图注页直开均返回 403。

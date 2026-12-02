@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-02",
+  "checked_on": "2026-12-03",
   "labels": {
     "koenig_thermal_2020": "König 等（PTB），2020",
     "jobert_thermal_ogi_2026": "Jobert 等（Lynred），2026",
@@ -176,7 +176,11 @@
     "device-tang_doublet_pdf_2020": "Tang 等 · 期刊排版全文",
     "device-sawant_hybrid_author_2019": "Sawant 等（2019）· 作者组期刊排版稿",
     "device-sawant_hybrid_abstract_2019": "Sawant 等（2019）· 作者摘要存档",
-    "device-choi_rgb_ned_fig3_2025": "Choi 等（2025）· 正式 Fig. 3 原图"
+    "device-choi_rgb_ned_fig3_2025": "Choi 等（2025）· 正式 Fig. 3 原图",
+    "device-cao_graphene_fig5_2024": "Cao 等 · 正式 Fig. 5 图注",
+    "device-cao_graphene_crossref_2024": "Cao 等 · 作者摘要（Crossref）",
+    "device-cao_graphene_2024": "Cao 等 · 原刊",
+    "device-lee_vr_author_2026": "Lee 等 · 三色 VR 目镜作者稿"
   },
   "applications": [
     {
@@ -6441,6 +6445,178 @@
               ]
             }
           ]
+        },
+        {
+          "id": "three-color-vr-visor",
+          "title": "验证三色 VR 目镜在实际显示光谱下的成像",
+          "goal": "把目标焦面的三色 MTF 与可调瞳孔模型眼拍到的宽谱点阵、字符及重影对应起来。",
+          "metrics": [
+            {
+              "id": "target-plane",
+              "name": "目标焦面径向 MTF",
+              "importance": "关键项",
+              "why": "检验离散三色的焦面对比度。",
+              "requirement": "按波长、频率及场点给出可复核的 MTF；任务对比度阈值待定。",
+              "basis": "作者从实测 PSF 计算径向 MTF，与折射及菲涅耳目镜对照。",
+              "gap": "缺逐色焦位、MTF 数表、原始 PSF 及完整处理参数。",
+              "basisRefs": [
+                {
+                  "source_id": "device-lee_vr_author_2026",
+                  "anchor": "#page=9",
+                  "location": "作者稿 p.7 MTF 比较段；p.9 Fig. 2c 上行（蓝）；p.14 Optical Measurements – PSF，FFT 与径向平均段"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "Lee · 激光焦面 474 nm",
+                  "value": "474 nm，约 10–200 lp/mm",
+                  "conditions": "作者报告在此频段三色目镜比同口径同焦距的普通折射镜有更高对比度。图示径向 MTF，未给逐点幅值、实测主峰 z 或场角。",
+                  "source_id": "device-lee_vr_author_2026",
+                  "location": "作者稿 p.7 MTF 比较段；p.9 Fig. 2c 上行（蓝）；p.14 Optical Measurements – PSF，FFT 与径向平均段",
+                  "anchor": "#page=9",
+                  "study_id": "lee2026vrvisor",
+                  "record_id": "lee2026vrvisor_laser_474"
+                },
+                {
+                  "kind": "Lee · 激光焦面 521 nm",
+                  "value": "521 nm，约 70–130 lp/mm",
+                  "conditions": "作者报告在此频段三色目镜比同口径同焦距的普通折射镜有更高对比度。图示径向 MTF，未给逐点幅值、实测主峰 z 或场角。",
+                  "source_id": "device-lee_vr_author_2026",
+                  "location": "作者稿 p.7 MTF 比较段；p.9 Fig. 2c 中行（绿）；p.14 Optical Measurements – PSF，FFT 与径向平均段",
+                  "anchor": "#page=9",
+                  "study_id": "lee2026vrvisor",
+                  "record_id": "lee2026vrvisor_laser_521"
+                },
+                {
+                  "kind": "Lee · 激光焦面 617 nm",
+                  "value": "617 nm，约 10–200 lp/mm",
+                  "conditions": "作者报告在此频段三色目镜比同口径同焦距的普通折射镜有更高对比度。图示径向 MTF，未给逐点幅值、实测主峰 z 或场角。",
+                  "source_id": "device-lee_vr_author_2026",
+                  "location": "作者稿 p.7 MTF 比较段；p.9 Fig. 2c 下行（红）；p.14 Optical Measurements – PSF，FFT 与径向平均段",
+                  "anchor": "#page=9",
+                  "study_id": "lee2026vrvisor",
+                  "record_id": "lee2026vrvisor_laser_617"
+                }
+              ]
+            },
+            {
+              "id": "display-spectrum",
+              "name": "显示光谱与实拍画质",
+              "importance": "关键项",
+              "why": "判断激光焦面的结果能否用于实际 OLED。",
+              "requirement": "注明谱宽、瞳孔、调焦及合成方法；任务可容许的色差待定。",
+              "basis": "同一器件实拍宽谱及加带通滤片的 OLED，经模型眼观测。",
+              "gap": "缺逐场点的对比度、横向色移、效率及原始图像。",
+              "basisRefs": [
+                {
+                  "source_id": "device-lee_vr_author_2026",
+                  "anchor": "#page=10",
+                  "location": "作者稿 pp.7–8 显示实验与滤光片段；p.10 Fig. 3a、b；p.14 VR configuration"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "Lee · 宽谱 OLED 实拍",
+                  "value": "5 mm 模型眼下的宽谱色模糊",
+                  "conditions": "白点和字母经同一三色目镜成像，作者报告视场内对比度降低。缺逐场点的色通道位移与对比度表。",
+                  "source_id": "device-lee_vr_author_2026",
+                  "location": "作者稿 pp.7–8 显示实验与滤光片段；p.10 Fig. 3a、b；p.14 VR configuration",
+                  "anchor": "#page=10",
+                  "study_id": "lee2026vrvisor",
+                  "record_id": "lee2026vrvisor_oled_broadband"
+                },
+                {
+                  "kind": "Lee · OLED 分色采集",
+                  "value": "473 nm 中心，3 nm 半高全宽",
+                  "conditions": "5 mm 模型眼采集滤光通道，图示合成后的点阵与字符。滤片中心及带宽按正文；缺独立原始通道数组。",
+                  "source_id": "device-lee_vr_author_2026",
+                  "location": "作者稿 p.8，逐一列出带通滤光片中心和 FWHM 的段落；p.10 Fig. 3",
+                  "anchor": "#page=8",
+                  "study_id": "lee2026vrvisor",
+                  "record_id": "lee2026vrvisor_filter_473"
+                },
+                {
+                  "kind": "Lee · OLED 分色采集",
+                  "value": "520 nm 中心，10 nm 半高全宽",
+                  "conditions": "5 mm 模型眼采集滤光通道，图示合成后的点阵与字符。滤片中心及带宽按正文；缺独立原始通道数组。",
+                  "source_id": "device-lee_vr_author_2026",
+                  "location": "作者稿 p.8，逐一列出带通滤光片中心和 FWHM 的段落；p.10 Fig. 3",
+                  "anchor": "#page=8",
+                  "study_id": "lee2026vrvisor",
+                  "record_id": "lee2026vrvisor_filter_520"
+                },
+                {
+                  "kind": "Lee · OLED 分色采集",
+                  "value": "620 nm 中心，10 nm 半高全宽",
+                  "conditions": "5 mm 模型眼采集滤光通道，图示合成后的点阵与字符。滤片中心及带宽按正文；缺独立原始通道数组。",
+                  "source_id": "device-lee_vr_author_2026",
+                  "location": "作者稿 p.8，逐一列出带通滤光片中心和 FWHM 的段落；p.10 Fig. 3",
+                  "anchor": "#page=8",
+                  "study_id": "lee2026vrvisor",
+                  "record_id": "lee2026vrvisor_filter_620"
+                },
+                {
+                  "kind": "Lee · 三色滤光合成",
+                  "value": "三次分色采集合成，仍见背景雾",
+                  "conditions": "同一 5 mm 模型眼，滤光后点阵较宽谱清晰。缺合成参数和绝对对比度。",
+                  "source_id": "device-lee_vr_author_2026",
+                  "location": "作者稿 pp.7–8 显示实验与滤光片段；p.10 Fig. 3a、b；p.14 VR configuration",
+                  "anchor": "#page=10",
+                  "study_id": "lee2026vrvisor",
+                  "record_id": "lee2026vrvisor_oled_composite",
+                  "overview": "5 mm 模型眼对照宽谱与分色采集，滤光改善点阵，但仍有多焦残影。"
+                }
+              ]
+            },
+            {
+              "id": "eye-collection",
+              "name": "光阑与重影可见性",
+              "importance": "关键项",
+              "why": "不同采集光路会改变次焦点对字符的影响。",
+              "requirement": "注明模拟眼瞳与采集光学；任务重影亮度比阈值待定。",
+              "basis": "Fig. 4 改变光阑并用管镜替代模型眼。",
+              "gap": "缺副像间距、能量占比和允许误差。",
+              "basisRefs": [
+                {
+                  "source_id": "device-lee_vr_author_2026",
+                  "anchor": "#page=11",
+                  "location": "作者稿 p.8 末段及 p.11 Fig. 4a 图内光阑标注；p.14 模型眼光路"
+                }
+              ],
+              "results": [
+                {
+                  "kind": "Lee · 模型眼字符实验",
+                  "value": "1 mm，可分辨错位副像",
+                  "conditions": "通过改变模型眼光阑考察景深对副像的影响。目镜为同一 10 mm 器件，缺重影位移及亮度比。",
+                  "source_id": "device-lee_vr_author_2026",
+                  "location": "作者稿 p.8 末段及 p.11 Fig. 4a 图内光阑标注；p.14 模型眼光路",
+                  "anchor": "#page=11",
+                  "study_id": "lee2026vrvisor",
+                  "record_id": "lee2026vrvisor_iris_1"
+                },
+                {
+                  "kind": "Lee · 模型眼字符实验",
+                  "value": "7 mm，副像散为背景雾",
+                  "conditions": "通过改变模型眼光阑考察景深对副像的影响。目镜为同一 10 mm 器件，缺重影位移及亮度比。",
+                  "source_id": "device-lee_vr_author_2026",
+                  "location": "作者稿 p.8 末段及 p.11 Fig. 4b 图内光阑标注；p.14 模型眼光路",
+                  "anchor": "#page=11",
+                  "study_id": "lee2026vrvisor",
+                  "record_id": "lee2026vrvisor_iris_7"
+                },
+                {
+                  "kind": "Lee · 采集光路对照",
+                  "value": "200 mm 管镜抑制可见重影",
+                  "conditions": "管镜替换模型眼，将光传至相机。目镜名义焦距仍为 20 mm。",
+                  "source_id": "device-lee_vr_author_2026",
+                  "location": "作者稿 p.8 末段及 p.11 Fig. 4c；pp.14–15 VR configuration 末段",
+                  "anchor": "#page=11",
+                  "study_id": "lee2026vrvisor",
+                  "record_id": "lee2026vrvisor_tube"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -7261,7 +7437,7 @@
         },
         {
           "id": "transmitted-cell-imaging",
-          "title": "用宽带透镜观察透射生物样品",
+          "title": "用可见光透镜观察生物细胞",
           "goal": "核对实际成像的生物样本、照明和图像条件，以区分看到了样品与测得组织分辨率。",
           "metrics": [
             {
@@ -7269,16 +7445,20 @@
               "name": "样本及其可辨结构",
               "importance": "关键项",
               "why": "生物图像说明实物在样品上完成成像，若要比较可辨结构还需标尺、照明和对比度。",
-              "basis": "作者在成像实验中报告取得洋葱表皮细胞图像并指向补件 S10。",
+              "basis": "作者在成像实验中报告取得洋葱表皮细胞图像并指向补件 S10。 Cao 等在摘要报告可见光镜对油菜细胞成像。",
               "basisRefs": [
                 {
                   "source_id": "device-wang_holographic_ustc_2024",
                   "location": "原刊 p.5 §2.4 右栏，Fig. S10 引文所在句",
                   "anchor": "#page=5"
+                },
+                {
+                  "source_id": "device-cao_graphene_crossref_2024",
+                  "location": "message.abstract，Brassica napus cells 所在句"
                 }
               ],
               "requirement": "注明生物样本、照明、采集方式及任务要求的特征尺寸和对比度；本文未建立量化验收阈值。",
-              "gap": "待补 S10 原图、标尺、光谱及可重复的细胞对比度。",
+              "gap": "洋葱表皮待补 S10 原图、标尺及光谱。油菜细胞待补原图、照明方式和尺度。两组均缺可重复的细胞结构对比度。",
               "results": [
                 {
                   "kind": "Wang RIL · 生物样本实拍",
@@ -7290,6 +7470,21 @@
                   "location": "原刊 p.5 §2.4 右栏，Fig. S10 引文所在句",
                   "anchor": "#page=5",
                   "overview": "正文报告实物 RIL 对洋葱表皮细胞成像，量化结构尺寸与对比度待补。"
+                },
+                {
+                  "kind": "Cao · 作者报告的细胞实拍",
+                  "value": "油菜（Brassica napus）细胞",
+                  "conditions": "使用可见光石墨烯镜。细胞图的照明方式、单色或合成、标尺及可辨结构尺寸待核。",
+                  "source_id": "device-cao_graphene_crossref_2024",
+                  "location": "作者摘要中报告可见光镜成像的句子",
+                  "study_id": "cao2024graphene",
+                  "record_id": "cao2024graphene_visible_cell_imaging",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-cao_graphene_2024",
+                      "location": "原刊摘要，报告 Brassica napus cells 实际成像的句子"
+                    }
+                  ]
                 }
               ]
             }
@@ -7490,6 +7685,93 @@
                       "anchor": "#page=32"
                     }
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "three-color-microcharacter",
+          "title": "比较同一微型字符在三色照明下的像",
+          "goal": "核对显微字靶的独立实拍通道、归一化参考与合成方法，并检查是否在固定像面保留物方细节。",
+          "metrics": [
+            {
+              "id": "capture",
+              "name": "实拍通道与标靶",
+              "importance": "关键项",
+              "why": "同一物体的独立通道图可用于核对分色成像与光路条件。",
+              "basis": "Fig. 5 标出字符制作与三个照明通道。",
+              "basisRefs": [
+                {
+                  "source_id": "device-cao_graphene_fig5_2024",
+                  "location": "原刊 Fig. 5a–c2 图注"
+                }
+              ],
+              "requirement": "各通道注明照明、测试物和像面条件。作者未指定最小可辨线宽或对比度门槛。",
+              "gap": "缺实际线宽、换色调焦和标定后的横向配准误差。",
+              "results": [
+                {
+                  "kind": "Cao · 微型字符单色实拍",
+                  "value": "450 nm，字符 E",
+                  "conditions": "盖玻片上的银膜经激光刻蚀成字符 E。三次照明各有一幅实拍。换色调焦、曝光、字符线宽和阈值待核。",
+                  "source_id": "device-cao_graphene_fig5_2024",
+                  "location": "Fig. 5a 与 Fig. 5b1，图注的第 1 个照明波长",
+                  "study_id": "cao2024graphene",
+                  "record_id": "cao2024graphene_visible_imaging_450"
+                },
+                {
+                  "kind": "Cao · 微型字符单色实拍",
+                  "value": "550 nm，字符 E",
+                  "conditions": "盖玻片上的银膜经激光刻蚀成字符 E。三次照明各有一幅实拍。换色调焦、曝光、字符线宽和阈值待核。",
+                  "source_id": "device-cao_graphene_fig5_2024",
+                  "location": "Fig. 5a 与 Fig. 5b2，图注的第 2 个照明波长",
+                  "study_id": "cao2024graphene",
+                  "record_id": "cao2024graphene_visible_imaging_550"
+                },
+                {
+                  "kind": "Cao · 微型字符单色实拍",
+                  "value": "650 nm，字符 E",
+                  "conditions": "盖玻片上的银膜经激光刻蚀成字符 E。三次照明各有一幅实拍。换色调焦、曝光、字符线宽和阈值待核。",
+                  "source_id": "device-cao_graphene_fig5_2024",
+                  "location": "Fig. 5a 与 Fig. 5b3，图注的第 3 个照明波长",
+                  "study_id": "cao2024graphene",
+                  "record_id": "cao2024graphene_visible_imaging_650"
+                }
+              ]
+            },
+            {
+              "id": "processing",
+              "name": "分色截线参照与合成方式",
+              "importance": "条件项",
+              "why": "跨色亮度和位置比较需要知道各通道的参照与合成步骤。",
+              "basis": "Fig. 5c1、c2 的图注分别说明截线归一化和三幅图合成。",
+              "basisRefs": [
+                {
+                  "source_id": "device-cao_graphene_fig5_2024",
+                  "location": "原刊 Fig. 5a–c2 图注"
+                }
+              ],
+              "requirement": "注明比较所用参照与图像来源，配准误差限值待任务规范。",
+              "gap": "缺图像原始数组和定量配准记录。",
+              "results": [
+                {
+                  "kind": "Cao · 作者归一化的截线",
+                  "value": "650 nm 图像作为归一化参照",
+                  "conditions": "三幅原始字符图沿各自白色虚线取样。图注给出红光图像为参考，未给逐点强度表、定量色移或 MTF。",
+                  "source_id": "device-cao_graphene_fig5_2024",
+                  "location": "Fig. 5c1，归一化说明",
+                  "study_id": "cao2024graphene",
+                  "record_id": "cao2024graphene_visible_imaging_650"
+                },
+                {
+                  "kind": "Cao · 三通道图像合成",
+                  "value": "450、550、650 nm 三张实拍合成",
+                  "conditions": "三张单色字符图合成为一张图。像素配准、通道增益和具体合成算法待核。",
+                  "source_id": "device-cao_graphene_fig5_2024",
+                  "location": "Fig. 5c2，输入为 b1、b2、b3",
+                  "study_id": "cao2024graphene",
+                  "record_id": "cao2024graphene_visible_imaging_composite",
+                  "overview": "三次采集后的合成图"
                 }
               ]
             }

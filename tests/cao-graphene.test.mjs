@@ -13,13 +13,13 @@ const specimen = name => rows.filter(row => row.specimen_id === name);
 const wavelengths = name => specimen(name).flatMap(row => Number.isFinite(row.values.wavelength_nm?.value) ? [row.values.wavelength_nm.value] : []);
 
 test('Cao visible and infrared measurements resolve to the original figure captions', () => {
- assert.equal(rows.length, 15);
+ assert.equal(rows.length, 16);
  assert.equal(groupRows(rows).length, 1);
  assert.equal(groupRows(rows)[0].paper, main);
- assert.equal(new Set(rows.map(row => row.specimen_id)).size, 4);
+ assert.equal(new Set(rows.map(row => row.specimen_id)).size, 5);
  assert.deepEqual(wavelengths('visible_lens'), [450, 550, 650]);
  assert.deepEqual(wavelengths('nir_lens'), [850, 1310, 1550]);
- assert.equal(rows.filter(row => hasVisibleLight(lens, row)).length, 11);
+ assert.equal(rows.filter(row => hasVisibleLight(lens, row)).length, 12);
  assert.equal(workspace.sources.get('device-cao_graphene_fig2_2024').publication_source, main);
  assert.equal(workspace.sources.get('device-cao_graphene_fig4_2024').publication_source, main);
  assert.equal(workspace.sources.get(main).bibliography.year, 2025);
@@ -35,6 +35,8 @@ test('Cao keeps the publication-level bound, models and composited image distinc
  }
  assert.ok(specimen('visible_model').every(row => row.values.wavelength_nm.basis === 'model'));
  assert.deepEqual(wavelengths('visible_imaging'), [450, 550, 650]);
+ assert.deepEqual(wavelengths('visible_cell_imaging'), []);
+ assert.equal(specimen('visible_cell_imaging')[0].values.illumination.basis, 'measured');
  const composite = specimen('visible_imaging').find(row => row.values.wavelength_nm.basis === 'reconstruction').values;
  assert.equal(composite.wavelength_nm.value, null);
  assert.deepEqual(composite.wavelength_nm.sample_wavelengths_nm, [450, 550, 650]);

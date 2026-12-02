@@ -2285,3 +2285,12 @@ Shrestha 2018 沿用一个文献编号。补图 S10 发散镜的十个虚焦场�
 - Choi 2025 保留同一论文编号和现有器件数，新增正式 Fig. 3 原图。逐项核对同一枚厘米级、设计 NA 0.70 实物的三色焦斑、Strehl 比和聚焦效率。作者给出的 635 nm 轴向偏差以设计焦距为参照。三色实测焦斑相对理想模型的宽度差由本库按原文数值计算。[焦面、数值与计算](CHOI_RGB_AXIAL_EVIDENCE_2026-11-20.md#2026-12-02--各色最佳面上的实物与理想模型)
 - 在聚焦用途增补器件验证，应用需求表「让三个离散可见波长聚在同一焦区」增加 10 条读数，包含一条轴向焦距误差，三组焦宽对照、三项 Strehl 和三项实测效率。固定像面 MTF、三色焦位互差、效率积分区域与分母仍缺。[应用任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#sample-three-color-common-focus)
 - 沿超振荡器件引文复查 Lu 2021 和 Tang 2019。截至当日，Crossref／OpenAlex 分别给 Lu 50／50 次、Tang 47／49 次，尚未满足经典文献超过 50 引的标准。两篇保留在待办。Li 2018 的作者摘要明确提出宽带超表面滤波器，焦位校正归属仍需查原作光路。接续核查该研究的滤波器、物镜与成像测试。[Lu 的原作](https://doi.org/10.1364/OE.417036) · [Crossref](https://api.crossref.org/works/10.1364/OE.417036) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1364/OE.417036) · [Tang 的 Crossref](https://api.crossref.org/works/10.1364/OE.27.012308) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1364/OE.27.012308) · [Li 原作](https://doi.org/10.1002/lpor.201800064)
+
+## 2026-12-03-01 · 可见光三色 VR 目镜与显微样本
+
+- 查漏以近期正式在线日期为准，在 Crossref 对 2026-10-01 至 2026-12-03 的期刊论文分别检索题名 achromatic metalens、chromatic aberration metasurface、achromatic hybrid lens，各取至多 90 项。返回 46、90、90 项，本次去重后 208 个 DOI。借此新收 Lee 等近期 Optica 原作。另核 10.1103/3ss4-c6dw，作者研究光栅将离散颜色衍射到同一远场角度，未归入聚焦器件。[Crossref](https://api.crossref.org/works?query.title=achromatic%20metalens&filter=type:journal-article,from-online-pub-date:2026-10-01,until-online-pub-date:2026-12-03&rows=90) · [光栅原作](https://doi.org/10.1103/3ss4-c6dw)
+- Lee 2026 新增 1 篇、1 只 10 mm 的 SiN 目镜、11 条测量与系统配置记录。已核 3 个激光焦场、宽谱 OLED、3 个滤光通道及合成、2 个模型眼光阑和管镜对照。近眼任务新增 11 项可往返的结果。作者稿确认离散共焦设计和实测次焦点，逐色绝对峰位与轴向残余量仍缺。[原始图表与数据入口](LEE_2026_VR_VISOR.md)
+- Cao 2024 追加油菜细胞独立样本，并在显微应用表关联 3 幅字符实拍、650 nm 归一化参照、RGB 合成与细胞成像，共 6 项。细胞实拍的光谱、标尺与成像模式待补。[显微样本](CAO_GRAPHENE_REVIEW_2026-11-19.md)
+- 经典线索沿 Li 2018 的重刊原图和 107 条后续引用复核。记录 Li、Zhang、Park 和 Lin 各自的测量边界。跟进 10.1364/PRJ.606863，作者摘要给出 850–1300 nm，归入近红外检索记录。下一篇接 Lin 2015 的 Fig. 4 与补件。[筛选依据](TANG_2020_OFF_AXIS_COLOR.md) · [近红外器件作者摘要](https://api.crossref.org/works/10.1364/PRJ.606863) · [Lin 原作](https://doi.org/10.1038/ncomms9433)
+- 本地通过数据校验、477 项测试及构建。独立无头 Google Chrome 逐一核对 17 条应用结果的原文与器件链接、34 次散点读数，确认无实测焦距时横轴波长不会生成虚构焦距点。可见光筛选为 60 篇、1066 条记录。
+- 本机直开 Lee 作者稿取得完整 PDF 并核对 SHA-256。Optica 正式入口返回核验页。Cao 的作者摘要可直读，Wiley 原刊与 Fig. 5 图注页返回 403。
