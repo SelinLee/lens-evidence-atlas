@@ -5400,6 +5400,60 @@
       "scope": "is-referenced-by-count = 143，2026-12-02 查询。出版卷期及正式 DOI。",
       "checked_on": "2026-12-02",
       "publication_source": "lin_interleaved_2016"
+    },
+    {
+      "id": "li_dispersion_2017",
+      "title": "Li et al. (2017) · Dispersion controlling meta-lens at visible frequency",
+      "url": "https://doi.org/10.1364/OE.25.021419",
+      "kind": "peer_reviewed_paper",
+      "scope": "Optics Express 25(18), 21419–21427。正文中 M1 为三色消色差模型。普通镜和 M2–M5 用于展示不同色散，独立归档。出版社入口在本次本机访问时显示验证页。",
+      "checked_on": "2026-12-02",
+      "doi": "10.1364/oe.25.021419"
+    },
+    {
+      "id": "li_dispersion_full_2017",
+      "title": "Li 2017 · Optica 提供的正式全文预览",
+      "url": "https://www.researchgate.net/publication/319279141_Dispersion_controlling_meta-lens_at_visible_frequency",
+      "kind": "paper_full_text",
+      "scope": "ResearchGate 标注 Publisher Full-text / provided by Optica Publishing Group。按正式页码核读 §§2–4 和 Figs. 1–5；本机 Chrome 返回 403，检索端能核全文。",
+      "checked_on": "2026-12-02",
+      "publication_source": "li_dispersion_2017"
+    },
+    {
+      "id": "li_dispersion_fig3_2017",
+      "title": "Li 2017 · Optica 原图与图注 · Fig. 3",
+      "url": "https://www.researchgate.net/figure/The-comparison-of-normal-flat-meta-lens-and-achromatic-meta-lenses-a-c-Simulative_fig3_319279141",
+      "kind": "paper_figure",
+      "scope": "Fig. 3a–d 为普通色散参考，e–h 为 M1。专页由期刊提供图注与文章关联，精确数值取同页正文。",
+      "checked_on": "2026-12-02",
+      "publication_source": "li_dispersion_2017"
+    },
+    {
+      "id": "li_dispersion_crossref_2017",
+      "title": "Li 2017 · Crossref · 期刊卷期与引用",
+      "url": "https://api.crossref.org/works/10.1364/OE.25.021419",
+      "kind": "repository_metadata",
+      "scope": "is-referenced-by-count = 105。",
+      "checked_on": "2026-12-02",
+      "publication_source": "li_dispersion_2017"
+    },
+    {
+      "id": "li_dispersion_openalex_2017",
+      "title": "Li 2017 · OpenAlex · 被引次数",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1364/OE.25.021419",
+      "kind": "repository_metadata",
+      "scope": "cited_by_count = 110。",
+      "checked_on": "2026-12-02",
+      "publication_source": "li_dispersion_2017"
+    },
+    {
+      "id": "li_dispersion_s2_2017",
+      "title": "Li 2017 · Semantic Scholar · 引文路径及被引次数",
+      "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1364/OE.25.021419?fields=title,citationCount,openAccessPdf,externalIds",
+      "kind": "repository_metadata",
+      "scope": "citationCount = 70。该原作为 Lin 2016 后续引文中的可见光漏项。",
+      "checked_on": "2026-12-02",
+      "publication_source": "li_dispersion_2017"
     }
   ],
   "domains": {
@@ -12270,6 +12324,19 @@
             {
               "source": "lin_interleaved_2016",
               "location": "主文 PDF pp.2–3，Fig. 2b 三行，共同焦面段"
+            }
+          ]
+        },
+        {
+          "id": "simulated_focal_offset_from_design_um",
+          "label": "模拟焦位相对设计焦面的偏移 (μm；本库计算)",
+          "numeric": true,
+          "definition": "同一器件在指定波长的作者模拟焦位减去该器件设计的参考焦距。正值沿光行方向远离镜面。",
+          "conditions": "注明模型、模拟波长、设计参考焦面和作者模拟焦位。保留输入精度、符号及计算归属。",
+          "definition_refs": [
+            {
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 Fig. 2b、c 的 M1 设计目标；p.21424 Fig. 3e–h 前的逐色模拟焦位"
             }
           ]
         }
@@ -249925,6 +249992,721 @@
             }
           },
           "comparison_exclusion": "单色优化的普通色散对照。"
+        },
+        {
+          "id": "li2017dispersion_m1",
+          "study_id": "li2017dispersion",
+          "specimen_id": "m1",
+          "model": "Li 2017 · M1 三色共焦设计",
+          "module": "",
+          "variant": "交织硅纳米柱的 PB 相位透镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "作者模型汇总，本库按三色模拟焦位计算极差。",
+          "values": {
+            "diameter_um": {
+              "value": 16.2,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 §2，Fig. 2b、c 与前两段，M1 半径、共同设计焦距和 NA",
+              "note": "正文列半径 8.1 μm，本库换算直径；Fig. 1d 小布局示意的半径 3 μm 单独给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "formula": "2 * radius_um",
+              "radius_um": 8.1
+            },
+            "na": {
+              "value": 0.6294,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 §2，Fig. 2b、c 与前两段，M1 半径、共同设计焦距和 NA",
+              "note": "作者以 M1 的半径及设计焦距计算的数值孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 10,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 §2，Fig. 2b、c 与前两段，M1 半径、共同设计焦距和 NA",
+              "note": "三个离散设计波长共用同一轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "height_nm": {
+              "value": 400,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21422 Fig. 1a–d 图注；p.21421 §2 三种晶胞和材料",
+              "note": "硅柱模型高度，柱置于二氧化硅上。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "lattice_period_nm": {
+              "value": 200,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21422 Fig. 1a–d 图注；p.21421 §2 三种晶胞和材料",
+              "note": "三个色通道的晶胞周期相同。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "material": {
+              "value": "硅纳米长方柱 / 二氧化硅基底",
+              "source": "li_dispersion_full_2017",
+              "location": "p.21422 Fig. 1a–d 图注；p.21421 §2 三种晶胞和材料",
+              "note": "蓝、绿、红柱的长×宽依次为 80×42、91×67、131×102 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            },
+            "chromatic": {
+              "value": "三个离散设计波长的轴向消色差模拟",
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段",
+              "note": "M1 为共焦设计；M2–M5 刻意分离焦点。原作未报告实物、方向 MTF 或 Strehl。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "sample_wavelengths_nm": [
+                473,
+                532,
+                632.8
+              ],
+              "sourceIds": [
+                "li_dispersion_full_2017",
+                "li_dispersion_2017",
+                "li_dispersion_fig3_2017"
+              ]
+            },
+            "simulated_spectral_focus_span_um": {
+              "value": 0.3,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段",
+              "note": "本库对正文给出的三个模拟焦位取最大值减最小值。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "sample_wavelengths_nm": [
+                473,
+                532,
+                632.8
+              ],
+              "sample_records": [
+                "li2017dispersion_m1_473",
+                "li2017dispersion_m1_532",
+                "li2017dispersion_m1_632p8"
+              ],
+              "minimum_record": "li2017dispersion_m1_632p8",
+              "maximum_record": "li2017dispersion_m1_473",
+              "maximum_records": [
+                "li2017dispersion_m1_473",
+                "li2017dispersion_m1_532"
+              ],
+              "position_definition": "author_reported_axial_scan"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "li2017dispersion_m1_473",
+          "study_id": "li2017dispersion",
+          "specimen_id": "m1",
+          "model": "Li 2017 · M1 · 473 nm 模拟",
+          "module": "",
+          "variant": "交织硅纳米柱的 PB 相位透镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "轴上单色模型在该波长的独立焦位、焦斑和效率。",
+          "values": {
+            "diameter_um": {
+              "value": 16.2,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 §2，Fig. 2b、c 与前两段，M1 半径、共同设计焦距和 NA",
+              "note": "正文列半径 8.1 μm，本库换算直径；Fig. 1d 小布局示意的半径 3 μm 单独给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "formula": "2 * radius_um",
+              "radius_um": 8.1
+            },
+            "na": {
+              "value": 0.6294,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 §2，Fig. 2b、c 与前两段，M1 半径、共同设计焦距和 NA",
+              "note": "作者以 M1 的半径及设计焦距计算的数值孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 10,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 §2，Fig. 2b、c 与前两段，M1 半径、共同设计焦距和 NA",
+              "note": "三个离散设计波长共用同一轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 473,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3e、h 及图前 蓝光焦位段",
+              "note": "作者三色模型的输入波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_focal_um": {
+              "value": 10.19,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3e、h 及图前 蓝光焦位段",
+              "note": "原文从模拟轴向强度分布给出的焦位；以透镜为坐标原点。未给轴向步长或误差。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "position_definition": "author_reported_axial_scan"
+            },
+            "psf_protocol": {
+              "value": "模拟 x–z 归一化强度、轴上 z 剖面和焦平面横向光斑",
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3e、h 及图前 蓝光焦位段",
+              "note": "正文列本通道用于归一化的最大强度 98，未给单位。插图对应取焦面，作者未说明三色截面是否固定在同一物理 z。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "normalization": "each_wavelength_maximum",
+              "normalizing_peak": 98,
+              "sourceIds": [
+                "li_dispersion_full_2017",
+                "li_dispersion_fig3_2017"
+              ]
+            },
+            "simulated_fwhm_um": {
+              "value": 0.38,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段，Fig. 3e 插图及模拟 FWHM 的蓝光数值",
+              "note": "作者列出横向焦斑宽度，横截方向未明确，保留默认原文精度。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "direction": "transverse_unspecified",
+              "calculation_origin": "authors"
+            },
+            "diffraction_limited_reference_fwhm_um": {
+              "value": 0.383,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段，theoretical counterparts 的蓝光项",
+              "note": "作者为同一色给出的理论参考宽度，未另列公式。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "direction": "transverse_unspecified",
+              "reference_model": "author_theoretical_counterpart",
+              "calculation_origin": "authors"
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 21.13,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段，聚焦效率定义及括号中的蓝光值",
+              "note": "作者在 M1 聚焦段按三种单元报告相应颜色。焦区积分半径、窗口和取面未列。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "denominator": "incident_power_on_metalens",
+              "calculation_origin": "authors"
+            },
+            "efficiency_protocol": {
+              "value": "聚焦光束功率 / 入射光束功率",
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段，Fig. 3 前末段",
+              "note": "积分半径和取面待核。Fig. 1b 晶胞的交叉偏振转换率另有定义。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "denominator": "incident_power_on_metalens",
+              "integration_aperture": null,
+              "evaluation_plane": null
+            },
+            "simulated_focal_offset_from_design_um": {
+              "value": 0.19,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3e、h 及图前 蓝光焦位段；p.21423 M1 设计段",
+              "note": "本库计算 10.19 − 10 μm，输入取自作者模型。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "reference_focal_um": 10,
+              "formula": "simulated_focal_um - design_focal_um"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "li2017dispersion_m1_532",
+          "study_id": "li2017dispersion",
+          "specimen_id": "m1",
+          "model": "Li 2017 · M1 · 532 nm 模拟",
+          "module": "",
+          "variant": "交织硅纳米柱的 PB 相位透镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "轴上单色模型在该波长的独立焦位、焦斑和效率。",
+          "values": {
+            "diameter_um": {
+              "value": 16.2,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 §2，Fig. 2b、c 与前两段，M1 半径、共同设计焦距和 NA",
+              "note": "正文列半径 8.1 μm，本库换算直径；Fig. 1d 小布局示意的半径 3 μm 单独给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "formula": "2 * radius_um",
+              "radius_um": 8.1
+            },
+            "na": {
+              "value": 0.6294,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 §2，Fig. 2b、c 与前两段，M1 半径、共同设计焦距和 NA",
+              "note": "作者以 M1 的半径及设计焦距计算的数值孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 10,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 §2，Fig. 2b、c 与前两段，M1 半径、共同设计焦距和 NA",
+              "note": "三个离散设计波长共用同一轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3f、h 及图前 绿光焦位段",
+              "note": "作者三色模型的输入波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_focal_um": {
+              "value": 10.19,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3f、h 及图前 绿光焦位段",
+              "note": "原文从模拟轴向强度分布给出的焦位；以透镜为坐标原点。未给轴向步长或误差。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "position_definition": "author_reported_axial_scan"
+            },
+            "psf_protocol": {
+              "value": "模拟 x–z 归一化强度、轴上 z 剖面和焦平面横向光斑",
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3f、h 及图前 绿光焦位段",
+              "note": "正文列本通道用于归一化的最大强度 143，未给单位。插图对应取焦面，作者未说明三色截面是否固定在同一物理 z。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "normalization": "each_wavelength_maximum",
+              "normalizing_peak": 143,
+              "sourceIds": [
+                "li_dispersion_full_2017",
+                "li_dispersion_fig3_2017"
+              ]
+            },
+            "simulated_fwhm_um": {
+              "value": 0.4374,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段，Fig. 3f 插图及模拟 FWHM 的绿光数值",
+              "note": "作者列出横向焦斑宽度，横截方向未明确，保留默认原文精度。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "direction": "transverse_unspecified",
+              "calculation_origin": "authors"
+            },
+            "diffraction_limited_reference_fwhm_um": {
+              "value": 0.4308,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段，theoretical counterparts 的绿光项",
+              "note": "作者为同一色给出的理论参考宽度，未另列公式。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "direction": "transverse_unspecified",
+              "reference_model": "author_theoretical_counterpart",
+              "calculation_origin": "authors"
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 54.66,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段，聚焦效率定义及括号中的绿光值",
+              "note": "作者在 M1 聚焦段按三种单元报告相应颜色。焦区积分半径、窗口和取面未列。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "denominator": "incident_power_on_metalens",
+              "calculation_origin": "authors"
+            },
+            "efficiency_protocol": {
+              "value": "聚焦光束功率 / 入射光束功率",
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段，Fig. 3 前末段",
+              "note": "积分半径和取面待核。Fig. 1b 晶胞的交叉偏振转换率另有定义。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "denominator": "incident_power_on_metalens",
+              "integration_aperture": null,
+              "evaluation_plane": null
+            },
+            "simulated_focal_offset_from_design_um": {
+              "value": 0.19,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3f、h 及图前 绿光焦位段；p.21423 M1 设计段",
+              "note": "本库计算 10.19 − 10 μm，输入取自作者模型。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "reference_focal_um": 10,
+              "formula": "simulated_focal_um - design_focal_um"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "li2017dispersion_m1_632p8",
+          "study_id": "li2017dispersion",
+          "specimen_id": "m1",
+          "model": "Li 2017 · M1 · 632.8 nm 模拟",
+          "module": "",
+          "variant": "交织硅纳米柱的 PB 相位透镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "轴上单色模型在该波长的独立焦位、焦斑和效率。",
+          "values": {
+            "diameter_um": {
+              "value": 16.2,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 §2，Fig. 2b、c 与前两段，M1 半径、共同设计焦距和 NA",
+              "note": "正文列半径 8.1 μm，本库换算直径；Fig. 1d 小布局示意的半径 3 μm 单独给出。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "formula": "2 * radius_um",
+              "radius_um": 8.1
+            },
+            "na": {
+              "value": 0.6294,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 §2，Fig. 2b、c 与前两段，M1 半径、共同设计焦距和 NA",
+              "note": "作者以 M1 的半径及设计焦距计算的数值孔径。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 10,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21423 §2，Fig. 2b、c 与前两段，M1 半径、共同设计焦距和 NA",
+              "note": "三个离散设计波长共用同一轴上设计焦面。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 632.8,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3g、h 及图前 红光焦位段",
+              "note": "作者三色模型的输入波长。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_focal_um": {
+              "value": 9.89,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3g、h 及图前 红光焦位段",
+              "note": "原文从模拟轴向强度分布给出的焦位；以透镜为坐标原点。未给轴向步长或误差。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "position_definition": "author_reported_axial_scan"
+            },
+            "psf_protocol": {
+              "value": "模拟 x–z 归一化强度、轴上 z 剖面和焦平面横向光斑",
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3g、h 及图前 红光焦位段",
+              "note": "正文列本通道用于归一化的最大强度 105，未给单位。插图对应取焦面，作者未说明三色截面是否固定在同一物理 z。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "normalization": "each_wavelength_maximum",
+              "normalizing_peak": 105,
+              "sourceIds": [
+                "li_dispersion_full_2017",
+                "li_dispersion_fig3_2017"
+              ]
+            },
+            "simulated_fwhm_um": {
+              "value": 0.4906,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段，Fig. 3g 插图及模拟 FWHM 的红光数值",
+              "note": "作者列出横向焦斑宽度，横截方向未明确，保留默认原文精度。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "direction": "transverse_unspecified",
+              "calculation_origin": "authors"
+            },
+            "diffraction_limited_reference_fwhm_um": {
+              "value": 0.5025,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段，theoretical counterparts 的红光项",
+              "note": "作者为同一色给出的理论参考宽度，未另列公式。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "direction": "transverse_unspecified",
+              "reference_model": "author_theoretical_counterpart",
+              "calculation_origin": "authors"
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 31.49,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段，聚焦效率定义及括号中的红光值",
+              "note": "作者在 M1 聚焦段按三种单元报告相应颜色。焦区积分半径、窗口和取面未列。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "denominator": "incident_power_on_metalens",
+              "calculation_origin": "authors"
+            },
+            "efficiency_protocol": {
+              "value": "聚焦光束功率 / 入射光束功率",
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3 前逐色焦位、半高宽与效率段，Fig. 3 前末段",
+              "note": "积分半径和取面待核。Fig. 1b 晶胞的交叉偏振转换率另有定义。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "denominator": "incident_power_on_metalens",
+              "integration_aperture": null,
+              "evaluation_plane": null
+            },
+            "simulated_focal_offset_from_design_um": {
+              "value": -0.11,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3，Fig. 3g、h 及图前 红光焦位段；p.21423 M1 设计段",
+              "note": "本库计算 9.89 − 10 μm，输入取自作者模型。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "atlas",
+              "reference_focal_um": 10,
+              "formula": "simulated_focal_um - design_focal_um"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "li2017dispersion_control_473",
+          "study_id": "li2017dispersion",
+          "specimen_id": "ordinary",
+          "model": "Li 2017 · 普通镜 · 473 nm 模拟",
+          "module": "",
+          "variant": "交织硅纳米柱的 PB 相位透镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "普通色散参考镜，按波长独立定位。",
+          "values": {
+            "wavelength_nm": {
+              "value": 473,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3 Fig. 3a、d 与图前普通镜焦位段",
+              "note": "普通镜输入。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_focal_um": {
+              "value": 11.62,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3 Fig. 3a、d 与图前普通镜焦位段",
+              "note": "原文从模拟轴向强度分布给出的焦位；以透镜为坐标原点。未给轴向步长或误差。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "position_definition": "author_reported_axial_scan"
+            },
+            "psf_protocol": {
+              "value": "普通透镜 x–z 强度及 z 向剖面",
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3 Fig. 3a、d 与图前普通镜焦位段",
+              "note": "仅在 532 nm 针对镜后 10 μm 设计。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            }
+          },
+          "comparison_exclusion": "单色设计，普通色散对照。"
+        },
+        {
+          "id": "li2017dispersion_control_532",
+          "study_id": "li2017dispersion",
+          "specimen_id": "ordinary",
+          "model": "Li 2017 · 普通镜 · 532 nm 模拟",
+          "module": "",
+          "variant": "交织硅纳米柱的 PB 相位透镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "普通色散参考镜，按波长独立定位。",
+          "values": {
+            "wavelength_nm": {
+              "value": 532,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3 Fig. 3b、d 与图前普通镜焦位段",
+              "note": "普通镜输入。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_focal_um": {
+              "value": 9.89,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3 Fig. 3b、d 与图前普通镜焦位段",
+              "note": "原文从模拟轴向强度分布给出的焦位；以透镜为坐标原点。未给轴向步长或误差。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "position_definition": "author_reported_axial_scan"
+            },
+            "psf_protocol": {
+              "value": "普通透镜 x–z 强度及 z 向剖面",
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3 Fig. 3b、d 与图前普通镜焦位段",
+              "note": "仅在 532 nm 针对镜后 10 μm 设计。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            }
+          },
+          "comparison_exclusion": "单色设计，普通色散对照。"
+        },
+        {
+          "id": "li2017dispersion_control_632p8",
+          "study_id": "li2017dispersion",
+          "specimen_id": "ordinary",
+          "model": "Li 2017 · 普通镜 · 632.8 nm 模拟",
+          "module": "",
+          "variant": "交织硅纳米柱的 PB 相位透镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "普通色散参考镜，按波长独立定位。",
+          "values": {
+            "wavelength_nm": {
+              "value": 632.8,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3 Fig. 3c、d 与图前普通镜焦位段",
+              "note": "普通镜输入。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_focal_um": {
+              "value": 7.74,
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3 Fig. 3c、d 与图前普通镜焦位段",
+              "note": "原文从模拟轴向强度分布给出的焦位；以透镜为坐标原点。未给轴向步长或误差。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "position_definition": "author_reported_axial_scan"
+            },
+            "psf_protocol": {
+              "value": "普通透镜 x–z 强度及 z 向剖面",
+              "source": "li_dispersion_full_2017",
+              "location": "p.21424 §3 Fig. 3c、d 与图前普通镜焦位段",
+              "note": "仅在 532 nm 针对镜后 10 μm 设计。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            }
+          },
+          "comparison_exclusion": "单色设计，普通色散对照。"
+        },
+        {
+          "id": "li2017dispersion_m2",
+          "study_id": "li2017dispersion",
+          "specimen_id": "m2",
+          "model": "Li 2017 · M2 超色散设计",
+          "module": "",
+          "variant": "交织硅纳米柱的 PB 相位透镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "作者的独立超色散模型。",
+          "values": {
+            "chromatic": {
+              "value": "按正色散次序沿轴向分开三个颜色",
+              "source": "li_dispersion_full_2017",
+              "location": "pp.21423–21426 §§2–3，Fig. 2d、e；Fig. 4a–d",
+              "note": "三色分离为预设功能。M1 的焦位、效率和宽度不转给此模型。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "comparison_exclusion": "主动分离三色焦点的模型。"
+        },
+        {
+          "id": "li2017dispersion_m3",
+          "study_id": "li2017dispersion",
+          "specimen_id": "m3",
+          "model": "Li 2017 · M3 超色散设计",
+          "module": "",
+          "variant": "交织硅纳米柱的 PB 相位透镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "作者的独立超色散模型。",
+          "values": {
+            "chromatic": {
+              "value": "反转三色轴向焦位顺序",
+              "source": "li_dispersion_full_2017",
+              "location": "pp.21423–21426 §§2–3，Fig. 2f、g；Fig. 4e–h",
+              "note": "三色分离为预设功能。M1 的焦位、效率和宽度不转给此模型。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "comparison_exclusion": "主动分离三色焦点的模型。"
+        },
+        {
+          "id": "li2017dispersion_m4",
+          "study_id": "li2017dispersion",
+          "specimen_id": "m4",
+          "model": "Li 2017 · M4 超色散设计",
+          "module": "",
+          "variant": "交织硅纳米柱的 PB 相位透镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "作者的独立超色散模型。",
+          "values": {
+            "chromatic": {
+              "value": "三色在焦面内分别导向不同横向坐标",
+              "source": "li_dispersion_full_2017",
+              "location": "pp.21423–21426 §§2–3，Fig. 2h、i；Fig. 5a–d",
+              "note": "三色分离为预设功能。M1 的焦位、效率和宽度不转给此模型。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "comparison_exclusion": "主动分离三色焦点的模型。"
+        },
+        {
+          "id": "li2017dispersion_m5",
+          "study_id": "li2017dispersion",
+          "specimen_id": "m5",
+          "model": "Li 2017 · M5 超色散设计",
+          "module": "",
+          "variant": "交织硅纳米柱的 PB 相位透镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "作者的独立超色散模型。",
+          "values": {
+            "chromatic": {
+              "value": "另一个三色横向位置排列",
+              "source": "li_dispersion_full_2017",
+              "location": "pp.21423–21426 §§2–3，Fig. 2j、k；Fig. 5e–h",
+              "note": "三色分离为预设功能。M1 的焦位、效率和宽度不转给此模型。",
+              "basis": "model",
+              "checked_on": "2026-12-02"
+            }
+          },
+          "comparison_exclusion": "主动分离三色焦点的模型。"
         }
       ],
       "scope": "72 项研究、241 个器件／测量／系统配置、1143 条比较记录。可按连续波段与离散设计波长筛选。",

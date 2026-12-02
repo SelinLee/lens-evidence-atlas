@@ -125,3 +125,26 @@ test('Lin 2016 separates the shared RGB branch, model widths, LCD image and late
  assert.equal(lcd.imaging_magnification_abs.value,1/6);
  assert.equal(lcd.wavelength_nm,undefined);
 });
+
+test('Li 2017 assigns the RGB focus, width and efficiency to the M1 model',()=>{
+ const study=rows.filter(r=>r.study_id==='li2017dispersion');
+ const eligible=study.filter(r=>!r.comparison_exclusion);
+ assert.equal(eligible.length,4);
+ assert.ok(eligible.every(r=>r.achromatic_type==='discrete'&&r.specimen_id==='m1'));
+ const colors=eligible.filter(r=>r.values.wavelength_nm);
+ const values=id=>colors.map(r=>r.values[id].value);
+ assert.deepEqual(values('wavelength_nm'),[473,532,632.8]);
+ assert.deepEqual(values('simulated_focal_um'),[10.19,10.19,9.89]);
+ assert.deepEqual(values('simulated_focal_offset_from_design_um'),[.19,.19,-.11]);
+ assert.deepEqual(values('simulated_fwhm_um'),[.38,.4374,.4906]);
+ assert.deepEqual(values('simulated_focusing_efficiency_pct'),[21.13,54.66,31.49]);
+ assert.equal(eligible[0].values.simulated_spectral_focus_span_um.value,.3);
+ for(const r of study){
+  for(const key of ['measured_focal_um','fwhm_um','efficiency_at_lambda_pct','axial_focus_offset_um'])assert.equal(r.values[key],undefined);
+ }
+ const row=colors[2];
+ const modified=structuredClone(data);
+ const same=modified.domains.metalens.rows.find(r=>r.id===row.id);
+ same.values.simulated_focal_offset_from_design_um.value=.11;
+ assert.throws(()=>validateDevices(modified),/simulated focal offset from design/);
+});
