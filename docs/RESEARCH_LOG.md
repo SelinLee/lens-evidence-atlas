@@ -2247,3 +2247,10 @@ Shrestha 2018 沿用一个文献编号。补图 S10 发散镜的十个虚焦场�
 - **四波长逆设计可见光镜。** *Multiwavelength Achromatic Metalens in Visible by Inverse Design*，DOI 10.1002/adom.202300077，作者确有 115 μm、NA 0.3 的实物验证。2026-12-02 OpenAlex 49 引、Crossref 46 引，论文发表于 2023 年上半年，保留为被引门槛待复查的实验候选。[作者摘要与书目信息](https://api.crossref.org/works/10.1002/adom.202300077) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1002/adom.202300077)
 - **全彩光纤内窥镜。** Feng 2022 的后续引用中有一篇 1 mm、f/2 的氮化硅实制器件。原文 §2 明确以多色 MTF 为优化目标，单镜 PSF 与 MTF 放在 Additional file 1。系统层面报告固定物距的全彩成像和光纤采样影响。下一步据补件判断同一器件在不同波长的焦面关系及固定面色差改善，再决定是否收录。2026-12-02 OpenAlex 118 引、Crossref 108 引。[原文与补件入口](https://link.springer.com/article/10.1186/s43593-023-00044-4) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1186/s43593-023-00044-4) · [Crossref](https://api.crossref.org/works/10.1186/s43593-023-00044-4)
 - 本次筛查未增加应用性能值。已发布的 Li 2017 模拟器件及应用记录通过独立无头 Chrome 公开站核对，包括 11 项结果、4 条可见光记录、56 次散点读数和 309 个发布文件。[本批数据与验收](https://github.com/SelinLee/lens-evidence-atlas/pull/337)
+
+## 2026-12-02 · v0.3.163 · 可见光宽视场设计与两篇内窥镜筛选
+
+- 新增 Huang 2021 双层消色差模型，按 DOI 归为一篇。宽视场成像用途及任务表同步增加三项设计结果，分别为 470–650 nm 与 60° 视场、NA 0.61、正入射平均聚焦效率 >50%。效率为下界；具体焦圈、功率分母、波长权重、口径和焦距仍待全文。可见光筛选现有 57 篇、1039 条记录，含模拟及实测。[作者摘要](https://api.crossref.org/works/10.1364/OE.422126)
+- 核实 Fröch 2023 的 76 幅直接探测 PSF、方向 MTF 与独立 RGB 继像结果。保留其全彩内窥成像演示，光学色差校正仍待证。沿其参考 43 核对 Liu 2021，确认不同颜色调整物距，作者明确仅校正单色像差。二者均未计入消色差应用表。[核对过程与原图入口](VISIBLE_ENDOSCOPE_AND_WIDE_FIELD_2026-12-02.md)
+- 检索延续 2026 年 Chen 等的引文链，另以 Crossref 查询 achromatic metalens visible、RGB achromatic metalens 和 multiwavelength achromatic metasurface lens，每式取前 65 条作候选线索。下一篇回查比较表中 Pu 等实物的原始图与焦面；单靠宽视场和三波长图不能判定光学校正。[待办](EVIDENCE_BACKLOG.md)
+- 本地校验、473 项测试及构建通过。独立无头 Google Chrome 核对了三条应用结果、同一模型的 6 次散点读数、8 个字段的引用往返、可见光筛选与 310 份发布文件。由应用表打开出版方登记的作者摘要并核对 DOI、波段、视场、NA 与效率下界。

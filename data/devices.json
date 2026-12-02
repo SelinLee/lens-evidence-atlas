@@ -5454,6 +5454,33 @@
       "scope": "citationCount = 70。该原作为 Lin 2016 后续引文中的可见光漏项。",
       "checked_on": "2026-12-02",
       "publication_source": "li_dispersion_2017"
+    },
+    {
+      "id": "huang_widefield_2021",
+      "title": "Huang et al. (2021) · Achromatic and wide-field metalens in the visible region",
+      "url": "https://doi.org/10.1364/OE.422126",
+      "kind": "peer_reviewed_paper",
+      "scope": "Optics Express 29(9), 13542–13551。双层可见光消色差镜的数值研究。出版社全文入口本次显示验证页。",
+      "checked_on": "2026-12-02",
+      "doi": "10.1364/OE.422126"
+    },
+    {
+      "id": "huang_widefield_abstract_2021",
+      "title": "Huang 2021 · 出版方登记的作者摘要",
+      "url": "https://api.crossref.org/works/10.1364/OE.422126",
+      "kind": "repository_metadata",
+      "scope": "message.abstract 载有作者摘要。message.is-referenced-by-count 为 58。只收录摘要明示的模型结果。",
+      "checked_on": "2026-12-02",
+      "publication_source": "huang_widefield_2021"
+    },
+    {
+      "id": "huang_widefield_openalex_2021",
+      "title": "Huang 2021 · OpenAlex 引用计数",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1364/OE.422126",
+      "kind": "repository_metadata",
+      "scope": "2026-12-02，W3152674418 的 cited_by_count 为 65，满足经典文献准入条件。",
+      "checked_on": "2026-12-02",
+      "publication_source": "huang_widefield_2021"
     }
   ],
   "domains": {
@@ -250707,6 +250734,99 @@
             }
           },
           "comparison_exclusion": "主动分离三色焦点的模型。"
+        },
+        {
+          "id": "huang2021widefield_doublet",
+          "study_id": "huang2021widefield",
+          "specimen_id": "doublet",
+          "model": "Huang 2021 · 宽视场双层消色差设计",
+          "module": "",
+          "variant": "双层可见光超透镜（数值模拟）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "achromatic_type": "continuous",
+          "measurement_scope": "作者摘要所述的连续带数值模型。逐色与逐场角的评价面、焦位及 PSF 待核。",
+          "values": {
+            "lambda_min_nm": {
+              "value": 470,
+              "source": "huang_widefield_abstract_2021",
+              "location": "message.abstract，第 3 句（双层结构、波段、视场和数值验证）",
+              "note": "连续设计波段短波端。实际模拟波长序列待图表核验。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "lambda_max_nm": {
+              "value": 650,
+              "source": "huang_widefield_abstract_2021",
+              "location": "message.abstract，第 3 句（双层结构、波段、视场和数值验证）",
+              "note": "连续设计波段长波端。摘要未报告波长采样间隔。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.61,
+              "source": "huang_widefield_abstract_2021",
+              "location": "message.abstract，第 4 句（数值孔径、正入射平均聚焦效率）",
+              "note": "双层模型的 NA。口径、焦距须另核原文。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "fov_deg": {
+              "value": 60,
+              "source": "huang_widefield_abstract_2021",
+              "location": "message.abstract，第 3 句（双层结构、波段、视场和数值验证）",
+              "note": "作者报告设计视场为 60°。逐场角的像质判据及色差留待全文核验。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "polarization": {
+              "value": "作者报告偏振不敏感",
+              "source": "huang_widefield_abstract_2021",
+              "location": "message.abstract，第 5 句",
+              "note": "摘要未分列各输入偏振的模型结果。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "chromatic": {
+              "value": "470–650 nm 宽视场消色差设计",
+              "source": "huang_widefield_abstract_2021",
+              "location": "message.abstract，第 3 句（双层结构、波段、视场和数值验证）",
+              "note": "作者以数值模拟验证。摘要未给固定参考面位置、逐色峰位、残余焦移或横向色差。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            },
+            "simulated_spectral_efficiency_mean_pct": {
+              "value": null,
+              "source": "huang_widefield_abstract_2021",
+              "location": "message.abstract，第 4 句（数值孔径、正入射平均聚焦效率）",
+              "note": "正入射下作者报告的平均聚焦效率下界。统计波长、权重、焦面、积分范围与分母有待全文核验。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors",
+              "display": ">50%（正入射，作者模拟平均）",
+              "bound": {
+                "operator": "gt",
+                "value": 50
+              },
+              "statistic": "mean",
+              "spectral_scope": "摘要所述 470–650 nm 设计，平均所用谱点待核"
+            },
+            "efficiency_protocol": {
+              "value": "正入射模型；平均聚焦效率 >50%",
+              "source": "huang_widefield_abstract_2021",
+              "location": "message.abstract，第 4 句（数值孔径、正入射平均聚焦效率）",
+              "note": "未取得计算积分区域、归一化分母和加权方式。逐色结果留空。",
+              "basis": "model",
+              "checked_on": "2026-12-02",
+              "calculation_origin": "authors"
+            }
+          }
         }
       ],
       "scope": "72 项研究、241 个器件／测量／系统配置、1143 条比较记录。可按连续波段与离散设计波长筛选。",
