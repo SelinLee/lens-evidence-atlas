@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "sources": [
     {
       "id": "apple_phone",
@@ -5589,6 +5589,33 @@
       "publication_source": "sawant_hybrid_2019",
       "scope": "PMID 30468543。摘要明确区分已实测的折射偏转与提出的平凸混合透镜，用于核验装置身份和用途。",
       "checked_on": "2026-12-02"
+    },
+    {
+      "id": "lee_vr_2026",
+      "title": "Lee et al. (2026) · Intrinsic Limitations of Single Layer Polychromatic Metalens for Virtual Reality Visors",
+      "url": "https://doi.org/10.1364/OPTICA.613697",
+      "kind": "peer_reviewed_paper",
+      "scope": "Optica 正式在线发表于 2026-11-20。出版社网页本次显示人机核验。图表页码取自同一研究的作者稿。",
+      "checked_on": "2026-12-03",
+      "doi": "10.1364/OPTICA.613697"
+    },
+    {
+      "id": "lee_vr_author_2026",
+      "title": "Lee 等 · VR 三色目镜作者全文（arXiv:2607.03565v1）",
+      "url": "https://arxiv.org/pdf/2607.03565",
+      "kind": "paper_full_text",
+      "scope": "作者稿 17 页。Table 1、Figs. 2–4、Methods 与 Data Availability。已核 PDF SHA-256 469546aef271f2a27e9c732f56f7a3d6783a82c7961b3537bca75c0453d1b9d1。",
+      "checked_on": "2026-12-03",
+      "publication_source": "lee_vr_2026"
+    },
+    {
+      "id": "lee_vr_crossref_2026",
+      "title": "Lee 等 · Crossref 出版元数据",
+      "url": "https://api.crossref.org/works/10.1364/OPTICA.613697",
+      "kind": "repository_metadata",
+      "scope": "message.type 为 journal-article，published-online 为 2026-11-20。查核当日卷期页字段待刊。",
+      "checked_on": "2026-12-03",
+      "publication_source": "lee_vr_2026"
     }
   ],
   "domains": {
@@ -12628,6 +12655,38 @@
             {
               "source": "choi_rgb_ned_2025",
               "location": "排版稿 p.4，Characterization of metalens 的 FDTD 焦宽与实物焦面说明"
+            }
+          ]
+        },
+        {
+          "id": "eye_model_iris_diameter_mm",
+          "label": "模型眼光阑直径 (mm)",
+          "numeric": true,
+          "definition": "模拟眼瞳的物理可调光阑直径。",
+          "conditions": "注明模型眼、采集任务和目镜清孔径。",
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.7–8 显示实验与滤光片段；p.10 Fig. 3a、b；p.14 VR configuration；作者稿 p.8 末段及 p.11 Fig. 4"
+            }
+          ]
+        },
+        {
+          "id": "psf_sensor_pixel_pitch_um",
+          "label": "PSF 探测器像素间距 (μm)",
+          "numeric": true,
+          "definition": "实测点扩散函数所用探测器的物理像素间距。",
+          "conditions": "换算物方采样需另核放大率、像素合并及图像处理。",
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.6–7，目标焦面 PSF 与纵向扫描两段；p.9 Fig. 2a、b；p.14 Optical Measurements – PSF"
             }
           ]
         }
@@ -176636,10 +176695,10 @@
             "illumination": {
               "value": "单色字靶成像 · 独立通道",
               "source": "cao_graphene_fig5_2024",
-              "location": "Fig. 5b1，c1 及图注",
-              "note": "银膜上的激光蚀刻字符 E。c1 以 650 nm 结果为参照呈现三张图的归一化截线，标尺和位移量待核。",
+              "location": "Fig. 5a、b1（450 nm 实拍）及 c1（归一化参考）",
+              "note": "同一银膜字符 E 经激光刻蚀在盖玻片上。Fig. 5c1 用 650 nm 的图像截线结果作归一化参照。换色时的像面位置、曝光和物方线宽待核。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-03",
               "processing_stage": "captured"
             }
           },
@@ -176667,10 +176726,10 @@
             "illumination": {
               "value": "单色字靶成像 · 独立通道",
               "source": "cao_graphene_fig5_2024",
-              "location": "Fig. 5b2，c1 及图注",
-              "note": "银膜上的激光蚀刻字符 E。c1 以 650 nm 结果为参照呈现三张图的归一化截线，标尺和位移量待核。",
+              "location": "Fig. 5a、b2（550 nm 实拍）及 c1（归一化参考）",
+              "note": "同一银膜字符 E 经激光刻蚀在盖玻片上。Fig. 5c1 用 650 nm 的图像截线结果作归一化参照。换色时的像面位置、曝光和物方线宽待核。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-03",
               "processing_stage": "captured"
             }
           },
@@ -176698,10 +176757,10 @@
             "illumination": {
               "value": "单色字靶成像 · 独立通道",
               "source": "cao_graphene_fig5_2024",
-              "location": "Fig. 5b3，c1 及图注",
-              "note": "银膜上的激光蚀刻字符 E。c1 以 650 nm 结果为参照呈现三张图的归一化截线，标尺和位移量待核。",
+              "location": "Fig. 5a、b3（650 nm 实拍）及 c1（归一化参考）",
+              "note": "同一银膜字符 E 经激光刻蚀在盖玻片上。Fig. 5c1 用 650 nm 的图像截线结果作归一化参照。换色时的像面位置、曝光和物方线宽待核。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-03",
               "processing_stage": "captured"
             }
           },
@@ -176743,6 +176802,45 @@
             }
           },
           "visible_light_use": true
+        },
+        {
+          "id": "cao2024graphene_visible_cell_imaging",
+          "achromatic_type": "discrete",
+          "model": "Cao 2024 · 可见光石墨烯镜 · 油菜细胞成像",
+          "study_id": "cao2024graphene",
+          "specimen_id": "visible_cell_imaging",
+          "module": "",
+          "variant": "可见光镜 · 油菜细胞样本",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一枚可见光石墨烯镜观察油菜（Brassica napus）细胞。原文摘要明确报告实物成像。细胞样品与银膜字符分别记录。",
+          "values": {
+            "wavelength_nm": {
+              "value": null,
+              "display": "细胞照明波长待核",
+              "source": "cao_graphene_crossref_2024",
+              "sourceIds": [
+                "cao_graphene_crossref_2024",
+                "cao_graphene_2024"
+              ],
+              "location": "作者摘要，报告可见光 GML 对 microscopic character 和 Brassica napus cells 成像的句子",
+              "note": "摘要给出器件类别与细胞样本。Fig. 5b1–b3 的照明波长只对应字符 E。细胞图的照明波长、光路模式和焦面位置待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "illumination": {
+              "value": "作者报告取得油菜细胞图像，照明与采集模式待核",
+              "source": "cao_graphene_crossref_2024",
+              "sourceIds": [
+                "cao_graphene_crossref_2024",
+                "cao_graphene_2024"
+              ],
+              "location": "Crossref message.abstract 及出版社 Abstract，Brassica napus cells 所在句和末句",
+              "note": "可见光镜实际用于细胞成像。荧光显微镜列为作者展望，现有材料未说明细胞样本的染色或荧光激发、尺寸标定、分辨率及对比度。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            }
+          }
         },
         {
           "id": "tang2026multifocal_coherent_ryg_summary",
@@ -254607,6 +254705,938 @@
             }
           },
           "comparison_exclusion": "无校正超表面的裸平凸镜，用作 Fig. 2b 的色散对照。"
+        },
+        {
+          "id": "lee2026vrvisor_laser_474",
+          "study_id": "lee2026vrvisor",
+          "specimen_id": "laser_bench",
+          "achromatic_type": "discrete",
+          "model": "Lee 2026 · 474 nm 激光焦场",
+          "module": "",
+          "variant": "单层 SiN 三色目镜 · 474 nm 激光焦场",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一件目镜；Fig. 2 激光焦场台架，横向焦面截线与径向 MTF 分列。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "同一单层 SiN 目镜的清孔径 10 mm，换算为 10000 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "sourceIds": [
+                "lee_vr_author_2026",
+                "lee_vr_2026",
+                "lee_vr_crossref_2026"
+              ]
+            },
+            "na": {
+              "value": 0.25,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者表列 NA 0.25。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 20000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "目镜名义焦距 20 mm，换算为 20000 μm。逐色实测峰位待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fnumber": {
+              "value": 2,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者将三种对照目镜设为 f/2。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 474,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.6–7，目标焦面 PSF 与纵向扫描两段；p.9 Fig. 2a、b 上行；p.14 Optical Measurements – PSF",
+              "note": "AOTF 选波后的实际激光 PSF 测点，与逆向设计目标相同。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "material": {
+              "value": "熔石英基底上的单层氮化硅纳米结构",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.13，单层 SiN 器件制备段",
+              "note": "电子束曝光，ICP 刻蚀。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fov_deg": {
+              "value": 30,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者汇总表给出约 30°，未指明视场方向或测量定义。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "display": "约 30°"
+            },
+            "psf_protocol": {
+              "value": "目标焦面的二维实测 PSF 与 x 向强度截线",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.6–7，目标焦面 PSF 与纵向扫描两段；p.9 Fig. 2a、b 上行；p.14 Optical Measurements – PSF",
+              "note": "单模光纤端面距镜约 50 cm，近似平面波。传感器直接采集并沿 z 扫描。原始矩阵、各色相机位置、轴向步长及场角待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "mtf_curve": {
+              "value": "径向平均 MTF；作者报告相对折射单片的优势频段约 10–200 lp/mm",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.7 MTF 比较段；p.9 Fig. 2c 上行（蓝）；p.14 Optical Measurements – PSF，FFT 与径向平均段",
+              "note": "横轴 0–200 lp/mm，纵轴 MTF 0–1。用边缘暗像素中位数扣背景、裁切、Tukey 加窗、补零、二维 FFT 后径向平均。缺逐点表、精确窗参、补零尺寸及归一化约定。所列频段来自正文比较。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-03",
+              "frequency_unit": "lp/mm",
+              "orientation": "radial_average",
+              "data_availability": {
+                "raw_psf": null,
+                "numeric_mtf": null,
+                "statement": "作者稿 p.15，数据向作者索取。"
+              }
+            },
+            "chromatic": {
+              "value": "三色共用设计焦面，各单色另有轴向次焦点",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.7，引用 Supplementary Fig. S2 的纵向实验段",
+              "note": "作者报告实测纵向焦场，主文给出多焦现象。缺 S2、原始扫描、逐色主峰位置、主次焦间距及参考零点。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "psf_sensor_pixel_pitch_um": {
+              "value": 2.4,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.6–7，目标焦面 PSF 与纵向扫描两段；p.9 Fig. 2a、b 上行；p.14 Optical Measurements – PSF",
+              "note": "ZWO ASI183MC Pro 直接采集 PSF，作者给出物理像素间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lee2026vrvisor_laser_521",
+          "study_id": "lee2026vrvisor",
+          "specimen_id": "laser_bench",
+          "achromatic_type": "discrete",
+          "model": "Lee 2026 · 521 nm 激光焦场",
+          "module": "",
+          "variant": "单层 SiN 三色目镜 · 521 nm 激光焦场",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一件目镜；Fig. 2 激光焦场台架，横向焦面截线与径向 MTF 分列。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "同一单层 SiN 目镜的清孔径 10 mm，换算为 10000 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "sourceIds": [
+                "lee_vr_author_2026",
+                "lee_vr_2026",
+                "lee_vr_crossref_2026"
+              ]
+            },
+            "na": {
+              "value": 0.25,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者表列 NA 0.25。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 20000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "目镜名义焦距 20 mm，换算为 20000 μm。逐色实测峰位待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fnumber": {
+              "value": 2,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者将三种对照目镜设为 f/2。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 521,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.6–7，目标焦面 PSF 与纵向扫描两段；p.9 Fig. 2a、b 中行；p.14 Optical Measurements – PSF",
+              "note": "AOTF 选波后的实际激光 PSF 测点，与逆向设计目标相同。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "material": {
+              "value": "熔石英基底上的单层氮化硅纳米结构",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.13，单层 SiN 器件制备段",
+              "note": "电子束曝光，ICP 刻蚀。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fov_deg": {
+              "value": 30,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者汇总表给出约 30°，未指明视场方向或测量定义。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "display": "约 30°"
+            },
+            "psf_protocol": {
+              "value": "目标焦面的二维实测 PSF 与 x 向强度截线",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.6–7，目标焦面 PSF 与纵向扫描两段；p.9 Fig. 2a、b 中行；p.14 Optical Measurements – PSF",
+              "note": "单模光纤端面距镜约 50 cm，近似平面波。传感器直接采集并沿 z 扫描。原始矩阵、各色相机位置、轴向步长及场角待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "mtf_curve": {
+              "value": "径向平均 MTF；作者报告相对折射单片的优势频段约 70–130 lp/mm",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.7 MTF 比较段；p.9 Fig. 2c 中行（绿）；p.14 Optical Measurements – PSF，FFT 与径向平均段",
+              "note": "横轴 0–200 lp/mm，纵轴 MTF 0–1。用边缘暗像素中位数扣背景、裁切、Tukey 加窗、补零、二维 FFT 后径向平均。缺逐点表、精确窗参、补零尺寸及归一化约定。所列频段来自正文比较。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-03",
+              "frequency_unit": "lp/mm",
+              "orientation": "radial_average",
+              "data_availability": {
+                "raw_psf": null,
+                "numeric_mtf": null,
+                "statement": "作者稿 p.15，数据向作者索取。"
+              }
+            },
+            "chromatic": {
+              "value": "三色共用设计焦面，各单色另有轴向次焦点",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.7，引用 Supplementary Fig. S2 的纵向实验段",
+              "note": "作者报告实测纵向焦场，主文给出多焦现象。缺 S2、原始扫描、逐色主峰位置、主次焦间距及参考零点。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "psf_sensor_pixel_pitch_um": {
+              "value": 2.4,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.6–7，目标焦面 PSF 与纵向扫描两段；p.9 Fig. 2a、b 中行；p.14 Optical Measurements – PSF",
+              "note": "ZWO ASI183MC Pro 直接采集 PSF，作者给出物理像素间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lee2026vrvisor_laser_617",
+          "study_id": "lee2026vrvisor",
+          "specimen_id": "laser_bench",
+          "achromatic_type": "discrete",
+          "model": "Lee 2026 · 617 nm 激光焦场",
+          "module": "",
+          "variant": "单层 SiN 三色目镜 · 617 nm 激光焦场",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一件目镜；Fig. 2 激光焦场台架，横向焦面截线与径向 MTF 分列。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "同一单层 SiN 目镜的清孔径 10 mm，换算为 10000 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "sourceIds": [
+                "lee_vr_author_2026",
+                "lee_vr_2026",
+                "lee_vr_crossref_2026"
+              ]
+            },
+            "na": {
+              "value": 0.25,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者表列 NA 0.25。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 20000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "目镜名义焦距 20 mm，换算为 20000 μm。逐色实测峰位待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fnumber": {
+              "value": 2,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者将三种对照目镜设为 f/2。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 617,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.6–7，目标焦面 PSF 与纵向扫描两段；p.9 Fig. 2a、b 下行；p.14 Optical Measurements – PSF",
+              "note": "AOTF 选波后的实际激光 PSF 测点，与逆向设计目标相同。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "material": {
+              "value": "熔石英基底上的单层氮化硅纳米结构",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.13，单层 SiN 器件制备段",
+              "note": "电子束曝光，ICP 刻蚀。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fov_deg": {
+              "value": 30,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者汇总表给出约 30°，未指明视场方向或测量定义。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "display": "约 30°"
+            },
+            "psf_protocol": {
+              "value": "目标焦面的二维实测 PSF 与 x 向强度截线",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.6–7，目标焦面 PSF 与纵向扫描两段；p.9 Fig. 2a、b 下行；p.14 Optical Measurements – PSF",
+              "note": "单模光纤端面距镜约 50 cm，近似平面波。传感器直接采集并沿 z 扫描。原始矩阵、各色相机位置、轴向步长及场角待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "mtf_curve": {
+              "value": "径向平均 MTF；作者报告相对折射单片的优势频段约 10–200 lp/mm",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.7 MTF 比较段；p.9 Fig. 2c 下行（红）；p.14 Optical Measurements – PSF，FFT 与径向平均段",
+              "note": "横轴 0–200 lp/mm，纵轴 MTF 0–1。用边缘暗像素中位数扣背景、裁切、Tukey 加窗、补零、二维 FFT 后径向平均。缺逐点表、精确窗参、补零尺寸及归一化约定。所列频段来自正文比较。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-03",
+              "frequency_unit": "lp/mm",
+              "orientation": "radial_average",
+              "data_availability": {
+                "raw_psf": null,
+                "numeric_mtf": null,
+                "statement": "作者稿 p.15，数据向作者索取。"
+              }
+            },
+            "chromatic": {
+              "value": "三色共用设计焦面，各单色另有轴向次焦点",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.7，引用 Supplementary Fig. S2 的纵向实验段",
+              "note": "作者报告实测纵向焦场，主文给出多焦现象。缺 S2、原始扫描、逐色主峰位置、主次焦间距及参考零点。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "psf_sensor_pixel_pitch_um": {
+              "value": 2.4,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.6–7，目标焦面 PSF 与纵向扫描两段；p.9 Fig. 2a、b 下行；p.14 Optical Measurements – PSF",
+              "note": "ZWO ASI183MC Pro 直接采集 PSF，作者给出物理像素间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lee2026vrvisor_oled_broadband",
+          "study_id": "lee2026vrvisor",
+          "specimen_id": "oled_eye_5",
+          "achromatic_type": "discrete",
+          "model": "Lee 2026 · 宽谱 OLED，5 mm 模型眼",
+          "module": "",
+          "variant": "单层 SiN 三色目镜 · 宽谱 OLED，5 mm 模型眼",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 3 白点和字符，宽谱非相干采集。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "同一单层 SiN 目镜的清孔径 10 mm，换算为 10000 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "sourceIds": [
+                "lee_vr_author_2026",
+                "lee_vr_2026",
+                "lee_vr_crossref_2026"
+              ]
+            },
+            "na": {
+              "value": 0.25,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者表列 NA 0.25。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 20000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "目镜名义焦距 20 mm，换算为 20000 μm。逐色实测峰位待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fnumber": {
+              "value": 2,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者将三种对照目镜设为 f/2。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "eye_model_iris_diameter_mm": {
+              "value": 5,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.7–8 显示实验与滤光片段；p.10 Fig. 3a、b；p.14 VR configuration",
+              "note": "位于 f = 25 mm 模型眼光路；目镜本身清孔径 10 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "illumination": {
+              "value": "宽谱非相干 OLED",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.7–8 显示实验与滤光片段；p.10 Fig. 3a、b；p.14 VR configuration",
+              "note": "作者给出 0.7 英寸微显示器，1920 × 1080。光谱和角度的逐点结果待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "chromatic": {
+              "value": "跨视场色模糊，点阵对比度下降",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.7–8 显示实验与滤光片段；p.10 Fig. 3a、b；p.14 VR configuration",
+              "note": "白点、字符与普通折射及菲涅耳目镜同台对照，未给逐场点数值。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lee2026vrvisor_filter_473",
+          "study_id": "lee2026vrvisor",
+          "specimen_id": "oled_eye_5_filtered",
+          "achromatic_type": "discrete",
+          "model": "Lee 2026 · 473 nm 滤光 OLED",
+          "module": "",
+          "variant": "单层 SiN 三色目镜 · 473 nm 滤光 OLED",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "5 mm 模型眼；OLED 经单片带通滤光后采集一个颜色通道。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "同一单层 SiN 目镜的清孔径 10 mm，换算为 10000 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "sourceIds": [
+                "lee_vr_author_2026",
+                "lee_vr_2026",
+                "lee_vr_crossref_2026"
+              ]
+            },
+            "na": {
+              "value": 0.25,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者表列 NA 0.25。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 20000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "目镜名义焦距 20 mm，换算为 20000 μm。逐色实测峰位待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fnumber": {
+              "value": 2,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者将三种对照目镜设为 f/2。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "eye_model_iris_diameter_mm": {
+              "value": 5,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.7–8 显示实验与滤光片段；p.10 Fig. 3a、b；p.14 VR configuration",
+              "note": "位于 f = 25 mm 模型眼光路；目镜本身清孔径 10 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 473,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8，逐一列出带通滤光片中心和 FWHM 的段落；p.10 Fig. 3",
+              "note": "滤光片标称中心；与 Fig. 2 的激光波长分列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 3,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8，逐一列出带通滤光片中心和 FWHM 的段落；p.10 Fig. 3",
+              "note": "滤光片透射带的半高全宽 FWHM；输出光谱的原始采样待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "illumination": {
+              "value": "非相干 OLED 加带通滤光片",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8，逐一列出带通滤光片中心和 FWHM 的段落；p.10 Fig. 3",
+              "note": "各色分别曝光，再合成点阵与字符图。曝光、配准和逐色调焦情况待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lee2026vrvisor_filter_520",
+          "study_id": "lee2026vrvisor",
+          "specimen_id": "oled_eye_5_filtered",
+          "achromatic_type": "discrete",
+          "model": "Lee 2026 · 520 nm 滤光 OLED",
+          "module": "",
+          "variant": "单层 SiN 三色目镜 · 520 nm 滤光 OLED",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "5 mm 模型眼；OLED 经单片带通滤光后采集一个颜色通道。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "同一单层 SiN 目镜的清孔径 10 mm，换算为 10000 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "sourceIds": [
+                "lee_vr_author_2026",
+                "lee_vr_2026",
+                "lee_vr_crossref_2026"
+              ]
+            },
+            "na": {
+              "value": 0.25,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者表列 NA 0.25。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 20000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "目镜名义焦距 20 mm，换算为 20000 μm。逐色实测峰位待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fnumber": {
+              "value": 2,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者将三种对照目镜设为 f/2。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "eye_model_iris_diameter_mm": {
+              "value": 5,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.7–8 显示实验与滤光片段；p.10 Fig. 3a、b；p.14 VR configuration",
+              "note": "位于 f = 25 mm 模型眼光路；目镜本身清孔径 10 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 520,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8，逐一列出带通滤光片中心和 FWHM 的段落；p.10 Fig. 3",
+              "note": "滤光片标称中心；与 Fig. 2 的激光波长分列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 10,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8，逐一列出带通滤光片中心和 FWHM 的段落；p.10 Fig. 3",
+              "note": "滤光片透射带的半高全宽 FWHM；输出光谱的原始采样待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "illumination": {
+              "value": "非相干 OLED 加带通滤光片",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8，逐一列出带通滤光片中心和 FWHM 的段落；p.10 Fig. 3",
+              "note": "各色分别曝光，再合成点阵与字符图。曝光、配准和逐色调焦情况待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lee2026vrvisor_filter_620",
+          "study_id": "lee2026vrvisor",
+          "specimen_id": "oled_eye_5_filtered",
+          "achromatic_type": "discrete",
+          "model": "Lee 2026 · 620 nm 滤光 OLED",
+          "module": "",
+          "variant": "单层 SiN 三色目镜 · 620 nm 滤光 OLED",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "5 mm 模型眼；OLED 经单片带通滤光后采集一个颜色通道。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "同一单层 SiN 目镜的清孔径 10 mm，换算为 10000 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "sourceIds": [
+                "lee_vr_author_2026",
+                "lee_vr_2026",
+                "lee_vr_crossref_2026"
+              ]
+            },
+            "na": {
+              "value": 0.25,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者表列 NA 0.25。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 20000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "目镜名义焦距 20 mm，换算为 20000 μm。逐色实测峰位待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fnumber": {
+              "value": 2,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者将三种对照目镜设为 f/2。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "eye_model_iris_diameter_mm": {
+              "value": 5,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.7–8 显示实验与滤光片段；p.10 Fig. 3a、b；p.14 VR configuration",
+              "note": "位于 f = 25 mm 模型眼光路；目镜本身清孔径 10 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 620,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8，逐一列出带通滤光片中心和 FWHM 的段落；p.10 Fig. 3",
+              "note": "滤光片标称中心；与 Fig. 2 的激光波长分列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 10,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8，逐一列出带通滤光片中心和 FWHM 的段落；p.10 Fig. 3",
+              "note": "滤光片透射带的半高全宽 FWHM；输出光谱的原始采样待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "illumination": {
+              "value": "非相干 OLED 加带通滤光片",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8，逐一列出带通滤光片中心和 FWHM 的段落；p.10 Fig. 3",
+              "note": "各色分别曝光，再合成点阵与字符图。曝光、配准和逐色调焦情况待核。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lee2026vrvisor_oled_composite",
+          "study_id": "lee2026vrvisor",
+          "specimen_id": "oled_eye_5_combined",
+          "achromatic_type": "discrete",
+          "model": "Lee 2026 · 三次滤光采集合成",
+          "module": "",
+          "variant": "单层 SiN 三色目镜 · 三次滤光采集合成",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 3 由分色采集合并的彩色点阵与字符。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "同一单层 SiN 目镜的清孔径 10 mm，换算为 10000 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "sourceIds": [
+                "lee_vr_author_2026",
+                "lee_vr_2026",
+                "lee_vr_crossref_2026"
+              ]
+            },
+            "na": {
+              "value": 0.25,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者表列 NA 0.25。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 20000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "目镜名义焦距 20 mm，换算为 20000 μm。逐色实测峰位待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fnumber": {
+              "value": 2,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者将三种对照目镜设为 f/2。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "eye_model_iris_diameter_mm": {
+              "value": 5,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.7–8 显示实验与滤光片段；p.10 Fig. 3a、b；p.14 VR configuration",
+              "note": "位于 f = 25 mm 模型眼光路；目镜本身清孔径 10 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "chromatic": {
+              "value": "三通道合成后点阵对比度改善，仍有背景雾和重影",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 pp.7–8 显示实验与滤光片段；p.10 Fig. 3a、b；p.14 VR configuration",
+              "note": "由三幅分色实拍合成，缺配准与归一化参数、横向色差及固定像面确认。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lee2026vrvisor_iris_1",
+          "study_id": "lee2026vrvisor",
+          "specimen_id": "oled_eye_1",
+          "achromatic_type": "discrete",
+          "model": "Lee 2026 · 1 mm 模型眼光阑",
+          "module": "",
+          "variant": "单层 SiN 三色目镜 · 1 mm 模型眼光阑",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 4 模型眼改变景深的字符对照。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "同一单层 SiN 目镜的清孔径 10 mm，换算为 10000 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "sourceIds": [
+                "lee_vr_author_2026",
+                "lee_vr_2026",
+                "lee_vr_crossref_2026"
+              ]
+            },
+            "na": {
+              "value": 0.25,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者表列 NA 0.25。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 20000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "目镜名义焦距 20 mm，换算为 20000 μm。逐色实测峰位待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fnumber": {
+              "value": 2,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者将三种对照目镜设为 f/2。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "eye_model_iris_diameter_mm": {
+              "value": 1,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8 末段及 p.11 Fig. 4a 图内光阑标注；p.14 模型眼光路",
+              "note": "位于 f = 25 mm 模型眼光路；目镜本身清孔径 10 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "chromatic": {
+              "value": "可分辨错位副像",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8 末段及 p.11 Fig. 4a 图内光阑标注；p.14 模型眼光路",
+              "note": "作者通过改变模型眼光阑区分多焦副像与模糊，未报告绝对横向位移或各副峰能量。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lee2026vrvisor_iris_7",
+          "study_id": "lee2026vrvisor",
+          "specimen_id": "oled_eye_7",
+          "achromatic_type": "discrete",
+          "model": "Lee 2026 · 7 mm 模型眼光阑",
+          "module": "",
+          "variant": "单层 SiN 三色目镜 · 7 mm 模型眼光阑",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 4 模型眼改变景深的字符对照。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "同一单层 SiN 目镜的清孔径 10 mm，换算为 10000 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "sourceIds": [
+                "lee_vr_author_2026",
+                "lee_vr_2026",
+                "lee_vr_crossref_2026"
+              ]
+            },
+            "na": {
+              "value": 0.25,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者表列 NA 0.25。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 20000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "目镜名义焦距 20 mm，换算为 20000 μm。逐色实测峰位待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fnumber": {
+              "value": 2,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者将三种对照目镜设为 f/2。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "eye_model_iris_diameter_mm": {
+              "value": 7,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8 末段及 p.11 Fig. 4b 图内光阑标注；p.14 模型眼光路",
+              "note": "位于 f = 25 mm 模型眼光路；目镜本身清孔径 10 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "chromatic": {
+              "value": "副像散为背景雾",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8 末段及 p.11 Fig. 4b 图内光阑标注；p.14 模型眼光路",
+              "note": "作者通过改变模型眼光阑区分多焦副像与模糊，未报告绝对横向位移或各副峰能量。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lee2026vrvisor_tube",
+          "study_id": "lee2026vrvisor",
+          "specimen_id": "oled_tube",
+          "achromatic_type": "discrete",
+          "model": "Lee 2026 · 200 mm 管镜采集",
+          "module": "",
+          "variant": "单层 SiN 三色目镜 · 200 mm 管镜采集",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 4c 改用管镜转送到探测器。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "同一单层 SiN 目镜的清孔径 10 mm，换算为 10000 μm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "sourceIds": [
+                "lee_vr_author_2026",
+                "lee_vr_2026",
+                "lee_vr_crossref_2026"
+              ]
+            },
+            "na": {
+              "value": 0.25,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者表列 NA 0.25。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 20000,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "目镜名义焦距 20 mm，换算为 20000 μm。逐色实测峰位待补。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "fnumber": {
+              "value": 2,
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.4 Table 1，This work 行；p.14 Optical Measurements – VR configuration，三种目镜的 f/2 对照",
+              "note": "作者将三种对照目镜设为 f/2。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "chromatic": {
+              "value": "改用 f = 200 mm 管镜后可见重影受到抑制",
+              "source": "lee_vr_author_2026",
+              "location": "作者稿 p.8 末段及 p.11 Fig. 4c；pp.14–15 VR configuration 末段",
+              "note": "TTL200-S8 取代模型眼，作者用此对照说明采集光路对重影可见性的影响。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            }
+          }
         }
       ],
       "scope": "72 项研究、241 个器件／测量／系统配置、1143 条比较记录。可按连续波段与离散设计波长筛选。",
