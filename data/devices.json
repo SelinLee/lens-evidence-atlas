@@ -5715,6 +5715,42 @@
       "scope": "2026-12-03 读取 cited_by_count 113，按经典原作路径复核。",
       "checked_on": "2026-12-03",
       "publication_source": "hu_asymptotic_2023"
+    },
+    {
+      "id": "dou_offaxis_2020",
+      "title": "Dou 等（2020）· Off-axis multi-wavelength dispersion controlling metalens for multi-color imaging",
+      "url": "https://doi.org/10.29026/oea.2020.190005",
+      "kind": "peer_reviewed_paper",
+      "scope": "Opto-Electronic Advances 3, 190005。单层反射镜为不同方向入射的三个离散色通道设计共同焦点。Fig. 4、Fig. 5 分别验证模拟焦场与三片 DMD 的投影概念。",
+      "checked_on": "2026-12-03",
+      "doi": "10.29026/oea.2020.190005"
+    },
+    {
+      "id": "dou_offaxis_pdf_2020",
+      "title": "Dou 等 · 期刊正文 PDF",
+      "url": "https://www.researching.cn/ArticlePdf/m00091/2020/3/4/04190005.pdf",
+      "kind": "paper_full_text",
+      "scope": "7 页，pp.3–6 Figs. 2–5。SHA-256 2ac4944bfb655c146bf3705943443780d60c6cf1aa2427dd613907163abbf984。",
+      "checked_on": "2026-12-03",
+      "publication_source": "dou_offaxis_2020"
+    },
+    {
+      "id": "dou_offaxis_si_2020",
+      "title": "Dou 等 · 正式补件（镜像 PDF）",
+      "url": "https://pdfs.semanticscholar.org/5537/6447df209492bfc840cc26bd5a1969fc5f8d.pdf",
+      "kind": "supplementary_material",
+      "scope": "首页列出同一正式 DOI 和作者。pp.S2–S3 含相位误差及 TM 模型。S3c 面板印 532 nm，图注为 632 nm。SHA-256 2c9875d6eb06c04100133a1b4f5ec19263dab35aaebf8273a8ea02456e76dbbd。",
+      "checked_on": "2026-12-03",
+      "publication_source": "dou_offaxis_2020"
+    },
+    {
+      "id": "dou_offaxis_openalex_2020",
+      "title": "Dou 等 · OpenAlex 引用记录",
+      "url": "https://api.openalex.org/works/W3020801164",
+      "kind": "repository_metadata",
+      "scope": "2026-12-03 查询 cited_by_count 为 109，同日 Crossref is-referenced-by-count 为 106。",
+      "checked_on": "2026-12-03",
+      "publication_source": "dou_offaxis_2020"
     }
   ],
   "domains": {
@@ -12916,6 +12952,54 @@
             {
               "source": "hu_dispersion_arxiv_2021",
               "location": "早期稿 pp.14–15 Fig. 4b、d"
+            }
+          ]
+        },
+        {
+          "id": "simulated_mean_absolute_phase_error_deg",
+          "label": "模拟平均绝对相位误差 (°)",
+          "definition": "同一波长上各像素实现相位与目标相位的绝对误差均值。",
+          "conditions": "注明相位匹配区域、波长与相位误差定义。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段"
+            }
+          ]
+        },
+        {
+          "id": "simulated_reflected_channel_intensity_ratio",
+          "label": "等入射功率时的模拟输出通道强度比",
+          "definition": "不同颜色等功率入射时，输出通道强度与参考通道强度之比。",
+          "conditions": "注明参考通道、输入设置与输出图像。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段"
+            }
+          ]
+        },
+        {
+          "id": "simulated_input_channel_intensity_ratio",
+          "label": "配平颜色所设的模拟输入通道强度比",
+          "definition": "模型为平衡输出颜色所设的入射通道强度与参考通道强度之比。",
+          "conditions": "注明基准颜色和补偿目标。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段"
             }
           ]
         }
@@ -258723,6 +258807,1047 @@
               "note": "缺同一物体的逐色配准量、SNR、系统 MTF 和曝光设置。",
               "basis": "measured",
               "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "dou2020_reflector",
+          "study_id": "dou2020",
+          "specimen_id": "reflector",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · 反射式 RGB 合束镜设计",
+          "module": "",
+          "variant": "反射式 RGB 合束镜设计（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一反射镜，按各色规定的入射角合束。角度以光轴为参考，方向处于 xz 入射面。",
+          "values": {
+            "diameter_um": {
+              "value": 40.4,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.4 Results and discussion 首段，完整模型直径",
+              "note": "作者报告的完整反射镜模型口径，离散为 101×101 像素。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 50,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段，p.4 完整模型段",
+              "note": "三种规定入射通道共同瞄准 z=50 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.38,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段",
+              "note": "反射镜设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "height_nm": {
+              "value": 530,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2b 图注，h3",
+              "note": "TiO₂ 方柱的设计高度。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "lattice_period_nm": {
+              "value": 400,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2b 图注，p",
+              "note": "方形晶格的设计周期。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "material": {
+              "value": "TiO₂ 方柱、SiO₂ 间隔层和 Ag 反射层",
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2b，h₁、h₂、h₃",
+              "note": "SiO₂ 厚 180 nm，Ag 厚 200 nm，方柱宽度扫描 90–350 nm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "chromatic": {
+              "value": "473、532、632 nm 分别以 0°、−17°、+17° 入射，设计为同点反射聚焦",
+              "source": "dou_offaxis_pdf_2020",
+              "location": "pp.2–3 Fig. 1a、Eqs. (1)–(2)、Fig. 2a 前段",
+              "note": "同一反射镜，按各色规定的入射角合束。角度以光轴为参考，方向处于 xz 入射面。 仅验证离散谱点及各自指定的场角。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_spectral_focus_span_um": {
+              "value": 0.6,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.5 Fig. 4a–c，相邻正文列出 49.9、49.45、50.05 μm",
+              "note": "本库以 TE 模拟的三对规定波长与入射角求最大与最小轴向焦位之差，50.05 − 49.45 = 0.60 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "atlas",
+              "sample_wavelengths_nm": [
+                473,
+                532,
+                632
+              ],
+              "signed_incidence_angles_deg": [
+                0,
+                -17,
+                17
+              ],
+              "input_records": [
+                "dou2020_te_473",
+                "dou2020_te_532",
+                "dou2020_te_632"
+              ],
+              "formula": "max(simulated_focal_um) - min(simulated_focal_um)"
+            }
+          }
+        },
+        {
+          "id": "dou2020_te_473",
+          "study_id": "dou2020",
+          "specimen_id": "reflector",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · TE · 473 nm、+0°",
+          "module": "",
+          "variant": "TE · 473 nm、+0°（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一反射镜，按各色规定的入射角合束。角度以光轴为参考，方向处于 xz 入射面。",
+          "values": {
+            "diameter_um": {
+              "value": 40.4,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.4 Results and discussion 首段，完整模型直径",
+              "note": "作者报告的完整反射镜模型口径，离散为 101×101 像素。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 50,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段，p.4 完整模型段",
+              "note": "三种规定入射通道共同瞄准 z=50 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.38,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段",
+              "note": "反射镜设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 473,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4a、d、g（TE），同页上栏逐色数字",
+              "note": "作者指定的离散模型波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4a、d、g（TE），同页上栏逐色数字",
+              "note": "xz 面的有符号入射角为 +0°，此坐标显示角度的绝对值。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis",
+              "signed_angle_deg": 0
+            },
+            "polarization": {
+              "value": "TE",
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4a、d、g（TE），同页上栏逐色数字",
+              "note": "模拟入射偏振。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "TE 全波模型的轴向强度和焦面 y 向截线",
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4a、d、g（TE），同页上栏逐色数字",
+              "note": "p.4–5 描述从 CST 表面场计算远场。归一化焦斑剖面单位 a.u.，作者未定义各色截线采用相同 z 还是逐色最佳面。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_focal_um": {
+              "value": 49.9,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4a、d、g（TE），同页上栏逐色数字",
+              "note": "作者给出相应轴向焦距。图示 z 以反射镜为参考。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "position_definition": "author_reported_axial_scan"
+            },
+            "simulated_focal_offset_from_design_um": {
+              "value": -0.1,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4a、d、g（TE），同页上栏逐色数字；p.3 设计焦距",
+              "note": "本库用作者模拟焦位减 50 μm 设计焦距。正值表示焦位在更大的 z。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "atlas",
+              "formula": "simulated_focal_um - design_focal_um",
+              "reference_focal_um": 50
+            },
+            "simulated_fwhm_um": {
+              "value": 0.592,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4a、d、g（TE），同页上栏逐色数字",
+              "note": "作者模拟 y 向半高全宽 592 nm。该色理论对照为 622 nm；两种值分别列在 p.5 正文。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "direction": "y",
+              "theoretical_reference_um": 0.622
+            }
+          }
+        },
+        {
+          "id": "dou2020_tm_473",
+          "study_id": "dou2020",
+          "specimen_id": "reflector",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · TM · 473 nm、+0°",
+          "module": "",
+          "variant": "TM · 473 nm、+0°（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一反射镜，按各色规定的入射角合束。角度以光轴为参考，方向处于 xz 入射面。",
+          "values": {
+            "diameter_um": {
+              "value": 40.4,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.4 Results and discussion 首段，完整模型直径",
+              "note": "作者报告的完整反射镜模型口径，离散为 101×101 像素。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 50,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段，p.4 完整模型段",
+              "note": "三种规定入射通道共同瞄准 z=50 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.38,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段",
+              "note": "反射镜设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 473,
+              "source": "dou_offaxis_si_2020",
+              "location": "正式补件 p.S3 Fig. S3a、d、g（TM），相应图注",
+              "note": "作者指定的离散模型波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "dou_offaxis_si_2020",
+              "location": "正式补件 p.S3 Fig. S3a、d、g（TM），相应图注",
+              "note": "xz 面的有符号入射角为 +0°，此坐标显示角度的绝对值。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis",
+              "signed_angle_deg": 0
+            },
+            "polarization": {
+              "value": "TM",
+              "source": "dou_offaxis_si_2020",
+              "location": "正式补件 p.S3 Fig. S3a、d、g（TM），相应图注",
+              "note": "同一反射镜的另一种入射偏振。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "TM 轴向和横向模拟焦斑",
+              "source": "dou_offaxis_si_2020",
+              "location": "正式补件 p.S3 Fig. S3a、d、g（TM），相应图注",
+              "note": "补件仅给归一化强度图和 y 向剖面。缺该偏振逐色焦位与半高宽数表。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            }
+          }
+        },
+        {
+          "id": "dou2020_power_473",
+          "study_id": "dou2020",
+          "specimen_id": "reflector",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · 相位误差和效率 · 473 nm、+0°",
+          "module": "",
+          "variant": "相位误差和效率 · 473 nm、+0°（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一反射镜，按各色规定的入射角合束。角度以光轴为参考，方向处于 xz 入射面。",
+          "values": {
+            "wavelength_nm": {
+              "value": 473,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段",
+              "note": "作者指定的离散模型波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前的入射条件",
+              "note": "xz 面的有符号入射角为 +0°，此坐标显示角度的绝对值。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis",
+              "signed_angle_deg": 0
+            },
+            "simulated_mean_absolute_phase_error_deg": {
+              "value": 17.1,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段，第一个数；补件 p.S2 Fig. S2a",
+              "note": "各像素目标相位与实现相位的平均绝对差。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "dou_offaxis_pdf_2020",
+                "dou_offaxis_si_2020"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "原文给出模拟聚焦效率，积分边界与分母未细述",
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段",
+              "note": "该段未注明偏振或给出可复算的入射功率。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported",
+              "denominator_note": "逐色效率所在段未定义积分与功率分母。"
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 47.82,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段，473 nm",
+              "note": "按光谱顺序取正文印字百分数，积分口径、功率分母及偏振未说明。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported"
+            }
+          }
+        },
+        {
+          "id": "dou2020_dmd_473",
+          "study_id": "dou2020",
+          "specimen_id": "dmd_system",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · 三片 DMD 投影模型 · 473 nm、+0°",
+          "module": "",
+          "variant": "三片 DMD 投影模型 · 473 nm、+0°（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 5 RGB 分通道模拟图像与合成图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 473,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "pp.5–6 Fig. 5，蓝色 DMD 通道",
+              "note": "作者指定的离散模型波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "pp.2–3 Fig. 1b 和入射条件",
+              "note": "xz 面的有符号入射角为 +0°，此坐标显示角度的绝对值。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis",
+              "signed_angle_deg": 0
+            },
+            "simulated_reflected_channel_intensity_ratio": {
+              "value": 0.667,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段",
+              "note": "三路等入射功率时反射通道的相对图像强度。红通道归一为 1。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "reference_channel": "red"
+            },
+            "simulated_input_channel_intensity_ratio": {
+              "value": 1.5,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段",
+              "note": "为配平合成图像颜色而设置的入射强度。红通道归一为 1。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "reference_channel": "red"
+            }
+          }
+        },
+        {
+          "id": "dou2020_te_532",
+          "study_id": "dou2020",
+          "specimen_id": "reflector",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · TE · 532 nm、-17°",
+          "module": "",
+          "variant": "TE · 532 nm、-17°（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一反射镜，按各色规定的入射角合束。角度以光轴为参考，方向处于 xz 入射面。",
+          "values": {
+            "diameter_um": {
+              "value": 40.4,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.4 Results and discussion 首段，完整模型直径",
+              "note": "作者报告的完整反射镜模型口径，离散为 101×101 像素。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 50,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段，p.4 完整模型段",
+              "note": "三种规定入射通道共同瞄准 z=50 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.38,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段",
+              "note": "反射镜设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4b、e、h（TE），同页上栏逐色数字",
+              "note": "作者指定的离散模型波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 17,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4b、e、h（TE），同页上栏逐色数字",
+              "note": "xz 面的有符号入射角为 -17°，此坐标显示角度的绝对值。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis",
+              "signed_angle_deg": -17
+            },
+            "polarization": {
+              "value": "TE",
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4b、e、h（TE），同页上栏逐色数字",
+              "note": "模拟入射偏振。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "TE 全波模型的轴向强度和焦面 y 向截线",
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4b、e、h（TE），同页上栏逐色数字",
+              "note": "p.4–5 描述从 CST 表面场计算远场。归一化焦斑剖面单位 a.u.，作者未定义各色截线采用相同 z 还是逐色最佳面。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_focal_um": {
+              "value": 49.45,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4b、e、h（TE），同页上栏逐色数字",
+              "note": "作者给出相应轴向焦距。图示 z 以反射镜为参考。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "position_definition": "author_reported_axial_scan"
+            },
+            "simulated_focal_offset_from_design_um": {
+              "value": -0.55,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4b、e、h（TE），同页上栏逐色数字；p.3 设计焦距",
+              "note": "本库用作者模拟焦位减 50 μm 设计焦距。正值表示焦位在更大的 z。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "atlas",
+              "formula": "simulated_focal_um - design_focal_um",
+              "reference_focal_um": 50
+            },
+            "simulated_fwhm_um": {
+              "value": 0.669,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4b、e、h（TE），同页上栏逐色数字",
+              "note": "作者模拟 y 向半高全宽 669 nm。该色理论对照为 700 nm；两种值分别列在 p.5 正文。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "direction": "y",
+              "theoretical_reference_um": 0.7
+            }
+          }
+        },
+        {
+          "id": "dou2020_tm_532",
+          "study_id": "dou2020",
+          "specimen_id": "reflector",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · TM · 532 nm、-17°",
+          "module": "",
+          "variant": "TM · 532 nm、-17°（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一反射镜，按各色规定的入射角合束。角度以光轴为参考，方向处于 xz 入射面。",
+          "values": {
+            "diameter_um": {
+              "value": 40.4,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.4 Results and discussion 首段，完整模型直径",
+              "note": "作者报告的完整反射镜模型口径，离散为 101×101 像素。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 50,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段，p.4 完整模型段",
+              "note": "三种规定入射通道共同瞄准 z=50 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.38,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段",
+              "note": "反射镜设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "dou_offaxis_si_2020",
+              "location": "正式补件 p.S3 Fig. S3b、e、h（TM），相应图注",
+              "note": "作者指定的离散模型波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 17,
+              "source": "dou_offaxis_si_2020",
+              "location": "正式补件 p.S3 Fig. S3b、e、h（TM），相应图注",
+              "note": "xz 面的有符号入射角为 -17°，此坐标显示角度的绝对值。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis",
+              "signed_angle_deg": -17
+            },
+            "polarization": {
+              "value": "TM",
+              "source": "dou_offaxis_si_2020",
+              "location": "正式补件 p.S3 Fig. S3b、e、h（TM），相应图注",
+              "note": "同一反射镜的另一种入射偏振。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "TM 轴向和横向模拟焦斑",
+              "source": "dou_offaxis_si_2020",
+              "location": "正式补件 p.S3 Fig. S3b、e、h（TM），相应图注",
+              "note": "补件仅给归一化强度图和 y 向剖面。缺该偏振逐色焦位与半高宽数表。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            }
+          }
+        },
+        {
+          "id": "dou2020_power_532",
+          "study_id": "dou2020",
+          "specimen_id": "reflector",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · 相位误差和效率 · 532 nm、-17°",
+          "module": "",
+          "variant": "相位误差和效率 · 532 nm、-17°（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一反射镜，按各色规定的入射角合束。角度以光轴为参考，方向处于 xz 入射面。",
+          "values": {
+            "wavelength_nm": {
+              "value": 532,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段",
+              "note": "作者指定的离散模型波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 17,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前的入射条件",
+              "note": "xz 面的有符号入射角为 -17°，此坐标显示角度的绝对值。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis",
+              "signed_angle_deg": -17
+            },
+            "simulated_mean_absolute_phase_error_deg": {
+              "value": 23.5,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段，第二个数；补件 p.S2 Fig. S2a",
+              "note": "各像素目标相位与实现相位的平均绝对差。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "dou_offaxis_pdf_2020",
+                "dou_offaxis_si_2020"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "原文给出模拟聚焦效率，积分边界与分母未细述",
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段",
+              "note": "该段未注明偏振或给出可复算的入射功率。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported",
+              "denominator_note": "逐色效率所在段未定义积分与功率分母。"
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 52.04,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段，532 nm",
+              "note": "按光谱顺序取正文印字百分数，积分口径、功率分母及偏振未说明。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported"
+            }
+          }
+        },
+        {
+          "id": "dou2020_dmd_532",
+          "study_id": "dou2020",
+          "specimen_id": "dmd_system",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · 三片 DMD 投影模型 · 532 nm、-17°",
+          "module": "",
+          "variant": "三片 DMD 投影模型 · 532 nm、-17°（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 5 RGB 分通道模拟图像与合成图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 532,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "pp.5–6 Fig. 5，绿色 DMD 通道",
+              "note": "作者指定的离散模型波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 17,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "pp.2–3 Fig. 1b 和入射条件",
+              "note": "xz 面的有符号入射角为 -17°，此坐标显示角度的绝对值。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis",
+              "signed_angle_deg": -17
+            },
+            "simulated_reflected_channel_intensity_ratio": {
+              "value": 0.878,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段",
+              "note": "三路等入射功率时反射通道的相对图像强度。红通道归一为 1。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "reference_channel": "red"
+            },
+            "simulated_input_channel_intensity_ratio": {
+              "value": 1.138,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段",
+              "note": "为配平合成图像颜色而设置的入射强度。红通道归一为 1。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "reference_channel": "red"
+            }
+          }
+        },
+        {
+          "id": "dou2020_te_632",
+          "study_id": "dou2020",
+          "specimen_id": "reflector",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · TE · 632 nm、+17°",
+          "module": "",
+          "variant": "TE · 632 nm、+17°（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一反射镜，按各色规定的入射角合束。角度以光轴为参考，方向处于 xz 入射面。",
+          "values": {
+            "diameter_um": {
+              "value": 40.4,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.4 Results and discussion 首段，完整模型直径",
+              "note": "作者报告的完整反射镜模型口径，离散为 101×101 像素。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 50,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段，p.4 完整模型段",
+              "note": "三种规定入射通道共同瞄准 z=50 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.38,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段",
+              "note": "反射镜设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 632,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4c、f、i（TE），同页上栏逐色数字",
+              "note": "作者指定的离散模型波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 17,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4c、f、i（TE），同页上栏逐色数字",
+              "note": "xz 面的有符号入射角为 +17°，此坐标显示角度的绝对值。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis",
+              "signed_angle_deg": 17
+            },
+            "polarization": {
+              "value": "TE",
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4c、f、i（TE），同页上栏逐色数字",
+              "note": "模拟入射偏振。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "TE 全波模型的轴向强度和焦面 y 向截线",
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4c、f、i（TE），同页上栏逐色数字",
+              "note": "p.4–5 描述从 CST 表面场计算远场。归一化焦斑剖面单位 a.u.，作者未定义各色截线采用相同 z 还是逐色最佳面。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_focal_um": {
+              "value": 50.05,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4c、f、i（TE），同页上栏逐色数字",
+              "note": "作者给出相应轴向焦距。图示 z 以反射镜为参考。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "position_definition": "author_reported_axial_scan"
+            },
+            "simulated_focal_offset_from_design_um": {
+              "value": 0.05,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4c、f、i（TE），同页上栏逐色数字；p.3 设计焦距",
+              "note": "本库用作者模拟焦位减 50 μm 设计焦距。正值表示焦位在更大的 z。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "atlas",
+              "formula": "simulated_focal_um - design_focal_um",
+              "reference_focal_um": 50
+            },
+            "simulated_fwhm_um": {
+              "value": 0.73,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "期刊 PDF p.5 Fig. 4c、f、i（TE），同页上栏逐色数字",
+              "note": "作者模拟 y 向半高全宽 730 nm。该色理论对照为 831 nm；两种值分别列在 p.5 正文。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "direction": "y",
+              "theoretical_reference_um": 0.831
+            }
+          }
+        },
+        {
+          "id": "dou2020_tm_red",
+          "study_id": "dou2020",
+          "specimen_id": "reflector",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · TM · 右列 +17°（谱点标注有冲突）",
+          "module": "",
+          "variant": "TM · 右列 +17°（谱点标注有冲突）（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一反射镜，按各色规定的入射角合束。角度以光轴为参考，方向处于 xz 入射面。",
+          "values": {
+            "diameter_um": {
+              "value": 40.4,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.4 Results and discussion 首段，完整模型直径",
+              "note": "作者报告的完整反射镜模型口径，离散为 101×101 像素。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 50,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段，p.4 完整模型段",
+              "note": "三种规定入射通道共同瞄准 z=50 μm。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.38,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前设计段",
+              "note": "反射镜设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": null,
+              "source": "dou_offaxis_si_2020",
+              "location": "正式补件 p.S3 Fig. S3c、f、i（TM），相应图注",
+              "note": "S3c 图内印 532 nm，图注将右列归为 632 nm。右列波长保留冲突，缺逐色焦距、焦宽原表。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "display": "图注 632 nm，图内 532 nm",
+              "caption_wavelength_nm": 632,
+              "panel_wavelength_nm": 532
+            },
+            "simulated_incidence_deg": {
+              "value": 17,
+              "source": "dou_offaxis_si_2020",
+              "location": "正式补件 p.S3 Fig. S3c、f、i（TM），相应图注",
+              "note": "xz 面的有符号入射角为 +17°，此坐标显示角度的绝对值。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis",
+              "signed_angle_deg": 17
+            },
+            "polarization": {
+              "value": "TM",
+              "source": "dou_offaxis_si_2020",
+              "location": "正式补件 p.S3 Fig. S3c、f、i（TM），相应图注",
+              "note": "同一反射镜的另一种入射偏振。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "psf_protocol": {
+              "value": "TM 轴向和横向模拟焦斑",
+              "source": "dou_offaxis_si_2020",
+              "location": "正式补件 p.S3 Fig. S3c、f、i（TM），相应图注",
+              "note": "S3c 图内印 532 nm，图注将右列归为 632 nm。右列波长保留冲突，缺逐色焦距、焦宽原表。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            }
+          }
+        },
+        {
+          "id": "dou2020_power_632",
+          "study_id": "dou2020",
+          "specimen_id": "reflector",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · 相位误差和效率 · 632 nm、+17°",
+          "module": "",
+          "variant": "相位误差和效率 · 632 nm、+17°（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "同一反射镜，按各色规定的入射角合束。角度以光轴为参考，方向处于 xz 入射面。",
+          "values": {
+            "wavelength_nm": {
+              "value": 632,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段",
+              "note": "作者指定的离散模型波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 17,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "p.3 Fig. 2a 前的入射条件",
+              "note": "xz 面的有符号入射角为 +17°，此坐标显示角度的绝对值。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis",
+              "signed_angle_deg": 17
+            },
+            "simulated_mean_absolute_phase_error_deg": {
+              "value": 22.9,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段，第三个数；补件 p.S2 Fig. S2a",
+              "note": "各像素目标相位与实现相位的平均绝对差。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "sourceIds": [
+                "dou_offaxis_pdf_2020",
+                "dou_offaxis_si_2020"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "原文给出模拟聚焦效率，积分边界与分母未细述",
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段",
+              "note": "该段未注明偏振或给出可复算的入射功率。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported",
+              "denominator_note": "逐色效率所在段未定义积分与功率分母。"
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 51.82,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.4，Fig. 3 前相位误差与效率段，632 nm",
+              "note": "按光谱顺序取正文印字百分数，积分口径、功率分母及偏振未说明。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "denominator": "author_denominator_unreported"
+            }
+          }
+        },
+        {
+          "id": "dou2020_dmd_632",
+          "study_id": "dou2020",
+          "specimen_id": "dmd_system",
+          "achromatic_type": "discrete",
+          "model": "Dou 2020 · 三片 DMD 投影模型 · 632 nm、+17°",
+          "module": "",
+          "variant": "三片 DMD 投影模型 · 632 nm、+17°（离散 RGB 模型）",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 5 RGB 分通道模拟图像与合成图。",
+          "values": {
+            "wavelength_nm": {
+              "value": 632,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "pp.5–6 Fig. 5，红色 DMD 通道",
+              "note": "作者指定的离散模型波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 17,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "pp.2–3 Fig. 1b 和入射条件",
+              "note": "xz 面的有符号入射角为 +17°，此坐标显示角度的绝对值。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis",
+              "signed_angle_deg": 17
+            },
+            "simulated_reflected_channel_intensity_ratio": {
+              "value": 1,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段",
+              "note": "三路等入射功率时反射通道的相对图像强度。红通道归一为 1。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "reference_channel": "red"
+            },
+            "simulated_input_channel_intensity_ratio": {
+              "value": 1,
+              "source": "dou_offaxis_pdf_2020",
+              "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段",
+              "note": "为配平合成图像颜色而设置的入射强度。红通道归一为 1。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "reference_channel": "red"
             }
           }
         }
