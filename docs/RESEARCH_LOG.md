@@ -2362,3 +2362,11 @@ Dou 批次上线时，可见光视图为 62 篇、1096 条，包含已注明证�
 - 同一研究增加 4 条可见光记录。用途表增加光束聚焦模拟。三色共焦应用任务增加 1 项目标焦面说明与 3 项焦宽。Fig. 6 分色器与 Fig. 7 单波长多角度聚焦镜保存在同文对照中。可见光筛选为 64 篇、1113 条。[三色共焦任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#sample-three-color-common-focus)
 - 核完 Baranikov 的 GaP 实物、补件红通道放大设计的证据范围，并沿 Jiang 参考文献和后续引用复核实物及模拟候选。Park 可见光混合实物、Barulina 远红荧光实物和尚未过 50 引的 Jiang 四色实物继续保留在筛查记录。[筛查证据](EVIDENCE_BACKLOG.md#可见光三色成像与四波长实物引文)
 - 上批 Deng 2016 经 PR #351 合并。独立无头 Chrome 在公开站往返核对 13 条应用记录、40 次散点读数及两份来源。作者机构的出版版已核正文文本及含两表两图的三页渲染，318 个发布文件的 SHA-256 与本地构建一致。[PR 和验收](https://github.com/SelinLee/lens-evidence-atlas/pull/351) · [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47065072412)
+
+## 2026-12-03 · v0.3.176 · Lin 与 Johnson 2019 的可见光多波长设计
+
+从 Pestourie 等的后续引用找到漏收原作。Lin 与 Johnson 的题名讲优化方法，§§2–4 实际将可见光多个波长聚到共同目标面。2026-12-03 查得 OpenAlex 101 引、Crossref 84 引，按经典原作纳入。四个双层设计和一个十五层设计以同一文献编号登记，可见光筛选新增 27 条，累计 65 篇、1140 条，包含模拟。[出版版](https://doi.org/10.1364/OE.27.032445) · [OpenAlex](https://api.openalex.org/works/W2981717373) · [Crossref](https://api.crossref.org/works/10.1364/OE.27.032445)
+
+- 双层二维镜宽 140 μm、NA 0.71、共同设计焦距 70 μm。Fig. 3 和 Fig. 4 下排为同一设计。按文中顺序，全波 FDTD 给出 700、560、480 nm 聚焦效率 45%、48%、35%。焦区按距焦点三倍 FWHM 的半径积分，分母为总入射通量。Table 1 给出三色平均约 43%。Fig. 2 的约 17% 为红光两种算法对焦面强度剖面的相对误差。[器件与误差](https://arxiv.org/pdf/1906.05376#page=4) · [效率与 Table 1](https://arxiv.org/pdf/1906.05376#page=6) · [三个子域尺寸](https://arxiv.org/pdf/1906.05376#page=9)
+- 十五层宽带设计覆盖 480–700 nm。Fig. 5 的十个谱点各有归一化强度剖面和二维焦区图。§4 给出的平均聚焦效率严格大于 50%，权重及各波长效率缺失，散点图保留空值。五个设计均缺实测和逐波长独立最佳焦位。应用表将这篇列为光束聚焦模拟，三色共焦和可见光逆设计两个任务共新增 18 项结果。[§4](https://arxiv.org/pdf/1906.05376#page=8) · [Fig. 5](https://arxiv.org/pdf/1906.05376#page=10) · [应用表](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#sample-visible-focus-inverse-design)
+- 上批 Pestourie 2018 经 PR #352 发布。独立无头 Chrome 核验 4 项应用结果、14 次散点读数、作者原始 PDF 及 319 个发布文件。[PR](https://github.com/SelinLee/lens-evidence-atlas/pull/352) · [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47067868381)

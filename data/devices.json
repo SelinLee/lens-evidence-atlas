@@ -5814,6 +5814,33 @@
       "scope": "2026-12-03 查询 OpenAlex cited_by_count 为 331，Crossref is-referenced-by-count 为 284。",
       "checked_on": "2026-12-03",
       "publication_source": "pestourie_inverse_2018"
+    },
+    {
+      "id": "lin_overlap_2019",
+      "title": "Lin 与 Johnson（2019）· Overlapping domains for topology optimization of large-area metasurfaces",
+      "url": "https://doi.org/10.1364/OE.27.032445",
+      "kind": "peer_reviewed_paper",
+      "scope": "Optics Express 27, 32445–32453。§§2–4 分别比较双层 RGB 模型与十五层宽带模型。",
+      "checked_on": "2026-12-03",
+      "doi": "10.1364/oe.27.032445"
+    },
+    {
+      "id": "lin_overlap_author_2019",
+      "title": "Lin 与 Johnson · 作者稿 arXiv:1906.05376",
+      "url": "https://arxiv.org/pdf/1906.05376",
+      "kind": "publication_archive",
+      "scope": "作者稿 v2，pp.3–10、Table 1、Figs. 2–5。各焦场均为数值模拟。PDF SHA-256 76c2b040fff53b5a23c97cf1d2c538b58655911a63dcf8ec75319e239746fe91。",
+      "checked_on": "2026-12-03",
+      "publication_source": "lin_overlap_2019"
+    },
+    {
+      "id": "lin_overlap_openalex_2019",
+      "title": "Lin 与 Johnson · OpenAlex 引用记录",
+      "url": "https://api.openalex.org/works/W2981717373",
+      "kind": "repository_metadata",
+      "scope": "2026-12-03 OpenAlex 101 引、Crossref 84 引；满足经典原作条件。",
+      "checked_on": "2026-12-03",
+      "publication_source": "lin_overlap_2019"
     }
   ],
   "domains": {
@@ -261446,6 +261473,1717 @@
             }
           },
           "comparison_exclusion": "该器件只用一个设计波长比较四个入射角。"
+        },
+        {
+          "id": "lin2019overlap_lpa",
+          "study_id": "lin2019overlap",
+          "specimen_id": "lpa",
+          "model": "Lin 与 Johnson 2019 · 局部周期近似设计 · 设计与焦场比较",
+          "module": "",
+          "variant": "局部周期近似设计 · 设计与焦场比较",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=5λ₁；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "material": {
+              "value": "两层 TiO₂，每层 280 nm，层间隔 70 nm",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2，p.5 §2；p.7 Fig. 3a",
+              "note": "下层埋入二氧化硅。四种优化设置分别产生不同结构。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "Fig. 2 的黑线为 LPA 预测，彩线为全器件 FDTD。红光焦面归一化强度的 L² 相对误差约 17%。",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–d，p.5 §2 的红光焦面强度误差",
+              "note": "双层 TiO₂ 二维 RGB 镜。a=5λ₁；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。 评价面为三色共用的设计焦面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_lpa_700",
+          "study_id": "lin2019overlap",
+          "specimen_id": "lpa",
+          "model": "Lin 与 Johnson 2019 · 局部周期近似设计 · 700 nm",
+          "module": "",
+          "variant": "局部周期近似设计 · 700 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=5λ₁；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "wavelength_nm": {
+              "value": 700,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a，图注列出的波长",
+              "note": "作者指定的离散设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "设计焦面归一化横向强度剖面",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a；p.4 Fig. 2d 与 p.5 §2 的红光误差",
+              "note": "Fig. 2 的黑线为 LPA 预测，彩线为全器件 FDTD。红光焦面归一化强度的 L² 相对误差约 17%。 缺独立最佳焦位与焦宽数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_lpa_560",
+          "study_id": "lin2019overlap",
+          "specimen_id": "lpa",
+          "model": "Lin 与 Johnson 2019 · 局部周期近似设计 · 560 nm",
+          "module": "",
+          "variant": "局部周期近似设计 · 560 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=5λ₁；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "wavelength_nm": {
+              "value": 560,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2b，图注列出的波长",
+              "note": "作者指定的离散设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "设计焦面归一化横向强度剖面",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2b；p.4 Fig. 2d 与 p.5 §2 的红光误差",
+              "note": "Fig. 2 的黑线为 LPA 预测，彩线为全器件 FDTD。红光焦面归一化强度的 L² 相对误差约 17%。 缺独立最佳焦位与焦宽数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_lpa_480",
+          "study_id": "lin2019overlap",
+          "specimen_id": "lpa",
+          "model": "Lin 与 Johnson 2019 · 局部周期近似设计 · 480 nm",
+          "module": "",
+          "variant": "局部周期近似设计 · 480 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=5λ₁；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "wavelength_nm": {
+              "value": 480,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2c，图注列出的波长",
+              "note": "作者指定的离散设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "设计焦面归一化横向强度剖面",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2c；p.4 Fig. 2d 与 p.5 §2 的红光误差",
+              "note": "Fig. 2 的黑线为 LPA 预测，彩线为全器件 FDTD。红光焦面归一化强度的 L² 相对误差约 17%。 缺独立最佳焦位与焦宽数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_oda_small",
+          "study_id": "lin2019overlap",
+          "specimen_id": "oda_small",
+          "model": "Lin 与 Johnson 2019 · 小计算子域 · 设计与焦场比较",
+          "module": "",
+          "variant": "小计算子域 · 设计与焦场比较",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=λ₁，d/a=2.4；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "material": {
+              "value": "两层 TiO₂，每层 280 nm，层间隔 70 nm",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2，p.5 §2；p.7 Fig. 3a",
+              "note": "下层埋入二氧化硅。四种优化设置分别产生不同结构。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "Fig. 4 上排给出全器件的归一化焦面强度，缺逐色半高全宽与效率数表。",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 上排",
+              "note": "双层 TiO₂ 二维 RGB 镜。a=λ₁，d/a=2.4；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。 评价面为三色共用的设计焦面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_oda_small_700",
+          "study_id": "lin2019overlap",
+          "specimen_id": "oda_small",
+          "model": "Lin 与 Johnson 2019 · 小计算子域 · 700 nm",
+          "module": "",
+          "variant": "小计算子域 · 700 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=λ₁，d/a=2.4；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "wavelength_nm": {
+              "value": 700,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 上排，左列红光",
+              "note": "作者指定的离散设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "设计焦面归一化横向强度剖面",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 上排，左列红光",
+              "note": "Fig. 4 上排给出全器件的归一化焦面强度，缺逐色半高全宽与效率数表。 缺独立最佳焦位与焦宽数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_oda_small_560",
+          "study_id": "lin2019overlap",
+          "specimen_id": "oda_small",
+          "model": "Lin 与 Johnson 2019 · 小计算子域 · 560 nm",
+          "module": "",
+          "variant": "小计算子域 · 560 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=λ₁，d/a=2.4；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "wavelength_nm": {
+              "value": 560,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 上排，中列绿光",
+              "note": "作者指定的离散设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "设计焦面归一化横向强度剖面",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 上排，中列绿光",
+              "note": "Fig. 4 上排给出全器件的归一化焦面强度，缺逐色半高全宽与效率数表。 缺独立最佳焦位与焦宽数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_oda_small_480",
+          "study_id": "lin2019overlap",
+          "specimen_id": "oda_small",
+          "model": "Lin 与 Johnson 2019 · 小计算子域 · 480 nm",
+          "module": "",
+          "variant": "小计算子域 · 480 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=λ₁，d/a=2.4；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "wavelength_nm": {
+              "value": 480,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 上排，右列蓝光",
+              "note": "作者指定的离散设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "设计焦面归一化横向强度剖面",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 上排，右列蓝光",
+              "note": "Fig. 4 上排给出全器件的归一化焦面强度，缺逐色半高全宽与效率数表。 缺独立最佳焦位与焦宽数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_oda_mid",
+          "study_id": "lin2019overlap",
+          "specimen_id": "oda_mid",
+          "model": "Lin 与 Johnson 2019 · 中等计算子域 · 设计与焦场比较",
+          "module": "",
+          "variant": "中等计算子域 · 设计与焦场比较",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=5λ₁，d/a=1.8；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "material": {
+              "value": "两层 TiO₂，每层 280 nm，层间隔 70 nm",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2，p.5 §2；p.7 Fig. 3a",
+              "note": "下层埋入二氧化硅。四种优化设置分别产生不同结构。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "Fig. 4 中排给出全器件的归一化焦面强度，缺逐色半高全宽与效率数表。",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 中排",
+              "note": "双层 TiO₂ 二维 RGB 镜。a=5λ₁，d/a=1.8；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。 评价面为三色共用的设计焦面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_oda_mid_700",
+          "study_id": "lin2019overlap",
+          "specimen_id": "oda_mid",
+          "model": "Lin 与 Johnson 2019 · 中等计算子域 · 700 nm",
+          "module": "",
+          "variant": "中等计算子域 · 700 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=5λ₁，d/a=1.8；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "wavelength_nm": {
+              "value": 700,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 中排，左列红光",
+              "note": "作者指定的离散设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "设计焦面归一化横向强度剖面",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 中排，左列红光",
+              "note": "Fig. 4 中排给出全器件的归一化焦面强度，缺逐色半高全宽与效率数表。 缺独立最佳焦位与焦宽数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_oda_mid_560",
+          "study_id": "lin2019overlap",
+          "specimen_id": "oda_mid",
+          "model": "Lin 与 Johnson 2019 · 中等计算子域 · 560 nm",
+          "module": "",
+          "variant": "中等计算子域 · 560 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=5λ₁，d/a=1.8；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "wavelength_nm": {
+              "value": 560,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 中排，中列绿光",
+              "note": "作者指定的离散设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "设计焦面归一化横向强度剖面",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 中排，中列绿光",
+              "note": "Fig. 4 中排给出全器件的归一化焦面强度，缺逐色半高全宽与效率数表。 缺独立最佳焦位与焦宽数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_oda_mid_480",
+          "study_id": "lin2019overlap",
+          "specimen_id": "oda_mid",
+          "model": "Lin 与 Johnson 2019 · 中等计算子域 · 480 nm",
+          "module": "",
+          "variant": "中等计算子域 · 480 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=5λ₁，d/a=1.8；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "wavelength_nm": {
+              "value": 480,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 中排，右列蓝光",
+              "note": "作者指定的离散设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "设计焦面归一化横向强度剖面",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §3 末段及 p.9 Fig. 4 中排，右列蓝光",
+              "note": "Fig. 4 中排给出全器件的归一化焦面强度，缺逐色半高全宽与效率数表。 缺独立最佳焦位与焦宽数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_oda_large",
+          "study_id": "lin2019overlap",
+          "specimen_id": "oda_large",
+          "model": "Lin 与 Johnson 2019 · 大计算子域 · 设计与焦场比较",
+          "module": "",
+          "variant": "大计算子域 · 设计与焦场比较",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=20λ₁，d/a=1.2；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "material": {
+              "value": "两层 TiO₂，每层 280 nm，层间隔 70 nm",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2，p.5 §2；p.7 Fig. 3a",
+              "note": "下层埋入二氧化硅。四种优化设置分别产生不同结构。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "Fig. 4 下排为同一组参数。作者在三个设计波长均报告小于 1% 的旁侧背景。",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，p.7 Fig. 3a–c；Fig. 4 下排；p.8 §3 末段及 p.9 Fig. 4 下排的旁侧背景",
+              "note": "双层 TiO₂ 二维 RGB 镜。a=20λ₁，d/a=1.2；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。 评价面为三色共用的设计焦面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_spectral_efficiency_mean_pct": {
+              "value": 43,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注，Sec. 3 行",
+              "note": "原表给出约值。三色独立效率见同页正文。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "display": "约 43%",
+              "statistic": "mean",
+              "spectral_scope": "700、560、480 nm 双层 RGB 设计"
+            },
+            "efficiency_protocol": {
+              "value": "距焦点 3 × FWHM 半径内的功率除以总入射通量",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，p.7 Fig. 3a–c",
+              "note": "§3 对双层器件聚焦效率的定义。全器件用 FDTD 复核。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "incident_power_on_metalens",
+              "integration_region": "within_radius_of_three_fwhm",
+              "integration_radius_fwhm": 3
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_oda_large_700",
+          "study_id": "lin2019overlap",
+          "specimen_id": "oda_large",
+          "model": "Lin 与 Johnson 2019 · 大计算子域 · 700 nm",
+          "module": "",
+          "variant": "大计算子域 · 700 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=20λ₁，d/a=1.2；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "wavelength_nm": {
+              "value": 700,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，p.7 Fig. 3a–c；Fig. 4 下排，左列红光",
+              "note": "作者指定的离散设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "设计焦面归一化横向强度剖面",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，p.7 Fig. 3a–c；Fig. 4 下排，左列红光；p.8 §3 末段及 p.9 Fig. 4 下排的旁侧背景",
+              "note": "Fig. 4 下排为同一组参数。作者在三个设计波长均报告小于 1% 的旁侧背景。 缺独立最佳焦位与焦宽数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "efficiency_protocol": {
+              "value": "距焦点 3 × FWHM 半径内的功率除以总入射通量",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，p.7 Fig. 3a–c",
+              "note": "§3 对双层器件聚焦效率的定义。全器件用 FDTD 复核。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "incident_power_on_metalens",
+              "integration_region": "within_radius_of_three_fwhm",
+              "integration_radius_fwhm": 3
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 45,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，分别列出的第1个效率（700 nm）",
+              "note": "作者给出的全器件 FDTD 结果，焦区半径 3 FWHM，分母为总入射通量。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "incident_power_on_metalens",
+              "integration_region": "within_radius_of_three_fwhm",
+              "integration_radius_fwhm": 3
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_oda_large_560",
+          "study_id": "lin2019overlap",
+          "specimen_id": "oda_large",
+          "model": "Lin 与 Johnson 2019 · 大计算子域 · 560 nm",
+          "module": "",
+          "variant": "大计算子域 · 560 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=20λ₁，d/a=1.2；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "wavelength_nm": {
+              "value": 560,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，p.7 Fig. 3a–c；Fig. 4 下排，中列绿光",
+              "note": "作者指定的离散设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "设计焦面归一化横向强度剖面",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，p.7 Fig. 3a–c；Fig. 4 下排，中列绿光；p.8 §3 末段及 p.9 Fig. 4 下排的旁侧背景",
+              "note": "Fig. 4 下排为同一组参数。作者在三个设计波长均报告小于 1% 的旁侧背景。 缺独立最佳焦位与焦宽数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "efficiency_protocol": {
+              "value": "距焦点 3 × FWHM 半径内的功率除以总入射通量",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，p.7 Fig. 3a–c",
+              "note": "§3 对双层器件聚焦效率的定义。全器件用 FDTD 复核。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "incident_power_on_metalens",
+              "integration_region": "within_radius_of_three_fwhm",
+              "integration_radius_fwhm": 3
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 48,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，分别列出的第2个效率（560 nm）",
+              "note": "作者给出的全器件 FDTD 结果，焦区半径 3 FWHM，分母为总入射通量。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "incident_power_on_metalens",
+              "integration_region": "within_radius_of_three_fwhm",
+              "integration_radius_fwhm": 3
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_oda_large_480",
+          "study_id": "lin2019overlap",
+          "specimen_id": "oda_large",
+          "model": "Lin 与 Johnson 2019 · 大计算子域 · 480 nm",
+          "module": "",
+          "variant": "大计算子域 · 480 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "双层 TiO₂ 二维 RGB 镜。a=20λ₁，d/a=1.2；a 是基本单元宽度，d 是含重叠区域的计算子域宽度。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "design_focal_um": {
+              "value": 70,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.4 Fig. 2a–c 图注及 p.3 §2；p.6 §3 沿用 §2 的器件尺寸",
+              "note": "从模型表面到共同设计焦面的距离，Fig. 2 图注明记 100λ₁。§3 保持相同器件尺寸。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "wavelength_nm": {
+              "value": 480,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，p.7 Fig. 3a–c；Fig. 4 下排，右列蓝光",
+              "note": "作者指定的离散设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "设计焦面归一化横向强度剖面",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，p.7 Fig. 3a–c；Fig. 4 下排，右列蓝光；p.8 §3 末段及 p.9 Fig. 4 下排的旁侧背景",
+              "note": "Fig. 4 下排为同一组参数。作者在三个设计波长均报告小于 1% 的旁侧背景。 缺独立最佳焦位与焦宽数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "efficiency_protocol": {
+              "value": "距焦点 3 × FWHM 半径内的功率除以总入射通量",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，p.7 Fig. 3a–c",
+              "note": "§3 对双层器件聚焦效率的定义。全器件用 FDTD 复核。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "incident_power_on_metalens",
+              "integration_region": "within_radius_of_three_fwhm",
+              "integration_radius_fwhm": 3
+            },
+            "simulated_focusing_efficiency_pct": {
+              "value": 35,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 §3 首段，分别列出的第3个效率（480 nm）",
+              "note": "作者给出的全器件 FDTD 结果，焦区半径 3 FWHM，分母为总入射通量。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "incident_power_on_metalens",
+              "integration_region": "within_radius_of_three_fwhm",
+              "integration_radius_fwhm": 3
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_broadband",
+          "study_id": "lin2019overlap",
+          "specimen_id": "broadband",
+          "model": "Lin 与 Johnson 2019 · 十五层镜 · 宽带设计与平均效率",
+          "module": "",
+          "variant": "十五层镜 · 宽带设计与平均效率",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "十五层宽带设计，十个等间隔优化波长覆盖 480–700 nm。图中波长按作者四舍五入后的整纳米印字。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "lambda_min_nm": {
+              "value": 480,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "设计与评估波段短端。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "lambda_max_nm": {
+              "value": 700,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "设计与评估波段长端。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "material": {
+              "value": "15 层 TiO₂，每层 140 nm，以 70 nm SiO₂ 间隔",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5 图注",
+              "note": "二维宽带模拟镜。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "chromatic": {
+              "value": "十个优化谱点均给出焦面剖面和焦区图",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "图中焦区标尺 1.4 μm，未列轴向独立峰位或逐色 FWHM。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_spectral_efficiency_mean_pct": {
+              "value": null,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.8 §4 末句；p.6 Table 1，Sec. 4 行",
+              "note": "正文给出平均效率严格超过 50%。缺各波长的效率及权重。§4 未独立重述积分协议。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "display": ">50%（宽带设计平均）",
+              "bound": {
+                "operator": "gt",
+                "value": 50
+              },
+              "statistic": "mean",
+              "spectral_scope": "480–700 nm，十个等间隔设计谱点"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_bb_700",
+          "study_id": "lin2019overlap",
+          "specimen_id": "broadband",
+          "model": "Lin 与 Johnson 2019 · 十五层宽带镜 · 700 nm",
+          "module": "",
+          "variant": "十五层宽带镜 · 700 nm",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "十五层宽带设计，十个等间隔优化波长覆盖 480–700 nm。图中波长按作者四舍五入后的整纳米印字。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 700,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，上组第 1 列，λ=700 nm 的剖面与焦区图",
+              "note": "按面板印字记录，未根据等间隔描述重算谱点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "模拟归一化横向强度与焦区图",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，上组第 1 列，λ=700 nm 的剖面与焦区图",
+              "note": "横轴 r/(700 nm)，纵轴归一化强度。作者未列表给出本谱点的半高全宽、独立轴向焦位或效率。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_bb_676",
+          "study_id": "lin2019overlap",
+          "specimen_id": "broadband",
+          "model": "Lin 与 Johnson 2019 · 十五层宽带镜 · 676 nm",
+          "module": "",
+          "variant": "十五层宽带镜 · 676 nm",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "十五层宽带设计，十个等间隔优化波长覆盖 480–700 nm。图中波长按作者四舍五入后的整纳米印字。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 676,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，上组第 2 列，λ=676 nm 的剖面与焦区图",
+              "note": "按面板印字记录，未根据等间隔描述重算谱点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "模拟归一化横向强度与焦区图",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，上组第 2 列，λ=676 nm 的剖面与焦区图",
+              "note": "横轴 r/(700 nm)，纵轴归一化强度。作者未列表给出本谱点的半高全宽、独立轴向焦位或效率。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_bb_651",
+          "study_id": "lin2019overlap",
+          "specimen_id": "broadband",
+          "model": "Lin 与 Johnson 2019 · 十五层宽带镜 · 651 nm",
+          "module": "",
+          "variant": "十五层宽带镜 · 651 nm",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "十五层宽带设计，十个等间隔优化波长覆盖 480–700 nm。图中波长按作者四舍五入后的整纳米印字。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 651,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，上组第 3 列，λ=651 nm 的剖面与焦区图",
+              "note": "按面板印字记录，未根据等间隔描述重算谱点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "模拟归一化横向强度与焦区图",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，上组第 3 列，λ=651 nm 的剖面与焦区图",
+              "note": "横轴 r/(700 nm)，纵轴归一化强度。作者未列表给出本谱点的半高全宽、独立轴向焦位或效率。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_bb_627",
+          "study_id": "lin2019overlap",
+          "specimen_id": "broadband",
+          "model": "Lin 与 Johnson 2019 · 十五层宽带镜 · 627 nm",
+          "module": "",
+          "variant": "十五层宽带镜 · 627 nm",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "十五层宽带设计，十个等间隔优化波长覆盖 480–700 nm。图中波长按作者四舍五入后的整纳米印字。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 627,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，上组第 4 列，λ=627 nm 的剖面与焦区图",
+              "note": "按面板印字记录，未根据等间隔描述重算谱点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "模拟归一化横向强度与焦区图",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，上组第 4 列，λ=627 nm 的剖面与焦区图",
+              "note": "横轴 r/(700 nm)，纵轴归一化强度。作者未列表给出本谱点的半高全宽、独立轴向焦位或效率。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_bb_602",
+          "study_id": "lin2019overlap",
+          "specimen_id": "broadband",
+          "model": "Lin 与 Johnson 2019 · 十五层宽带镜 · 602 nm",
+          "module": "",
+          "variant": "十五层宽带镜 · 602 nm",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "十五层宽带设计，十个等间隔优化波长覆盖 480–700 nm。图中波长按作者四舍五入后的整纳米印字。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 602,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，上组第 5 列，λ=602 nm 的剖面与焦区图",
+              "note": "按面板印字记录，未根据等间隔描述重算谱点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "模拟归一化横向强度与焦区图",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，上组第 5 列，λ=602 nm 的剖面与焦区图",
+              "note": "横轴 r/(700 nm)，纵轴归一化强度。作者未列表给出本谱点的半高全宽、独立轴向焦位或效率。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_bb_578",
+          "study_id": "lin2019overlap",
+          "specimen_id": "broadband",
+          "model": "Lin 与 Johnson 2019 · 十五层宽带镜 · 578 nm",
+          "module": "",
+          "variant": "十五层宽带镜 · 578 nm",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "十五层宽带设计，十个等间隔优化波长覆盖 480–700 nm。图中波长按作者四舍五入后的整纳米印字。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 578,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，下组第 1 列，λ=578 nm 的剖面与焦区图",
+              "note": "按面板印字记录，未根据等间隔描述重算谱点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "模拟归一化横向强度与焦区图",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，下组第 1 列，λ=578 nm 的剖面与焦区图",
+              "note": "横轴 r/(700 nm)，纵轴归一化强度。作者未列表给出本谱点的半高全宽、独立轴向焦位或效率。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_bb_553",
+          "study_id": "lin2019overlap",
+          "specimen_id": "broadband",
+          "model": "Lin 与 Johnson 2019 · 十五层宽带镜 · 553 nm",
+          "module": "",
+          "variant": "十五层宽带镜 · 553 nm",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "十五层宽带设计，十个等间隔优化波长覆盖 480–700 nm。图中波长按作者四舍五入后的整纳米印字。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 553,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，下组第 2 列，λ=553 nm 的剖面与焦区图",
+              "note": "按面板印字记录，未根据等间隔描述重算谱点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "模拟归一化横向强度与焦区图",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，下组第 2 列，λ=553 nm 的剖面与焦区图",
+              "note": "横轴 r/(700 nm)，纵轴归一化强度。作者未列表给出本谱点的半高全宽、独立轴向焦位或效率。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_bb_529",
+          "study_id": "lin2019overlap",
+          "specimen_id": "broadband",
+          "model": "Lin 与 Johnson 2019 · 十五层宽带镜 · 529 nm",
+          "module": "",
+          "variant": "十五层宽带镜 · 529 nm",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "十五层宽带设计，十个等间隔优化波长覆盖 480–700 nm。图中波长按作者四舍五入后的整纳米印字。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 529,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，下组第 3 列，λ=529 nm 的剖面与焦区图",
+              "note": "按面板印字记录，未根据等间隔描述重算谱点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "模拟归一化横向强度与焦区图",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，下组第 3 列，λ=529 nm 的剖面与焦区图",
+              "note": "横轴 r/(700 nm)，纵轴归一化强度。作者未列表给出本谱点的半高全宽、独立轴向焦位或效率。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_bb_504",
+          "study_id": "lin2019overlap",
+          "specimen_id": "broadband",
+          "model": "Lin 与 Johnson 2019 · 十五层宽带镜 · 504 nm",
+          "module": "",
+          "variant": "十五层宽带镜 · 504 nm",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "十五层宽带设计，十个等间隔优化波长覆盖 480–700 nm。图中波长按作者四舍五入后的整纳米印字。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 504,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，下组第 4 列，λ=504 nm 的剖面与焦区图",
+              "note": "按面板印字记录，未根据等间隔描述重算谱点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "模拟归一化横向强度与焦区图",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，下组第 4 列，λ=504 nm 的剖面与焦区图",
+              "note": "横轴 r/(700 nm)，纵轴归一化强度。作者未列表给出本谱点的半高全宽、独立轴向焦位或效率。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019overlap_bb_480",
+          "study_id": "lin2019overlap",
+          "specimen_id": "broadband",
+          "model": "Lin 与 Johnson 2019 · 十五层宽带镜 · 480 nm",
+          "module": "",
+          "variant": "十五层宽带镜 · 480 nm",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "十五层宽带设计，十个等间隔优化波长覆盖 480–700 nm。图中波长按作者四舍五入后的整纳米印字。",
+          "values": {
+            "diameter_um": {
+              "value": 140,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "二维模型横向宽度。Table 1 称为 Diameter，200 个最长设计波长，每个 700 nm。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 700 nm / 1000",
+              "reference_wavelength_nm": 700
+            },
+            "na": {
+              "value": 0.71,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.6 Table 1，This work 行与表注、作者稿 p.8 §4 末段与 p.10 Fig. 5",
+              "note": "作者给出的二维设计 NA。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 480,
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，下组第 5 列，λ=480 nm 的剖面与焦区图",
+              "note": "按面板印字记录，未根据等间隔描述重算谱点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "模拟归一化横向强度与焦区图",
+              "source": "lin_overlap_author_2019",
+              "location": "作者稿 p.10 Fig. 5，下组第 5 列，λ=480 nm 的剖面与焦区图",
+              "note": "横轴 r/(700 nm)，纵轴归一化强度。作者未列表给出本谱点的半高全宽、独立轴向焦位或效率。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          }
         }
       ],
       "scope": "72 项研究、241 个器件／测量／系统配置、1143 条比较记录。可按连续波段与离散设计波长筛选。",
