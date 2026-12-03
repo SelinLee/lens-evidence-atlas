@@ -5841,6 +5841,33 @@
       "scope": "2026-12-03 OpenAlex 101 引、Crossref 84 引；满足经典原作条件。",
       "checked_on": "2026-12-03",
       "publication_source": "lin_overlap_2019"
+    },
+    {
+      "id": "lin_freeform_2019",
+      "title": "Lin 等（2019）· Topology optimization of freeform large-area metasurfaces",
+      "url": "https://doi.org/10.1364/OE.27.015765",
+      "kind": "peer_reviewed_paper",
+      "scope": "Optics Express 27, 15765–15775。§3.2 给出二维双层镜的离散 RGB 校正。",
+      "checked_on": "2026-12-03",
+      "doi": "10.1364/oe.27.015765"
+    },
+    {
+      "id": "lin_freeform_published_2019",
+      "title": "MIT 馆藏 · Lin 等 2019 期刊定稿",
+      "url": "https://dspace.mit.edu/server/api/core/bitstreams/6b82df23-5a79-417b-b8a6-eee7f1b18366/content",
+      "kind": "publication_archive",
+      "scope": "馆藏文件 oe-27-11-15765.pdf，印刷 pp.15768–15770，§§3.1–3.2 与 Fig. 3。SHA-256 237ab5d4bba5a4071912f4973f451ad92bc1c60b6d8583a293eb717f46d7afdc。",
+      "checked_on": "2026-12-03",
+      "publication_source": "lin_freeform_2019"
+    },
+    {
+      "id": "lin_freeform_openalex_2019",
+      "title": "Lin 等 2019 · OpenAlex 引用记录",
+      "url": "https://api.openalex.org/works/W2924184292",
+      "kind": "repository_metadata",
+      "scope": "2026-12-03 OpenAlex 207 引、Crossref 183 引。",
+      "checked_on": "2026-12-03",
+      "publication_source": "lin_freeform_2019"
     }
   ],
   "domains": {
@@ -13133,6 +13160,40 @@
             {
               "source": "deng_offaxis_pdf_2016",
               "location": "p.23127 Fig. 6g–l 后正文"
+            }
+          ]
+        },
+        {
+          "id": "simulated_focal_fraction_of_image_plane_pct",
+          "label": "焦区占整个像面的模拟光强积分比 (%)",
+          "definition": "同一模拟像面内，指定焦区的强度积分除以全像面强度积分。",
+          "conditions": "记录模型、谱点、焦区积分边界和全像面分母。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0,
+            "max": 100
+          },
+          "definition_refs": [
+            {
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.1 末段的聚焦效率定义与 p.15769 §3.2 末段"
+            }
+          ]
+        },
+        {
+          "id": "simulated_mean_transmittance_pct",
+          "label": "模拟平均透射效率 (%)",
+          "numeric": true,
+          "definition": "作者在指定谱点组或波段报告的器件平均透射效率。",
+          "conditions": "标明取平均的谱点或波段、透射积分与平均权重的报告情况。",
+          "axis_bounds": {
+            "min": 0,
+            "max": 100
+          },
+          "definition_refs": [
+            {
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 的平均透射效率"
             }
           ]
         }
@@ -263182,6 +263243,793 @@
               "basis": "model",
               "calculation_origin": "authors",
               "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "lin2019freeform_rgb",
+          "study_id": "lin2019freeform",
+          "specimen_id": "rgb_bilayer",
+          "model": "Lin 等 2019 · 离散 RGB 双层镜",
+          "module": "",
+          "variant": "双层结构与三色平均透射",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "二维离散三色共焦模型，按 650/540/470 nm 尺度。",
+          "values": {
+            "diameter_um": {
+              "value": 130,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模型横向口径按作者列举的红光 650 nm 换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "design_focal_um": {
+              "value": 65,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "沿光轴到共同设计焦面的距离，按示例尺度换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "na": {
+              "value": null,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 与 p.15770 Fig. 3 图注",
+              "note": "正文与图注指向同一双层 RGB 镜。作者给出的两个数值有冲突。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "display": "正文 0.71，Fig. 3 图注 0.45",
+              "body_na": 0.71,
+              "figure_caption_na": 0.45
+            },
+            "material": {
+              "value": "双层 TiO₂，上层 0.5λ₁，下层 0.2λ₁",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.2 首段与 p.15770 Fig. 3 图注",
+              "note": "上层在基底表面，下层在二氧化硅内部，λ₁ 为所选红光设计波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "共同设计焦面的三色横向强度",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，随 RGB 给出的三个 FWHM 与 p.15770 Fig. 3",
+              "note": "图中比较全波与局部周期近似的焦区。焦宽数字为正文给出的三个全镜模型结果。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_mean_transmittance_pct": {
+              "value": 71,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，随 RGB 给出的三个 FWHM 后同句",
+              "note": "作者给出三色平均透射效率约 71%，缺逐色透射效率、平均权重及单独的透射积分细节。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "statistic": "mean",
+              "spectral_scope": "三个离散 RGB 波长",
+              "display": "约 71%（三色平均透射）"
+            }
+          }
+        },
+        {
+          "id": "lin2019freeform_full_650",
+          "study_id": "lin2019freeform",
+          "specimen_id": "rgb_bilayer",
+          "model": "Lin 等 2019 · 离散 RGB 双层镜",
+          "module": "",
+          "variant": "全结构全波计算 · 650 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "同一物理设计和共同目标面，两种数值算法分别保留。",
+          "values": {
+            "diameter_um": {
+              "value": 130,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模型横向口径按作者列举的红光 650 nm 换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "design_focal_um": {
+              "value": 65,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "沿光轴到共同设计焦面的距离，按示例尺度换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "na": {
+              "value": null,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 与 p.15770 Fig. 3 图注",
+              "note": "正文与图注指向同一双层 RGB 镜。作者给出的两个数值有冲突。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "display": "正文 0.71，Fig. 3 图注 0.45",
+              "body_na": 0.71,
+              "figure_caption_na": 0.45
+            },
+            "wavelength_nm": {
+              "value": 650,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.2 首段与 p.15770 Fig. 3 图注",
+              "note": "作者明确举例采用的 RGB 设计波长，数值模型可按比例缩放。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "作者指定 y 偏振平面波正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "y 线偏振",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模拟的入射偏振。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "全结构全波计算，共同目标焦面",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，随 RGB 给出的三个 FWHM；p.15770 Fig. 3 上排",
+              "note": "正文没有列出各色独立最佳焦位或残余焦移。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "efficiency_protocol": {
+              "value": "焦区强度积分除以整个像面的强度积分",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.1 末段的聚焦效率定义与 p.15769 §3.2 末段",
+              "note": "§3.1 给出距焦点两个 FWHM 半径的积分定义，§3.2 延续聚焦效率名称并逐色报告两种算法的结果。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "integration_region": "within_radius_of_two_fwhm",
+              "integration_radius_fwhm": 2,
+              "denominator": "total_intensity_integrated_over_image_plane"
+            },
+            "simulated_focal_fraction_of_image_plane_pct": {
+              "value": 51,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 末段，六个聚焦效率，全结构全波计算序列第 1 项",
+              "note": "沿用文章的像面分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "denominator": "total_intensity_integrated_over_image_plane",
+              "integration_region": "within_radius_of_two_fwhm",
+              "integration_radius_fwhm": 2,
+              "model_method": "full"
+            },
+            "simulated_fwhm_um": {
+              "value": 0.4615,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，随 RGB 给出的三个 FWHM，第 1 项",
+              "note": "作者以本色波长为单位报告近似焦宽。物理长度按作者列举的波长换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "width_in_wavelengths": 0.71,
+              "formula": "width_in_wavelengths * wavelength_nm / 1000",
+              "direction": "transverse",
+              "display": "约 0.462 μm（0.71λ）"
+            }
+          }
+        },
+        {
+          "id": "lin2019freeform_lpa_650",
+          "study_id": "lin2019freeform",
+          "specimen_id": "rgb_bilayer",
+          "model": "Lin 等 2019 · 离散 RGB 双层镜",
+          "module": "",
+          "variant": "局部周期近似（LPA） · 650 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "同一物理设计和共同目标面，两种数值算法分别保留。",
+          "values": {
+            "diameter_um": {
+              "value": 130,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模型横向口径按作者列举的红光 650 nm 换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "design_focal_um": {
+              "value": 65,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "沿光轴到共同设计焦面的距离，按示例尺度换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "na": {
+              "value": null,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 与 p.15770 Fig. 3 图注",
+              "note": "正文与图注指向同一双层 RGB 镜。作者给出的两个数值有冲突。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "display": "正文 0.71，Fig. 3 图注 0.45",
+              "body_na": 0.71,
+              "figure_caption_na": 0.45
+            },
+            "wavelength_nm": {
+              "value": 650,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.2 首段与 p.15770 Fig. 3 图注",
+              "note": "作者明确举例采用的 RGB 设计波长，数值模型可按比例缩放。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "作者指定 y 偏振平面波正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "y 线偏振",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模拟的入射偏振。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "局部周期近似（LPA），共同目标焦面",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，随 RGB 给出的三个 FWHM；p.15770 Fig. 3 下排",
+              "note": "正文没有列出各色独立最佳焦位或残余焦移。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "efficiency_protocol": {
+              "value": "焦区强度积分除以整个像面的强度积分",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.1 末段的聚焦效率定义与 p.15769 §3.2 末段",
+              "note": "§3.1 给出距焦点两个 FWHM 半径的积分定义，§3.2 延续聚焦效率名称并逐色报告两种算法的结果。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "integration_region": "within_radius_of_two_fwhm",
+              "integration_radius_fwhm": 2,
+              "denominator": "total_intensity_integrated_over_image_plane"
+            },
+            "simulated_focal_fraction_of_image_plane_pct": {
+              "value": 78,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 末段，六个聚焦效率，局部周期近似（LPA）序列第 1 项",
+              "note": "沿用文章的像面分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "denominator": "total_intensity_integrated_over_image_plane",
+              "integration_region": "within_radius_of_two_fwhm",
+              "integration_radius_fwhm": 2,
+              "model_method": "lpa"
+            }
+          }
+        },
+        {
+          "id": "lin2019freeform_full_540",
+          "study_id": "lin2019freeform",
+          "specimen_id": "rgb_bilayer",
+          "model": "Lin 等 2019 · 离散 RGB 双层镜",
+          "module": "",
+          "variant": "全结构全波计算 · 540 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "同一物理设计和共同目标面，两种数值算法分别保留。",
+          "values": {
+            "diameter_um": {
+              "value": 130,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模型横向口径按作者列举的红光 650 nm 换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "design_focal_um": {
+              "value": 65,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "沿光轴到共同设计焦面的距离，按示例尺度换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "na": {
+              "value": null,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 与 p.15770 Fig. 3 图注",
+              "note": "正文与图注指向同一双层 RGB 镜。作者给出的两个数值有冲突。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "display": "正文 0.71，Fig. 3 图注 0.45",
+              "body_na": 0.71,
+              "figure_caption_na": 0.45
+            },
+            "wavelength_nm": {
+              "value": 540,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.2 首段与 p.15770 Fig. 3 图注",
+              "note": "作者明确举例采用的 RGB 设计波长，数值模型可按比例缩放。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "作者指定 y 偏振平面波正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "y 线偏振",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模拟的入射偏振。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "全结构全波计算，共同目标焦面",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，随 RGB 给出的三个 FWHM；p.15770 Fig. 3 上排",
+              "note": "正文没有列出各色独立最佳焦位或残余焦移。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "efficiency_protocol": {
+              "value": "焦区强度积分除以整个像面的强度积分",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.1 末段的聚焦效率定义与 p.15769 §3.2 末段",
+              "note": "§3.1 给出距焦点两个 FWHM 半径的积分定义，§3.2 延续聚焦效率名称并逐色报告两种算法的结果。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "integration_region": "within_radius_of_two_fwhm",
+              "integration_radius_fwhm": 2,
+              "denominator": "total_intensity_integrated_over_image_plane"
+            },
+            "simulated_focal_fraction_of_image_plane_pct": {
+              "value": 50,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 末段，六个聚焦效率，全结构全波计算序列第 2 项",
+              "note": "沿用文章的像面分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "denominator": "total_intensity_integrated_over_image_plane",
+              "integration_region": "within_radius_of_two_fwhm",
+              "integration_radius_fwhm": 2,
+              "model_method": "full"
+            },
+            "simulated_fwhm_um": {
+              "value": 0.3888,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，随 RGB 给出的三个 FWHM，第 2 项",
+              "note": "作者以本色波长为单位报告近似焦宽。物理长度按作者列举的波长换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "width_in_wavelengths": 0.72,
+              "formula": "width_in_wavelengths * wavelength_nm / 1000",
+              "direction": "transverse",
+              "display": "约 0.389 μm（0.72λ）"
+            }
+          }
+        },
+        {
+          "id": "lin2019freeform_lpa_540",
+          "study_id": "lin2019freeform",
+          "specimen_id": "rgb_bilayer",
+          "model": "Lin 等 2019 · 离散 RGB 双层镜",
+          "module": "",
+          "variant": "局部周期近似（LPA） · 540 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "同一物理设计和共同目标面，两种数值算法分别保留。",
+          "values": {
+            "diameter_um": {
+              "value": 130,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模型横向口径按作者列举的红光 650 nm 换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "design_focal_um": {
+              "value": 65,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "沿光轴到共同设计焦面的距离，按示例尺度换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "na": {
+              "value": null,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 与 p.15770 Fig. 3 图注",
+              "note": "正文与图注指向同一双层 RGB 镜。作者给出的两个数值有冲突。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "display": "正文 0.71，Fig. 3 图注 0.45",
+              "body_na": 0.71,
+              "figure_caption_na": 0.45
+            },
+            "wavelength_nm": {
+              "value": 540,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.2 首段与 p.15770 Fig. 3 图注",
+              "note": "作者明确举例采用的 RGB 设计波长，数值模型可按比例缩放。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "作者指定 y 偏振平面波正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "y 线偏振",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模拟的入射偏振。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "局部周期近似（LPA），共同目标焦面",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，随 RGB 给出的三个 FWHM；p.15770 Fig. 3 下排",
+              "note": "正文没有列出各色独立最佳焦位或残余焦移。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "efficiency_protocol": {
+              "value": "焦区强度积分除以整个像面的强度积分",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.1 末段的聚焦效率定义与 p.15769 §3.2 末段",
+              "note": "§3.1 给出距焦点两个 FWHM 半径的积分定义，§3.2 延续聚焦效率名称并逐色报告两种算法的结果。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "integration_region": "within_radius_of_two_fwhm",
+              "integration_radius_fwhm": 2,
+              "denominator": "total_intensity_integrated_over_image_plane"
+            },
+            "simulated_focal_fraction_of_image_plane_pct": {
+              "value": 55,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 末段，六个聚焦效率，局部周期近似（LPA）序列第 2 项",
+              "note": "沿用文章的像面分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "denominator": "total_intensity_integrated_over_image_plane",
+              "integration_region": "within_radius_of_two_fwhm",
+              "integration_radius_fwhm": 2,
+              "model_method": "lpa"
+            }
+          }
+        },
+        {
+          "id": "lin2019freeform_full_470",
+          "study_id": "lin2019freeform",
+          "specimen_id": "rgb_bilayer",
+          "model": "Lin 等 2019 · 离散 RGB 双层镜",
+          "module": "",
+          "variant": "全结构全波计算 · 470 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "同一物理设计和共同目标面，两种数值算法分别保留。",
+          "values": {
+            "diameter_um": {
+              "value": 130,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模型横向口径按作者列举的红光 650 nm 换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "design_focal_um": {
+              "value": 65,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "沿光轴到共同设计焦面的距离，按示例尺度换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "na": {
+              "value": null,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 与 p.15770 Fig. 3 图注",
+              "note": "正文与图注指向同一双层 RGB 镜。作者给出的两个数值有冲突。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "display": "正文 0.71，Fig. 3 图注 0.45",
+              "body_na": 0.71,
+              "figure_caption_na": 0.45
+            },
+            "wavelength_nm": {
+              "value": 470,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.2 首段与 p.15770 Fig. 3 图注",
+              "note": "作者明确举例采用的 RGB 设计波长，数值模型可按比例缩放。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "作者指定 y 偏振平面波正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "y 线偏振",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模拟的入射偏振。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "全结构全波计算，共同目标焦面",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，随 RGB 给出的三个 FWHM；p.15770 Fig. 3 上排",
+              "note": "正文没有列出各色独立最佳焦位或残余焦移。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "efficiency_protocol": {
+              "value": "焦区强度积分除以整个像面的强度积分",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.1 末段的聚焦效率定义与 p.15769 §3.2 末段",
+              "note": "§3.1 给出距焦点两个 FWHM 半径的积分定义，§3.2 延续聚焦效率名称并逐色报告两种算法的结果。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "integration_region": "within_radius_of_two_fwhm",
+              "integration_radius_fwhm": 2,
+              "denominator": "total_intensity_integrated_over_image_plane"
+            },
+            "simulated_focal_fraction_of_image_plane_pct": {
+              "value": 45,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 末段，六个聚焦效率，全结构全波计算序列第 3 项",
+              "note": "沿用文章的像面分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "denominator": "total_intensity_integrated_over_image_plane",
+              "integration_region": "within_radius_of_two_fwhm",
+              "integration_radius_fwhm": 2,
+              "model_method": "full"
+            },
+            "simulated_fwhm_um": {
+              "value": 0.3572,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，随 RGB 给出的三个 FWHM，第 3 项",
+              "note": "作者以本色波长为单位报告近似焦宽。物理长度按作者列举的波长换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "width_in_wavelengths": 0.76,
+              "formula": "width_in_wavelengths * wavelength_nm / 1000",
+              "direction": "transverse",
+              "display": "约 0.357 μm（0.76λ）"
+            }
+          }
+        },
+        {
+          "id": "lin2019freeform_lpa_470",
+          "study_id": "lin2019freeform",
+          "specimen_id": "rgb_bilayer",
+          "model": "Lin 等 2019 · 离散 RGB 双层镜",
+          "module": "",
+          "variant": "局部周期近似（LPA） · 470 nm",
+          "evidence_type": "study",
+          "achromatic_type": "discrete",
+          "visible_light_use": true,
+          "measurement_scope": "同一物理设计和共同目标面，两种数值算法分别保留。",
+          "values": {
+            "diameter_um": {
+              "value": 130,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模型横向口径按作者列举的红光 650 nm 换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "200 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "design_focal_um": {
+              "value": 65,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "沿光轴到共同设计焦面的距离，按示例尺度换算。",
+              "basis": "model",
+              "calculation_origin": "atlas",
+              "checked_on": "2026-12-03",
+              "formula": "100 × 650 nm / 1000",
+              "reference_wavelength_nm": 650
+            },
+            "na": {
+              "value": null,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 与 p.15770 Fig. 3 图注",
+              "note": "正文与图注指向同一双层 RGB 镜。作者给出的两个数值有冲突。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "display": "正文 0.71，Fig. 3 图注 0.45",
+              "body_na": 0.71,
+              "figure_caption_na": 0.45
+            },
+            "wavelength_nm": {
+              "value": 470,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.2 首段与 p.15770 Fig. 3 图注",
+              "note": "作者明确举例采用的 RGB 设计波长，数值模型可按比例缩放。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "作者指定 y 偏振平面波正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "polarization": {
+              "value": "y 线偏振",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，Fig. 2 后续段落",
+              "note": "二维模拟的入射偏振。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "局部周期近似（LPA），共同目标焦面",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2，随 RGB 给出的三个 FWHM；p.15770 Fig. 3 下排",
+              "note": "正文没有列出各色独立最佳焦位或残余焦移。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "efficiency_protocol": {
+              "value": "焦区强度积分除以整个像面的强度积分",
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15768 §3.1 末段的聚焦效率定义与 p.15769 §3.2 末段",
+              "note": "§3.1 给出距焦点两个 FWHM 半径的积分定义，§3.2 延续聚焦效率名称并逐色报告两种算法的结果。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "integration_region": "within_radius_of_two_fwhm",
+              "integration_radius_fwhm": 2,
+              "denominator": "total_intensity_integrated_over_image_plane"
+            },
+            "simulated_focal_fraction_of_image_plane_pct": {
+              "value": 60,
+              "source": "lin_freeform_published_2019",
+              "location": "期刊 p.15769 §3.2 末段，六个聚焦效率，局部周期近似（LPA）序列第 3 项",
+              "note": "沿用文章的像面分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "approximate": true,
+              "denominator": "total_intensity_integrated_over_image_plane",
+              "integration_region": "within_radius_of_two_fwhm",
+              "integration_radius_fwhm": 2,
+              "model_method": "lpa"
             }
           }
         }

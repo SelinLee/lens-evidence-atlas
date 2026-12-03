@@ -87,9 +87,9 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 
 `reported_axial_scan_focusing_efficiency_pct`保存作者在轴扫效率段报告的功率比，保留`statistic`、`denominator`、作者实测计算和与分母一致的`efficiency_protocol`。作者的轴向单位或参考面存疑时保留原轴和缺口。专项报告值与指定λ的单焦面效率、带均值及整套光路模型使用各自的字段。
 
-`simulated_depth_of_focus_um`和`simulated_psf_fwhm_x_um`用于模型计算，标作者归属与`psf_protocol`，分别保留`dof_criterion`和x向的`statistic`。`simulated_focusing_efficiency_pct`保存作者模拟焦区对入射总功率的比值。`simulated_aperture_power_ratio_pct`保存同孔径面积内焦面与器件面积分之比，允许两种协议各以独立行保存。百分数与`efficiency_protocol`的分母须一致。论文只称入射光能量时，保存 `incident_light_energy` 并记录具体计量光阑的缺口。
+`simulated_depth_of_focus_um`和`simulated_psf_fwhm_x_um`用于模型计算，标作者归属与`psf_protocol`，分别保留`dof_criterion`和x向的`statistic`。`simulated_focusing_efficiency_pct`保存作者模拟焦区对入射总功率的比值。`simulated_aperture_power_ratio_pct`保存同孔径面积内焦面与器件面积分之比，允许两种协议各以独立行保存。像面内焦区的强度积分占全像面积分的比例使用 `simulated_focal_fraction_of_image_plane_pct`，记录模型、焦区和像面分母。作者报告的带内平均透射效率使用 `simulated_mean_transmittance_pct`，注明波段或离散波长组、平均权重及缺失条件。百分数与`efficiency_protocol`的分母须一致。论文只称入射光能量时，保存 `incident_light_energy` 并记录具体计量光阑的缺口。
 
-`simulated_fwhm_um` 保存作者模拟横向焦斑的 FWHM。用 `basis: model`、`calculation_origin: authors` 与相应波长。方向或评价面原文未明时标 `direction: unspecified` 或 `evaluation_plane_um: null`。
+`simulated_fwhm_um` 保存作者模拟横向焦斑的 FWHM。作者直接给物理长度时使用 `basis: model` 和 `calculation_origin: authors`。作者用各色波长的倍数报告时，保留原始系数 `width_in_wavelengths`，按本行的模型波长乘系数并换算为 μm，标记 `calculation_origin: atlas` 并保留约值。方向或评价面原文未明时标 `direction: unspecified` 或 `evaluation_plane_um: null`。
 
 `simulated_phase_strehl` 和 `simulated_psf_strehl` 保存作者的模拟 Strehl。前者从相位量化误差估算峰强衰减，后者将模拟与理想衍射剖面等积分归一后比较峰强。两者要求 0–1、`basis: model`、作者计算、模拟波长、理想模型和 `psf_protocol`。剖面的积分窗已知时保留，模型与实验各用对应指标。
 
