@@ -124,7 +124,7 @@ test('each paper owns its configurations and its supplementary source IDs resolv
 
 test('visible-light filtering prioritizes the actual spectral row and keeps unknown wavelengths separate',()=>{
  const lens=atlas.domains.find(d=>d.id==='metalens'), filtered=filteredRows(lens,{visible:true,models:null});
- assert.equal(filtered.length,1072);
+ assert.equal(filtered.length,1083);
  assert.deepEqual(filtered.filter(r=>r.study_id==='lin2025' && !r.id.startsWith('lin2025_scale_')).map(r=>r.values.wavelength_nm?.value),[650,700,650,700,650,700,undefined,undefined,700,700,undefined]);
  const expansions=filtered.filter(r=>r.id.startsWith('lin2025_scale_'));
  assert.equal(expansions.length,10);

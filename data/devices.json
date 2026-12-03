@@ -5688,6 +5688,33 @@
       "scope": "2026-12-03 查询 cited_by_count 为 63，同日 Crossref is-referenced-by-count 为 56。",
       "checked_on": "2026-12-03",
       "publication_source": "mcclung_cascade_2020"
+    },
+    {
+      "id": "hu_dispersion_arxiv_2021",
+      "title": "Hu 等 · 早期作者稿（arXiv:2112.14127）",
+      "url": "https://arxiv.org/pdf/2112.14127",
+      "kind": "author_manuscript",
+      "scope": "2021-12-28 的作者稿，题名 Ultra-Broadband Dispersion-Manipulated Dielectric Metalenses by Nonlinear Dispersive Phase Compensation。核对原 PDF pp.11–15，实物图注 NA 0.083，逐色固定面拍靶。SHA-256 427831686f3c2f74e7fe41088407b3b2c6821b1a1aeaacffbd35f1976b7ea4e1。",
+      "checked_on": "2026-12-03",
+      "publication_source": "hu_asymptotic_2023"
+    },
+    {
+      "id": "hu_dispersion_rs_2022",
+      "title": "Hu 等 · 同题 Research Square 预印本与期刊 DOI 的关联",
+      "url": "https://api.crossref.org/works/10.21203/rs.3.rs-1237605/v1",
+      "kind": "repository_metadata",
+      "scope": "Crossref message.relation.is-preprint-of 指向 10.1038/s41467-023-42268-5。对应同题作者稿与期刊版归入 hu2023。两版样品身份未由作者逐片对应。",
+      "checked_on": "2026-12-03",
+      "publication_source": "hu_asymptotic_2023"
+    },
+    {
+      "id": "hu_dispersion_openalex_2023",
+      "title": "Hu 等 · OpenAlex 引用记录",
+      "url": "https://api.openalex.org/works/W4387813770",
+      "kind": "repository_metadata",
+      "scope": "2026-12-03 读取 cited_by_count 113，按经典原作路径复核。",
+      "checked_on": "2026-12-03",
+      "publication_source": "hu_asymptotic_2023"
     }
   ],
   "domains": {
@@ -12856,6 +12883,39 @@
             {
               "source": "mcclung_cascade_paper_2020",
               "location": "主文 PDF p.4 Fig. 3g 与图注，焦距对波长的两个驻点"
+            }
+          ]
+        },
+        {
+          "id": "imaging_filter_boundary_nm",
+          "label": "成像滤光片通带边界 (nm)",
+          "numeric": true,
+          "definition": "作者按入射波长描述的成像滤光片透过边界。",
+          "conditions": "记录短通或长通、光源和传感器模式。边界波长与实际照明谱点分别记录。",
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "hu_asymptotic_pdf_2023",
+              "location": "期刊 PDF p.5，Fig. 3e、f 对应的日夜滤光模式段"
+            }
+          ]
+        },
+        {
+          "id": "imaging_capture_protocol",
+          "label": "靶标 / 场景采集条件",
+          "numeric": false,
+          "definition": "拍摄的目标、共轭面约束和探测器工作方式。",
+          "conditions": "注明图号、目标或场景、固定像面或逐色调焦。单列有原始定量依据的对比度和空间频率。",
+          "definition_refs": [
+            {
+              "source": "hu_asymptotic_pdf_2023",
+              "location": "期刊 PDF pp.5–6 Fig. 3b、d–f"
+            },
+            {
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 pp.14–15 Fig. 4b、d"
             }
           ]
         }
@@ -94645,7 +94705,9 @@
               "checked_on": "2026-11-15",
               "display": "作者实测计算SR仅曲线",
               "calculation_origin": "authors"
-            }
+            },
+            "imaging_capture_protocol": {"value": "USAF 1951 G5E5、G5E6；作者给出逐色图像，期刊版及补件 §10 未明确这组图换色时是否调焦。", "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3b，从左第 1 列，上方 420 nm；p.5 拍靶段及 p.6 图注", "note": "G5E5、G5E6 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。", "basis": "measured", "checked_on": "2026-12-03", "target_elements": "G5E5、G5E6", "image_plane_policy": "unreported"},
+            "illumination_bandwidth_nm": {"value": 20, "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3b，从左第 1 列，上方 420 nm；p.5 拍靶段及 p.6 图注", "note": "拍靶使用非相干照明，带宽判据与谱形未列。", "basis": "reported_configuration", "checked_on": "2026-12-03", "measurement": "USAF 1951 imaging"}
           }
         },
         {
@@ -94855,7 +94917,9 @@
               "checked_on": "2026-11-15",
               "display": "作者实测计算SR仅曲线",
               "calculation_origin": "authors"
-            }
+            },
+            "imaging_capture_protocol": {"value": "USAF 1951 G5E5、G5E6；作者给出逐色图像，期刊版及补件 §10 未明确这组图换色时是否调焦。", "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3b，从左第 2 列，上方 450 nm；p.5 拍靶段及 p.6 图注", "note": "G5E5、G5E6 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。", "basis": "measured", "checked_on": "2026-12-03", "target_elements": "G5E5、G5E6", "image_plane_policy": "unreported"},
+            "illumination_bandwidth_nm": {"value": 20, "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3b，从左第 2 列，上方 450 nm；p.5 拍靶段及 p.6 图注", "note": "拍靶使用非相干照明，带宽判据与谱形未列。", "basis": "reported_configuration", "checked_on": "2026-12-03", "measurement": "USAF 1951 imaging"}
           }
         },
         {
@@ -95065,7 +95129,9 @@
               "checked_on": "2026-11-15",
               "display": "作者实测计算SR仅曲线",
               "calculation_origin": "authors"
-            }
+            },
+            "imaging_capture_protocol": {"value": "USAF 1951 G5E5、G5E6；作者给出逐色图像，期刊版及补件 §10 未明确这组图换色时是否调焦。", "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3b，从左第 3 列，上方 500 nm；p.5 拍靶段及 p.6 图注", "note": "G5E5、G5E6 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。", "basis": "measured", "checked_on": "2026-12-03", "target_elements": "G5E5、G5E6", "image_plane_policy": "unreported"},
+            "illumination_bandwidth_nm": {"value": 20, "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3b，从左第 3 列，上方 500 nm；p.5 拍靶段及 p.6 图注", "note": "拍靶使用非相干照明，带宽判据与谱形未列。", "basis": "reported_configuration", "checked_on": "2026-12-03", "measurement": "USAF 1951 imaging"}
           }
         },
         {
@@ -95275,7 +95341,9 @@
               "checked_on": "2026-11-15",
               "display": "作者实测计算SR仅曲线",
               "calculation_origin": "authors"
-            }
+            },
+            "imaging_capture_protocol": {"value": "USAF 1951 G5E5、G5E6；作者给出逐色图像，期刊版及补件 §10 未明确这组图换色时是否调焦。", "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3b，从左第 4 列，上方 550 nm；p.5 拍靶段及 p.6 图注", "note": "G5E5、G5E6 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。", "basis": "measured", "checked_on": "2026-12-03", "target_elements": "G5E5、G5E6", "image_plane_policy": "unreported"},
+            "illumination_bandwidth_nm": {"value": 20, "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3b，从左第 4 列，上方 550 nm；p.5 拍靶段及 p.6 图注", "note": "拍靶使用非相干照明，带宽判据与谱形未列。", "basis": "reported_configuration", "checked_on": "2026-12-03", "measurement": "USAF 1951 imaging"}
           }
         },
         {
@@ -95485,7 +95553,9 @@
               "checked_on": "2026-11-15",
               "display": "作者实测计算SR仅曲线",
               "calculation_origin": "authors"
-            }
+            },
+            "imaging_capture_protocol": {"value": "USAF 1951 G5E5、G5E6；作者给出逐色图像，期刊版及补件 §10 未明确这组图换色时是否调焦。", "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3b，从左第 5 列，上方 600 nm；p.5 拍靶段及 p.6 图注", "note": "G5E5、G5E6 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。", "basis": "measured", "checked_on": "2026-12-03", "target_elements": "G5E5、G5E6", "image_plane_policy": "unreported"},
+            "illumination_bandwidth_nm": {"value": 20, "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3b，从左第 5 列，上方 600 nm；p.5 拍靶段及 p.6 图注", "note": "拍靶使用非相干照明，带宽判据与谱形未列。", "basis": "reported_configuration", "checked_on": "2026-12-03", "measurement": "USAF 1951 imaging"}
           }
         },
         {
@@ -95695,7 +95765,9 @@
               "checked_on": "2026-11-15",
               "display": "作者实测计算SR仅曲线",
               "calculation_origin": "authors"
-            }
+            },
+            "imaging_capture_protocol": {"value": "USAF 1951 G5E5、G5E6；作者给出逐色图像，期刊版及补件 §10 未明确这组图换色时是否调焦。", "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3b，从左第 6 列，上方 650 nm；p.5 拍靶段及 p.6 图注", "note": "G5E5、G5E6 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。", "basis": "measured", "checked_on": "2026-12-03", "target_elements": "G5E5、G5E6", "image_plane_policy": "unreported"},
+            "illumination_bandwidth_nm": {"value": 20, "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3b，从左第 6 列，上方 650 nm；p.5 拍靶段及 p.6 图注", "note": "拍靶使用非相干照明，带宽判据与谱形未列。", "basis": "reported_configuration", "checked_on": "2026-12-03", "measurement": "USAF 1951 imaging"}
           }
         },
         {
@@ -95905,7 +95977,9 @@
               "checked_on": "2026-11-15",
               "display": "作者实测计算SR仅曲线",
               "calculation_origin": "authors"
-            }
+            },
+            "imaging_capture_protocol": {"value": "USAF 1951 G5E5、G5E6；作者给出逐色图像，期刊版及补件 §10 未明确这组图换色时是否调焦。", "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3d，从左第 1 列，上方 700 nm；p.5 拍靶段及 p.6 图注", "note": "G5E5、G5E6 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。", "basis": "measured", "checked_on": "2026-12-03", "target_elements": "G5E5、G5E6", "image_plane_policy": "unreported"},
+            "illumination_bandwidth_nm": {"value": 20, "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3d，从左第 1 列，上方 700 nm；p.5 拍靶段及 p.6 图注", "note": "拍靶使用非相干照明，带宽判据与谱形未列。", "basis": "reported_configuration", "checked_on": "2026-12-03", "measurement": "USAF 1951 imaging"}
           }
         },
         {
@@ -96115,7 +96189,9 @@
               "checked_on": "2026-11-15",
               "display": "作者实测计算SR仅曲线",
               "calculation_origin": "authors"
-            }
+            },
+            "imaging_capture_protocol": {"value": "USAF 1951 G5E5、G5E6；作者给出逐色图像，期刊版及补件 §10 未明确这组图换色时是否调焦。", "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3d，从左第 2 列，上方 750 nm；p.5 拍靶段及 p.6 图注", "note": "G5E5、G5E6 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。", "basis": "measured", "checked_on": "2026-12-03", "target_elements": "G5E5、G5E6", "image_plane_policy": "unreported"},
+            "illumination_bandwidth_nm": {"value": 20, "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3d，从左第 2 列，上方 750 nm；p.5 拍靶段及 p.6 图注", "note": "拍靶使用非相干照明，带宽判据与谱形未列。", "basis": "reported_configuration", "checked_on": "2026-12-03", "measurement": "USAF 1951 imaging"}
           }
         },
         {
@@ -96325,7 +96401,9 @@
               "checked_on": "2026-11-15",
               "display": "作者实测计算SR仅曲线",
               "calculation_origin": "authors"
-            }
+            },
+            "imaging_capture_protocol": {"value": "USAF 1951 G5E5、G5E6；作者给出逐色图像，期刊版及补件 §10 未明确这组图换色时是否调焦。", "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3d，从左第 3 列，上方 800 nm；p.5 拍靶段及 p.6 图注", "note": "G5E5、G5E6 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。", "basis": "measured", "checked_on": "2026-12-03", "target_elements": "G5E5、G5E6", "image_plane_policy": "unreported"},
+            "illumination_bandwidth_nm": {"value": 20, "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3d，从左第 3 列，上方 800 nm；p.5 拍靶段及 p.6 图注", "note": "拍靶使用非相干照明，带宽判据与谱形未列。", "basis": "reported_configuration", "checked_on": "2026-12-03", "measurement": "USAF 1951 imaging"}
           }
         },
         {
@@ -96535,7 +96613,9 @@
               "checked_on": "2026-11-15",
               "display": "作者实测计算SR仅曲线",
               "calculation_origin": "authors"
-            }
+            },
+            "imaging_capture_protocol": {"value": "USAF 1951 G5E5、G5E6；作者给出逐色图像，期刊版及补件 §10 未明确这组图换色时是否调焦。", "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3d，从左第 4 列，上方 850 nm；p.5 拍靶段及 p.6 图注", "note": "G5E5、G5E6 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。", "basis": "measured", "checked_on": "2026-12-03", "target_elements": "G5E5、G5E6", "image_plane_policy": "unreported"},
+            "illumination_bandwidth_nm": {"value": 20, "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3d，从左第 4 列，上方 850 nm；p.5 拍靶段及 p.6 图注", "note": "拍靶使用非相干照明，带宽判据与谱形未列。", "basis": "reported_configuration", "checked_on": "2026-12-03", "measurement": "USAF 1951 imaging"}
           }
         },
         {
@@ -96745,7 +96825,9 @@
               "checked_on": "2026-11-15",
               "display": "作者实测计算SR仅曲线",
               "calculation_origin": "authors"
-            }
+            },
+            "imaging_capture_protocol": {"value": "USAF 1951 G5E5、G5E6；作者给出逐色图像，期刊版及补件 §10 未明确这组图换色时是否调焦。", "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3d，从左第 5 列，上方 900 nm；p.5 拍靶段及 p.6 图注", "note": "G5E5、G5E6 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。", "basis": "measured", "checked_on": "2026-12-03", "target_elements": "G5E5、G5E6", "image_plane_policy": "unreported"},
+            "illumination_bandwidth_nm": {"value": 20, "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3d，从左第 5 列，上方 900 nm；p.5 拍靶段及 p.6 图注", "note": "拍靶使用非相干照明，带宽判据与谱形未列。", "basis": "reported_configuration", "checked_on": "2026-12-03", "measurement": "USAF 1951 imaging"}
           }
         },
         {
@@ -96955,7 +97037,9 @@
               "checked_on": "2026-11-15",
               "display": "作者实测计算SR仅曲线",
               "calculation_origin": "authors"
-            }
+            },
+            "imaging_capture_protocol": {"value": "USAF 1951 G5E5、G5E6；作者给出逐色图像，期刊版及补件 §10 未明确这组图换色时是否调焦。", "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3d，从左第 6 列，上方 1000 nm；p.5 拍靶段及 p.6 图注", "note": "G5E5、G5E6 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。", "basis": "measured", "checked_on": "2026-12-03", "target_elements": "G5E5、G5E6", "image_plane_policy": "unreported"},
+            "illumination_bandwidth_nm": {"value": 20, "source": "hu_asymptotic_pdf_2023", "location": "期刊 PDF p.6 Fig. 3d，从左第 6 列，上方 1000 nm；p.5 拍靶段及 p.6 图注", "note": "拍靶使用非相干照明，带宽判据与谱形未列。", "basis": "reported_configuration", "checked_on": "2026-12-03", "measurement": "USAF 1951 imaging"}
           }
         },
         {
@@ -257679,6 +257763,968 @@
             }
           },
           "comparison_exclusion": "作者用于比较色散的单层模型；本配置未作跨波长光学校正。"
+        },
+        {
+          "id": "hu2023_preprint_summary",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 非线性匹配镜",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 非线性匹配镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "diameter_um": {
+              "value": 50,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "作者给设计半径 25 μm。直径按 2×25 μm 换算。此为设计口径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "origin": "design_radius",
+              "original_radius_um": 25
+            },
+            "efficiency_protocol": {
+              "value": "焦面 3×FWHM 范围内强度 / 整个焦面强度",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3f，p.13 末部效率定义",
+              "note": "作者沿焦面归一化，未指明 3×FWHM 是半径还是直径。分母与正式补件 Fig. S16 的入射光强定义不同。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "denominator": "whole_intensity_at_focus_plane",
+              "integration_geometry": null
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d–e",
+              "note": "d 中 z 轴 0–800 μm，e 中纵轴 Focal length (μm)。e、f 的波长轴印为 μm，与 d 的 nm 谱点标注不一致。没有逐色峰位数表。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "chromatic": {
+              "value": "设计范围 400–1000 nm，轴向强度图自 420 nm 起",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF pp.11–14，Figs. 2–4",
+              "note": "Fig. 4 的横向焦斑和标靶第一列印作 400 nm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_400",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 400 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 400 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "横向焦斑、归一化强度剖面",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4a，从左第 1 列，400 nm",
+              "note": "图中归一剖面纵轴为任意单位。公开稿未给原始二维数组、物方采样尺度或逐色 FWHM 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951 G5E2；物面和像面在整组波长固定，绝对坐标未给。",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4b，从左第 1 列，上方 400 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "G5E2 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03",
+              "target_elements": "G5E2",
+              "image_plane_policy": "fixed_across_wavelengths"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 20,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4b，从左第 1 列，上方 400 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "拍靶使用非相干照明，带宽判据与谱形未列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "measurement": "USAF 1951 imaging"
+            },
+            "wavelength_nm": {
+              "value": 400,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4a，从左第 1 列，400 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_420",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 420 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 420 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 1 行，420 nm 及同页 e",
+              "note": "有实测轴向强度图和焦距曲线，逐色峰位及参考焦差没有表格。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "wavelength_nm": {
+              "value": 420,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 1 行，420 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_450",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 450 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 450 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 2 行，450 nm 及同页 e",
+              "note": "有实测轴向强度图和焦距曲线，逐色峰位及参考焦差没有表格。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "横向焦斑、归一化强度剖面",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4a，从左第 2 列，450 nm",
+              "note": "图中归一剖面纵轴为任意单位。公开稿未给原始二维数组、物方采样尺度或逐色 FWHM 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951 G5E2；物面和像面在整组波长固定，绝对坐标未给。",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4b，从左第 2 列，上方 450 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "G5E2 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03",
+              "target_elements": "G5E2",
+              "image_plane_policy": "fixed_across_wavelengths"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 20,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4b，从左第 2 列，上方 450 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "拍靶使用非相干照明，带宽判据与谱形未列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "measurement": "USAF 1951 imaging"
+            },
+            "wavelength_nm": {
+              "value": 450,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 2 行，450 nm；早期稿 PDF p.14 Fig. 4a，从左第 2 列，450 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_500",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 500 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 500 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 3 行，500 nm 及同页 e",
+              "note": "有实测轴向强度图和焦距曲线，逐色峰位及参考焦差没有表格。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "横向焦斑、归一化强度剖面",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4a，从左第 3 列，500 nm",
+              "note": "图中归一剖面纵轴为任意单位。公开稿未给原始二维数组、物方采样尺度或逐色 FWHM 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951 G5E2；物面和像面在整组波长固定，绝对坐标未给。",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4b，从左第 3 列，上方 500 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "G5E2 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03",
+              "target_elements": "G5E2",
+              "image_plane_policy": "fixed_across_wavelengths"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 20,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4b，从左第 3 列，上方 500 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "拍靶使用非相干照明，带宽判据与谱形未列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "measurement": "USAF 1951 imaging"
+            },
+            "wavelength_nm": {
+              "value": 500,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 3 行，500 nm；早期稿 PDF p.14 Fig. 4a，从左第 3 列，500 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_550",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 550 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 550 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 4 行，550 nm 及同页 e",
+              "note": "有实测轴向强度图和焦距曲线，逐色峰位及参考焦差没有表格。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "横向焦斑、归一化强度剖面",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4a，从左第 4 列，550 nm",
+              "note": "图中归一剖面纵轴为任意单位。公开稿未给原始二维数组、物方采样尺度或逐色 FWHM 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951 G5E2；物面和像面在整组波长固定，绝对坐标未给。",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4b，从左第 4 列，上方 550 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "G5E2 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03",
+              "target_elements": "G5E2",
+              "image_plane_policy": "fixed_across_wavelengths"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 20,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4b，从左第 4 列，上方 550 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "拍靶使用非相干照明，带宽判据与谱形未列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "measurement": "USAF 1951 imaging"
+            },
+            "wavelength_nm": {
+              "value": 550,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 4 行，550 nm；早期稿 PDF p.14 Fig. 4a，从左第 4 列，550 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_600",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 600 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 600 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 5 行，600 nm 及同页 e",
+              "note": "有实测轴向强度图和焦距曲线，逐色峰位及参考焦差没有表格。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "横向焦斑、归一化强度剖面",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4a，从左第 5 列，600 nm",
+              "note": "图中归一剖面纵轴为任意单位。公开稿未给原始二维数组、物方采样尺度或逐色 FWHM 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951 G5E2；物面和像面在整组波长固定，绝对坐标未给。",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4b，从左第 5 列，上方 600 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "G5E2 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03",
+              "target_elements": "G5E2",
+              "image_plane_policy": "fixed_across_wavelengths"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 20,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4b，从左第 5 列，上方 600 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "拍靶使用非相干照明，带宽判据与谱形未列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "measurement": "USAF 1951 imaging"
+            },
+            "wavelength_nm": {
+              "value": 600,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 5 行，600 nm；早期稿 PDF p.14 Fig. 4a，从左第 5 列，600 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_650",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 650 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 650 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 6 行，650 nm 及同页 e",
+              "note": "有实测轴向强度图和焦距曲线，逐色峰位及参考焦差没有表格。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "横向焦斑、归一化强度剖面",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4a，从左第 6 列，650 nm",
+              "note": "图中归一剖面纵轴为任意单位。公开稿未给原始二维数组、物方采样尺度或逐色 FWHM 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951 G5E2；物面和像面在整组波长固定，绝对坐标未给。",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4b，从左第 6 列，上方 650 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "G5E2 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03",
+              "target_elements": "G5E2",
+              "image_plane_policy": "fixed_across_wavelengths"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 20,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4b，从左第 6 列，上方 650 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "拍靶使用非相干照明，带宽判据与谱形未列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "measurement": "USAF 1951 imaging"
+            },
+            "wavelength_nm": {
+              "value": 650,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 6 行，650 nm；早期稿 PDF p.14 Fig. 4a，从左第 6 列，650 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_700",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 700 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 700 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 7 行，700 nm 及同页 e",
+              "note": "有实测轴向强度图和焦距曲线，逐色峰位及参考焦差没有表格。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "横向焦斑、归一化强度剖面",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4c，从左第 1 列，700 nm",
+              "note": "图中归一剖面纵轴为任意单位。公开稿未给原始二维数组、物方采样尺度或逐色 FWHM 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951 G5E2；物面和像面在整组波长固定，绝对坐标未给。",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4d，从左第 1 列，上方 700 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "G5E2 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03",
+              "target_elements": "G5E2",
+              "image_plane_policy": "fixed_across_wavelengths"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 20,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4d，从左第 1 列，上方 700 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "拍靶使用非相干照明，带宽判据与谱形未列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "measurement": "USAF 1951 imaging"
+            },
+            "wavelength_nm": {
+              "value": 700,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 7 行，700 nm；早期稿 PDF p.14 Fig. 4c，从左第 1 列，700 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_750",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 750 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 750 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 8 行，750 nm 及同页 e",
+              "note": "有实测轴向强度图和焦距曲线，逐色峰位及参考焦差没有表格。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "横向焦斑、归一化强度剖面",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4c，从左第 2 列，750 nm",
+              "note": "图中归一剖面纵轴为任意单位。公开稿未给原始二维数组、物方采样尺度或逐色 FWHM 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951 G5E2；物面和像面在整组波长固定，绝对坐标未给。",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4d，从左第 2 列，上方 750 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "G5E2 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03",
+              "target_elements": "G5E2",
+              "image_plane_policy": "fixed_across_wavelengths"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 20,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4d，从左第 2 列，上方 750 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "拍靶使用非相干照明，带宽判据与谱形未列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "measurement": "USAF 1951 imaging"
+            },
+            "wavelength_nm": {
+              "value": 750,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 8 行，750 nm；早期稿 PDF p.14 Fig. 4c，从左第 2 列，750 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_800",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 800 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 800 nm",
+          "evidence_type": "study",
+          "visible_light_use": false,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 9 行，800 nm 及同页 e",
+              "note": "有实测轴向强度图和焦距曲线，逐色峰位及参考焦差没有表格。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "横向焦斑、归一化强度剖面",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4c，从左第 3 列，800 nm",
+              "note": "图中归一剖面纵轴为任意单位。公开稿未给原始二维数组、物方采样尺度或逐色 FWHM 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951 G5E2；物面和像面在整组波长固定，绝对坐标未给。",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4d，从左第 3 列，上方 800 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "G5E2 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03",
+              "target_elements": "G5E2",
+              "image_plane_policy": "fixed_across_wavelengths"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 20,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4d，从左第 3 列，上方 800 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "拍靶使用非相干照明，带宽判据与谱形未列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "measurement": "USAF 1951 imaging"
+            },
+            "wavelength_nm": {
+              "value": 800,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 9 行，800 nm；早期稿 PDF p.14 Fig. 4c，从左第 3 列，800 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_850",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 850 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 850 nm",
+          "evidence_type": "study",
+          "visible_light_use": false,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 10 行，850 nm 及同页 e",
+              "note": "有实测轴向强度图和焦距曲线，逐色峰位及参考焦差没有表格。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "横向焦斑、归一化强度剖面",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4c，从左第 4 列，850 nm",
+              "note": "图中归一剖面纵轴为任意单位。公开稿未给原始二维数组、物方采样尺度或逐色 FWHM 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951 G5E2；物面和像面在整组波长固定，绝对坐标未给。",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4d，从左第 4 列，上方 850 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "G5E2 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03",
+              "target_elements": "G5E2",
+              "image_plane_policy": "fixed_across_wavelengths"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 20,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4d，从左第 4 列，上方 850 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "拍靶使用非相干照明，带宽判据与谱形未列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "measurement": "USAF 1951 imaging"
+            },
+            "wavelength_nm": {
+              "value": 850,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 10 行，850 nm；早期稿 PDF p.14 Fig. 4c，从左第 4 列，850 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_900",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 900 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 900 nm",
+          "evidence_type": "study",
+          "visible_light_use": false,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 11 行，900 nm 及同页 e",
+              "note": "有实测轴向强度图和焦距曲线，逐色峰位及参考焦差没有表格。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "横向焦斑、归一化强度剖面",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4c，从左第 5 列，900 nm",
+              "note": "图中归一剖面纵轴为任意单位。公开稿未给原始二维数组、物方采样尺度或逐色 FWHM 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951 G5E2；物面和像面在整组波长固定，绝对坐标未给。",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4d，从左第 5 列，上方 900 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "G5E2 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03",
+              "target_elements": "G5E2",
+              "image_plane_policy": "fixed_across_wavelengths"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 20,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4d，从左第 5 列，上方 900 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "拍靶使用非相干照明，带宽判据与谱形未列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "measurement": "USAF 1951 imaging"
+            },
+            "wavelength_nm": {
+              "value": 900,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 11 行，900 nm；早期稿 PDF p.14 Fig. 4c，从左第 5 列，900 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_preprint_1000",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 早期稿 · NA 0.083 · 1000 nm",
+          "study_id": "hu2023",
+          "specimen_id": "preprint_na0083",
+          "module": "",
+          "variant": "早期稿 · NA 0.083 · 1000 nm",
+          "evidence_type": "study",
+          "visible_light_use": false,
+          "measurement_scope": "采用早期稿的 NA 和图号，作者未给跨版本样品编号。",
+          "values": {
+            "na": {
+              "value": 0.083,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.11 Fig. 2d–e 后的设计段，p.12 Fig. 3a–c 实物图注，p.13 首段",
+              "note": "此数值是作者对早期版本实制消色差镜的标注，期刊版对应图注写 0.164。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 12 行，1000 nm 及同页 e",
+              "note": "有实测轴向强度图和焦距曲线，逐色峰位及参考焦差没有表格。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "横向焦斑、归一化强度剖面",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4c，从左第 6 列，1000 nm",
+              "note": "图中归一剖面纵轴为任意单位。公开稿未给原始二维数组、物方采样尺度或逐色 FWHM 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951 G5E2；物面和像面在整组波长固定，绝对坐标未给。",
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4d，从左第 6 列，上方 1000 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "G5E2 是作者拍摄的组元。缺逐色对比度、极限组元判据和 MTF 数表。",
+              "basis": "measured",
+              "checked_on": "2026-12-03",
+              "target_elements": "G5E2",
+              "image_plane_policy": "fixed_across_wavelengths"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 20,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.14 Fig. 4d，从左第 6 列，上方 1000 nm；pp.14–15 图注与 p.14 拍靶段",
+              "note": "拍靶使用非相干照明，带宽判据与谱形未列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "measurement": "USAF 1951 imaging"
+            },
+            "wavelength_nm": {
+              "value": 1000,
+              "source": "hu_dispersion_arxiv_2021",
+              "location": "早期稿 PDF p.12 Fig. 3d 最右列，自上而下第 12 行，1000 nm；早期稿 PDF p.14 Fig. 4c，从左第 6 列，1000 nm",
+              "note": "图中标注的实测谱点。400 nm 仅见于 Fig. 4，420 nm 仅见于 Fig. 3d。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_cmos_day",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 日间彩色拍摄",
+          "study_id": "hu2023",
+          "specimen_id": "asymptotic_cmos",
+          "module": "",
+          "variant": "日间彩色拍摄",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "Fig. 3e–f 日夜场景，绝对像距与放大率未列。",
+          "values": {
+            "na": {
+              "value": 0.164,
+              "source": "hu_asymptotic_pdf_2023",
+              "location": "期刊 PDF p.6 Fig. 3 图注、p.5 日夜相机段",
+              "note": "同一渐近匹配镜与 CMOS 组成日夜成像系统。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_filter_boundary_nm": {
+              "value": 650,
+              "source": "hu_asymptotic_pdf_2023",
+              "location": "期刊 PDF p.5，日夜模式段；p.6 Fig. 3e 及插图",
+              "note": "作者描述滤光片允许 λ < 650 nm 通过。未给边缘滚降、透过率曲线或光源谱。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "filter_type": "short_pass"
+            },
+            "illumination": {
+              "value": "日间彩色拍摄",
+              "source": "hu_asymptotic_pdf_2023",
+              "location": "期刊 PDF p.5，日夜模式段；p.6 Fig. 3e 及插图",
+              "note": "透镜和 CMOS 的位置在模式切换时保持不变。400–1000 nm 为作者给出的传感器响应范围。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "同一超透镜和 CMOS，切换滤光片",
+              "source": "hu_asymptotic_pdf_2023",
+              "location": "期刊 PDF p.5，日夜模式段；p.6 Fig. 3e 及插图",
+              "note": "缺同一物体的逐色配准量、SNR、系统 MTF 和曝光设置。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            }
+          }
+        },
+        {
+          "id": "hu2023_cmos_night",
+          "achromatic_type": "continuous",
+          "model": "Hu 等 · 红外补光，CMOS 黑白模式",
+          "study_id": "hu2023",
+          "specimen_id": "asymptotic_cmos",
+          "module": "",
+          "variant": "红外补光，CMOS 黑白模式",
+          "evidence_type": "study",
+          "visible_light_use": false,
+          "measurement_scope": "Fig. 3e–f 日夜场景，绝对像距与放大率未列。",
+          "values": {
+            "na": {
+              "value": 0.164,
+              "source": "hu_asymptotic_pdf_2023",
+              "location": "期刊 PDF p.6 Fig. 3 图注、p.5 日夜相机段",
+              "note": "同一渐近匹配镜与 CMOS 组成日夜成像系统。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_filter_boundary_nm": {
+              "value": 650,
+              "source": "hu_asymptotic_pdf_2023",
+              "location": "期刊 PDF p.5，日夜模式段；p.6 Fig. 3f 及插图",
+              "note": "作者描述滤光片允许 λ > 650 nm 通过。未给边缘滚降、透过率曲线或光源谱。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03",
+              "filter_type": "long_pass"
+            },
+            "illumination": {
+              "value": "红外补光，CMOS 黑白模式",
+              "source": "hu_asymptotic_pdf_2023",
+              "location": "期刊 PDF p.5，日夜模式段；p.6 Fig. 3f 及插图",
+              "note": "透镜和 CMOS 的位置在模式切换时保持不变。400–1000 nm 为作者给出的传感器响应范围。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-03"
+            },
+            "imaging_capture_protocol": {
+              "value": "同一超透镜和 CMOS，切换滤光片",
+              "source": "hu_asymptotic_pdf_2023",
+              "location": "期刊 PDF p.5，日夜模式段；p.6 Fig. 3f 及插图",
+              "note": "缺同一物体的逐色配准量、SNR、系统 MTF 和曝光设置。",
+              "basis": "measured",
+              "checked_on": "2026-12-03"
+            }
+          }
         }
       ],
       "scope": "72 项研究、241 个器件／测量／系统配置、1143 条比较记录。可按连续波段与离散设计波长筛选。",

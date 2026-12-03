@@ -5,18 +5,20 @@ const data=JSON.parse(fs.readFileSync(new URL('../data/devices.json',import.meta
 const waves=[420,450,500,550,600,650,700,750,800,850,900,1000];
 
 test('Hu main paper, correction and identical supplements stay one study with distinct fabricated comparisons and models',()=>{
- assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,48);assert.equal(groupRows(rows).length,1);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,9);
+ assert.equal(validateDevices(data,catalog),true);assert.equal(rows.length,64);assert.equal(groupRows(rows).length,1);assert.equal(new Set(rows.map(r=>r.specimen_id)).size,11);
  for(const id of ['pdf','si','correction','corrected_si','cloud'])assert.equal(atlas.sources.get('device-hu_asymptotic_'+id+'_2023').publication_source,'device-hu_asymptotic_2023');
  assert.equal(atlas.sources.get('device-hu_asymptotic_2023').bibliography.locator,'6649');assert.equal(atlas.sources.get('device-hu_asymptotic_2023').bibliography.authors,'Hu, Y. et al.');
  for(const r of rows)for(const v of Object.values(r.values))for(const s of valueSources(v))assert.ok(atlas.sources.has(s));
 });
-test('420 nm is the actual short-wave measurement limit; 400 nm declaration and RGB simulations cannot manufacture an experimental row',()=>{
+test('The journal lens was measured from 420 nm and its declared band starts at 400 nm',()=>{
  for(const spec of ['asymptotic','linear','reference']){
   const rs=rows.filter(r=>r.specimen_id===spec&&Number.isFinite(r.values.wavelength_nm.value));assert.deepEqual(rs.map(r=>r.values.wavelength_nm.value),waves);
   assert.deepEqual(rs.filter(r=>hasVisibleLight(lens,r)).map(r=>r.values.wavelength_nm.value),[420,450,500,550,600,650,700,750]);
   assert.equal(get(spec+'_summary').lambda_min_nm.value,400);assert.match(get(spec+'_summary').lambda_min_nm.note,/420nm/);
  }
- assert.equal(rows.filter(r=>hasVisibleLight(lens,r)).length,36);assert.ok(!rows.some(r=>r.values.wavelength_nm.value===400||r.values.wavelength_nm.value===950));
+ assert.equal(rows.filter(r=>hasVisibleLight(lens,r)).length,47);
+ const journal=rows.filter(r=>r.specimen_id!=='preprint_na0083');
+ assert.ok(!journal.some(r=>[400,950].includes(r.values.wavelength_nm?.value)));
 });
 test('the fabricated D50 NA0.164 lens has 1000 nm structures, not the removed 230 nm ALD cap or a geometric inversion posing as focal data',()=>{
  for(const spec of ['asymptotic','linear','reference'])for(const tag of ['summary',...waves]){
@@ -44,4 +46,33 @@ test('version correction and bounded data searches retain file identities withou
  for(const id of ['si','corrected_si'])assert.match(atlas.sources.get('device-hu_asymptotic_'+id+'_2023').scope,/08d1eca8c1294bbc382f1aab8c6d16d572318d3966c824fd2b8c0fe3eec9d707/);
  const a=get('asymptotic_420').mtf_curve.data_availability;assert.equal(a.status,'no_mtf_in_checked_material');for(const k of ['author_numeric_mtf','raw_psf','independently_recomputed_mtf','spatial_frequency_unit','normalization_method','object_plane_pixel_size_um'])assert.equal(a[k],null);
  assert.match(atlas.sources.get('device-hu_asymptotic_cloud_2023').scope,/DataCite.*total0.*GitHub.*各0/);assert.match(atlas.sources.get('device-hu_asymptotic_cloud_2023').scope,/验证页拦截.*不当查无/);
+});
+
+test('Hu author versions keep their own chart targets, wavelength labels and focus conditions',()=>{
+ const early = rows.filter(r=>r.specimen_id==='preprint_na0083');
+ assert.equal(early.length,14);
+ assert.deepEqual(early.filter(r=>r.values.measured_focal_um?.location.includes('最右列')).map(r=>r.values.wavelength_nm.value), waves);
+ for(const [studyVersion,chartWaves,elements,plane] of [
+  ['preprint',[400,...waves.slice(1)],'G5E2','fixed_across_wavelengths'],
+  ['asymptotic',waves,'G5E5、G5E6','unreported']
+ ]){
+  for(const wave of chartWaves){
+   const v=get(studyVersion+'_'+wave);
+   assert.equal(v.imaging_capture_protocol.target_elements,elements);
+   assert.equal(v.imaging_capture_protocol.image_plane_policy,plane);
+   assert.equal(v.illumination_bandwidth_nm.value,20);
+  }
+ }
+ assert.equal(get('preprint_420').illumination_bandwidth_nm,undefined);
+ assert.equal(get('preprint_400').measured_focal_um,undefined);
+ assert.equal(get('preprint_summary').efficiency_protocol.denominator,'whole_intensity_at_focus_plane');
+ assert.equal(get('preprint_summary').na.value,.083);
+ assert.equal(get('asymptotic_summary').na.value,.164);
+ assert.equal(get('cmos_day').imaging_filter_boundary_nm.filter_type,'short_pass');
+ assert.equal(get('cmos_night').imaging_filter_boundary_nm.filter_type,'long_pass');
+ for(const tag of ['cmos_day','cmos_night']){
+  const v=get(tag);
+  assert.equal(v.imaging_filter_boundary_nm.value,650);
+  assert.equal(v.wavelength_nm,undefined);
+ }
 });
