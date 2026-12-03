@@ -1013,3 +1013,18 @@ QUALITY-001x 补入早期 NA 0.083 与 NA 0.164 期刊版的逐色标靶。前�
 Chen 2017 的作者摘要说明，三种单色效率对应三片独立制成的 GaN 透镜。另一件复用器的演示把不同颜色送往不同空间位置。两种实验均未提供同一镜同一点的 RGB 实测焦位。2026-12-03 的 OpenAlex 为 467 引，Crossref 为 442 引。补件 `nl7b03135_si_001.pdf` 已按组件 DOI 核对归属；本机从 ACS 访问返回 403，全文和补图内其他配置仍待核。当前只保留筛查记录。[作者摘要](https://pubmed.ncbi.nlm.nih.gov/28892632/) · [ACS 补件登记](https://api.crossref.org/works/10.1021/acs.nanolett.7b03135.s001) · [OpenAlex](https://api.openalex.org/works/W2754687740)
 
 Dou 原作参考文献 32 指向 Deng、Zhang 和 Wang 的 *Wide-angled off-axis achromatic metasurfaces for visible light*。2026-12-03 OpenAlex 64 引，Crossref 60 引。已在作者机构存档中核到 Fig. 6 的反射式消色差聚焦模型。下一篇按入射角展开 Fig. 6–7 的蓝、绿、红三通道，分别核 Table 1 与 Table 2 的器件和功率定义，并查作者是否给出焦位原数表或实测。将模型中的偏转器和聚焦镜分开。[作者机构存档](https://pure-oai.bham.ac.uk/ws/files/38132491/oe_24_20_23118.pdf) · [OpenAlex](https://api.openalex.org/works/W2297458178) · [Crossref](https://api.crossref.org/works/10.1364/OE.24.023118)
+
+### Deng 2016 后续引用筛查
+
+Deng 的 33°、45°、60° 三色模型已录入，聚焦镜有 9 个波长与入射角组合的转换效率。待出现逐色独立焦点、光束宽度判据、功率归一化或原始场数组再补对应证据。[批次日志](RESEARCH_LOG.md#2026-12-03--v03174--deng-2016-同场角离轴三色聚焦)
+
+2026-12-03 从 Semantic Scholar 的 47 条后续引用中核对以下四个 DOI。数字顺序为 OpenAlex / Crossref。四篇均早于滚动三年，当前引用数均未达经典门槛。[后续引用](https://api.semanticscholar.org/graph/v1/paper/DOI:10.1364/OE.24.023118/citations?fields=title,year,externalIds&limit=100)
+
+| 论文 | 引用数 | 核验入口 |
+| --- | --- | --- |
+| Wang 等 2017，可见光色散补偿设计 | 8 / 6 | [原作](https://doi.org/10.1088/1361-6463/aa8c90) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1088/1361-6463/aa8c90) · [Crossref](https://api.crossref.org/works/10.1088/1361-6463/aa8c90) |
+| Wang 等 2017，全介质宽带平面聚焦镜 | 48 / 47 | [原作](https://doi.org/10.1364/OE.25.007121) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1364/OE.25.007121) · [Crossref](https://api.crossref.org/works/10.1364/OE.25.007121) |
+| Yuan 等 2017，机械稳定 RGB 透镜设计 | 13 / 11 | [原作](https://doi.org/10.1088/2040-8986/aa86d5) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.1088/2040-8986/aa86d5) · [Crossref](https://api.crossref.org/works/10.1088/2040-8986/aa86d5) |
+| Deng 等 2021，双透镜回射器 | 16 / 14 | [原作](https://doi.org/10.3788/COL202119.023601) · [OpenAlex](https://api.openalex.org/works/https://doi.org/10.3788/COL202119.023601) · [Crossref](https://api.crossref.org/works/10.3788/COL202119.023601) |
+
+接下来从 Chen 等 2026 年宽视场设计的参考文献回到 Baranikov 等的 GaP 实物。先查三色成像的镜片数、传感器共轭与数字配准，再核同一器件是否在多个可见波长做了光学校正。[引文入口](https://doi.org/10.1002/nap2.70228) · [GaP 原作](https://doi.org/10.1002/lpor.202300553)
