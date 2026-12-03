@@ -2330,3 +2330,18 @@ Shrestha 2018 沿用一个文献编号。补图 S10 发散镜的十个虚焦场�
 - 按当前准入规则补入 1 篇经典可见光模型。40.4 μm 口径、NA 0.38、50 μm 共同设计面。TE 三色模拟焦位为 49.90、49.45、50.05 μm，谱点与入射角一一对应。13 条记录涉及反射镜和投影系统两种配置。三色效率的积分区及分母未报告。TM 右列的谱点冲突保留原图，实测字段空置。[来源与条件](DOU_2020_VISIBLE_RGB_PROJECTION.md)
 - 投影显示任务表增加 13 项结果，记录焦位与焦宽、相位误差与效率、等功率输出和补偿输入。可见光筛选为 62 篇、1096 条。同期复核 8 个期刊题名检索入口的 62 个 DOI，以及经典论文的引用门槛。下批优先追 Chen 2017 的可见光 GaN 实物。[检索范围](DOU_2020_VISIBLE_RGB_PROJECTION.md#同批检索范围与去重)
 - 数据校验、487 项测试和构建通过。本机独立无头 Google Chrome 核验 13 项应用结果、50 次散点读数、两份原始 PDF 的 SHA-256、六种视窗和 317 个构建文件。线上复验回执随 PR 保存。
+
+## 2026-12-03 · 四个可见光批次的线上验收
+
+四个批次依次合并。每批等待主线校验与 Pages 部署成功，用独立无头 Google Chrome 打开公开站逐项核对应用结果、对应记录、散点和原始 PDF。公开构建文件按 SHA-256 与各自的本地构建比对。
+
+| 批次 | 合并版本 | GitHub 检查 | 应用结果 / 器件记录 | 散点读数 | 来源 PDF / 构建文件 |
+| --- | --- | --- | ---: | ---: | ---: |
+| Shi 可见光合束 · [#346](https://github.com/SelinLee/lens-evidence-atlas/pull/346) | [`e651418`](https://github.com/SelinLee/lens-evidence-atlas/commit/e65141897a2edf30b172aa92a26284132148d573) | [主线](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47050246281/job/144060095055) · [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47050246733/job/144060519971) | 22 / 14 | 38 | 2 / 314 |
+| McClung 双层镜 · [#347](https://github.com/SelinLee/lens-evidence-atlas/pull/347) | [`1c2429a`](https://github.com/SelinLee/lens-evidence-atlas/commit/1c2429afdde9c11d2b3fcefea57df5ab35fe47a7) | [主线](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47050903493/job/144062283952) · [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47050903318/job/144062803536) | 11 / 10 | 36 | 2 / 315 |
+| Hu 两版焦场与拍靶 · [#348](https://github.com/SelinLee/lens-evidence-atlas/pull/348) | [`ebfcaef`](https://github.com/SelinLee/lens-evidence-atlas/commit/ebfcaef099f2c7222f117f57681212bc2afe06bd) | [主线](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47051269892/job/144063512620) · [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47051269877/job/144063916189) | 28 / 27 | 65 | 3 / 315 |
+| Dou 三色反射投影 · [#349](https://github.com/SelinLee/lens-evidence-atlas/pull/349) | [`4263acb`](https://github.com/SelinLee/lens-evidence-atlas/commit/4263acbc5ebbe418526743425a69f983cdfe71ef) | [主线](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47051812398/job/144065349744) · [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47051812411/job/144065914493) | 13 / 13 | 50 | 2 / 317 |
+
+Dou 批次上线时，可见光视图为 62 篇、1096 条，包含已注明证据类型的实测和模型。三色反射合束结果可从投影应用表返回 Fig. 4 和 Fig. S3。[线上投影任务](https://selinlee.github.io/lens-evidence-atlas/requirements-projection.html#sample-three-chip-rgb)
+
+已复查 Chen 2017 作者摘要、补件登记及引用记录。三片单色镜和分色路由器的结果留在筛查记录。Dou 的参考文献 32 中，Deng 2016 已核到作者机构存档和两家索引超过 50 引，下一批从其 Fig. 6–7 和 Table 2 的聚焦模型继续。[候选与原件](EVIDENCE_BACKLOG.md#合束镜后续引文及其准入)
