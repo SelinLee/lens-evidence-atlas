@@ -1319,6 +1319,15 @@
       "year": 2020,
       "volume": "3",
       "locator": "190005"
+    },
+    "10.1364/oe.24.023118": {
+      "authors": "Deng, Z.-L., Zhang, S. & Wang, G.-P.",
+      "title": "Wide-angled off-axis achromatic metasurfaces for visible light",
+      "venue": "Optics Express",
+      "short": "Opt. Express",
+      "year": 2016,
+      "volume": "24",
+      "locator": "23118–23128"
     }
   },
   "achromaticApplications": {
@@ -4019,6 +4028,31 @@
             "need": "把三片数字微镜器件的彩色图像通道投向同一位置，模型按各通道输出强度调节入射配比。"
           }
         ]
+      },
+      "deng2016": {
+        "source": "deng_offaxis_2016",
+        "record": "deng2016_field_33",
+        "metrics": [
+          "simulated_incidence_deg",
+          "simulated_common_focus_first_um",
+          "simulated_common_focus_second_um"
+        ],
+        "needs": [
+          {
+            "application": "beam",
+            "stage": "modeled",
+            "source": "deng_offaxis_pdf_2016",
+            "location": "p.23127 Fig. 6d–l、Table 2；p.23128 Fig. 7",
+            "need": "同一离轴反射镜在三个入射角下分别将三个颜色聚到同一位置，模型给出随场角变化的共同焦点与转换效率。"
+          },
+          {
+            "application": "camera",
+            "stage": "proposed",
+            "source": "deng_offaxis_pdf_2016",
+            "location": "p.23128 §3 Summary 末句",
+            "need": "作者展望将该类器件用于成像，本文给出的验证量为反射光束的模拟焦场。"
+          }
+        ]
       }
     }
   },
@@ -4215,7 +4249,9 @@
       "device-hu_dispersion_arxiv_2021": "Hu 等 · 早期作者稿",
       "device-hu_asymptotic_si_2023": "Hu 等 · 正式补件",
       "device-dou_offaxis_pdf_2020": "Dou 等 · 期刊正文",
-      "device-dou_offaxis_si_2020": "Dou 等 · 正式补件"
+      "device-dou_offaxis_si_2020": "Dou 等 · 正式补件",
+      "device-deng_offaxis_pdf_2016": "Deng 等 · 出版版 Fig. 6–7 / Table 2",
+      "device-deng_offaxis_preprint_2016": "Deng 等 · 作者预印本"
     },
     "applications": [
       {
@@ -26021,6 +26057,57 @@
                     "location": "pp.12214–12215 §3，Fig. 5a–d 和跨页焦面段",
                     "anchor": "#page=7",
                     "overview": "473、532、632.8 nm 的三色模型在 40.2 μm 处评价。"
+                  },
+                  {
+                    "kind": "作者模拟 · 33°，440、550、660 nm",
+                    "value": "（-10.7，16.8）μm",
+                    "conditions": "同一聚焦镜、相同入射方向。原文每个入射角仅给一处三色共同焦点，未列各色独立峰位。 焦面截线见 Fig. 7a。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_field_33",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Fig. 6g–i 后正文",
+                    "anchor": "#page=11",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-deng_offaxis_preprint_2016",
+                        "location": "作者预印本 Fig. 6a–c",
+                        "anchor": "#page=16"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "作者模拟 · 45°，440、550、660 nm",
+                    "value": "三色近似同点，坐标未给",
+                    "conditions": "同一聚焦镜、相同入射方向。原文每个入射角仅给一处三色共同焦点，未列各色独立峰位。 焦面截线见 Fig. 7b。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_field_45",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Fig. 6d–f 后正文",
+                    "anchor": "#page=11",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-deng_offaxis_preprint_2016",
+                        "location": "作者预印本 Fig. 5a–c",
+                        "anchor": "#page=15"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "作者模拟 · 60°，440、550、660 nm",
+                    "value": "（-4.4，19.0）μm",
+                    "conditions": "同一聚焦镜、相同入射方向。原文每个入射角仅给一处三色共同焦点，未列各色独立峰位。 焦面截线见 Fig. 7c。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_field_60",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Fig. 6j–l 后正文",
+                    "anchor": "#page=11",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-deng_offaxis_preprint_2016",
+                        "location": "作者预印本 Fig. 6d–f",
+                        "anchor": "#page=16"
+                      }
+                    ]
                   }
                 ]
               },
@@ -26120,6 +26207,142 @@
                     "source_id": "device-tang_doublet_pdf_2020",
                     "anchor": "#page=6",
                     "location": "印刷 p.12214 §3 三色双片 RMSE 段，632.8 nm 前后表面；p.12215 Fig. 5c、d"
+                  }
+                ]
+              },
+              {
+                "id": "beam-profile-width",
+                "name": "焦面光束和入射光束的截线宽度",
+                "importance": "关键项",
+                "why": "同一模型的两条宽度可用于判断光束收窄程度。",
+                "basis": "作者用三色焦面截线与入射高斯光束比较。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）末段及 p.23128（PDF p.12）Fig. 7a–c",
+                    "anchor": "#page=12"
+                  }
+                ],
+                "requirement": "比较时需要相同的宽度定义、坐标标尺及评价面。",
+                "gap": "原文只给整体比较，缺宽度定义、逐色焦宽和系统任务阈值。",
+                "results": [
+                  {
+                    "kind": "作者模拟 · 三个场角的宽度说明",
+                    "value": "焦面 1 μm，入射 5 μm",
+                    "conditions": "Fig. 7a–c 给出三个场角的三色 |Hz|² 焦面截线和黑色入射光束。正文只报告一组宽度。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_lens",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）末段及 p.23128（PDF p.12）Fig. 7a–c",
+                    "anchor": "#page=12"
+                  }
+                ]
+              },
+              {
+                "id": "diffraction-conversion",
+                "name": "逐色、逐场角衍射转换效率",
+                "importance": "关键项",
+                "why": "比较各波长入射时参与波前转换的光能，识别随场角和颜色变化的损耗。",
+                "basis": "作者为组合梯度光栅聚焦镜单列效率表。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Table 2",
+                    "anchor": "#page=11"
+                  }
+                ],
+                "requirement": "需要波长、入射角、积分面与功率分母，并按任务另给最低可接受效率。",
+                "gap": "原文缺积分口径、归一化功率及任务阈值。",
+                "results": [
+                  {
+                    "kind": "聚焦镜模拟 · 440 nm、33°",
+                    "value": "0.477",
+                    "conditions": "反射式梯度光栅聚焦镜，440 nm、33°。表中为衍射转换效率比值。作者未列积分区域、能流积分面和分母。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_focus_440_33",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Table 2，440 nm 行、33° 列",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "聚焦镜模拟 · 550 nm、33°",
+                    "value": "0.552",
+                    "conditions": "反射式梯度光栅聚焦镜，550 nm、33°。表中为衍射转换效率比值。作者未列积分区域、能流积分面和分母。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_focus_550_33",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Table 2，550 nm 行、33° 列",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "聚焦镜模拟 · 660 nm、33°",
+                    "value": "0.420",
+                    "conditions": "反射式梯度光栅聚焦镜，660 nm、33°。表中为衍射转换效率比值。作者未列积分区域、能流积分面和分母。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_focus_660_33",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Table 2，660 nm 行、33° 列",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "聚焦镜模拟 · 440 nm、45°",
+                    "value": "0.401",
+                    "conditions": "反射式梯度光栅聚焦镜，440 nm、45°。表中为衍射转换效率比值。作者未列积分区域、能流积分面和分母。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_focus_440_45",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Table 2，440 nm 行、45° 列",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "聚焦镜模拟 · 550 nm、45°",
+                    "value": "0.489",
+                    "conditions": "反射式梯度光栅聚焦镜，550 nm、45°。表中为衍射转换效率比值。作者未列积分区域、能流积分面和分母。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_focus_550_45",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Table 2，550 nm 行、45° 列",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "聚焦镜模拟 · 660 nm、45°",
+                    "value": "0.382",
+                    "conditions": "反射式梯度光栅聚焦镜，660 nm、45°。表中为衍射转换效率比值。作者未列积分区域、能流积分面和分母。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_focus_660_45",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Table 2，660 nm 行、45° 列",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "聚焦镜模拟 · 440 nm、60°",
+                    "value": "0.286",
+                    "conditions": "反射式梯度光栅聚焦镜，440 nm、60°。表中为衍射转换效率比值。作者未列积分区域、能流积分面和分母。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_focus_440_60",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Table 2，440 nm 行、60° 列",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "聚焦镜模拟 · 550 nm、60°",
+                    "value": "0.335",
+                    "conditions": "反射式梯度光栅聚焦镜，550 nm、60°。表中为衍射转换效率比值。作者未列积分区域、能流积分面和分母。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_focus_550_60",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Table 2，550 nm 行、60° 列",
+                    "anchor": "#page=11"
+                  },
+                  {
+                    "kind": "聚焦镜模拟 · 660 nm、60°",
+                    "value": "0.260",
+                    "conditions": "反射式梯度光栅聚焦镜，660 nm、60°。表中为衍射转换效率比值。作者未列积分区域、能流积分面和分母。",
+                    "study_id": "deng2016",
+                    "record_id": "deng2016_focus_660_60",
+                    "source_id": "device-deng_offaxis_pdf_2016",
+                    "location": "p.23127（PDF p.11）Table 2，660 nm 行、60° 列",
+                    "anchor": "#page=11"
                   }
                 ]
               }

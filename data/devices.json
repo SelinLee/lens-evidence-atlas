@@ -5751,6 +5751,42 @@
       "scope": "2026-12-03 查询 cited_by_count 为 109，同日 Crossref is-referenced-by-count 为 106。",
       "checked_on": "2026-12-03",
       "publication_source": "dou_offaxis_2020"
+    },
+    {
+      "id": "deng_offaxis_2016",
+      "title": "Deng 等（2016）· Wide-angled off-axis achromatic metasurfaces for visible light",
+      "url": "https://doi.org/10.1364/OE.24.023118",
+      "kind": "peer_reviewed_paper",
+      "scope": "Optics Express 24, 23118–23128。作者以反射式银纳米槽阵列分别展示离轴 RGB 偏转和聚焦的数值模型。",
+      "checked_on": "2026-12-03",
+      "doi": "10.1364/OE.24.023118"
+    },
+    {
+      "id": "deng_offaxis_pdf_2016",
+      "title": "Deng 等 · 作者机构保存的出版版 PDF",
+      "url": "https://pure-oai.bham.ac.uk/ws/files/38132491/oe_24_20_23118.pdf",
+      "kind": "paper_full_text",
+      "scope": "含机构封面。正式署名见 PDF p.2。PDF pp.10–12 对应期刊 pp.23126–23128，含两张效率表、焦场与截线。机构每次生成的 PDF 字节可变。以 pdftotext -layout 抽取 PDF pp.2–12 的正文 SHA-256 为 52bfb9d070269b284a13d83bf6e3e4d237baa1575b8ceb19ae7f6b38a813cdb5，首次下载整件 SHA-256 74da1f2643640ff55d60a08775f008932add529a3a31a46d279df33c09e3942d。",
+      "checked_on": "2026-12-03",
+      "publication_source": "deng_offaxis_2016"
+    },
+    {
+      "id": "deng_offaxis_preprint_2016",
+      "title": "Deng 等 · 作者预印本 arXiv:1603.04608",
+      "url": "https://arxiv.org/pdf/1603.04608",
+      "kind": "publication_archive",
+      "scope": "DataCite 将 10.48550/arXiv.1603.04608 关联至正式 DOI。预印本 Figs. 5–6 分列 45° 与其余两角，正文给出两对共焦坐标。效率表采用出版版。SHA-256 085e2735298c8c854739414cae8fe78989cbc071fc9999b9808d1ff51d097fd8。",
+      "checked_on": "2026-12-03",
+      "publication_source": "deng_offaxis_2016"
+    },
+    {
+      "id": "deng_offaxis_openalex_2016",
+      "title": "Deng 等 · OpenAlex 引用记录",
+      "url": "https://api.openalex.org/works/W2297458178",
+      "kind": "repository_metadata",
+      "scope": "2026-12-03 查询 OpenAlex 64 引，Crossref 60 引，Semantic Scholar 47 引。经典路径依据 OpenAlex 与 Crossref。",
+      "checked_on": "2026-12-03",
+      "publication_source": "deng_offaxis_2016"
     }
   ],
   "domains": {
@@ -13000,6 +13036,49 @@
             {
               "source": "dou_offaxis_pdf_2020",
               "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段"
+            }
+          ]
+        },
+        {
+          "id": "simulated_conversion_efficiency_ratio",
+          "label": "模拟衍射转换效率（比值）",
+          "definition": "作者为器件给出的衍射转换效率，保留原表的无量纲比值。",
+          "conditions": "注明波长、入射角、器件及作者对能流和归一化的说明。",
+          "numeric": true,
+          "definition_refs": [
+            {
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2"
+            }
+          ],
+          "axis_bounds": {
+            "min": 0,
+            "max": 1
+          }
+        },
+        {
+          "id": "simulated_common_focus_first_um",
+          "label": "模拟共焦位置 · 第一坐标 (μm)",
+          "definition": "作者在同一入射角下为多个颜色共同报告的焦点坐标对中的第一项。",
+          "conditions": "保留坐标顺序和符号，记录入射角、光谱条件及坐标系说明。",
+          "numeric": true,
+          "definition_refs": [
+            {
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127 Fig. 6g–l 后正文"
+            }
+          ]
+        },
+        {
+          "id": "simulated_common_focus_second_um",
+          "label": "模拟共焦位置 · 第二坐标 (μm)",
+          "definition": "作者在同一入射角下为多个颜色共同报告的焦点坐标对中的第二项。",
+          "conditions": "保留坐标顺序和符号，记录入射角、光谱条件及坐标系说明。",
+          "numeric": true,
+          "definition_refs": [
+            {
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127 Fig. 6g–l 后正文"
             }
           ]
         }
@@ -259850,6 +259929,1136 @@
               "reference_channel": "red"
             }
           }
+        },
+        {
+          "id": "deng2016_lens",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 银纳米槽反射聚焦镜",
+          "module": "",
+          "variant": "银纳米槽反射聚焦镜",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "design_focal_um": {
+              "value": 20,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126 Eqs. (3)–(4)；p.23127 Fig. 6 后首段",
+              "note": "组合梯度光栅的设计焦距，作者以近轴二次相位构造本镜。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "material": {
+              "value": "银纳米槽组合梯度光栅",
+              "source": "deng_offaxis_pdf_2016",
+              "location": "§§2.1、2.4，Figs. 1、6",
+              "note": "一维反射几何；模型中银的介电函数按 Drude 模型拟合。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "psf_protocol": {
+              "value": "焦面 |Hz|² 截线宽度 1 μm，入射高斯光束宽度 5 μm",
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）末段及 p.23128（PDF p.12）Fig. 7a–c",
+              "note": "Fig. 7 横轴截线位置（μm），纵轴 |Hz|²（a.u.），黑线为入射光束。原文未定义宽度判据或给出逐色半高全宽。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "chromatic": {
+              "value": "440、550、660 nm 分别在 33°、45°、60° 的同角度光路模拟共焦",
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127 Fig. 6d–l；p.23128 Fig. 7a–c",
+              "note": "每一角度使用同一面聚焦镜。未给清口径、NA、逐色轴向峰位、MTF 或实测数据。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_field_33",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 场角 33°，440、550、660 nm",
+          "module": "",
+          "variant": "场角 33°，440、550、660 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "simulated_incidence_deg": {
+              "value": 33,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6g–i 后正文",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "design_focal_um": {
+              "value": 20,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126 Eqs. (3)–(4)；p.23127 Fig. 6 后首段",
+              "note": "组合梯度光栅的设计焦距，作者以近轴二次相位构造本镜。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "chromatic": {
+              "value": "（-10.7，16.8）μm",
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6g–i 后正文",
+              "note": "原文每个入射角仅给一处三色共同焦点，未列各色独立峰位。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_common_focus_first_um": {
+              "value": -10.7,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6g–i 后正文",
+              "note": "原文每个入射角仅给一处三色共同焦点，未列各色独立峰位。 保留原文坐标顺序；该段未标注坐标轴名称或原点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_common_focus_second_um": {
+              "value": 16.8,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6g–i 后正文",
+              "note": "原文每个入射角仅给一处三色共同焦点，未列各色独立峰位。 保留原文坐标顺序；该段未标注坐标轴名称或原点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_focus_440_33",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 聚焦镜转换效率 · 440 nm、33°",
+          "module": "",
+          "variant": "聚焦镜转换效率 · 440 nm、33°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "wavelength_nm": {
+              "value": 440,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，440 nm 行、33° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 33,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，440 nm 行、33° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.477,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，440 nm 行、33° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.477"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_deflector_440_33",
+          "study_id": "deng2016",
+          "specimen_id": "deflector",
+          "model": "Deng 2016 · 偏转器对照 · 440 nm、33°",
+          "module": "",
+          "variant": "偏转器对照 · 440 nm、33°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "恒周期组合光栅校正三色偏转方向，未设计聚焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 440,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，440 nm 行、33° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 33,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，440 nm 行、33° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.531,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，440 nm 行、33° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.531"
+            }
+          },
+          "comparison_exclusion": "恒周期组合光栅校正三色偏转方向，未设计聚焦。"
+        },
+        {
+          "id": "deng2016_focus_550_33",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 聚焦镜转换效率 · 550 nm、33°",
+          "module": "",
+          "variant": "聚焦镜转换效率 · 550 nm、33°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "wavelength_nm": {
+              "value": 550,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，550 nm 行、33° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 33,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，550 nm 行、33° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.552,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，550 nm 行、33° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.552"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_deflector_550_33",
+          "study_id": "deng2016",
+          "specimen_id": "deflector",
+          "model": "Deng 2016 · 偏转器对照 · 550 nm、33°",
+          "module": "",
+          "variant": "偏转器对照 · 550 nm、33°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "恒周期组合光栅校正三色偏转方向，未设计聚焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 550,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，550 nm 行、33° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 33,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，550 nm 行、33° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.511,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，550 nm 行、33° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.511"
+            }
+          },
+          "comparison_exclusion": "恒周期组合光栅校正三色偏转方向，未设计聚焦。"
+        },
+        {
+          "id": "deng2016_focus_660_33",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 聚焦镜转换效率 · 660 nm、33°",
+          "module": "",
+          "variant": "聚焦镜转换效率 · 660 nm、33°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "wavelength_nm": {
+              "value": 660,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，660 nm 行、33° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 33,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，660 nm 行、33° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.42,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，660 nm 行、33° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.420"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_deflector_660_33",
+          "study_id": "deng2016",
+          "specimen_id": "deflector",
+          "model": "Deng 2016 · 偏转器对照 · 660 nm、33°",
+          "module": "",
+          "variant": "偏转器对照 · 660 nm、33°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "恒周期组合光栅校正三色偏转方向，未设计聚焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 660,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，660 nm 行、33° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 33,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，660 nm 行、33° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.347,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，660 nm 行、33° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.347"
+            }
+          },
+          "comparison_exclusion": "恒周期组合光栅校正三色偏转方向，未设计聚焦。"
+        },
+        {
+          "id": "deng2016_field_45",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 场角 45°，440、550、660 nm",
+          "module": "",
+          "variant": "场角 45°，440、550、660 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "simulated_incidence_deg": {
+              "value": 45,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6d–f 后正文",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "design_focal_um": {
+              "value": 20,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126 Eqs. (3)–(4)；p.23127 Fig. 6 后首段",
+              "note": "组合梯度光栅的设计焦距，作者以近轴二次相位构造本镜。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "chromatic": {
+              "value": "三色近似同点，坐标未给",
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6d–f 后正文",
+              "note": "原文每个入射角仅给一处三色共同焦点，未列各色独立峰位。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_focus_440_45",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 聚焦镜转换效率 · 440 nm、45°",
+          "module": "",
+          "variant": "聚焦镜转换效率 · 440 nm、45°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "wavelength_nm": {
+              "value": 440,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，440 nm 行、45° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 45,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，440 nm 行、45° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.401,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，440 nm 行、45° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.401"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_deflector_440_45",
+          "study_id": "deng2016",
+          "specimen_id": "deflector",
+          "model": "Deng 2016 · 偏转器对照 · 440 nm、45°",
+          "module": "",
+          "variant": "偏转器对照 · 440 nm、45°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "恒周期组合光栅校正三色偏转方向，未设计聚焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 440,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，440 nm 行、45° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 45,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，440 nm 行、45° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.539,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，440 nm 行、45° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.539"
+            }
+          },
+          "comparison_exclusion": "恒周期组合光栅校正三色偏转方向，未设计聚焦。"
+        },
+        {
+          "id": "deng2016_focus_550_45",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 聚焦镜转换效率 · 550 nm、45°",
+          "module": "",
+          "variant": "聚焦镜转换效率 · 550 nm、45°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "wavelength_nm": {
+              "value": 550,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，550 nm 行、45° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 45,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，550 nm 行、45° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.489,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，550 nm 行、45° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.489"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_deflector_550_45",
+          "study_id": "deng2016",
+          "specimen_id": "deflector",
+          "model": "Deng 2016 · 偏转器对照 · 550 nm、45°",
+          "module": "",
+          "variant": "偏转器对照 · 550 nm、45°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "恒周期组合光栅校正三色偏转方向，未设计聚焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 550,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，550 nm 行、45° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 45,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，550 nm 行、45° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.536,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，550 nm 行、45° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.536"
+            }
+          },
+          "comparison_exclusion": "恒周期组合光栅校正三色偏转方向，未设计聚焦。"
+        },
+        {
+          "id": "deng2016_focus_660_45",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 聚焦镜转换效率 · 660 nm、45°",
+          "module": "",
+          "variant": "聚焦镜转换效率 · 660 nm、45°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "wavelength_nm": {
+              "value": 660,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，660 nm 行、45° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 45,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，660 nm 行、45° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.382,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，660 nm 行、45° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.382"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_deflector_660_45",
+          "study_id": "deng2016",
+          "specimen_id": "deflector",
+          "model": "Deng 2016 · 偏转器对照 · 660 nm、45°",
+          "module": "",
+          "variant": "偏转器对照 · 660 nm、45°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "恒周期组合光栅校正三色偏转方向，未设计聚焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 660,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，660 nm 行、45° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 45,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，660 nm 行、45° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.36,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，660 nm 行、45° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.360"
+            }
+          },
+          "comparison_exclusion": "恒周期组合光栅校正三色偏转方向，未设计聚焦。"
+        },
+        {
+          "id": "deng2016_field_60",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 场角 60°，440、550、660 nm",
+          "module": "",
+          "variant": "场角 60°，440、550、660 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "simulated_incidence_deg": {
+              "value": 60,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6j–l 后正文",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "design_focal_um": {
+              "value": 20,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126 Eqs. (3)–(4)；p.23127 Fig. 6 后首段",
+              "note": "组合梯度光栅的设计焦距，作者以近轴二次相位构造本镜。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "chromatic": {
+              "value": "（-4.4，19.0）μm",
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6j–l 后正文",
+              "note": "原文每个入射角仅给一处三色共同焦点，未列各色独立峰位。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_common_focus_first_um": {
+              "value": -4.4,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6j–l 后正文",
+              "note": "原文每个入射角仅给一处三色共同焦点，未列各色独立峰位。 保留原文坐标顺序；该段未标注坐标轴名称或原点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_common_focus_second_um": {
+              "value": 19.0,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6j–l 后正文",
+              "note": "原文每个入射角仅给一处三色共同焦点，未列各色独立峰位。 保留原文坐标顺序；该段未标注坐标轴名称或原点。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_focus_440_60",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 聚焦镜转换效率 · 440 nm、60°",
+          "module": "",
+          "variant": "聚焦镜转换效率 · 440 nm、60°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "wavelength_nm": {
+              "value": 440,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，440 nm 行、60° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 60,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，440 nm 行、60° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.286,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，440 nm 行、60° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.286"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_deflector_440_60",
+          "study_id": "deng2016",
+          "specimen_id": "deflector",
+          "model": "Deng 2016 · 偏转器对照 · 440 nm、60°",
+          "module": "",
+          "variant": "偏转器对照 · 440 nm、60°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "恒周期组合光栅校正三色偏转方向，未设计聚焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 440,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，440 nm 行、60° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 60,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，440 nm 行、60° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.491,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，440 nm 行、60° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.491"
+            }
+          },
+          "comparison_exclusion": "恒周期组合光栅校正三色偏转方向，未设计聚焦。"
+        },
+        {
+          "id": "deng2016_focus_550_60",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 聚焦镜转换效率 · 550 nm、60°",
+          "module": "",
+          "variant": "聚焦镜转换效率 · 550 nm、60°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "wavelength_nm": {
+              "value": 550,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，550 nm 行、60° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 60,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，550 nm 行、60° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.335,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，550 nm 行、60° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.335"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_deflector_550_60",
+          "study_id": "deng2016",
+          "specimen_id": "deflector",
+          "model": "Deng 2016 · 偏转器对照 · 550 nm、60°",
+          "module": "",
+          "variant": "偏转器对照 · 550 nm、60°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "恒周期组合光栅校正三色偏转方向，未设计聚焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 550,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，550 nm 行、60° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 60,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，550 nm 行、60° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.508,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，550 nm 行、60° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.508"
+            }
+          },
+          "comparison_exclusion": "恒周期组合光栅校正三色偏转方向，未设计聚焦。"
+        },
+        {
+          "id": "deng2016_focus_660_60",
+          "study_id": "deng2016",
+          "specimen_id": "focusing_metasurface",
+          "model": "Deng 2016 · 聚焦镜转换效率 · 660 nm、60°",
+          "module": "",
+          "variant": "聚焦镜转换效率 · 660 nm、60°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "离散三色在同一入射角下的反射聚焦模拟。",
+          "values": {
+            "wavelength_nm": {
+              "value": 660,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，660 nm 行、60° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 60,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，660 nm 行、60° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.26,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Table 2，660 nm 行、60° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.260"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "deng2016_deflector_660_60",
+          "study_id": "deng2016",
+          "specimen_id": "deflector",
+          "model": "Deng 2016 · 偏转器对照 · 660 nm、60°",
+          "module": "",
+          "variant": "偏转器对照 · 660 nm、60°",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "恒周期组合光栅校正三色偏转方向，未设计聚焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 660,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，660 nm 行、60° 列",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 60,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，660 nm 行、60° 列",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_conversion_efficiency_ratio": {
+              "value": 0.359,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23126（PDF p.10）Table 1，660 nm 行、60° 列",
+              "note": "原表无量纲转换效率。作者未列积分区域、能流积分面和分母。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "denominator": "author_denominator_unreported",
+              "display": "0.359"
+            }
+          },
+          "comparison_exclusion": "恒周期组合光栅校正三色偏转方向，未设计聚焦。"
+        },
+        {
+          "id": "deng2016_ordinary_440",
+          "study_id": "deng2016",
+          "specimen_id": "ordinary_lens",
+          "model": "Deng 2016 · 普通离轴镜 · 440 nm",
+          "module": "",
+          "variant": "普通离轴镜 · 440 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "单个梯度光栅构成的普通离轴镜，作者用作有色散的对照。",
+          "values": {
+            "wavelength_nm": {
+              "value": 440,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6a，45° 普通单梯度光栅",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 45,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6a，45° 普通单梯度光栅",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "chromatic": {
+              "value": "各色焦点明显分离",
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6a，45° 普通单梯度光栅",
+              "note": "作者给出模拟场图作色散对照。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          },
+          "comparison_exclusion": "单个梯度光栅构成的普通离轴镜，作者用作有色散的对照。"
+        },
+        {
+          "id": "deng2016_ordinary_550",
+          "study_id": "deng2016",
+          "specimen_id": "ordinary_lens",
+          "model": "Deng 2016 · 普通离轴镜 · 550 nm",
+          "module": "",
+          "variant": "普通离轴镜 · 550 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "单个梯度光栅构成的普通离轴镜，作者用作有色散的对照。",
+          "values": {
+            "wavelength_nm": {
+              "value": 550,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6b，45° 普通单梯度光栅",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 45,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6b，45° 普通单梯度光栅",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "chromatic": {
+              "value": "各色焦点明显分离",
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6b，45° 普通单梯度光栅",
+              "note": "作者给出模拟场图作色散对照。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          },
+          "comparison_exclusion": "单个梯度光栅构成的普通离轴镜，作者用作有色散的对照。"
+        },
+        {
+          "id": "deng2016_ordinary_660",
+          "study_id": "deng2016",
+          "specimen_id": "ordinary_lens",
+          "model": "Deng 2016 · 普通离轴镜 · 660 nm",
+          "module": "",
+          "variant": "普通离轴镜 · 660 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "单个梯度光栅构成的普通离轴镜，作者用作有色散的对照。",
+          "values": {
+            "wavelength_nm": {
+              "value": 660,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6c，45° 普通单梯度光栅",
+              "note": "作者模拟的离散波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            },
+            "simulated_incidence_deg": {
+              "value": 45,
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6c，45° 普通单梯度光栅",
+              "note": "入射高斯光束与表面法线的夹角。各色在同一入射角下比较。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "chromatic": {
+              "value": "各色焦点明显分离",
+              "source": "deng_offaxis_pdf_2016",
+              "location": "p.23127（PDF p.11）Fig. 6c，45° 普通单梯度光栅",
+              "note": "作者给出模拟场图作色散对照。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-03"
+            }
+          },
+          "comparison_exclusion": "单个梯度光栅构成的普通离轴镜，作者用作有色散的对照。"
         }
       ],
       "scope": "72 项研究、241 个器件／测量／系统配置、1143 条比较记录。可按连续波段与离散设计波长筛选。",

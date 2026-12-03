@@ -2345,3 +2345,11 @@ Shrestha 2018 沿用一个文献编号。补图 S10 发散镜的十个虚焦场�
 Dou 批次上线时，可见光视图为 62 篇、1096 条，包含已注明证据类型的实测和模型。三色反射合束结果可从投影应用表返回 Fig. 4 和 Fig. S3。[线上投影任务](https://selinlee.github.io/lens-evidence-atlas/requirements-projection.html#sample-three-chip-rgb)
 
 已复查 Chen 2017 作者摘要、补件登记及引用记录。三片单色镜和分色路由器的结果留在筛查记录。Dou 的参考文献 32 中，Deng 2016 已核到作者机构存档和两家索引超过 50 引，下一批从其 Fig. 6–7 和 Table 2 的聚焦模型继续。[候选与原件](EVIDENCE_BACKLOG.md#合束镜后续引文及其准入)
+
+## 2026-12-03 · v0.3.174 · Deng 2016 同场角离轴三色聚焦
+
+由 Dou 2020 参考文献 32 补入一篇可见光经典原作（OpenAlex 64 引、Crossref 60 引，查询日 2026-12-03）。出版版首页署名为 Zi-Lan Deng、Shuang Zhang、Guo Ping Wang。正式论文、机构保存的正式 PDF 和作者预印本归入同一编号 `deng2016`。DataCite 按正式 DOI 检索到一个关联预印本，未发现独立的焦场数据集。[正式论文](https://doi.org/10.1364/OE.24.023118) · [正式署名](https://pure-oai.bham.ac.uk/ws/files/38132491/oe_24_20_23118.pdf#page=2) · [引用记录](https://api.openalex.org/works/W2297458178) · [作者预印本](https://arxiv.org/abs/1603.04608) · [DataCite](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1364%2FOE.24.023118%22)
+
+- 同一银纳米槽反射镜，设计焦距 20 μm。在 33°、45°、60° 三个入射角分别模拟 440、550、660 nm。每角三色共享同一入射方向。原文在 33°、60° 分别给出一对共同焦点坐标，在 45° 只给出近似共焦的场图。三色各自最佳焦距、残余轴向或横向色差、清口径、NA、MTF 及实测数据均留空。[Fig. 6 与正文](https://pure-oai.bham.ac.uk/ws/files/38132491/oe_24_20_23118.pdf#page=11)
+- 可见光比较新增 13 条。逐篇用途表记录光束聚焦为模拟、成像用途为展望。离轴多色聚焦应用任务新增 3 个场角、1 项光束宽度说明和 9 个转换效率。Table 2 为聚焦镜；Table 1 的偏转器与 Fig. 6a–c 普通离轴镜在底稿另存 12 条。10°–80° 是基本光栅的衍射讨论。焦宽 1 μm、入射宽度 5 μm 的定义和逐色结果缺失。作者未写出 Table 2 效率的积分区域与功率分母。[Table 1](https://pure-oai.bham.ac.uk/ws/files/38132491/oe_24_20_23118.pdf#page=10) · [Table 2](https://pure-oai.bham.ac.uk/ws/files/38132491/oe_24_20_23118.pdf#page=11) · [Fig. 7](https://pure-oai.bham.ac.uk/ws/files/38132491/oe_24_20_23118.pdf#page=12)
+- 可见光筛选累计 63 篇、1109 条，包含设计和模拟。核查了 Deng 后续引用返回的 47 条中的四个候选。2017–2021 年四篇的两家计数均未过经典门槛。下一项沿 Chen 2026 的引文核对 Baranikov 等 GaP 二次相位镜的彩色实验，辨明三色是否由同一光路校正。[筛查记录](EVIDENCE_BACKLOG.md#deng-2016-后续引用筛查)
