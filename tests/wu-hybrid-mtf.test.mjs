@@ -3,13 +3,18 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {load} from '../scripts/catalog.mjs';
 import {validateDevices} from '../scripts/devices.mjs';
-import {axisPoints,createWorkspace,groupRows,hasVisibleLight} from '../web/workspace-data.js';
+import {axisPoints,createWorkspace,filteredRows,groupRows,hasVisibleLight} from '../web/workspace-data.js';
 
 const dataset=JSON.parse(readFileSync(new URL('../data/devices.json',import.meta.url)));
 const catalog=load();
 const lens=createWorkspace(catalog,dataset).domains.find(domain=>domain.id==='metalens');
 const rows=lens.rows.filter(row=>row.study_id==='wu2025hybrid');
 const cells=id=>rows.find(row=>row.id==='wu2025hybrid_'+id).values;
+
+test('Wu retains its archived measurements and the dated selection decision', () => {
+ assert.ok(rows.every(row => row.comparison_exclusion.includes('2026-12-03')));
+ assert.ok(!filteredRows(lens, {visible:true, models:null}).some(row => row.study_id === 'wu2025hybrid'));
+});
 
 test('Wu separates the 5.79 mm corrector and the assembled visible module with its focus range',()=>{
  assert.equal(rows.length,18);

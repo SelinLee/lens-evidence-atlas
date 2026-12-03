@@ -981,3 +981,9 @@ Shrestha 2018 原作参考 47 指向 Arbabi 2017（QUALITY-001at）。2026-12-02
 - Zheng 2015 白光器件待补实际入射光谱、逐波长轴向扫描及其参考、清孔径、器件 NA、设计焦距和白光器件的聚焦效率。PMC 附件已有 Fig. 4 图像和正式补件，未见源数组。[两只样品与原图](ZHENG_2015_GRAPHENE_WHITE_LIGHT.md)
 - 下一篇核 Cao 等 2024 的 ACS Nano 五焦点石墨烯透镜，参考文献 31 直接引用 Zheng 2015。先对照补件中的其它波长焦斑、焦距与景深，判断同一焦级在换色时是否保持焦面；确认后再决定是否纳入。期刊登记补件文件 nn4c13213_si_002.pdf。本次出版社与 ACS Figshare 直连返回 403；OpenAIRE 按补件 DOI 查询无命中。该研究与已收的三色 Cao 论文有独立 DOI。[原作](https://doi.org/10.1021/acsnano.4c13213) · [补件登记](https://doi.org/10.1021/acsnano.4c13213.s002)
 - Lin 2020（10.1038/s41377-020-00374-9）已筛。Fig. 5 的两种放大率对应不同衍射级，Discussion 将消色差明确列作后续设计。该镜本批不进入可见消色差比较。[原作](https://pmc.ncbi.nlm.nih.gov/articles/PMC7421448/)
+
+### 2026-12-03 · 可见光分色焦位与准入复核
+
+- Shi 2018 已补同篇漏收的高 NA 模拟配置，并将四个实测焦位与波长参考焦差、最佳面 Strehl 和效率接到应用表。仍缺 MAM 在同一固定面的各色 PSF 原始数组与 MTF。[原文核查](SHI_2018_VISIBLE_MULTI_WAVELENGTH_REVIEW_2026-11-20.md)
+- Wu 2025 依现行分区与被引门槛转为可追溯底稿；可在被引量超过 50 时重审。[分区与计数](WU_HYBRID_REVIEW_2026-11-18.md)
+- Cao 2024 五焦点器件的 ACS 补件登记已定位到单个文件。2026-12-03 用独立无头 Chrome 核到 Figshare 公开目录，原始文件两条下载路径均返回 403。取得同一焦级的逐色焦位或作者明确的光学校正依据后再判定。下一批沿可见光实测原作的引文检查未收 DOI，优先核同一镜片、同一光路的 RGB 焦位。[正式补件](https://doi.org/10.1021/acsnano.4c13213.s002) · [文件登记](https://widgets.figshare.com/public/articles/28054646/versions/1/files)

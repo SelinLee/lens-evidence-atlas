@@ -124,13 +124,13 @@ test('each paper owns its configurations and its supplementary source IDs resolv
 
 test('visible-light filtering prioritizes the actual spectral row and keeps unknown wavelengths separate',()=>{
  const lens=atlas.domains.find(d=>d.id==='metalens'), filtered=filteredRows(lens,{visible:true,models:null});
- assert.equal(filtered.length,1067);
+ assert.equal(filtered.length,1055);
  assert.deepEqual(filtered.filter(r=>r.study_id==='lin2025' && !r.id.startsWith('lin2025_scale_')).map(r=>r.values.wavelength_nm?.value),[650,700,650,700,650,700,undefined,undefined,700,700,undefined]);
  const expansions=filtered.filter(r=>r.id.startsWith('lin2025_scale_'));
  assert.equal(expansions.length,10);
  assert.ok(expansions.every(r=>r.values.lambda_min_nm.value===650 && r.values.lambda_max_nm.value===1000 && !r.values.wavelength_nm && !r.values.measured_focal_um));
  assert.ok(!filtered.some(r=>['balli2020','shrestha2018'].includes(r.study_id)));
- assert.equal(groupRows(filtered).length,61);
+ assert.equal(groupRows(filtered).length,60);
  const band={lambda_min_nm:{value:350},lambda_max_nm:{value:920}};
  const passes=values=>hasVisibleLight({id:'metalens'},{values});
  assert.ok(passes(band));assert.ok(!passes({}));assert.ok(!passes({...band,wavelength_nm:{value:1000}}));

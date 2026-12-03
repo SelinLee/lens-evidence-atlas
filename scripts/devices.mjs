@@ -527,6 +527,21 @@ export function validateDevices(d,catalog){
    !(spectralSD.measurement_repeat_count===null||Number.isInteger(spectralSD.measurement_repeat_count)&&spectralSD.measurement_repeat_count>=2)||
    !r.values.focus_variation_protocol?.value)errors.push('spectral focal SD context');
  }
+ const colorShift = r.values.axial_color_shift_from_reference_wavelength_um;
+ if (Number.isFinite(colorShift?.value)) {
+  const reference = c.rows.find(row => row.id === colorShift.reference_record_id);
+  const peak = r.values.measured_focal_um;
+  const referencePeak = reference?.values.measured_focal_um;
+  if (!r.specimen_id || r.specimen_id !== reference?.specimen_id || r.study_id !== reference?.study_id ||
+      !(r.values.wavelength_nm?.value > 0) || !(colorShift.reference_wavelength_nm > 0) ||
+      reference?.values.wavelength_nm?.value !== colorShift.reference_wavelength_nm ||
+      peak?.basis !== 'measured' || referencePeak?.basis !== 'measured' ||
+      !(peak?.value > 0) || !(referencePeak?.value > 0) || !peak.reference_plane ||
+      peak.reference_plane !== referencePeak.reference_plane || peak.position_definition !== referencePeak.position_definition ||
+      referencePeak.value !== colorShift.reference_focal_um || colorShift.basis !== 'derived_from_measurement' ||
+      colorShift.calculation_origin !== 'atlas' || Math.abs(peak.value - referencePeak.value - colorShift.value) > 1e-9)
+   errors.push('reference-wavelength axial color shift inputs');
+ }
  const axialOffset=r.values.axial_focus_offset_um;
  if(Number.isFinite(axialOffset?.value)){
   const imageOffset=axialOffset.input_metric==='measured_image_distance_um';

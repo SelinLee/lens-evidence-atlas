@@ -2302,3 +2302,10 @@ Shrestha 2018 沿用一个文献编号。补图 S10 发散镜的十个虚焦场�
 - 续查直接引用本篇的 Cao 等 ACS Nano 2024 研究。作者摘要确认空间复用五焦点与宽谱变倍拍摄，出版社补件目录列有其它波长的焦斑和焦距数据；下批优先核同一焦级的分色轴向结果。另核 Lee 2026 所引 Wirth-Singh 等大口径双片，原作限定 633 nm 单色设计、632.8 nm 激光测试；保留为近眼单色对照。[Cao 原作与补件](https://doi.org/10.1021/acsnano.4c13213) · [Wirth-Singh 原作](https://doi.org/10.1038/s41377-024-01674-0)
 - 本地通过数据校验、479 项测试及构建。独立无头 Google Chrome 逐项核对应用表的三条结果、两项白光宽度及膜厚在两种筛选状态下的六次数值读数，并核对正式全文和补件的 SHA-256。可见光筛选现为 61 篇、1067 条记录。
 - 从 Semantic Scholar 取回本篇的 169 条后续引用，发现 Han Lin 为第一作者的另一篇 2020 原作（该索引当日 74 引）。Fig. 5 用白光看一级和二级衍射像；Discussion 将不同波长同位聚焦明确列为下一步。此篇留在筛选记录。[后续引用](https://api.semanticscholar.org/graph/v1/paper/DOI:10.1038/ncomms9433/citations?limit=500&fields=externalIds,title,citationCount,year) · [Lin 2020 正式全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC7421448/)
+
+## 2026-12-03-03 · Shi 同篇漏收配置与四波长实测焦差
+
+- 接续 Zheng 2015 的后续引文，核 Cao 等 ACS Nano 五焦点器件。ACS Figshare 公共条目 28054646 v1 登记 `nn4c13213_si_002.pdf`，文件 51279194，712980 字节，MD5 `3e4cfadb9dbf31d57c733553f7fa4ab3`。两条原件入口返回 HTTP 403，公开摘要和文件目录不足以判定同一焦级的跨色共焦，保留候选。[期刊](https://doi.org/10.1021/acsnano.4c13213) · [Figshare 文件登记](https://widgets.figshare.com/public/articles/28054646/versions/1/files)
+- Shi 2018 正式补件 p.6 Fig. S8 漏收一个 NA 0.8 的三色模拟配置，新增三条模拟记录。实物 MAM 的焦位原点与取峰方法补自 Fig. S7。以实测 540 nm 焦位 985 μm 为参考，本库计算 460、540、567、700 nm 焦差 −6、0、−9、−3 μm。四个最佳面的 Strehl、银镜参照效率、焦位跨度，以及三个 WCBG 配置的波长选择输出进入光束聚焦应用表，共 22 项。[逐项定位](SHI_2018_VISIBLE_MULTI_WAVELENGTH_REVIEW_2026-11-20.md)
+- Wu 2025 确实做了光学校正，Sensors 大类三区，OpenAlex 9 引、Crossref 8 引。整篇 18 条归档，其中 15 条原在公开比较。可见光视图由 61 篇、1067 条变为 60 篇、1055 条。数量变化包含准入纠正和同篇配置补录。[选文复核](WU_HYBRID_REVIEW_2026-11-18.md)
+- 本地数据校验、482 项测试、构建均通过。独立无头 Google Chrome 核对 22 项应用结果、14 条记录的往返、38 次散点读数、6 种视窗，以及主文和补件两份 PDF 的 SHA-256。发布后的校验回执随本批 PR 保存。
