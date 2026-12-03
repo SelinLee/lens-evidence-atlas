@@ -1310,6 +1310,15 @@
       "year": 2020,
       "volume": "9",
       "locator": "93"
+    },
+    "10.29026/oea.2020.190005": {
+      "authors": "Dou, K., Xie, X., Pu, M. et al.",
+      "title": "Off-axis multi-wavelength dispersion controlling metalens for multi-color imaging",
+      "venue": "Opto-Electronic Advances",
+      "short": "Opto-Electron. Adv.",
+      "year": 2020,
+      "volume": "3",
+      "locator": "190005"
     }
   },
   "achromaticApplications": {
@@ -3985,6 +3994,31 @@
             "need": "用两片相位面调节光线的光学群程，比较扭转与径向双层透镜的模拟焦距和焦斑。径向设计在 450–650 nm 给出带内焦移上界与固定面强度图。"
           }
         ]
+      },
+      "dou2020": {
+        "source": "dou_offaxis_2020",
+        "record": "dou2020_te_532",
+        "metrics": [
+          "simulated_focal_um",
+          "simulated_focal_offset_from_design_um",
+          "simulated_fwhm_um"
+        ],
+        "needs": [
+          {
+            "application": "beam",
+            "stage": "modeled",
+            "source": "dou_offaxis_pdf_2020",
+            "location": "pp.3–5 Figs. 2–4",
+            "need": "一面反射镜为三个不同方向的离散 RGB 输入合束，各通道给出模拟轴向焦位与 y 向焦宽。"
+          },
+          {
+            "application": "projection",
+            "stage": "modeled",
+            "source": "dou_offaxis_pdf_2020",
+            "location": "p.2 Fig. 1b；pp.5–6 Fig. 5a–d",
+            "need": "把三片数字微镜器件的彩色图像通道投向同一位置，模型按各通道输出强度调节入射配比。"
+          }
+        ]
       }
     }
   },
@@ -4179,7 +4213,9 @@
       "device-mcclung_cascade_si_2020": "McClung 等 · 正式补充材料",
       "device-hu_asymptotic_pdf_2023": "Hu 等 · 期刊正文",
       "device-hu_dispersion_arxiv_2021": "Hu 等 · 早期作者稿",
-      "device-hu_asymptotic_si_2023": "Hu 等 · 正式补件"
+      "device-hu_asymptotic_si_2023": "Hu 等 · 正式补件",
+      "device-dou_offaxis_pdf_2020": "Dou 等 · 期刊正文",
+      "device-dou_offaxis_si_2020": "Dou 等 · 正式补件"
     },
     "applications": [
       {
@@ -27223,6 +27259,226 @@
                         "anchor": "#page=10"
                       }
                     ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "projection",
+        "category_id": "projection",
+        "name": "投影显示",
+        "tasks": [
+          {
+            "id": "three-chip-rgb",
+            "title": "三片数字微镜的 RGB 激光合束投影",
+            "goal": "让不同方向入射的红、绿、蓝图像在共同设计焦面叠合，并配平三路输出强度。",
+            "metrics": [
+              {
+                "id": "focus",
+                "name": "入射角、逐色焦位与焦斑",
+                "importance": "关键项",
+                "why": "三个图像通道需要分别给出入射方向、轴向焦位及截线宽度，才能评估在共同像面叠合的条件。",
+                "basis": "同一反射镜以三个不同入射角接收 RGB。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "p.5 Fig. 4，TE 模型；补件 Fig. S3 为 TM 模型",
+                    "anchor": "#page=5"
+                  }
+                ],
+                "requirement": "需指定允许的轴向失焦、输出像面及各色像斑宽度。",
+                "gap": "无实测焦位、同场角横向色差或系统 MTF。补件 TM 右列的波长标注有冲突。",
+                "results": [
+                  {
+                    "kind": "本库由作者模型计算 · 三通道最大焦位差",
+                    "value": "0.60 μm",
+                    "conditions": "TE，473、532、632 nm 分别以 0°、−17°、+17° 入射。三组中最高模拟焦位 50.05 μm，最低 49.45 μm，参考设计面为 50 μm。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_reflector",
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "p.5 Fig. 4a–c，相邻正文列出 49.9、49.45、50.05 μm",
+                    "anchor": "#page=5"
+                  },
+                  {
+                    "kind": "作者模拟 · 473 nm、+0°",
+                    "value": "49.9 μm；y 向 FWHM 0.592 μm",
+                    "conditions": "TE 入射，共同设计面 z=50 μm。本库由作者模拟焦位计算有符号偏移 -0.10 μm。作者给的理论焦宽为 0.622 μm。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_te_473",
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "期刊 PDF p.5 Fig. 4a、d、g（TE），同页上栏逐色数字",
+                    "anchor": "#page=5",
+                    "overview": "RGB 设计面为 50 μm，三色模拟焦位为 49.90、49.45、50.05 μm"
+                  },
+                  {
+                    "kind": "补件模拟 · TM 左列",
+                    "value": "473 nm",
+                    "conditions": "入射角 +0°。补件仅给归一化强度图和 y 向剖面。缺该偏振逐色焦位与半高宽数表。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_tm_473",
+                    "source_id": "device-dou_offaxis_si_2020",
+                    "location": "正式补件 p.S3 Fig. S3a、d、g（TM），相应图注",
+                    "anchor": "#page=3"
+                  },
+                  {
+                    "kind": "作者模拟 · 532 nm、-17°",
+                    "value": "49.45 μm；y 向 FWHM 0.669 μm",
+                    "conditions": "TE 入射，共同设计面 z=50 μm。本库由作者模拟焦位计算有符号偏移 -0.55 μm。作者给的理论焦宽为 0.700 μm。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_te_532",
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "期刊 PDF p.5 Fig. 4b、e、h（TE），同页上栏逐色数字",
+                    "anchor": "#page=5"
+                  },
+                  {
+                    "kind": "补件模拟 · TM 中列",
+                    "value": "532 nm",
+                    "conditions": "入射角 -17°。补件仅给归一化强度图和 y 向剖面。缺该偏振逐色焦位与半高宽数表。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_tm_532",
+                    "source_id": "device-dou_offaxis_si_2020",
+                    "location": "正式补件 p.S3 Fig. S3b、e、h（TM），相应图注",
+                    "anchor": "#page=3"
+                  },
+                  {
+                    "kind": "作者模拟 · 632 nm、+17°",
+                    "value": "50.05 μm；y 向 FWHM 0.730 μm",
+                    "conditions": "TE 入射，共同设计面 z=50 μm。本库由作者模拟焦位计算有符号偏移 +0.05 μm。作者给的理论焦宽为 0.831 μm。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_te_632",
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "期刊 PDF p.5 Fig. 4c、f、i（TE），同页上栏逐色数字",
+                    "anchor": "#page=5"
+                  },
+                  {
+                    "kind": "补件模拟 · TM 右列",
+                    "value": "图注 632 nm，面板 532 nm",
+                    "conditions": "入射角 +17°。S3c 图内印 532 nm，图注将右列归为 632 nm。右列波长保留冲突，缺逐色焦距、焦宽原表。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_tm_red",
+                    "source_id": "device-dou_offaxis_si_2020",
+                    "location": "正式补件 p.S3 Fig. S3c、f、i（TM），相应图注",
+                    "anchor": "#page=3"
+                  }
+                ]
+              },
+              {
+                "id": "efficiency",
+                "name": "相位误差与聚焦效率",
+                "importance": "关键项",
+                "why": "焦点获得的光功率及相位匹配影响各色亮度。",
+                "basis": "原作分别列出各色相位误差与模拟聚焦效率。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "正文 p.4，Fig. 3 前相位误差与效率段",
+                    "anchor": "#page=4"
+                  }
+                ],
+                "requirement": "需指定光功率分母、积分区域及允许的通道损失。",
+                "gap": "缺实测功率和作者模拟积分范围。",
+                "results": [
+                  {
+                    "kind": "作者模拟 · 473 nm、+0°",
+                    "value": "47.82%（聚焦效率）",
+                    "conditions": "相位分布平均绝对误差 17.1°。效率报告段未注明偏振、积分区域和功率分母。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_power_473",
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "正文 p.4，Fig. 3 前相位误差与效率段",
+                    "anchor": "#page=4",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-dou_offaxis_si_2020",
+                        "location": "p.S2 Fig. S2a，473 nm 相位误差直方图",
+                        "anchor": "#page=2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "作者模拟 · 532 nm、-17°",
+                    "value": "52.04%（聚焦效率）",
+                    "conditions": "相位分布平均绝对误差 23.5°。效率报告段未注明偏振、积分区域和功率分母。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_power_532",
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "正文 p.4，Fig. 3 前相位误差与效率段",
+                    "anchor": "#page=4",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-dou_offaxis_si_2020",
+                        "location": "p.S2 Fig. S2a，532 nm 相位误差直方图",
+                        "anchor": "#page=2"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "作者模拟 · 632 nm、+17°",
+                    "value": "51.82%（聚焦效率）",
+                    "conditions": "相位分布平均绝对误差 22.9°。效率报告段未注明偏振、积分区域和功率分母。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_power_632",
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "正文 p.4，Fig. 3 前相位误差与效率段",
+                    "anchor": "#page=4",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-dou_offaxis_si_2020",
+                        "location": "p.S2 Fig. S2a，632 nm 相位误差直方图",
+                        "anchor": "#page=2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "balance",
+                "name": "等功率输出和补偿后的输入配比",
+                "importance": "关键项",
+                "why": "三通道的相对输出决定合成图像的色彩平衡。",
+                "basis": "作者给出等功率入射的反射强度比例，并调节输入使合成图像接近目标。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段",
+                    "anchor": "#page=6"
+                  }
+                ],
+                "requirement": "任务需指定目标色度、白点和亮度容差。",
+                "gap": "缺实测白平衡误差、曝光、投影屏及成像距离标定。",
+                "results": [
+                  {
+                    "kind": "投影模型 · 蓝通道",
+                    "value": "输出 0.667，补偿输入 1.5",
+                    "conditions": "473 nm、+0°，两组比值分别以红通道为 1。前者在各色等功率入射时得到，后者为作者调整的入射强度。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_dmd_473",
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段",
+                    "anchor": "#page=6"
+                  },
+                  {
+                    "kind": "投影模型 · 绿通道",
+                    "value": "输出 0.878，补偿输入 1.138",
+                    "conditions": "532 nm、-17°，两组比值分别以红通道为 1。前者在各色等功率入射时得到，后者为作者调整的入射强度。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_dmd_532",
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段",
+                    "anchor": "#page=6"
+                  },
+                  {
+                    "kind": "投影模型 · 红通道",
+                    "value": "输出 1，补偿输入 1",
+                    "conditions": "632 nm、+17°，两组比值分别以红通道为 1。前者在各色等功率入射时得到，后者为作者调整的入射强度。",
+                    "study_id": "dou2020",
+                    "record_id": "dou2020_dmd_632",
+                    "source_id": "device-dou_offaxis_pdf_2020",
+                    "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段",
+                    "anchor": "#page=6"
                   }
                 ]
               }

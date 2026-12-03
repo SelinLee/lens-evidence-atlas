@@ -2671,6 +2671,31 @@
           "need": "用两片相位面调节光线的光学群程，比较扭转与径向双层透镜的模拟焦距和焦斑。径向设计在 450–650 nm 给出带内焦移上界与固定面强度图。"
         }
       ]
+    },
+    "dou2020": {
+      "source": "dou_offaxis_2020",
+      "record": "dou2020_te_532",
+      "metrics": [
+        "simulated_focal_um",
+        "simulated_focal_offset_from_design_um",
+        "simulated_fwhm_um"
+      ],
+      "needs": [
+        {
+          "application": "beam",
+          "stage": "modeled",
+          "source": "dou_offaxis_pdf_2020",
+          "location": "pp.3–5 Figs. 2–4",
+          "need": "一面反射镜为三个不同方向的离散 RGB 输入合束，各通道给出模拟轴向焦位与 y 向焦宽。"
+        },
+        {
+          "application": "projection",
+          "stage": "modeled",
+          "source": "dou_offaxis_pdf_2020",
+          "location": "p.2 Fig. 1b；pp.5–6 Fig. 5a–d",
+          "need": "把三片数字微镜器件的彩色图像通道投向同一位置，模型按各通道输出强度调节入射配比。"
+        }
+      ]
     }
   }
 }
