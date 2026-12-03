@@ -2353,3 +2353,12 @@ Dou 批次上线时，可见光视图为 62 篇、1096 条，包含已注明证�
 - 同一银纳米槽反射镜，设计焦距 20 μm。在 33°、45°、60° 三个入射角分别模拟 440、550、660 nm。每角三色共享同一入射方向。原文在 33°、60° 分别给出一对共同焦点坐标，在 45° 只给出近似共焦的场图。三色各自最佳焦距、残余轴向或横向色差、清口径、NA、MTF 及实测数据均留空。[Fig. 6 与正文](https://pure-oai.bham.ac.uk/ws/files/38132491/oe_24_20_23118.pdf#page=11)
 - 可见光比较新增 13 条。逐篇用途表记录光束聚焦为模拟、成像用途为展望。离轴多色聚焦应用任务新增 3 个场角、1 项光束宽度说明和 9 个转换效率。Table 2 为聚焦镜；Table 1 的偏转器与 Fig. 6a–c 普通离轴镜在底稿另存 12 条。10°–80° 是基本光栅的衍射讨论。焦宽 1 μm、入射宽度 5 μm 的定义和逐色结果缺失。作者未写出 Table 2 效率的积分区域与功率分母。[Table 1](https://pure-oai.bham.ac.uk/ws/files/38132491/oe_24_20_23118.pdf#page=10) · [Table 2](https://pure-oai.bham.ac.uk/ws/files/38132491/oe_24_20_23118.pdf#page=11) · [Fig. 7](https://pure-oai.bham.ac.uk/ws/files/38132491/oe_24_20_23118.pdf#page=12)
 - 可见光筛选累计 63 篇、1109 条，包含设计和模拟。核查了 Deng 后续引用返回的 47 条中的四个候选。2017–2021 年四篇的两家计数均未过经典门槛。下一项沿 Chen 2026 的引文核对 Baranikov 等 GaP 二次相位镜的彩色实验，辨明三色是否由同一光路校正。[筛查记录](EVIDENCE_BACKLOG.md#deng-2016-后续引用筛查)
+
+## 2026-12-03 · v0.3.175 · Pestourie 2018 的可见光离散共焦镜
+
+四波长实物 Jiang 2023 的参考文献 22 指向 Pestourie 等的 *Inverse design of large-area metasurfaces*。由 DOI 对照发现整篇漏收。作者在 §4.1 和 Fig. 5 为三个颜色优化共同目标。2026-12-03 查得 OpenAlex 331 引、Crossref 284 引，符合经典原作条件。[源文献](https://doi.org/10.1002/adom.202300077) · [Optics Express 出版版](https://doi.org/10.1364/OE.26.033732) · [OpenAlex](https://api.openalex.org/works/W2949800318) · [Crossref](https://api.crossref.org/works/10.1364/OE.26.033732)
+
+- 二维透射模型口径 235 μm，NA 0.3，设计焦距 350.6 μm。正入射时，沿共同设计焦线的 x 向半高全宽按原文 RGB 顺序为红 650 nm 对应 975 nm，绿 530 nm 对应 997 nm，蓝 480 nm 对应 850 nm。固定 x=0 的轴向扫描显示额外局部峰，离开设计波长有色散。没有逐色独立最佳焦位表、积分聚焦效率、MTF 或实验焦斑。[作者稿 §4.1](https://arxiv.org/pdf/1808.04215#page=9) · [Fig. 5](https://arxiv.org/pdf/1808.04215#page=10)
+- 同一研究增加 4 条可见光记录。用途表增加光束聚焦模拟。三色共焦应用任务增加 1 项目标焦面说明与 3 项焦宽。Fig. 6 分色器与 Fig. 7 单波长多角度聚焦镜保存在同文对照中。可见光筛选为 64 篇、1113 条。[三色共焦任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#sample-three-color-common-focus)
+- 核完 Baranikov 的 GaP 实物、补件红通道放大设计的证据范围，并沿 Jiang 参考文献和后续引用复核实物及模拟候选。Park 可见光混合实物、Barulina 远红荧光实物和尚未过 50 引的 Jiang 四色实物继续保留在筛查记录。[筛查证据](EVIDENCE_BACKLOG.md#可见光三色成像与四波长实物引文)
+- 上批 Deng 2016 经 PR #351 合并。独立无头 Chrome 在公开站往返核对 13 条应用记录、40 次散点读数及两份来源。作者机构的出版版已核正文文本及含两表两图的三页渲染，318 个发布文件的 SHA-256 与本地构建一致。[PR 和验收](https://github.com/SelinLee/lens-evidence-atlas/pull/351) · [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47065072412)

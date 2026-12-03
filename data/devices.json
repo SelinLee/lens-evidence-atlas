@@ -5787,6 +5787,33 @@
       "scope": "2026-12-03 查询 OpenAlex 64 引，Crossref 60 引，Semantic Scholar 47 引。经典路径依据 OpenAlex 与 Crossref。",
       "checked_on": "2026-12-03",
       "publication_source": "deng_offaxis_2016"
+    },
+    {
+      "id": "pestourie_inverse_2018",
+      "title": "Pestourie 等（2018）· Inverse design of large-area metasurfaces",
+      "url": "https://doi.org/10.1364/OE.26.033732",
+      "kind": "peer_reviewed_paper",
+      "scope": "Optics Express 26, 33732–33747。§4.1 为 RGB 正入射共焦数值设计，§§4.2–4.3 为分色及单波长多角度设计。",
+      "checked_on": "2026-12-03",
+      "doi": "10.1364/oe.26.033732"
+    },
+    {
+      "id": "pestourie_inverse_author_2018",
+      "title": "Pestourie 等 · 作者稿及 Fig. 5",
+      "url": "https://arxiv.org/pdf/1808.04215",
+      "kind": "publication_archive",
+      "scope": "作者稿 arXiv:1808.04215。pp.9–10 §4.1、Fig. 5 的数值与出版版 §4.1 相符。Fig. 6 的分色器和 Fig. 7 单色镜另列。PDF SHA-256 330232bc99e5376d453aae909e28826199b9ea5006735bc1f441f279d018b608。",
+      "checked_on": "2026-12-03",
+      "publication_source": "pestourie_inverse_2018"
+    },
+    {
+      "id": "pestourie_inverse_openalex_2018",
+      "title": "Pestourie 等 · OpenAlex 引用记录",
+      "url": "https://api.openalex.org/works/W2949800318",
+      "kind": "repository_metadata",
+      "scope": "2026-12-03 查询 OpenAlex cited_by_count 为 331，Crossref is-referenced-by-count 为 284。",
+      "checked_on": "2026-12-03",
+      "publication_source": "pestourie_inverse_2018"
     }
   ],
   "domains": {
@@ -261059,6 +261086,366 @@
             }
           },
           "comparison_exclusion": "单个梯度光栅构成的普通离轴镜，作者用作有色散的对照。"
+        },
+        {
+          "id": "pestourie2018_rgb",
+          "study_id": "pestourie2018",
+          "specimen_id": "rgb_lens",
+          "model": "Pestourie 2018 · 三色共焦设计",
+          "module": "",
+          "variant": "三色共焦设计",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "二维透射超透镜数值模型。三个规定波长、正入射平面波，共用 x=0、y=350.6 μm 目标位置。",
+          "values": {
+            "diameter_um": {
+              "value": 235,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "作者称 diameter，对应二维模型横向 1000 个单元的总长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 350.6,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "从表面到设计焦线的距离，轴向坐标为 y。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "保留 §4.1 的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "material": {
+              "value": "TiO₂ 柱与 SiO₂ 基底",
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.3 §2；p.9 §4 开头",
+              "note": "作者沿用同一组二维单元。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.3 §2 单元结构；p.9 §4",
+              "note": "设计柱高。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "lattice_period_nm": {
+              "value": 235,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.3 §2 单元结构；p.9 §4",
+              "note": "横向单元周期。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "chromatic": {
+              "value": "每个设计波长均有一支轴向局部强度峰达到共同目标，离开设计波长仍有色散及额外局部焦点。",
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.10 Fig. 5 中、下图及上方正文",
+              "note": "固定 x=0 扫 y 与波长。原图只给焦位轨迹，未列逐谱点残余焦移的原表。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "pestourie2018_650",
+          "study_id": "pestourie2018",
+          "specimen_id": "rgb_lens",
+          "model": "Pestourie 2018 · 红光 650 nm",
+          "module": "",
+          "variant": "红光 650 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "二维透射超透镜数值模型。三个规定波长、正入射平面波，共用 x=0、y=350.6 μm 目标位置。",
+          "values": {
+            "diameter_um": {
+              "value": 235,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "作者称 diameter，对应二维模型横向 1000 个单元的总长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 350.6,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "从表面到设计焦线的距离，轴向坐标为 y。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "保留 §4.1 的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 650,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "作者明确给出各色离散波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "三个波长均为正入射。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_fwhm_um": {
+              "value": 0.975,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 第二段，RGB half-maximum widths（期刊 p.33740），红色",
+              "note": "作者在共同目标焦线沿 x 计算强度。宽度句按 RGB（红、绿、蓝）顺序。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "direction": "x"
+            },
+            "psf_protocol": {
+              "value": "在目标面 y=350.6 μm 沿 x 取模拟强度截线",
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.10 Fig. 5 中、下图及上方正文",
+              "note": "图下部给出三个设计波长的强度剖面，纵轴为任意单位。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "pestourie2018_530",
+          "study_id": "pestourie2018",
+          "specimen_id": "rgb_lens",
+          "model": "Pestourie 2018 · 绿光 530 nm",
+          "module": "",
+          "variant": "绿光 530 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "二维透射超透镜数值模型。三个规定波长、正入射平面波，共用 x=0、y=350.6 μm 目标位置。",
+          "values": {
+            "diameter_um": {
+              "value": 235,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "作者称 diameter，对应二维模型横向 1000 个单元的总长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 350.6,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "从表面到设计焦线的距离，轴向坐标为 y。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "保留 §4.1 的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 530,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "作者明确给出各色离散波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "三个波长均为正入射。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_fwhm_um": {
+              "value": 0.997,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 第二段，RGB half-maximum widths（期刊 p.33740），绿色",
+              "note": "作者在共同目标焦线沿 x 计算强度。宽度句按 RGB（红、绿、蓝）顺序。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "direction": "x"
+            },
+            "psf_protocol": {
+              "value": "在目标面 y=350.6 μm 沿 x 取模拟强度截线",
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.10 Fig. 5 中、下图及上方正文",
+              "note": "图下部给出三个设计波长的强度剖面，纵轴为任意单位。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "pestourie2018_480",
+          "study_id": "pestourie2018",
+          "specimen_id": "rgb_lens",
+          "model": "Pestourie 2018 · 蓝光 480 nm",
+          "module": "",
+          "variant": "蓝光 480 nm",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "二维透射超透镜数值模型。三个规定波长、正入射平面波，共用 x=0、y=350.6 μm 目标位置。",
+          "values": {
+            "diameter_um": {
+              "value": 235,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "作者称 diameter，对应二维模型横向 1000 个单元的总长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "design_focal_um": {
+              "value": 350.6,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "从表面到设计焦线的距离，轴向坐标为 y。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "保留 §4.1 的设计 NA。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "wavelength_nm": {
+              "value": 480,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "作者明确给出各色离散波长。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 首段（期刊 p.33740）",
+              "note": "三个波长均为正入射。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "simulated_fwhm_um": {
+              "value": 0.85,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.9 §4.1 第二段，RGB half-maximum widths（期刊 p.33740），蓝色",
+              "note": "作者在共同目标焦线沿 x 计算强度。宽度句按 RGB（红、绿、蓝）顺序。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors",
+              "direction": "x"
+            },
+            "psf_protocol": {
+              "value": "在目标面 y=350.6 μm 沿 x 取模拟强度截线",
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.10 Fig. 5 中、下图及上方正文",
+              "note": "图下部给出三个设计波长的强度剖面，纵轴为任意单位。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            }
+          },
+          "achromatic_type": "discrete"
+        },
+        {
+          "id": "pestourie2018_demux",
+          "study_id": "pestourie2018",
+          "specimen_id": "demultiplexer",
+          "model": "Pestourie 2018 · 三色空间分色器",
+          "module": "",
+          "variant": "三色空间分色器",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "作者给三个波长设置不同横向目标。",
+          "values": {
+            "chromatic": {
+              "value": "480、530、650 nm 聚到同一面上三个相邻间距 60 μm 的位置",
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 p.10 §4.2、p.11 Fig. 6",
+              "note": "与 §4.1 的同点共焦器件为不同设计。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            }
+          },
+          "comparison_exclusion": "作者给三个波长设置不同横向目标。"
+        },
+        {
+          "id": "pestourie2018_angles",
+          "study_id": "pestourie2018",
+          "specimen_id": "angle_lens",
+          "model": "Pestourie 2018 · 532 nm 多角度聚焦",
+          "module": "",
+          "variant": "532 nm 多角度聚焦",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "该器件只用一个设计波长比较四个入射角。",
+          "values": {
+            "wavelength_nm": {
+              "value": 532,
+              "source": "pestourie_inverse_author_2018",
+              "location": "作者稿 §4.3 首段与 Fig. 7",
+              "note": "同波长的 0°、3°、6°、9° 共焦。",
+              "basis": "model",
+              "checked_on": "2026-12-03",
+              "calculation_origin": "authors"
+            }
+          },
+          "comparison_exclusion": "该器件只用一个设计波长比较四个入射角。"
         }
       ],
       "scope": "72 项研究、241 个器件／测量／系统配置、1143 条比较记录。可按连续波段与离散设计波长筛选。",
