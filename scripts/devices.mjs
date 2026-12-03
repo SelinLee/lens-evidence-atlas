@@ -479,10 +479,22 @@ export function validateDevices(d,catalog){
  if(Number.isFinite(modelWidth?.value)&&(!(modelWidth.value>0)||modelWidth.basis!=='model'||modelWidth.calculation_origin!=='authors'||
   modelWidth.direction!=='x'||!modelWidth.statistic||!r.values.psf_protocol?.value))errors.push('simulated focal width context');
  const transverseModelWidth=r.values.simulated_fwhm_um;
- if(Number.isFinite(transverseModelWidth?.value)&&(!(transverseModelWidth.value>0)||transverseModelWidth.basis!=='model'||
-  transverseModelWidth.calculation_origin!=='authors'||!transverseModelWidth.direction||!(r.values.wavelength_nm?.value>0)))errors.push('simulated transverse focal width context');
+ if(Number.isFinite(transverseModelWidth?.value)){
+  const wavelength=r.values.wavelength_nm;
+  const scaledWidth=transverseModelWidth.calculation_origin==='atlas'&&wavelength?.basis==='model'&&
+   transverseModelWidth.formula==='width_in_wavelengths * wavelength_nm / 1000'&&
+   Number.isFinite(transverseModelWidth.width_in_wavelengths)&&transverseModelWidth.width_in_wavelengths>0&&
+   Math.abs(transverseModelWidth.value-transverseModelWidth.width_in_wavelengths*wavelength.value/1000)<1e-9;
+  if(!(transverseModelWidth.value>0)||transverseModelWidth.basis!=='model'||!transverseModelWidth.direction||
+   !(wavelength?.value>0)||(transverseModelWidth.calculation_origin!=='authors'&&!scaledWidth))errors.push('simulated transverse focal width context');
+ }
+ const transmission=r.values.simulated_mean_transmittance_pct;
+ if(Number.isFinite(transmission?.value)&&(transmission.value<0||transmission.value>100||transmission.basis!=='model'||
+  transmission.calculation_origin!=='authors'||transmission.statistic!=='mean'||!transmission.spectral_scope||
+  Number.isFinite(r.values.wavelength_nm?.value)))errors.push('simulated mean transmission context');
  for(const [key,denominators] of [['simulated_focusing_efficiency_pct',['incident_power_on_metalens','incident_light_energy','author_denominator_unreported']],
-  ['simulated_aperture_power_ratio_pct',['aperture_area_integral_at_lens_plane']]]){
+  ['simulated_aperture_power_ratio_pct',['aperture_area_integral_at_lens_plane']],
+  ['simulated_focal_fraction_of_image_plane_pct',['total_intensity_integrated_over_image_plane']]]){
   const ratio=r.values[key];
   if(Number.isFinite(ratio?.value)&&(ratio.value<0||ratio.value>100||ratio.basis!=='model'||ratio.calculation_origin!=='authors'||
    !denominators.includes(ratio.denominator)||efficiencyProtocol?.denominator!==ratio.denominator||!efficiencyProtocol.value||
