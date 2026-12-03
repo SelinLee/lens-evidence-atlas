@@ -1005,3 +1005,11 @@ QUALITY-001x 补入早期 NA 0.083 与 NA 0.164 期刊版的逐色标靶。前�
 ### 2026-12-03 · 可见光合束模型与近期原作
 
 从 8 个期刊 ISSN 的滚动三年检索返回 62 个不同 DOI，其中 10 个与中央题录匹配。已把 Dou 2020 的角度选择三色反射镜和三片 DMD 投影模型归入同一编号；两种偏振与输出配平分开。后续优先核高被引的 Chen 2017 *GaN Metalens for Pixel-Level Full-Color Routing at Visible Light*，查看每项设计中各色是否有意送到不同像素，另查有无同一配置下的三色共同焦点。未取得该证据前不纳入比较。[本批筛查范围](DOU_2020_VISIBLE_RGB_PROJECTION.md) · [Chen 原作](https://doi.org/10.1021/acs.nanolett.7b03135)
+
+上述四个可见光批次均已合并、部署并逐批通过线上 Chrome 验收。检查记录和构建版本见[研究日志](RESEARCH_LOG.md#2026-12-03--四个可见光批次的线上验收)。
+
+### 合束镜后续引文及其准入
+
+Chen 2017 的作者摘要说明，三种单色效率对应三片独立制成的 GaN 透镜。另一件复用器的演示把不同颜色送往不同空间位置。两种实验均未提供同一镜同一点的 RGB 实测焦位。2026-12-03 的 OpenAlex 为 467 引，Crossref 为 442 引。补件 `nl7b03135_si_001.pdf` 已按组件 DOI 核对归属；本机从 ACS 访问返回 403，全文和补图内其他配置仍待核。当前只保留筛查记录。[作者摘要](https://pubmed.ncbi.nlm.nih.gov/28892632/) · [ACS 补件登记](https://api.crossref.org/works/10.1021/acs.nanolett.7b03135.s001) · [OpenAlex](https://api.openalex.org/works/W2754687740)
+
+Dou 原作参考文献 32 指向 Deng、Zhang 和 Wang 的 *Wide-angled off-axis achromatic metasurfaces for visible light*。2026-12-03 OpenAlex 64 引，Crossref 60 引。已在作者机构存档中核到 Fig. 6 的反射式消色差聚焦模型。下一篇按入射角展开 Fig. 6–7 的蓝、绿、红三通道，分别核 Table 1 与 Table 2 的器件和功率定义，并查作者是否给出焦位原数表或实测。将模型中的偏转器和聚焦镜分开。[作者机构存档](https://pure-oai.bham.ac.uk/ws/files/38132491/oe_24_20_23118.pdf) · [OpenAlex](https://api.openalex.org/works/W2297458178) · [Crossref](https://api.crossref.org/works/10.1364/OE.24.023118)
