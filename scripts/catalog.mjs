@@ -76,6 +76,14 @@ export function validate(d, devices = read('data/devices.json')){
  }
  if(errors.length)throw new Error(errors.join('\n'));
  const workspace = createWorkspace(d, devices);
+ const lens = workspace.domains.find(domain=>domain.id==='metalens');
+ for(const [study,review] of Object.entries(lens.refractive_hybrids || {})){
+  const specimens = new Set(lens.rows.filter(row=>row.study_id===study && row.paper).map(row=>row.specimen_id));
+  if(!Array.isArray(review.specimens) || !review.specimens.length || new Set(review.specimens).size!==review.specimens.length ||
+     review.specimens.some(id=>!specimens.has(id)) || ![review.optics,review.verification,review.location].every(str)){
+   throw new Error('Invalid refractive hybrid review for '+study);
+  }
+ }
  const records = requirementStudyRecords(workspace, d.comparisons);
  validateRequirements(d.applicationRequirements, ids.applications, workspace.sources, d.achromaticApplications.categories, records);
  return {applications:d.applications.length,metrics:d.metrics.length,sources:d.sources.length,benchmarks:d.benchmarks.length,ranked_applications:d.applications.filter(a=>a.priorities.length).length,bests:d.bests.length};

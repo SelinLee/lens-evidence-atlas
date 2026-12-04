@@ -47,7 +47,7 @@ async function activateDomain(id) {
   }
 }
 const initial = new URL(location.href), oldRoute = initial.hash.slice(1).split('/');
-const state = {domain:'phone', module:'main', x:'mp', y:'f', mode:'scatter', sort:'original', visible:false, achromatic:'', models:null, columns:null, query:'', evidence:'', evidenceTab:'metrics', compare:[]};
+const state = {domain:'phone', module:'main', x:'mp', y:'f', mode:'scatter', sort:'original', visible:false, hybrid:false, achromatic:'', models:null, columns:null, query:'', evidence:'', evidenceTab:'metrics', compare:[]};
 let viewQuery = location.search, zoom = null;
 let referenceGroups = new Map(), citations = new Map(), activeRows = [], activeColumns = [], activePoints = [], activeSetting = 'models';
 let customData, draftDomain, draftMetrics, chartRows = [];
@@ -137,6 +137,7 @@ function saveCustomData(id, sample = null) {
   customData = next;
   if (sample) {
     state.achromatic = '';
+    state.hybrid = false;
     Object.assign(state,customSampleAxes(customRow(sample,chartMetrics()),state.x,state.y));
   }
   zoom = null;
@@ -167,6 +168,7 @@ async function importCustomFile() {
       const metrics = chartMetrics(), rows = added.map(sample=>customRow(sample,metrics));
       const row = rows.find(row=>axisPoints([row],state.x,state.y).length) ?? rows[0];
       state.achromatic = '';
+      state.hybrid = false;
       Object.assign(state,customSampleAxes(row,state.x,state.y));
       zoom = null;
       render();
@@ -209,7 +211,7 @@ function defaults(id) {
   zoom = null;
   refPage = 0;
   state.mode = 'scatter'; state.stage = ''; state.application = '';
-  state.domain = id; state.models = null; state.columns = null; state.query = ''; state.evidence = ''; state.achromatic = ''; state.compare = [];
+  state.domain = id; state.models = null; state.columns = null; state.query = ''; state.evidence = ''; state.hybrid = false; state.achromatic = ''; state.compare = [];
   customData = loadCustomData(id);
   const numeric = domain().metrics.filter(m => m.numeric);
   if (domain().app) {
@@ -242,6 +244,7 @@ function currentViewURL() {
   const url = new URL(location.href); url.search = '';
   for (const key of ['domain','module','x','y','mode','sort','evidence']) if (state[key]) url.searchParams.set(key, state[key]);
   if (zoom) url.searchParams.set('zoom',JSON.stringify(zoom));
+  if (state.hybrid) url.searchParams.set('hybrid','1');
   if (state.visible) url.searchParams.set('visible','1');
   if (showingApplications() && state.application) url.searchParams.set('application',state.application);
   if (showingApplications() && state.stage) url.searchParams.set('stage',state.stage);
@@ -272,6 +275,7 @@ function restore(url) {
     if (Array.isArray(range) && range.length === 4 && range.every(Number.isFinite) &&
         range[0] < range[1] && range[2] < range[3]) zoom = range;
   } catch {}
+  state.hybrid = state.domain === 'metalens' && p.get('hybrid') === '1';
   state.visible = p.get('visible')==='1';
   if (id === 'metalens' && p.get('mode') === 'applications') {
     state.mode = 'applications';
@@ -318,6 +322,7 @@ function controls() {
     $(axis).innerHTML = (axis === 'x' ? '<option value="$model">型号 / 样本（类别轴）</option>' : '') + numeric.map(m => {const count=metricAvailability(chartRows,m.id);return `<option value="${esc(m.id)}"${count?'':' disabled'}>${esc(m.label)}${m.custom?'（自定义）':''} · ${count?count+'项有值':'暂无数据'}</option>`;}).join('') + (!numeric.length && axis === 'y' ? '<option value="">暂无可绘制单值</option>' : '');
     $(axis).value = state[axis];
   }
+  $('refractive-hybrid').checked = state.hybrid;
   $('visible-light').checked = state.visible;
   $('achromatic-setting').hidden = d.id !== 'metalens';
   $('achromatic-type').value = state.achromatic;
@@ -380,7 +385,7 @@ function drawChart() {
     `${allPoints.length} 个点${customStatus} · ${chartRows.length-allPoints.length} 项缺少所选单值`;
   if (!allPoints.length) {
     const absent = [state.x,state.y].filter(id=>id!=='$model'&&!metricAvailability(chartRows,id)).map(id=>ms.find(m=>m.id===id)?.label).filter(Boolean);
-    const reason = !chartRows.length ? (state.achromatic ? '当前条件下没有符合该消色差类型的记录，可调整波段或样本筛选。' : state.visible ? '当前范围没有符合可见光条件的记录。可取消可见光或调整样本筛选。' : '当前没有选中的样本，请全选样本或清除筛选条件。') : absent.length ? `当前 ${chartRows.length} 个样本暂无“${absent.join(' / ')}”的数值。` : '所选两个指标没有同时具备数值的样本。';
+    const reason = !chartRows.length ? (state.hybrid ? '当前条件下没有折超混合透镜记录，可调整波段、消色差类型或样本筛选。' : state.achromatic ? '当前条件下没有符合该消色差类型的记录，可调整波段或样本筛选。' : state.visible ? '当前范围没有符合可见光条件的记录。可取消可见光或调整样本筛选。' : '当前没有选中的样本，请全选样本或清除筛选条件。') : absent.length ? `当前 ${chartRows.length} 个样本暂无“${absent.join(' / ')}”的数值。` : '所选两个指标没有同时具备数值的样本。';
     const recovery=availableAxes({metrics:ms},chartRows),canRecover=axisPoints(chartRows,recovery.x,recovery.y).length>0;
     $('chart').innerHTML = `<div class="empty-plot" role="status"><strong>当前指标暂无可绘制数据</strong><p>${esc(reason)}</p><p>未知值不补零，区间或复合参数保留原文。</p>${canRecover?'<button class="recover-chart" data-recover-chart>显示已有数据的散点图</button>':''}<a href="#data-table">查看已收集的数据 ↓</a></div>`;
     return;
@@ -640,6 +645,23 @@ function tableOwner(id) {
     }
   }
 }
+function renderHybridOverview() {
+  const panel = $('hybrid-overview');
+  panel.hidden = !state.hybrid || !activeRows.length;
+  if (panel.hidden) { panel.replaceChildren(); return; }
+  const rows = groupRows(activeRows).map(group => {
+    const study = domain().refractive_hybrids[group.key];
+    const paper = atlas.sources.get(group.paper);
+    const name = paper.bibliography ? paper.bibliography.authors.split(',')[0] + ' ' + paper.bibliography.year : paper.title;
+    return `<tr><th scope="row"><a href="#paper-metalens-${esc(group.key)}">${esc(name)}</a></th>
+      <td>${esc(study.optics)}</td><td>${esc(study.verification)}</td>
+      <td><a href="${esc(paper.url)}" target="_blank" rel="noopener">${esc(study.location)} ↗</a></td></tr>`;
+  }).join('');
+  panel.innerHTML = `<h3>折超混合透镜文献对照</h3><div class="hybrid-scroll" role="region" aria-label="折超混合透镜文献对照" tabindex="0"><table>
+    <thead><tr><th scope="col">文献</th><th scope="col">镜组结构</th><th scope="col">论文的验证范围</th><th scope="col">原文位置</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
 function table() {
   tableBodies.clear(); rowOwners.clear(); specimenOwners.clear();
   const columns = `<thead><tr><th scope="col">型号 / 样本与配置</th>${activeColumns.map(m=>`<th scope="col"><a href="#${esc(definitionAnchor(m))}" data-definition="${esc(m.id)}">${esc(m.label)}</a></th>`).join('')}</tr></thead>`;
@@ -694,6 +716,7 @@ function table() {
       const study = domain().id === 'metalens' && domain().applicationEvidence?.papers.find(p=>p.id===group.key);
       const needs = study ? '<div class="paper-needs">应用需求　'+study.needs.map(n=>{
         const query = new URLSearchParams({domain:'metalens',mode:'applications',application:n.application});
+        if (state.hybrid) query.set('hybrid','1');
         return `<a href="?${esc(query.toString())}#application-papers">${esc(domain().applicationEvidence.categories[n.application].label)}（${esc(stages[n.stage])}）</a>`;
       }).join(' · ')+'</div>' : '';
       return needs+specimenTables(rows);
@@ -892,7 +915,7 @@ function render(updateControls = true) {
   const displayed = bars ? new Set(applicationGroups.filter(g=>!state.application || g.id===state.application).flatMap(g=>[...g.papers])) : null;
   activeRows=sortRows(displayed ? rows.filter(r=>displayed.has(r.study_id)) : rows); sourceIndex(); activeColumns=d.metrics.filter(m=>state.columns===null||state.columns.includes(m.id));
   const axes = chartMetrics();
-  const customRows = state.achromatic ? [] : customData.samples.map(sample=>customRow(sample,axes));
+  const customRows = state.achromatic || state.hybrid ? [] : customData.samples.map(sample=>customRow(sample,axes));
   chartRows = [...activeRows, ...customRows];
   if ((state.x !== '$model' && !axes.some(m=>m.id===state.x)) || !axes.some(m=>m.id===state.y)) {
     Object.assign(state,availableAxes({metrics:axes},chartRows));
@@ -911,7 +934,12 @@ function render(updateControls = true) {
     const total = new Set(applicationGroups.flatMap(g=>[...g.papers])).size;
     $('view-count').textContent = total+' 篇文献';
   }
-  renderApplicationPapers(); table(); referenceList();
+  if (state.hybrid && !bars) {
+    $('view-title').textContent = '折超混合透镜';
+    $('scope').textContent = '折射透镜与超表面共同聚焦或校正像差。按镜组配置筛选，每篇论文可含多个测量条件或模型。';
+    $('scope').title = $('scope').textContent;
+  }
+  renderHybridOverview(); renderApplicationPapers(); table(); referenceList();
   if ($('evidence-notes').open) renderDefinitions();
   $('date').textContent=`本页样本维护日期 ${d.asOf}；逐条保留原核验日期与读取范围。样本不代表完整市场覆盖。`;
   saveView();
@@ -1036,6 +1064,7 @@ function chooseApplication(id) {
   const panel = $('application-papers');
   panel.focus({preventScroll:true}); panel.scrollIntoView({block:'start'});
 }
+$('refractive-hybrid').addEventListener('change',event=>{zoom=null;state.hybrid=event.target.checked;render();});
 $('achromatic-type').addEventListener('change',event=>{zoom=null;state.achromatic=event.target.value;render();});
 $('reset-zoom').addEventListener('click',()=>applyZoom(null));
 $('reset-view').addEventListener('click',()=>{defaults(state.domain);state.visible=false;state.mode='scatter';state.sort='original';render();});

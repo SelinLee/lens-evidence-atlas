@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "sources": [
     {
       "id": "apple_phone",
@@ -264034,7 +264034,98 @@
           }
         }
       ],
-      "scope": "72 项研究、241 个器件／测量／系统配置、1143 条比较记录。可按连续波段与离散设计波长筛选。",
+      "refractive_hybrids": {
+        "chen2018metacorrector": {
+          "specimens": [
+            "hybrid",
+            "paraxial_hybrid",
+            "zeiss_gdd",
+            "zeiss_third_order"
+          ],
+          "optics": "球面折射镜配 TiO₂ 超表面校正片",
+          "verification": "460–700 nm 七个波长实测轴向焦位。油浸物镜的二阶、三阶校正另属模拟。",
+          "location": "Figs. 1、3、5"
+        },
+        "sawant2019hybrid": {
+          "specimens": [
+            "corrected"
+          ],
+          "optics": "平凸镜的平面侧叠加径向相位梯度超表面",
+          "verification": "600–800 nm 光线追迹。透镜的色散补偿为模型结果，同文实测对象为偏转棱镜。",
+          "location": "Fig. 2、式 (2)"
+        },
+        "sawant2021hybrid": {
+          "specimens": [
+            "lcam",
+            "lsam"
+          ],
+          "optics": "熔融石英平凸镜配厘米级纳米鳍校正器",
+          "verification": "LCAM 在 550–800 nm 逐色轴扫，以 600 和 800 nm 两端的焦位差评价校正。",
+          "location": "§§2–3、Figs. 1–2"
+        },
+        "chen2024arhybrid": {
+          "specimens": [
+            "mrl_projector",
+            "ideal_mrl_model",
+            "mrl_waveguide",
+            "mrl_reprojection"
+          ],
+          "optics": "折射非球面与超表面组成 AR 投影镜头",
+          "verification": "绿光 microLED 发光带内校正。525 nm 理想模型、直接投影与计算增强重投影分别记录。",
+          "location": "摘要、补件 Figs. S1–S3、S9–S14"
+        },
+        "liu2024thermalhybrid": {
+          "specimens": [
+            "doublet",
+            "doublet_design",
+            "thermal_camera"
+          ],
+          "optics": "双面非球面硫系玻璃镜配超表面校正器",
+          "verification": "8–12 μm 消色差与彗差校正，实物演示室内外被动热成像。",
+          "location": "摘要、补件 Note 1"
+        },
+        "zang2024lwirhybrid": {
+          "specimens": [
+            "hybrid_camera"
+          ],
+          "optics": "折射镜配逆向设计的超表面",
+          "verification": "作者报告 8–14 μm 热成像系统、30° 视场。逐波长焦位与残余色差待核。",
+          "location": "摘要、补件目录 Figs. S2–S3、S13–S16"
+        },
+        "zhang2025visiblehybrid": {
+          "specimens": [
+            "hybrid",
+            "hybrid_model"
+          ],
+          "optics": "非球面折射镜与超透镜联合优化",
+          "verification": "420–680 nm，名义口径 8 mm，NA 0.32。实物轴扫与光线追迹结果分别记录。",
+          "location": "摘要、Figs. 2–4"
+        },
+        "sun2025duv": {
+          "specimens": [
+            "v5_baf2",
+            "v6_baf2",
+            "baf2_fnumber",
+            "v5_caf2"
+          ],
+          "optics": "双面硅超透镜配氟化物折射镜",
+          "verification": "长波红外，BaF₂ 组合部分补偿色差。两只裸超透镜的干涉 Strehl 单独测量。",
+          "location": "§2.4、Figs. 4f–g、5"
+        },
+        "wu2025hybrid": {
+          "specimens": [
+            "focus_scan",
+            "slanted_edge",
+            "checkerboard",
+            "camera",
+            "model_with_corrector"
+          ],
+          "optics": "五片球面折射镜配 SiNₓ 超表面校正片",
+          "verification": "460–656 nm 整组焦距扫描及斜边 MTF。",
+          "location": "§§2–3、Figs. 2–4"
+        }
+      },
+      "scope": "按镜组配置比较口径、波段和消色差表现。同一器件可有多条逐波长测量或模型记录。",
       "task_guidance": [
         {
           "task": "消色差、通光与画质联合评价",

@@ -182,6 +182,7 @@ export function valueSources(value) { return value?.sourceIds || (value?.source 
 
 export function filteredRows(domain, state) {
   const available = domain.rows.filter(r => !r.comparison_exclusion &&
+    (!state.hybrid || domain.refractive_hybrids?.[r.study_id]?.specimens.includes(r.specimen_id)) &&
     (!state.achromatic || r.achromatic_type === state.achromatic) &&
     (!state.visible || hasVisibleLight(domain,r)) && (domain.id !== 'phone' || r.module === state.module) &&
     (!state.query || [r.model, r.paperLabel, r.variant, r.evidence].join(' ').toLowerCase().includes(state.query.toLowerCase())) &&
