@@ -15,7 +15,7 @@
     window.addEventListener('error',atlasLoadFailure,true);
     window.addEventListener('unhandledrejection',atlasLoadFailure);
   </script>
-  <link rel="stylesheet" href="style.css?v=454c704d42d3eb95"><link rel="stylesheet" href="workspace.css?v=600c2778b19cf431">
+  <link rel="stylesheet" href="style.css?v=454c704d42d3eb95"><link rel="stylesheet" href="workspace.css?v=4ce31f780f16c91d">
 </head>
 <body class="atlas-workspace">
   <header class="atlas-header">
@@ -34,6 +34,7 @@
         <div id="achromatic-setting" class="control-pair" hidden>
           <label>图表内容<select id="mode"><option value="scatter">器件指标散点图</option><option value="applications">应用需求柱状图</option></select></label>
           <label for="achromatic-type">消色差类型<select id="achromatic-type"><option value="">全部类型</option><option value="continuous">连续消色差</option><option value="discrete">离散消色差</option></select></label>
+          <label class="hybrid-setting"><input type="checkbox" id="refractive-hybrid"> 仅折超混合透镜</label>
         </div>
         <label id="application-stage-label" class="control-label" hidden>应用证据<select id="application-stage"><option value="">全部证据层级</option><option value="demonstrated">应用演示</option><option value="component">面向应用的元件验证</option><option value="modeled">应用设计／模拟</option><option value="proposed">作者展望</option></select></label>
         <div class="axis-controls"><label>横轴指标<select id="x"></select></label><label>纵轴指标<select id="y"></select></label></div>
@@ -67,6 +68,7 @@
     <section class="data-section" id="application-papers" tabindex="-1" aria-labelledby="application-title" hidden></section>
     <section class="data-section" id="data-table" aria-labelledby="table-title">
       <div class="section-heading"><div><div class="eyebrow">01 / COLLECTED DATA</div><h2 id="table-title">收集到的数据</h2><p>展开论文查看样本和测量条件，点击数值旁的编号查阅原始来源。</p></div><div class="section-actions"><button id="export-csv">下载当前表格 CSV ↓</button><a href="#workspace">返回图表 ↑</a></div></div>
+      <div id="hybrid-overview" hidden></div>
       <div id="table" aria-label="文献与样本数据表"></div>
       <details class="evidence-notes" id="evidence-notes"><summary>指标定义、任务权衡与限定范围参考</summary><div class="evidence-tabs" role="tablist" aria-label="证据资料"><button data-evidence-tab="metrics" role="tab">指标定义</button><button data-evidence-tab="priority" role="tab">任务权衡</button><button data-evidence-tab="best" role="tab">限定范围参考</button><button data-evidence-tab="compare" role="tab" hidden>条件对照</button></div><div id="definitions" role="tabpanel"></div></details>
     </section>
@@ -110,6 +112,6 @@
     <div class="custom-actions"><button id="remove-custom" type="button" hidden>删除此样本</button><button type="submit" form="custom-form">保存并绘制</button></div>
   </dialog>
   <dialog id="detail"><div class="dialog-head"><h2 id="detailTitle"></h2><button id="closeDialog" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog>
-  <script>window.UNIFIED_WORKSPACE=true;</script><script src="workspace-index.js?v=40363b5eb7e23052"></script><script src="app.js?v=0572af034fddc76f"></script><script src="devices.js?v=8673ece999211d24"></script><script type="module" src="workspace.js?v=7e6d62d59fe902f9"></script>
+  <script>window.UNIFIED_WORKSPACE=true;</script><script src="workspace-index.js?v=078234cfc01e8050"></script><script src="app.js?v=0572af034fddc76f"></script><script src="devices.js?v=8673ece999211d24"></script><script type="module" src="workspace.js?v=e33b5cd8a053a4df"></script>
 </body>
 </html>

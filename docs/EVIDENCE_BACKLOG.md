@@ -14,6 +14,7 @@
 
 | 稳定任务 | 状态 | 范围和验收 |
 | --- | --- | --- |
+| UI-HYBRID-COMPARE 折超混合镜组对照 | review | 按研究及配置核验镜组结构，逐篇列出原文位置，并接入共享视图和 CSV。 |
 | QUALITY-CHOI-2025-PSF 三色最佳面实测与理想镜对照 | in_progress | 已核出版者 Fig. 3d 印字，三色焦宽、Strehl、效率和 635 nm 的轴向偏差已进入聚焦应用表。后续需同一像面的逐色 PSF、其物方标尺及实测功率积分口径。[核查](CHOI_RGB_AXIAL_EVIDENCE_2026-11-20.md) |
 | QUALITY-SAWANT-2019 混合平凸镜 | in_progress | 光线追迹与棱镜实测已区分。Wiley 补件 S6、Fig. S5.2 的模型几何及逐光线焦距原表待核。[逐项记录](SAWANT_2019_HYBRID.md) |
 | QUALITY-VISIBLE-MICROSCOPE-2025 显微镜及同团队 RGB 双层镜 | screened | Hao 的 500–560 nm 为荧光收集，Zhou 将展宽归因于色差，两者排除。Moon 2025 和 Lee 2026 确有 RGB 校正，期刊与被引计数尚未达准入条件。接续筛查 Lee 的可见光实物引文。[原始材料与筛查路径](RESEARCH_LOG.md#2026-12-02--v03166--可见红光折超混合镜与显微镜筛查) |

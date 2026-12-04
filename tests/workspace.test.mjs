@@ -273,3 +273,25 @@ test('Wang bilayer groups the simulated alignment cases and keeps the uncorrecte
  assert.equal(rows.find(row=>row.id.endsWith('_summary')).values.simulated_spectral_efficiency_mean_pct.value,null);
  assert.ok(rows.every(row=>!row.values.measured_focal_um && !row.values.fwhm_um && !row.values.efficiency_at_lambda_pct));
 });
+
+test('refractive hybrids use reviewed configurations and retain the public comparison scope', () => {
+ const lens=atlas.domains.find(domain=>domain.id==='metalens');
+ const state={models:null,hybrid:true};
+ const rows=filteredRows(lens,state);
+ for(const study of ['chen2018metacorrector','sawant2019hybrid','sawant2021hybrid','chen2024arhybrid',
+   'liu2024thermalhybrid','zang2024lwirhybrid','zhang2025visiblehybrid','sun2025duv']){
+  assert.ok(rows.some(row=>row.study_id===study),study);
+ }
+ assert.ok(rows.some(row=>row.id==='sawant2019hybrid_corrected'));
+ assert.ok(rows.every(row=>!row.comparison_exclusion));
+ for(const id of ['richards2023','balli2020','balli2021','wu2025hybrid','xu2023sandwich']){
+  assert.ok(!rows.some(row=>row.study_id===id),id);
+ }
+ const visible=filteredRows(lens,{...state,visible:true});
+ assert.ok(visible.some(row=>row.study_id==='zhang2025visiblehybrid'));
+ assert.ok(!visible.some(row=>row.study_id==='sun2025duv'));
+ const sun=lens.rows.filter(row=>row.study_id==='sun2025duv').map(row=>({...row,comparison_exclusion:undefined}));
+ const candidates=filteredRows({...lens,rows:sun},state);
+ assert.ok(candidates.some(row=>row.specimen_id==='v5_baf2'));
+ assert.ok(!candidates.some(row=>row.specimen_id==='v5_bare'||row.specimen_id==='baf2_control'));
+});
