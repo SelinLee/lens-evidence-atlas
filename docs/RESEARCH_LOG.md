@@ -2425,3 +2425,10 @@ UI-HYBRID-COMPARE 按研究和配置核对折射镜与超表面共同参与聚�
 - [施引与题名筛查](EVIDENCE_BACKLOG.md#quality-001ba--2026-12-13--六组换镜对照与可见光候选) 发现 Fröch 2025 的晶硅镜值得继续核查。Zhan 2026 有可见与近红外混合照明实测，尚未达到选文门槛。下一篇沿 Table 1 核对 Lin 2019 的阵列。
 - [PR #359](https://github.com/SelinLee/lens-evidence-atlas/pull/359) 已合入 dcf6caa，[Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/49007681412) 验收通过。Li 2021 公开站 29 项应用读数、25 条记录、36 次散点读数、两份 PDF 和 322 个文件均已复核。
 - 本批数据校验、508 项测试、构建和差异检查通过。独立无头 Google Chrome 在本地核验两张应用表、34 项应用读数、24 条记录跳转、64 次散点读数、六次引用往返、六种视口、CSV 与 SVG、两份 NUS PDF、裸镜排除及 322 个文件的 SHA-256。
+
+## 2026-12-13 · v0.3.184 · Hua 2022 轴向消色差阵列与光谱光场
+
+- 上一批 [PR #360](https://github.com/SelinLee/lens-evidence-atlas/pull/360) 已合并到 e4197bb，检查与 [Pages 发布](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/49009506337) 通过。公开站用独立无头 Google Chrome 核对 Chen 2018 的 34 条应用读数、24 个记录入口、64 次散点读数、6 次引用往返、两份作者 PDF 和 322 个发布文件。
+- 沿 Lin 2019 的引用链补入 [Hua 2022 原作及三份关联材料](HUA_SLIM_2022_EVIDENCE_2026-12-13.md)，归入一篇、25 条记录。可见光筛选增至 68 篇、1222 条，包含模拟与重建。复核 Lin 的 PSF 和 MTF 数据入口，未获得新数表。[两篇排除与下篇安排](EVIDENCE_BACKLOG.md#quality-001bb--2026-12-13--可见光场阵列的纵向校正与横向分光)。
+- 逐篇用途关联阵列与光场、高光谱成像、光束聚焦。需求表新增同面分光和快照材料识别，分开列出轴向校正、设计横坐标、三色入射光归一化聚焦效率、滤片光心标定、分色实拍、重建标靶以及三种光谱分辨率。没有阈值的任务保留缺口。
+- 本地项目校验、511 项测试和构建通过。用项目自带服务器和独立无头 Google Chrome 逐条核对 25 条应用读数与对应记录、32 次散点读数、六次原文往返、可见与折超筛选、六档宽度、CSV 和 SVG、四份原始文件以及 324 个构建文件。线上验收回执随本批 PR 更新。
