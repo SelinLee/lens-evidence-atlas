@@ -1064,3 +1064,8 @@ Jiang 等 2023 的四波长可见光实物（115 μm、NA 0.3）已过三年。�
 - 2026-12-13 已补 Choi 2025 的 Fig. 3e 五种照明和 Note 11 前置物镜的三色 Abbe 参考。混色图无独立线宽判据。仍待三色绝对焦位、横向色移、调焦记录、效率积分协议及可复算的原始图像。[标靶回查](CHOI_RGB_AXIAL_EVIDENCE_2026-11-20.md#2026-12-13--第-4-组单色与混色成像)
 - DataCite 限 dataset，检索 achromatic metalens、achromatic metalenses、chromatic aberration metasurface、hybrid metalens。[Figshare 7158980](https://doi.org/10.6084/m9.figshare.7158980) 的说明列出结构长短轴，[ScienceDB 40830](https://doi.org/10.57760/sciencedb.40830) 为双波长，[格拉斯哥大学存档](https://doi.org/10.5525/gla.researchdata.2225) 是纯短波红外。未据此新增可见光实测。Zenodo 四组同词查询均返回 403，不能据此排除原始数据。
 - 下一步沿[Choi 补件 Note 3 和参考文献 S4、S5](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=6)，回查已收 Li 2021、2022 三色 USAF 标靶的物像标尺和离轴焦斑，区分混色条件与单色实拍。Feng 2022 的补件仍需从作者存档寻找。
+
+### QUALITY-001h 绿光附近轴扫与六色焦斑
+
+- 2026-12-13 依 Choi 2025 补件 S5 回查 Li 2022。Fig. S10 的五个 XZ 谱点、Figs. S14–S15 六组焦面实测和 Fig. S16、主文 Fig. 5g–i 九幅标靶已按原器件归组。未取得 ΔZ 零点、逐色峰位、NA 0.7 六色镜的印字 FWHM、原始 PSF 与 MTF 数组。原始曲线保留出处。[本批核查](LI_INVERSE_REVIEW_2026-11-14.md#2026-12-13--绿光附近的实测焦移与两只六色镜)
+- [Li 2022 补件 p.18](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf#page=18)参考文献 14 指向已收的 Chen 2018 折超混合镜。参考文献 7 [Christiansen 2020](https://doi.org/10.1364/OE.403192) 的 1 与 10 μm 双波长示例及近红外单色实物不作可见光消色差实物。下一篇回到 [Li 2021](https://pmc-oa-opendata.s3.amazonaws.com/PMC7840120.1/PMC7840120.1.pdf)，追查两种 NA 的实测焦斑、标靶照明、圆偏振及效率分母。Li 2022 p.9 对前作的约 12% 和折算约 6% 先作线索。
