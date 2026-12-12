@@ -219,3 +219,5 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 `input_objective_abbe_um` 记录前置标靶投影物镜的理论分辨距离 λ/(2 NA)。须保留照明波长、输入物镜型号、物镜 NA 和计算者。波长用 nm 时除以 1000 得到 μm。该值用 `basis: model`，与接收端超透镜的设计 NA、焦斑宽度及实拍标靶的可辨线宽分列。
 
 同一台架不同靶组的实拍按光源和靶组展开。作者合述的 RGB 可辨线宽用 `report_scope: shared_rgb_statement` 标明，`resolution_limit: false` 表示只验证了所给尺寸。组元按标尺和线宽推定时用 `target_element_origin: atlas` 并注明换算依据。混色实拍保留 `illumination.sample_wavelengths_nm`，没有独立判读时可辨线宽保持空值。
+
+`psf_relay_objective_na` 是采集 PSF 的继像物镜 NA，与被测镜 `na` 分列。倍率和 NA 应与同一行 `psf_protocol` 的记录相符。`displayed_z_range_um` 仅表示图上纵向截面标注的坐标范围，不能取中点补焦距。`simulated_layer_offset_nm` 记录模拟中两层中心的横向距离，零为同心参考，禁止当作实测通道横向色差。按组给出的效率范围只在 `efficiency_protocol` 记录组员和原述，能对应到单镜及波长的效率才进入 `efficiency_at_lambda_pct`。

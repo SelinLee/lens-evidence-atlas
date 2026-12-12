@@ -10,9 +10,9 @@ const added=lens.rows.filter(r=>studies.includes(r.study_id));
 const get=id=>lens.rows.find(r=>r.id===id).values;
 
 test('four supplied studies are deduplicated across versions, supplements and spectral rows',()=>{
- assert.equal(added.length,134);assert.equal(new Set(added.map(r=>r.study_id)).size,4);
- assert.equal(new Set(added.map(r=>r.study_id+'/'+r.specimen_id)).size,27);
- assert.equal(lens.rows.length,2453);assert.equal(new Set(lens.rows.map(r=>r.study_id)).size,111);
+ assert.equal(added.length,158);assert.equal(new Set(added.map(r=>r.study_id)).size,4);
+ assert.equal(new Set(added.map(r=>r.study_id+'/'+r.specimen_id)).size,30);
+ assert.equal(lens.rows.length,2477);assert.equal(new Set(lens.rows.map(r=>r.study_id)).size,111);
  assert.ok(!added.some(r=>/arxiv|proxy/i.test(r.study_id)));
  assert.equal(data.sources.length,663);assert.ok(data.sources.filter(s=>/balli_|lin_spdc|chang_dispersion|choi_rgb/.test(s.id)&&!s.id.includes('_cloud')).every(s=>s.checked_on>=(s.id.startsWith('balli_haml_')?'2026-11-19':'2026-11-14')&&s.scope));
 });
@@ -98,7 +98,11 @@ test('Chang only imports an explicitly assigned efficiency point and an explicit
  for(const [diam,na]of [[16,.27],[66,.11],[200,.04],[400,.02]]){
   const v=get('chang2024_d'+diam);assert.equal(v.diameter_um.value,diam);assert.equal(v.na.value,na);assert.equal(v.height_nm.value,600);
   assert.equal(v.strehl.value,null);assert.equal(v.efficiency_band_mean_pct,undefined);assert.match(v.efficiency_protocol.value,/半径\/直径待核/);
-  if(diam===66){assert.equal(v.efficiency_at_lambda_pct.value,88);assert.equal(v.efficiency_lambda_nm.value,550);}else assert.equal(v.efficiency_at_lambda_pct,undefined);
+  assert.equal(v.efficiency_at_lambda_pct,undefined);
+  if(diam===66){
+   const value=get('chang2024_d66_psf_550');
+   assert.equal(value.efficiency_at_lambda_pct.value,88);assert.equal(value.efficiency_lambda_nm.value,550);
+  }
   if(diam===400){
    assert.equal(v.design_focal_um.value,12500);assert.match(v.mtf_curve.value,/Fourier/);
    const a=v.mtf_curve.data_availability;
