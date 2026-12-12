@@ -5895,6 +5895,42 @@
       "publication_source": "backer_doublet_2019",
       "scope": "2026-12-13 OpenAlex 106 引，Crossref 98 引，符合经典原作条件。",
       "checked_on": "2026-12-13"
+    },
+    {
+      "id": "hua_slim_pdf_2022",
+      "title": "Hua et al. (2022), Ultra-compact snapshot spectral light-field imaging",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9117667.1/PMC9117667.1.pdf",
+      "kind": "peer_reviewed_paper",
+      "scope": "Nature Communications 13, 2732。pp.2–3 固定焦面与横向分光，pp.5–7 光谱光场重建及材料识别，p.8 数据声明。",
+      "checked_on": "2026-12-13",
+      "doi": "10.1038/s41467-022-30439-9"
+    },
+    {
+      "id": "hua_slim_si_2022",
+      "title": "Hua et al. · 补充材料",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9117667.1/41467_2022_30439_MOESM1_ESM.docx",
+      "kind": "supplementary_material",
+      "scope": "补件 §§3.1–3.4、Figs. S1、S5–S7、S10–S12。逐波长效率取 §3.1 明文，S7 是另一组白光滤片标定。",
+      "checked_on": "2026-12-13",
+      "publication_source": "hua_slim_pdf_2022"
+    },
+    {
+      "id": "hua_slim_reply_2022",
+      "title": "Hua et al. · 公开审稿及作者答复",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9117667.1/41467_2022_30439_MOESM2_ESM.pdf",
+      "kind": "author_response",
+      "scope": "PDF p.11 作者明确区分补偿纵向色差与引入横向色散，p.5 复述单镜激光效率与分母。",
+      "checked_on": "2026-12-13",
+      "publication_source": "hua_slim_pdf_2022"
+    },
+    {
+      "id": "hua_slim_data_2022",
+      "title": "Hua et al. · 光谱算法数据及代码",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9117667.1/41467_2022_30439_MOESM6_ESM.zip",
+      "kind": "source_data",
+      "scope": "Readme.txt 首段限定为 Fig. S22 光谱重建模拟，未列单镜 PSF 或逐色轴扫。",
+      "checked_on": "2026-12-13",
+      "publication_source": "hua_slim_pdf_2022"
     }
   ],
   "domains": {
@@ -13255,6 +13291,35 @@
               "location": "期刊 p.15769 §3.2 的平均透射效率"
             }
           ]
+        },
+        {
+          "id": "design_transverse_focus_x_um",
+          "label": "设计焦点横坐标 x (μm)",
+          "numeric": true,
+          "definition": "相位设计指定的带符号焦点横坐标。反映有意设置的横向色散，实测通道残差另记。",
+          "conditions": "明确入射角、波长、坐标系及设计焦面。",
+          "definition_refs": [
+            {
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b"
+            }
+          ]
+        },
+        {
+          "id": "reconstructed_spectral_resolution_nm",
+          "label": "重建光谱分辨率 (nm)",
+          "numeric": true,
+          "definition": "作者在指定成像系统及重建步骤下报告的光谱分辨率。与光源带宽和轴向焦移分开。",
+          "conditions": "记录主镜光阑、阵列位置、重建算法及作者的验证场景。",
+          "definition_refs": [
+            {
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 pp.5–7 Figs. 4–6 的 SLIM 光谱重建及调节光路说明"
+            }
+          ],
+          "axis_bounds": {
+            "min": 0
+          }
         }
       ],
       "rows": [
@@ -270628,6 +270693,1937 @@
               "basis": "model",
               "calculation_origin": "authors",
               "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_design",
+          "study_id": "hua2022slim",
+          "specimen_id": "sub_lens",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "48 × 48 阵列 · 固定设计焦面",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "以同一设计 z 面接收不同波长，利用沿 x 的位移编码光谱。没有同一横向焦点或逐色实测 z 的证据。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "height_nm": {
+              "value": 800,
+              "source": "hua_slim_si_2022",
+              "location": "补件 Fig. S1 图注，inverse 和 solid nanopillar",
+              "note": "两类单元的设计高度。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lattice_period_nm": {
+              "value": 110,
+              "source": "hua_slim_si_2022",
+              "location": "补件 Fig. S1 图注，inverse 和 solid nanopillar",
+              "note": "单元设计周期 p，与子镜中心距分开。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "chromatic": {
+              "value": "仅补偿纵向色差，横向有意分光",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1) 下方固定焦面说明与 Fig. 1b–c，审稿回复 PDF p.11 longitudinal chromatic aberrations",
+              "note": "以同一设计 z 面接收不同波长，利用沿 x 的位移编码光谱。没有同一横向焦点或逐色实测 z 的证据。 θ = −16° 为设计入射角。补件 §3.4 的 META 照明写作 16°，保留各自符号。",
+              "basis": "model",
+              "checked_on": "2026-12-13",
+              "correction_axis": "longitudinal",
+              "transverse_dispersion": "intentional",
+              "design_incidence_deg": -16,
+              "array_shape": [
+                48,
+                48
+              ],
+              "sourceIds": [
+                "hua_slim_pdf_2022",
+                "hua_slim_reply_2022",
+                "hua_slim_si_2022"
+              ]
+            },
+            "psf_protocol": {
+              "value": "LED 轴扫，原始 z 栈未公开",
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 首段、Figs. S3、S5，主文 p.8 Data availability，Source Data 的 Readme.txt 首段",
+              "note": "白光 LED 加线偏振器与四分之一波片，5× 与 10× 物镜，FLIR BFS-U3-200S6 逐平面拼接。文中所指 S3 实为材料光学常数。公开包对应 S22 光谱算法模拟，完整数据可向作者合理请求。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022",
+                "hua_slim_data_2022"
+              ],
+              "axial_step_um": null,
+              "raw_psf_file": null
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_model_400",
+          "study_id": "hua2022slim",
+          "specimen_id": "sub_lens",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "400 nm · 模拟焦区",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "以同一设计 z 面接收不同波长，利用沿 x 的位移编码光谱。没有同一横向焦点或逐色实测 z 的证据。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1c 的 400 nm 子图与 p.2 数值模拟说明",
+              "note": "图内波长标签，数值模拟。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "模拟焦区强度图",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1c 的 400 nm 子图与 p.2 数值模拟说明",
+              "note": "六幅图用于核对横向分光趋势，未读取图像像素或从图中估计半高宽。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "design_transverse_focus_x_um": {
+              "value": 11.15,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b，x_b",
+              "note": "主文式 (1) 的子镜局部 x 坐标，θ = −16°，z = f。保留设计符号，未作实测横向残差。",
+              "basis": "model",
+              "checked_on": "2026-12-13",
+              "incidence_deg": -16,
+              "reference_plane": "design_focal_um"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_model_450",
+          "study_id": "hua2022slim",
+          "specimen_id": "sub_lens",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "450 nm · 模拟焦区",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "以同一设计 z 面接收不同波长，利用沿 x 的位移编码光谱。没有同一横向焦点或逐色实测 z 的证据。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 450,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1c 的 450 nm 子图与 p.2 数值模拟说明",
+              "note": "图内波长标签，数值模拟。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "模拟焦区强度图",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1c 的 450 nm 子图与 p.2 数值模拟说明",
+              "note": "六幅图用于核对横向分光趋势，未读取图像像素或从图中估计半高宽。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_model_500",
+          "study_id": "hua2022slim",
+          "specimen_id": "sub_lens",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "500 nm · 模拟焦区",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "以同一设计 z 面接收不同波长，利用沿 x 的位移编码光谱。没有同一横向焦点或逐色实测 z 的证据。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 500,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1c 的 500 nm 子图与 p.2 数值模拟说明",
+              "note": "图内波长标签，数值模拟。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "模拟焦区强度图",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1c 的 500 nm 子图与 p.2 数值模拟说明",
+              "note": "六幅图用于核对横向分光趋势，未读取图像像素或从图中估计半高宽。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_model_550",
+          "study_id": "hua2022slim",
+          "specimen_id": "sub_lens",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "550 nm · 模拟焦区",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "以同一设计 z 面接收不同波长，利用沿 x 的位移编码光谱。没有同一横向焦点或逐色实测 z 的证据。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 550,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1c 的 550 nm 子图与 p.2 数值模拟说明",
+              "note": "图内波长标签，数值模拟。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "模拟焦区强度图",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1c 的 550 nm 子图与 p.2 数值模拟说明",
+              "note": "六幅图用于核对横向分光趋势，未读取图像像素或从图中估计半高宽。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_model_600",
+          "study_id": "hua2022slim",
+          "specimen_id": "sub_lens",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "600 nm · 模拟焦区",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "以同一设计 z 面接收不同波长，利用沿 x 的位移编码光谱。没有同一横向焦点或逐色实测 z 的证据。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 600,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1c 的 600 nm 子图与 p.2 数值模拟说明",
+              "note": "图内波长标签，数值模拟。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "模拟焦区强度图",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1c 的 600 nm 子图与 p.2 数值模拟说明",
+              "note": "六幅图用于核对横向分光趋势，未读取图像像素或从图中估计半高宽。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_model_667",
+          "study_id": "hua2022slim",
+          "specimen_id": "sub_lens",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "667 nm · 模拟焦区",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "以同一设计 z 面接收不同波长，利用沿 x 的位移编码光谱。没有同一横向焦点或逐色实测 z 的证据。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1c 的 667 nm 子图与 p.2 数值模拟说明",
+              "note": "图内波长标签，数值模拟。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "模拟焦区强度图",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1c 的 667 nm 子图与 p.2 数值模拟说明",
+              "note": "六幅图用于核对横向分光趋势，未读取图像像素或从图中估计半高宽。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "design_transverse_focus_x_um": {
+              "value": -13.85,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b，x_r",
+              "note": "主文式 (1) 的子镜局部 x 坐标，θ = −16°，z = f。保留设计符号，未作实测横向残差。",
+              "basis": "model",
+              "checked_on": "2026-12-13",
+              "incidence_deg": -16,
+              "reference_plane": "design_focal_um"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_laser_633",
+          "study_id": "hua2022slim",
+          "specimen_id": "sub_lens",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "633 nm · 单镜激光效率",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "作者明文报告单镜聚焦效率，分母为入射光。未给积分焦圈、入射功率测量面、误差或逐色最佳焦位。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 633,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 1 组波长与效率",
+              "note": "单镜激光照明。未把前一段 LED 光路的偏振移用到此处。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "efficiency_lambda_nm": {
+              "value": 633,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 1 组波长与效率",
+              "note": "与单镜激光效率逐项配对。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "efficiency_at_lambda_pct": {
+              "value": 39,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 1 组波长与效率，审稿回复 PDF p.5",
+              "note": "作者明文报告单镜聚焦效率，分母为入射光。未给积分焦圈、入射功率测量面、误差或逐色最佳焦位。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "denominator": "incident_light",
+              "integration_aperture_diameter_um": null,
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_reply_2022"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "激光，按入射光归一化",
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 1 组波长与效率",
+              "note": "作者明文报告单镜聚焦效率，分母为入射光。未给积分焦圈、入射功率测量面、误差或逐色最佳焦位。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "denominator": "incident_light",
+              "integration_aperture_diameter_um": null
+            },
+            "psf_protocol": {
+              "value": "实测焦斑图，轴向取面待核",
+              "source": "hua_slim_si_2022",
+              "location": "补件 Fig. S6 焦斑图与 §3.1 激光段，Source Data 的 Readme.txt 首段",
+              "note": "未见激光 PSF 数组、可复算的采样参数或逐色 FWHM。无法确定是否逐色调焦。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_data_2022"
+              ],
+              "focus_mode": "unreported"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 1 组波长与效率",
+              "note": "缺逐色 z 峰值。165 μm 属于设计。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_laser_520",
+          "study_id": "hua2022slim",
+          "specimen_id": "sub_lens",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "520 nm · 单镜激光效率",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "作者明文报告单镜聚焦效率，分母为入射光。未给积分焦圈、入射功率测量面、误差或逐色最佳焦位。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 520,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 2 组波长与效率",
+              "note": "单镜激光照明。未把前一段 LED 光路的偏振移用到此处。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "efficiency_lambda_nm": {
+              "value": 520,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 2 组波长与效率",
+              "note": "与单镜激光效率逐项配对。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "efficiency_at_lambda_pct": {
+              "value": 55,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 2 组波长与效率，审稿回复 PDF p.5",
+              "note": "作者明文报告单镜聚焦效率，分母为入射光。未给积分焦圈、入射功率测量面、误差或逐色最佳焦位。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "denominator": "incident_light",
+              "integration_aperture_diameter_um": null,
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_reply_2022"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "激光，按入射光归一化",
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 2 组波长与效率",
+              "note": "作者明文报告单镜聚焦效率，分母为入射光。未给积分焦圈、入射功率测量面、误差或逐色最佳焦位。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "denominator": "incident_light",
+              "integration_aperture_diameter_um": null
+            },
+            "psf_protocol": {
+              "value": "实测焦斑图，轴向取面待核",
+              "source": "hua_slim_si_2022",
+              "location": "补件 Fig. S6 焦斑图与 §3.1 激光段，Source Data 的 Readme.txt 首段",
+              "note": "未见激光 PSF 数组、可复算的采样参数或逐色 FWHM。无法确定是否逐色调焦。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_data_2022"
+              ],
+              "focus_mode": "unreported"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 2 组波长与效率",
+              "note": "缺逐色 z 峰值。165 μm 属于设计。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_laser_455",
+          "study_id": "hua2022slim",
+          "specimen_id": "sub_lens",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "455 nm · 单镜激光效率",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "作者明文报告单镜聚焦效率，分母为入射光。未给积分焦圈、入射功率测量面、误差或逐色最佳焦位。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 455,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 3 组波长与效率",
+              "note": "单镜激光照明。未把前一段 LED 光路的偏振移用到此处。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "efficiency_lambda_nm": {
+              "value": 455,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 3 组波长与效率",
+              "note": "与单镜激光效率逐项配对。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "efficiency_at_lambda_pct": {
+              "value": 72,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 3 组波长与效率，审稿回复 PDF p.5",
+              "note": "作者明文报告单镜聚焦效率，分母为入射光。未给积分焦圈、入射功率测量面、误差或逐色最佳焦位。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "denominator": "incident_light",
+              "integration_aperture_diameter_um": null,
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_reply_2022"
+              ]
+            },
+            "efficiency_protocol": {
+              "value": "激光，按入射光归一化",
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 3 组波长与效率",
+              "note": "作者明文报告单镜聚焦效率，分母为入射光。未给积分焦圈、入射功率测量面、误差或逐色最佳焦位。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "denominator": "incident_light",
+              "integration_aperture_diameter_um": null
+            },
+            "psf_protocol": {
+              "value": "实测焦斑图，轴向取面待核",
+              "source": "hua_slim_si_2022",
+              "location": "补件 Fig. S6 焦斑图与 §3.1 激光段，Source Data 的 Readme.txt 首段",
+              "note": "未见激光 PSF 数组、可复算的采样参数或逐色 FWHM。无法确定是否逐色调焦。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_data_2022"
+              ],
+              "focus_mode": "unreported"
+            },
+            "measured_focal_um": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 3 组波长与效率",
+              "note": "缺逐色 z 峰值。165 μm 属于设计。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_filter_450",
+          "study_id": "hua2022slim",
+          "specimen_id": "array_calibration",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "450 nm · 阵列光心定位",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 450,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB450-10",
+              "note": "滤片名义中心波长。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 10,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB450-10",
+              "note": "滤片通带 FWHM，单独用于横向定标。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "criterion": "FWHM"
+            },
+            "chromatic": {
+              "value": "实拍光心定位，横移量未列",
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB450-10",
+              "note": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "lateral_shift_um": null,
+              "field_angle_deg": null
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_filter_500",
+          "study_id": "hua2022slim",
+          "specimen_id": "array_calibration",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "500 nm · 阵列光心定位",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 500,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB500-10",
+              "note": "滤片名义中心波长。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 10,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB500-10",
+              "note": "滤片通带 FWHM，单独用于横向定标。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "criterion": "FWHM"
+            },
+            "chromatic": {
+              "value": "实拍光心定位，横移量未列",
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB500-10",
+              "note": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "lateral_shift_um": null,
+              "field_angle_deg": null
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_filter_550",
+          "study_id": "hua2022slim",
+          "specimen_id": "array_calibration",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "550 nm · 阵列光心定位",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 550,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB550-10",
+              "note": "滤片名义中心波长。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 10,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB550-10",
+              "note": "滤片通带 FWHM，单独用于横向定标。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "criterion": "FWHM"
+            },
+            "chromatic": {
+              "value": "实拍光心定位，横移量未列",
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB550-10",
+              "note": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "lateral_shift_um": null,
+              "field_angle_deg": null
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_filter_600",
+          "study_id": "hua2022slim",
+          "specimen_id": "array_calibration",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "600 nm · 阵列光心定位",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 600,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB600-10",
+              "note": "滤片名义中心波长。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 10,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB600-10",
+              "note": "滤片通带 FWHM，单独用于横向定标。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "criterion": "FWHM"
+            },
+            "chromatic": {
+              "value": "实拍光心定位，横移量未列",
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB600-10",
+              "note": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "lateral_shift_um": null,
+              "field_angle_deg": null
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_filter_650",
+          "study_id": "hua2022slim",
+          "specimen_id": "array_calibration",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "650 nm · 阵列光心定位",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "wavelength_nm": {
+              "value": 650,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB650-10",
+              "note": "滤片名义中心波长。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 10,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB650-10",
+              "note": "滤片通带 FWHM，单独用于横向定标。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "criterion": "FWHM"
+            },
+            "chromatic": {
+              "value": "实拍光心定位，横移量未列",
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 末段与 Fig. S7 图注，FB650-10",
+              "note": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "lateral_shift_um": null,
+              "field_angle_deg": null
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_chart4",
+          "study_id": "hua2022slim",
+          "specimen_id": "array_image",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "数字 4 · 横移与模糊",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "主文 Fig. 1h 实拍，和补件 S7 的光心标定分开。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "chromatic": {
+              "value": "各色像横移，叠加后模糊",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1h 和左栏首段，白光 450–650 nm",
+              "note": "作者展示数字 4 在不同波长的位置变化。横向分光产生图像重叠，未报告同一场点的通道坐标和 MTF。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "illumination_window_nm": [
+                450,
+                650
+              ],
+              "lateral_shift_um": null
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_chart4_450",
+          "study_id": "hua2022slim",
+          "specimen_id": "array_image",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "数字 4 · 450 nm 分色图",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "主文 Fig. 1h 实拍，和补件 S7 的光心标定分开。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "chromatic": {
+              "value": "分色实拍，横向像移未量化",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1h 右上的 450 nm 子图与图下左栏首段",
+              "note": "分色图与右下白光叠加图对照。未假定与补件 S7 光心标定共用滤片、光阑或物距。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "lateral_shift_um": null
+            },
+            "wavelength_nm": {
+              "value": 450,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1h 右上的 450 nm 子图",
+              "note": "按图内标签记录照明波长，未核到该子图的谱宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_chart4_500",
+          "study_id": "hua2022slim",
+          "specimen_id": "array_image",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "数字 4 · 500 nm 分色图",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "主文 Fig. 1h 实拍，和补件 S7 的光心标定分开。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "chromatic": {
+              "value": "分色实拍，横向像移未量化",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1h 上排中间的 500 nm 子图与图下左栏首段",
+              "note": "分色图与右下白光叠加图对照。未假定与补件 S7 光心标定共用滤片、光阑或物距。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "lateral_shift_um": null
+            },
+            "wavelength_nm": {
+              "value": 500,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1h 上排中间的 500 nm 子图",
+              "note": "按图内标签记录照明波长，未核到该子图的谱宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_chart4_550",
+          "study_id": "hua2022slim",
+          "specimen_id": "array_image",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "数字 4 · 550 nm 分色图",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "主文 Fig. 1h 实拍，和补件 S7 的光心标定分开。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "chromatic": {
+              "value": "分色实拍，横向像移未量化",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1h 左上的 550 nm 子图与图下左栏首段",
+              "note": "分色图与右下白光叠加图对照。未假定与补件 S7 光心标定共用滤片、光阑或物距。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "lateral_shift_um": null
+            },
+            "wavelength_nm": {
+              "value": 550,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1h 左上的 550 nm 子图",
+              "note": "按图内标签记录照明波长，未核到该子图的谱宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_chart4_600",
+          "study_id": "hua2022slim",
+          "specimen_id": "array_image",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "数字 4 · 600 nm 分色图",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "主文 Fig. 1h 实拍，和补件 S7 的光心标定分开。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "chromatic": {
+              "value": "分色实拍，横向像移未量化",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1h 左列中间的 600 nm 子图与图下左栏首段",
+              "note": "分色图与右下白光叠加图对照。未假定与补件 S7 光心标定共用滤片、光阑或物距。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "lateral_shift_um": null
+            },
+            "wavelength_nm": {
+              "value": 600,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1h 左列中间的 600 nm 子图",
+              "note": "按图内标签记录照明波长，未核到该子图的谱宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_chart4_650",
+          "study_id": "hua2022slim",
+          "specimen_id": "array_image",
+          "model": "Hua 2022 · 30 μm 子镜 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "数字 4 · 650 nm 分色图",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "主文 Fig. 1h 实拍，和补件 S7 的光心标定分开。",
+          "values": {
+            "diameter_um": {
+              "value": 30,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 右栏 Fig. 1d–g 说明与 p.3 SEM",
+              "note": "48 × 48 阵列中的单个 TiO₂ 子镜直径。整阵列口径另缺。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 165,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "以子镜坐标的固定轴向焦面为设计目标。未给逐色实测焦距。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "na": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.1 Fig. S5 光路与主文 p.2 Fig. 1d–g",
+              "note": "未核到子镜 NA。0.14 与 0.28 分别属于 5× 和 10× 物镜。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "lambda_min_nm": {
+              "value": 400,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 667,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.2 式 (1)–(2) 后 working band 段与 Fig. 1b",
+              "note": "固定轴向焦面、横向连续分光的设计端点。激光效率只测三色。",
+              "basis": "model",
+              "checked_on": "2026-12-13"
+            },
+            "chromatic": {
+              "value": "分色实拍，横向像移未量化",
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1h 左下的 650 nm 子图与图下左栏首段",
+              "note": "分色图与右下白光叠加图对照。未假定与补件 S7 光心标定共用滤片、光阑或物距。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "lateral_shift_um": null
+            },
+            "wavelength_nm": {
+              "value": 650,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.3 Fig. 1h 左下的 650 nm 子图",
+              "note": "按图内标签记录照明波长，未核到该子图的谱宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_usaf",
+          "study_id": "hua2022slim",
+          "specimen_id": "chart_relay",
+          "model": "Hua 2022 · SLIM 光场系统 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "450 nm · USAF 光场重建",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "补件重建图报第 7 组第 3 单元线宽 3.10 μm，正文报第 7 组第 2 单元、约 2.9 μm。保留分歧。§3.3 按波长调物距，两端写 7.5×，S10 图注写 10× 和 50×。",
+          "values": {
+            "wavelength_nm": {
+              "value": 450,
+              "source": "hua_slim_si_2022",
+              "location": "Fig. S10 图注，1951 USAF",
+              "note": "白光 LED 滤片中心，针对分辨率靶光路。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 10,
+              "source": "hua_slim_si_2022",
+              "location": "Fig. S10 图注，450 nm 滤片",
+              "note": "图注写作 FHWM，保留原拼写。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "imaging_capture_protocol": {
+              "value": "USAF 1951，按波长调物距后重建",
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.3 两段与 Figs. S10–S11，主文 p.5 左栏末段",
+              "note": "补件重建图报第 7 组第 3 单元线宽 3.10 μm，正文报第 7 组第 2 单元、约 2.9 μm。保留分歧。§3.3 按波长调物距，两端写 7.5×，S10 图注写 10× 和 50×。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            },
+            "resolved_test_line_width_um": {
+              "value": null,
+              "source": "hua_slim_si_2022",
+              "location": "补件 §3.3 两段与 Figs. S10–S11，主文 p.5 左栏末段",
+              "note": "补件重建图报第 7 组第 3 单元线宽 3.10 μm，正文报第 7 组第 2 单元、约 2.9 μm。保留分歧。§3.3 按波长调物距，两端写 7.5×，S10 图注写 10× 和 50×。 不作为固定像面实测焦宽。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_si_2022",
+                "hua_slim_pdf_2022"
+              ]
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_meta",
+          "study_id": "hua2022slim",
+          "specimen_id": "meta_scene",
+          "model": "Hua 2022 · SLIM 光场系统 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "8 nm 光谱分辨率 · 光场重建",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "META 场景，各子图经光场光谱算法重建。补件 §3.4 用 LED 照明，入射角记为 16°。",
+          "values": {
+            "reconstructed_spectral_resolution_nm": {
+              "value": 8,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.5 Fig. 4 与 p.5 左栏 each sub-image 段",
+              "note": "META 场景，各子图经光场光谱算法重建。补件 §3.4 用 LED 照明，入射角记为 16°。 系统级重建值，未作为光学色差。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_pdf_2022",
+                "hua_slim_si_2022"
+              ]
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_cloth",
+          "study_id": "hua2022slim",
+          "specimen_id": "cloth_scene",
+          "model": "Hua 2022 · SLIM 光场系统 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "4 nm 光谱分辨率 · 光谱超分辨",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "用光谱超分辨网络区分织物和涂色纸，比较 618 与 626 nm 的光谱辐亮度。峰间隔与作者所报分辨率分别保留。",
+          "values": {
+            "reconstructed_spectral_resolution_nm": {
+              "value": 4,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.6 Fig. 5 与 pp.5–6 跨页正文",
+              "note": "用光谱超分辨网络区分织物和涂色纸，比较 618 与 626 nm 的光谱辐亮度。峰间隔与作者所报分辨率分别保留。 系统级重建值，未作为光学色差。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_pdf_2022"
+              ]
+            }
+          }
+        },
+        {
+          "id": "hua2022slim_paint",
+          "study_id": "hua2022slim",
+          "specimen_id": "reduced_aperture",
+          "model": "Hua 2022 · SLIM 光场系统 · 轴向校正与横向分光",
+          "module": "",
+          "variant": "3 nm 光谱分辨率 · 缩小主光阑",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "调整阵列位置并缩小主镜光阑以减小相邻子镜混叠，用于水彩与水粉图案识别。",
+          "values": {
+            "reconstructed_spectral_resolution_nm": {
+              "value": 3,
+              "source": "hua_slim_pdf_2022",
+              "location": "主文 p.7 Fig. 6 与 p.7 左栏末至右栏首",
+              "note": "调整阵列位置并缩小主镜光阑以减小相邻子镜混叠，用于水彩与水粉图案识别。 系统级重建值，未作为光学色差。",
+              "basis": "reconstruction",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "hua_slim_pdf_2022"
+              ]
             }
           }
         }

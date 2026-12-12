@@ -1097,3 +1097,12 @@ Jiang 等 2023 的四波长可见光实物（115 μm、NA 0.3）已过三年。�
 | [偏振成像](https://doi.org/10.1002/lpor.202500623)、[大口径折超镜](https://doi.org/10.1002/nap2.70301)、[单片混合镜](https://doi.org/10.1021/acsphotonics.5c02539) | 作者摘要分别限定在 900–1700 nm、7.7–9.5 μm 和长波红外。排到可见光队列之后。 |
 
 **下一篇**　沿晶硅镜 SI p.6 Table 1 与 p.13 参考文献 19 回查 [Lin 2019 GaN 阵列](LIN_ARRAY_REVIEW_2026-11-14.md)，查 400、540、660 nm 由实测 PSF 计算 MTF 所需的原始数组、单镜与阵列归属及后续实测引用。另追踪 Fröch 2025 的同面光学校正证据。三通道由三片镜头分工的 [Baranikov 2024](https://doi.org/10.1002/lpor.202300553) 维持原判。
+
+### QUALITY-001bb · 2026-12-13 · 可见光场阵列的纵向校正与横向分光
+
+- **已入库**　[Hua 2022](HUA_SLIM_2022_EVIDENCE_2026-12-13.md) 补一篇、25 条记录。补件 §3.1 按入射光归一化的三色激光聚焦效率已核。继续找逐色 z 栈、单镜 NA、积分焦圈与场点坐标。主文与补件的 USAF 组元不一致，保持空值。
+- **旧研究复核**　[Lin 2019 主文 PDF p.6](https://dsl.nju.edu.cn/litao/papers/Lin_RJ-nnano-14-227%282019%29.pdf#page=6) 和 [补件 PDF p.9 Fig. S4](https://static-content.springer.com/esm/art%3A10.1038%2Fs41565-018-0347-0/MediaObjects/41565_2018_347_MOESM1_ESM.pdf#page=9) 仍只支持从 PSF 傅里叶变换得到的 400、540、660 nm 归一化曲线。频率轴 0–1200 linepair/mm，纵轴 0–1。无逐点表、弧矢和切向分表、横向采样或完整归一化规则。原文建议向通讯作者合理请求，PDF 无内嵌数据，DataCite 关联 DOI 和标题两次检索均未命中。既有光场应用与 [MTF 缺口](LIN_ARRAY_REVIEW_2026-11-14.md) 不变。
+- **去重筛查**　2026-12-13 从 [Semantic Scholar 的 Lin 2019 施引列表](https://api.semanticscholar.org/graph/v1/paper/DOI:10.1038/s41565-018-0347-0?fields=title,citations.title,citations.externalIds,citations.year,citations.citationCount,citations.venue) 取得 628 条。对照数据和研究文档中的 DOI，按年份、引文和消色差、光场、多色等题词筛出 39 条线索。此数包括综述、非可见光及不符合准入的研究，不能作漏收论文总数。
+- **不纳入**　[Alvarez 阵列原作 p.5](https://pmc-oa-opendata.s3.amazonaws.com/PMC13442863.1/PMC13442863.1.pdf#page=5) 报告焦内仍有色差模糊，消色差主镜不证明阵列做了校正。[Lu 2026 p.10](https://pmc-oa-opendata.s3.amazonaws.com/PMC13315926.1/PMC13315926.1.pdf#page=10) 明确为单色演示。[补件 §11、Fig. S14b](https://pmc-oa-opendata.s3.amazonaws.com/PMC13315926.1/41377_2026_2266_MOESM1_ESM.docx) 用他项研究 PSF 与目标图卷积展示未来设想。补件指向 ref. 40，正式版该编号为红外研究，PSF 的具体来源不做推定。
+
+**下一篇**　核对 [三色扫描光纤内窥镜](https://www.nature.com/articles/s44172-025-00377-7) 的准入依据及光学验证。先查该刊中科院大类和论文被引，再核 444、532、643 nm 下是否固定光纤尖端到子镜的距离，各转角准直误差和光斑怎样变化。与 Fröch 2023 的三色继像光路分开处理。

@@ -198,7 +198,11 @@
     "device-lin_overlap_author_2019": "Lin 与 Johnson · 作者稿",
     "device-lin_freeform_published_2019": "Lin 等 · MIT 馆藏期刊定稿",
     "device-backer_author_2019": "Backer · 双面镜作者稿",
-    "device-li_rgb_vr_patent_a1_2021": "Li 等，美国专利申请 US20210263190A1，2021"
+    "device-li_rgb_vr_patent_a1_2021": "Li 等，美国专利申请 US20210263190A1，2021",
+    "device-hua_slim_pdf_2022": "Hua 2022 · 主文",
+    "device-hua_slim_si_2022": "Hua 2022 · 补件",
+    "device-hua_slim_reply_2022": "Hua 2022 · 作者答复",
+    "device-hua_slim_data_2022": "Hua 2022 · 算法数据"
   },
   "applications": [
     {
@@ -1657,6 +1661,509 @@
                   "source_id": "device-lin_array_si_2019",
                   "anchor": "#page=11",
                   "location": "Fig. S6，地球与土星位置、移台行程及图注"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dispersive-array",
+          "title": "在同一焦面分开各色光场子图",
+          "goal": "补偿纵向色差，标定横向位移与波长的关系，检查每个颜色的聚焦效率及重建后能分辨的细节。",
+          "metrics": [
+            {
+              "id": "axial",
+              "name": "焦面与横向目标位置",
+              "importance": "关键项",
+              "why": "离焦会把光谱信号展宽到相邻位置。先区分轴向离焦和有意设置的横向位移。",
+              "basis": "作者说明光学补偿方向，并给出两个设计端点。",
+              "basisRefs": [
+                {
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "式 (1)–(2)、工作带端点、入射角与阵列尺寸",
+                  "anchor": "#page=2"
+                },
+                {
+                  "source_id": "device-hua_slim_reply_2022",
+                  "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                  "anchor": "#page=11"
+                }
+              ],
+              "requirement": "需指定允许的逐色轴向偏差和相邻谱线串扰。",
+              "gap": "缺子镜 NA、逐色最佳焦面、扫描步长与实测轴向残差。",
+              "results": [
+                {
+                  "kind": "设计与制样 · 轴向校正",
+                  "value": "48 × 48，子镜直径 30 μm，设计焦距 165 μm",
+                  "conditions": "400–667 nm 在同一设计焦面沿横向分光。θ = −16°。子镜 NA 未列。TiO₂ 两类单元高 800 nm，周期 110 nm。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_design",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "式 (1)–(2)、工作带端点、入射角与阵列尺寸",
+                  "anchor": "#page=2",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    },
+                    {
+                      "source_id": "device-hua_slim_si_2022",
+                      "location": "Fig. S1，单元高度和晶格周期"
+                    },
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "Fig. 1d–g，阵列与单镜 SEM",
+                      "anchor": "#page=3"
+                    }
+                  ],
+                  "overview": "子镜补偿纵向色差，同时把不同波长分到像面的不同位置。三色激光测得聚焦效率，逐色轴向残差仍缺。"
+                },
+                {
+                  "kind": "光学设计与模拟",
+                  "value": "400 nm，设计 x = +11.15 μm",
+                  "conditions": "θ = −16°，以子镜局部坐标表示，设计 z = 165 μm。仅两端给定横坐标。模拟强度图不提供逐色实测焦距。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_model_400",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "Fig. 1c，400 nm 模拟焦区",
+                  "anchor": "#page=3",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "式 (1)–(2)、工作带端点、入射角与阵列尺寸",
+                      "anchor": "#page=2"
+                    },
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    }
+                  ]
+                },
+                {
+                  "kind": "光学设计与模拟",
+                  "value": "450 nm，模拟强度图",
+                  "conditions": "θ = −16°，以子镜局部坐标表示，设计 z = 165 μm。仅两端给定横坐标。模拟强度图不提供逐色实测焦距。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_model_450",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "Fig. 1c，450 nm 模拟焦区",
+                  "anchor": "#page=3",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "式 (1)–(2)、工作带端点、入射角与阵列尺寸",
+                      "anchor": "#page=2"
+                    },
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    }
+                  ]
+                },
+                {
+                  "kind": "光学设计与模拟",
+                  "value": "500 nm，模拟强度图",
+                  "conditions": "θ = −16°，以子镜局部坐标表示，设计 z = 165 μm。仅两端给定横坐标。模拟强度图不提供逐色实测焦距。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_model_500",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "Fig. 1c，500 nm 模拟焦区",
+                  "anchor": "#page=3",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "式 (1)–(2)、工作带端点、入射角与阵列尺寸",
+                      "anchor": "#page=2"
+                    },
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    }
+                  ]
+                },
+                {
+                  "kind": "光学设计与模拟",
+                  "value": "550 nm，模拟强度图",
+                  "conditions": "θ = −16°，以子镜局部坐标表示，设计 z = 165 μm。仅两端给定横坐标。模拟强度图不提供逐色实测焦距。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_model_550",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "Fig. 1c，550 nm 模拟焦区",
+                  "anchor": "#page=3",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "式 (1)–(2)、工作带端点、入射角与阵列尺寸",
+                      "anchor": "#page=2"
+                    },
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    }
+                  ]
+                },
+                {
+                  "kind": "光学设计与模拟",
+                  "value": "600 nm，模拟强度图",
+                  "conditions": "θ = −16°，以子镜局部坐标表示，设计 z = 165 μm。仅两端给定横坐标。模拟强度图不提供逐色实测焦距。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_model_600",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "Fig. 1c，600 nm 模拟焦区",
+                  "anchor": "#page=3",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "式 (1)–(2)、工作带端点、入射角与阵列尺寸",
+                      "anchor": "#page=2"
+                    },
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    }
+                  ]
+                },
+                {
+                  "kind": "光学设计与模拟",
+                  "value": "667 nm，设计 x = -13.85 μm",
+                  "conditions": "θ = −16°，以子镜局部坐标表示，设计 z = 165 μm。仅两端给定横坐标。模拟强度图不提供逐色实测焦距。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_model_667",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "Fig. 1c，667 nm 模拟焦区",
+                  "anchor": "#page=3",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "式 (1)–(2)、工作带端点、入射角与阵列尺寸",
+                      "anchor": "#page=2"
+                    },
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "power",
+              "name": "单镜聚焦效率",
+              "importance": "关键项",
+              "why": "收集的光功率影响各光谱通道的可用信号。",
+              "basis": "作者在补件给出三色效率和分母。",
+              "basisRefs": [
+                {
+                  "source_id": "device-hua_slim_si_2022",
+                  "location": "§3.1 激光效率段与 Fig. S6"
+                }
+              ],
+              "requirement": "应按同一积分区域和入射功率规定各通道最低效率。",
+              "gap": "未规定效率下限。激光焦斑数组、偏振与功率积分区域待核。",
+              "results": [
+                {
+                  "kind": "实测 · 单镜激光",
+                  "value": "633 nm，39%",
+                  "conditions": "聚焦功率以入射光归一化。未报告积分焦圈、误差及逐色调焦条件。S6 附焦斑图，未公布逐点宽度。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_laser_633",
+                  "source_id": "device-hua_slim_si_2022",
+                  "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 1 组波长与效率",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者列出三次效率测量及分母",
+                      "anchor": "#page=5"
+                    },
+                    {
+                      "source_id": "device-hua_slim_data_2022",
+                      "location": "Readme.txt 首段，Fig. S22 光谱重建模拟"
+                    }
+                  ]
+                },
+                {
+                  "kind": "实测 · 单镜激光",
+                  "value": "520 nm，55%",
+                  "conditions": "聚焦功率以入射光归一化。未报告积分焦圈、误差及逐色调焦条件。S6 附焦斑图，未公布逐点宽度。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_laser_520",
+                  "source_id": "device-hua_slim_si_2022",
+                  "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 2 组波长与效率",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者列出三次效率测量及分母",
+                      "anchor": "#page=5"
+                    },
+                    {
+                      "source_id": "device-hua_slim_data_2022",
+                      "location": "Readme.txt 首段，Fig. S22 光谱重建模拟"
+                    }
+                  ]
+                },
+                {
+                  "kind": "实测 · 单镜激光",
+                  "value": "455 nm，72%",
+                  "conditions": "聚焦功率以入射光归一化。未报告积分焦圈、误差及逐色调焦条件。S6 附焦斑图，未公布逐点宽度。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_laser_455",
+                  "source_id": "device-hua_slim_si_2022",
+                  "location": "补件 §3.1 中 Using laser light sources 段与 Fig. S6，第 3 组波长与效率",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者列出三次效率测量及分母",
+                      "anchor": "#page=5"
+                    },
+                    {
+                      "source_id": "device-hua_slim_data_2022",
+                      "location": "Readme.txt 首段，Fig. S22 光谱重建模拟"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "calibration",
+              "name": "子镜光心与波长标定",
+              "importance": "关键项",
+              "why": "各色横移不随波长线性变化，直接叠加会损失图像细节。",
+              "basis": "阵列先用白光和五个滤片定位光心，另有数字 4 的成像实验。",
+              "basisRefs": [
+                {
+                  "source_id": "device-hua_slim_si_2022",
+                  "location": "§3.1 与 Fig. S7"
+                },
+                {
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "Fig. 1h 与左栏首段",
+                  "anchor": "#page=3"
+                }
+              ],
+              "requirement": "应分别规定每个场点的标定残差和容许串扰。",
+              "gap": "未见逐场点的通道位移、容差和标定误差表。",
+              "results": [
+                {
+                  "kind": "实拍 · 滤片标定",
+                  "value": "450 nm，FWHM 10 nm",
+                  "conditions": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_filter_450",
+                  "source_id": "device-hua_slim_si_2022",
+                  "location": "补件 §3.1 末段与 Fig. S7 图注，FB450-10",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "Fig. 1h，另一次横移演示",
+                      "anchor": "#page=3"
+                    }
+                  ]
+                },
+                {
+                  "kind": "实拍 · 滤片标定",
+                  "value": "500 nm，FWHM 10 nm",
+                  "conditions": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_filter_500",
+                  "source_id": "device-hua_slim_si_2022",
+                  "location": "补件 §3.1 末段与 Fig. S7 图注，FB500-10",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "Fig. 1h，另一次横移演示",
+                      "anchor": "#page=3"
+                    }
+                  ]
+                },
+                {
+                  "kind": "实拍 · 滤片标定",
+                  "value": "550 nm，FWHM 10 nm",
+                  "conditions": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_filter_550",
+                  "source_id": "device-hua_slim_si_2022",
+                  "location": "补件 §3.1 末段与 Fig. S7 图注，FB550-10",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "Fig. 1h，另一次横移演示",
+                      "anchor": "#page=3"
+                    }
+                  ]
+                },
+                {
+                  "kind": "实拍 · 滤片标定",
+                  "value": "600 nm，FWHM 10 nm",
+                  "conditions": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_filter_600",
+                  "source_id": "device-hua_slim_si_2022",
+                  "location": "补件 §3.1 末段与 Fig. S7 图注，FB600-10",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "Fig. 1h，另一次横移演示",
+                      "anchor": "#page=3"
+                    }
+                  ]
+                },
+                {
+                  "kind": "实拍 · 滤片标定",
+                  "value": "650 nm，FWHM 10 nm",
+                  "conditions": "白光 LED 经滤片，圆霍夫变换定位各子镜光心，校正位移与波长的非线性关系。缺具体子镜、场点及光心坐标表。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_filter_650",
+                  "source_id": "device-hua_slim_si_2022",
+                  "location": "补件 §3.1 末段与 Fig. S7 图注，FB650-10",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "Fig. 1h，另一次横移演示",
+                      "anchor": "#page=3"
+                    }
+                  ]
+                },
+                {
+                  "kind": "实拍 · 数字 4 分色图",
+                  "value": "450 nm，右上子图",
+                  "conditions": "分色图与右下白光叠加图对照。未假定与补件 S7 光心标定共用滤片、光阑或物距。 缺场点及通道间横移量。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_chart4_450",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "主文 p.3 Fig. 1h 右上的 450 nm 子图",
+                  "anchor": "#page=3",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    }
+                  ]
+                },
+                {
+                  "kind": "实拍 · 数字 4 分色图",
+                  "value": "500 nm，上排中间子图",
+                  "conditions": "分色图与右下白光叠加图对照。未假定与补件 S7 光心标定共用滤片、光阑或物距。 缺场点及通道间横移量。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_chart4_500",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "主文 p.3 Fig. 1h 上排中间的 500 nm 子图",
+                  "anchor": "#page=3",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    }
+                  ]
+                },
+                {
+                  "kind": "实拍 · 数字 4 分色图",
+                  "value": "550 nm，左上子图",
+                  "conditions": "分色图与右下白光叠加图对照。未假定与补件 S7 光心标定共用滤片、光阑或物距。 缺场点及通道间横移量。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_chart4_550",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "主文 p.3 Fig. 1h 左上的 550 nm 子图",
+                  "anchor": "#page=3",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    }
+                  ]
+                },
+                {
+                  "kind": "实拍 · 数字 4 分色图",
+                  "value": "600 nm，左列中间子图",
+                  "conditions": "分色图与右下白光叠加图对照。未假定与补件 S7 光心标定共用滤片、光阑或物距。 缺场点及通道间横移量。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_chart4_600",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "主文 p.3 Fig. 1h 左列中间的 600 nm 子图",
+                  "anchor": "#page=3",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    }
+                  ]
+                },
+                {
+                  "kind": "实拍 · 数字 4 分色图",
+                  "value": "650 nm，左下子图",
+                  "conditions": "分色图与右下白光叠加图对照。未假定与补件 S7 光心标定共用滤片、光阑或物距。 缺场点及通道间横移量。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_chart4_650",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "主文 p.3 Fig. 1h 左下的 650 nm 子图",
+                  "anchor": "#page=3",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    }
+                  ]
+                },
+                {
+                  "kind": "实拍 · 数字 4",
+                  "value": "450–650 nm 白光像出现模糊",
+                  "conditions": "各色图像沿横向移动，重叠后细节模糊。作者未给出固定场点的色移量。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_chart4",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "Fig. 1h、左栏首段，叠加与模糊",
+                  "anchor": "#page=3",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_reply_2022",
+                      "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                      "anchor": "#page=11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "chart",
+              "name": "重建后的标靶线宽",
+              "importance": "关键项",
+              "why": "判断材料边界能否分开，需要知道调焦条件及分辨判据。",
+              "basis": "正文和补件均使用 1951 USAF 靶。",
+              "basisRefs": [
+                {
+                  "source_id": "device-hua_slim_si_2022",
+                  "location": "§3.3，Figs. S10–S11"
+                }
+              ],
+              "requirement": "需指定固定物距及逐色对比度阈值。",
+              "gap": "组元与倍率记载不一致。没有固定像面多色 MTF。",
+              "results": [
+                {
+                  "kind": "计算重建 · 报告不一致",
+                  "value": "主文约 2.9 μm，补件线宽 3.10 μm",
+                  "conditions": "补件重建图报第 7 组第 3 单元线宽 3.10 μm，正文报第 7 组第 2 单元、约 2.9 μm。保留分歧。§3.3 按波长调物距，两端写 7.5×，S10 图注写 10× 和 50×。 S10 标注 450 nm、带宽 10 nm。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_usaf",
+                  "source_id": "device-hua_slim_si_2022",
+                  "location": "§3.3 与 Figs. S10–S11，物距、倍率和重建图 B",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "左栏末段，USAF 第 7 组第 2 单元",
+                      "anchor": "#page=5"
+                    }
+                  ]
                 }
               ]
             }
@@ -26273,6 +26780,106 @@
                   "source_id": "device-dou_offaxis_pdf_2020",
                   "location": "正文 p.6，Fig. 5a–d 前 RGB 强度比段",
                   "anchor": "#page=6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyperspectral",
+      "category_id": "hyperspectral",
+      "name": "高光谱成像",
+      "tasks": [
+        {
+          "id": "spectral-light-field",
+          "title": "用快照光场区分颜色相近的材料",
+          "goal": "区分不同深度的物体，利用细微的光谱差异识别织物和涂色纸等材料。",
+          "metrics": [
+            {
+              "id": "resolution",
+              "name": "系统光谱分辨率",
+              "importance": "关键项",
+              "why": "同样的阵列配合不同光阑及算法会改变可辨的波长间隔，也会影响空间和深度信息。",
+              "basis": "主文分别展示光场重建、光谱超分辨和调整光阑后的材料实验。",
+              "basisRefs": [
+                {
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "Figs. 4–6 及跨页重建说明",
+                  "anchor": "#page=5"
+                },
+                {
+                  "source_id": "device-hua_slim_reply_2022",
+                  "location": "作者说明纵向色差补偿和横向色散的不同作用",
+                  "anchor": "#page=11"
+                }
+              ],
+              "requirement": "需从目标光谱和允许误判率确定最低分辨能力。",
+              "gap": "没有通用验收阈值和统一的谱线判据。三种结果都不能替代逐色光学焦移。",
+              "results": [
+                {
+                  "kind": "系统重建 · 光场重建",
+                  "value": "8 nm",
+                  "conditions": "META 场景，各子图经光场光谱算法重建。补件 §3.4 用 LED 照明，入射角记为 16°。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_meta",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "主文 p.5 Fig. 4 与 p.5 左栏 each sub-image 段",
+                  "anchor": "#page=5",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_si_2022",
+                      "location": "§3.4、Fig. S12，META 光路"
+                    },
+                    {
+                      "source_id": "device-hua_slim_data_2022",
+                      "location": "Readme.txt 首段，Fig. S22 光谱重建模拟"
+                    }
+                  ],
+                  "overview": "光场子图重建报告 8 nm。材料识别实验采用光谱超分辨或缩小光阑，分别报告 4 nm 和 3 nm。"
+                },
+                {
+                  "kind": "系统重建 · 光谱超分辨",
+                  "value": "4 nm",
+                  "conditions": "用光谱超分辨网络区分织物和涂色纸，比较 618 与 626 nm 的光谱辐亮度。峰间隔与作者所报分辨率分别保留。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_cloth",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "主文 p.6 Fig. 5 与 pp.5–6 跨页正文",
+                  "anchor": "#page=6",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "光谱超分辨网络与样品光谱",
+                      "anchor": "#page=5"
+                    },
+                    {
+                      "source_id": "device-hua_slim_data_2022",
+                      "location": "Readme.txt 首段，Fig. S22 光谱重建模拟"
+                    }
+                  ]
+                },
+                {
+                  "kind": "系统重建 · 缩小主光阑",
+                  "value": "3 nm",
+                  "conditions": "调整阵列位置并缩小主镜光阑以减小相邻子镜混叠，用于水彩与水粉图案识别。",
+                  "study_id": "hua2022slim",
+                  "record_id": "hua2022slim_paint",
+                  "source_id": "device-hua_slim_pdf_2022",
+                  "location": "主文 p.7 Fig. 6 与 p.7 左栏末至右栏首",
+                  "anchor": "#page=7",
+                  "supportingRefs": [
+                    {
+                      "source_id": "device-hua_slim_pdf_2022",
+                      "location": "调节主镜光阑与阵列位置的取舍",
+                      "anchor": "#page=7"
+                    },
+                    {
+                      "source_id": "device-hua_slim_data_2022",
+                      "location": "Readme.txt 首段，Fig. S22 光谱重建模拟"
+                    }
+                  ]
                 }
               ]
             }

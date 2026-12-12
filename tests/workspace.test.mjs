@@ -109,7 +109,7 @@ test('asset versions match the final bytes including transitive module imports a
 
 test('each paper owns its configurations and its supplementary source IDs resolve to the same publication',()=>{
  const lenses=atlas.domains.find(d=>d.id==='metalens'), groups=groupRows(lenses.rows);
- assert.equal(groups.length,110);
+ assert.equal(groups.length,111);
  const balli=groups.find(g=>g.key==='balli2020');
  assert.equal(balli.rows.length,69);
  assert.equal(new Set(balli.rows.map(r=>r.specimen_id)).size,6);
@@ -124,13 +124,13 @@ test('each paper owns its configurations and its supplementary source IDs resolv
 
 test('visible-light filtering prioritizes the actual spectral row and keeps unknown wavelengths separate',()=>{
  const lens=atlas.domains.find(d=>d.id==='metalens'), filtered=filteredRows(lens,{visible:true,models:null});
- assert.equal(filtered.length,1197);
+ assert.equal(filtered.length,1222);
  assert.deepEqual(filtered.filter(r=>r.study_id==='lin2025' && !r.id.startsWith('lin2025_scale_')).map(r=>r.values.wavelength_nm?.value),[650,700,650,700,650,700,undefined,undefined,700,700,undefined]);
  const expansions=filtered.filter(r=>r.id.startsWith('lin2025_scale_'));
  assert.equal(expansions.length,10);
  assert.ok(expansions.every(r=>r.values.lambda_min_nm.value===650 && r.values.lambda_max_nm.value===1000 && !r.values.wavelength_nm && !r.values.measured_focal_um));
  assert.ok(!filtered.some(r=>['balli2020','shrestha2018'].includes(r.study_id)));
- assert.equal(groupRows(filtered).length,67);
+ assert.equal(groupRows(filtered).length,68);
  const band={lambda_min_nm:{value:350},lambda_max_nm:{value:920}};
  const passes=values=>hasVisibleLight({id:'metalens'},{values});
  assert.ok(passes(band));assert.ok(!passes({}));assert.ok(!passes({...band,wavelength_nm:{value:1000}}));
@@ -240,7 +240,7 @@ test('achromatic filters partition eligible records and distinguish different de
  const discrete = filteredRows(lens,{...state,achromatic:'discrete'});
  assert.deepEqual(new Set([...continuous,...discrete]),new Set(all));
  assert.equal(continuous.length+discrete.length,all.length);
- assert.equal(axisPoints(continuous,'diameter_um','efficiency_at_lambda_pct').length,44);
+ assert.equal(axisPoints(continuous,'diameter_um','efficiency_at_lambda_pct').length,47);
  assert.equal(axisPoints(discrete,'diameter_um','efficiency_at_lambda_pct').length,45);
  assert.ok(continuous.some(row => row.id==='hu2023_asymptotic_550'));
  assert.ok(discrete.some(row => row.id==='hu2023_model_rgb_531'));
