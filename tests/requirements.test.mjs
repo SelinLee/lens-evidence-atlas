@@ -82,8 +82,23 @@ test('microlens application readings link each cohort average and single-sample 
 test('the RGB target and holographic display link to measurements in their own domains', () => {
   const task = data.applications.find(app => app.id === 'xr').tasks[0];
   const camera = data.applications.find(app => app.id === 'camera').tasks[0];
-  const target = camera.metrics[0].results.filter(result => result.study_id === 'choi2025')
-    .map(result => records.get('metalens/' + result.record_id));
+  const readChoi = id => camera.metrics.find(m=>m.id===id).results.filter(r=>r.study_id==='choi2025');
+  const lines = readChoi('line-width').map(r=>records.get('metalens/' + r.record_id));
+  const target = lines.filter(r=>r.values.resolved_test_line_width_um.target_group===6);
+  const group4 = lines.filter(r=>r.values.resolved_test_line_width_um.target_group===4);
+  assert.deepEqual(group4.map(r=>r.values.wavelength_nm.value), [450,532,635]);
+  assert.ok(group4.every(r=>r.values.resolved_test_line_width_um.value===2.74));
+  assert.deepEqual(readChoi('input-objective-abbe').map(r=>r.record_id),target.map(r=>r.id));
+  const images = readChoi('target-elements');
+  assert.equal(images.length,5);
+  assert.deepEqual(images.slice(0,3).map(r=>r.record_id),group4.map(r=>r.id));
+  assert.ok(images.every(r=>r.source_id==='device-choi_rgb_ned_fig3_2025' &&
+    r.supportingRefs.some(s=>s.anchor==='#page=22')));
+  for (const r of images.slice(3)){
+    const v=records.get('metalens/'+r.record_id).values;
+    assert.equal(v.wavelength_nm,undefined);
+    assert.equal(v.resolved_test_line_width_um.value,null);
+  }
   assert.deepEqual(target.map(r => r.values.wavelength_nm.value), [450,532,635]);
   assert.deepEqual(target.map(r => r.values.resolved_test_line_width_um.value), [0.8625,0.96875,1.0875]);
   for (const [id,key,expected] of [

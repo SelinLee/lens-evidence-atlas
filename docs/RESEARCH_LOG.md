@@ -2393,3 +2393,11 @@ UI-HYBRID-COMPARE 按研究和配置核对折射镜与超表面共同参与聚�
 - 正文称九个波长的强度峰指向后表面后 2 mm。Fig. 3a 纵轴为 190–210 μm，虚线在 200 μm，未指明坐标原点与末面的关系。双面镜逐色峰位和残余焦移留空。Fig. 3b 的单面镜出现离面副峰。Fig. 2d–e 给出横向像面强度、透射和聚焦效率曲线，积分半径约 1.6 μm，分母为入射光强。缺 NA、逐色宽度、效率表、MTF 和实测数据。[作者稿 §4.1 与 Fig. 3](https://arxiv.org/pdf/1906.10753#page=13)
 - 用途表记录光束聚焦模拟与宽带成像展望。可见光逆设计任务增加 12 个可回查的结果，包含结构、焦位坐标、九个谱点和固定像面收光条件。未查到系统验收阈值。[应用任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#sample-visible-focus-inverse-design) · [原始数据和候选核查](EVIDENCE_BACKLOG.md#backer-2019-的数据与后续引用)
 - 前一批三色镜经 PR #354 发布，合并版本 e6e0c247。独立无头 Chrome 复验 11 项应用结果、22 次散点读数、MIT 馆藏 PDF 与 321 个构建文件。[PR #354](https://github.com/SelinLee/lens-evidence-atlas/pull/354) · [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47080604093)
+
+## 2026-12-13 · v0.3.180 · Choi 实物标靶的三个单色和两种混色
+
+- **选文与去重**　复核用户指定目录中的 Choi 2025 和正式补件。这篇近三年材料科学大类一区原作已有单镜聚焦、标靶成像、近眼系统三套记录。第 4 组标靶此前仅见于说明，本批补五条照明记录，沿用 `choi2025` 和 `rgb_usaf_relay`。可见光比较共 67 篇、1162 条，含模拟与不同测试条件。[材料来源与比对](CHOI_RGB_AXIAL_EVIDENCE_2026-11-20.md#2026-12-13--第-4-组单色与混色成像)
+- **应用与指标**　论文用途表和[相机应用的 RGB 标靶任务](https://selinlee.github.io/lens-evidence-atlas/requirements-camera.html#sample-rgb-target-detail)同步更新。五幅第 4 组实拍、三色共用的 2.74 μm 可辨线宽和三项第 6 组前置物镜理论参考合计 11 项应用结果。品红与合成白光单列。白光轻微模糊未定量归因于焦差，未录混色线宽、共面焦差或 MTF。NA 0.30 的输入物镜在 450、532、635 nm 的理论分辨距离为 0.75、0.8867、1.0583 μm。无任务验收阈值。[出版原图](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_Fig3_HTML.png) · [Note 11](https://static-content.springer.com/esm/art%3A10.1038%2Fs41563-025-02121-0/MediaObjects/41563_2025_2121_MOESM1_ESM.pdf#page=22)
+- **查漏**　DataCite 数据集与 Zenodo 查询范围、未入选的材料及下一批引文核对见[记录](EVIDENCE_BACKLOG.md#quality-001cg-第-4-组标靶及可见光原始数据检索)。Hasegawa 2026 主文 §2.6 讨论蓝光透过率与结构误差，未提供分离焦差影响的实测对照。[原作](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/lpor.72174#page=11)
+- **前批验收**　[PR #356](https://github.com/SelinLee/lens-evidence-atlas/pull/356) 合入 426c49f，[Pages 发布成功](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/49002505068)。公开站独立无头 Chrome 实查 12 个应用结果、10 条记录、22 次散点读数、作者 PDF 和 322 个文件。
+- **本地验收**　数据校验、497 项测试和构建通过。独立无头 Google Chrome 核验 11 项应用读数、8 条测量、18 次散点读数、引用往返、六种视口、CSV 与 SVG、正式图和补件哈希及 322 个构建文件。

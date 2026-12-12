@@ -574,6 +574,14 @@ export function validateDevices(d,catalog){
   aoi.angle_reference!=='incident_beam_to_optical_axis'||
   (aoi.azimuth_deg!==null&&!(Number.isFinite(aoi.azimuth_deg)&&aoi.azimuth_deg>=0&&aoi.azimuth_deg<360))||
   !r.values.psf_protocol?.value))errors.push('PSF incidence angle context');
+ const abbe=r.values.input_objective_abbe_um;
+ if(Number.isFinite(abbe?.value)){
+  const light=r.values.illumination,lambda=r.values.wavelength_nm?.value;
+  if(!(abbe.value>0 && lambda>0 && light?.input_objective_na>0) || !light?.input_objective ||
+   abbe.basis!=='model' || !['authors','atlas'].includes(abbe.calculation_origin) ||
+   abbe.wavelength_nm!==lambda || abbe.input_objective_na!==light.input_objective_na ||
+   abbe.formula!=='lambda/(2 NA)') errors.push('input objective Abbe context');
+ }
  const patternFrequency=r.values.test_pattern_frequency_lpmm;
  if(Number.isFinite(patternFrequency?.value) && (patternFrequency.value<=0 ||
   !['reported_configuration','manufacturer_claim'].includes(patternFrequency.basis) || !patternFrequency.target ||
