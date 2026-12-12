@@ -2401,3 +2401,11 @@ UI-HYBRID-COMPARE 按研究和配置核对折射镜与超表面共同参与聚�
 - **查漏**　DataCite 数据集与 Zenodo 查询范围、未入选的材料及下一批引文核对见[记录](EVIDENCE_BACKLOG.md#quality-001cg-第-4-组标靶及可见光原始数据检索)。Hasegawa 2026 主文 §2.6 讨论蓝光透过率与结构误差，未提供分离焦差影响的实测对照。[原作](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/lpor.72174#page=11)
 - **前批验收**　[PR #356](https://github.com/SelinLee/lens-evidence-atlas/pull/356) 合入 426c49f，[Pages 发布成功](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/49002505068)。公开站独立无头 Chrome 实查 12 个应用结果、10 条记录、22 次散点读数、作者 PDF 和 322 个文件。
 - **本地验收**　数据校验、497 项测试和构建通过。独立无头 Google Chrome 核验 11 项应用读数、8 条测量、18 次散点读数、引用往返、六种视口、CSV 与 SVG、正式图和补件哈希及 322 个构建文件。
+
+## 2026-12-13 · v0.3.181 · Li 2022 五个绿光轴扫点与两只六色镜
+
+- 沿 Choi 2025 补件 S5 复查经典原作。沿用 11 月 30 日的 Crossref 270 引和 OpenAlex 354 引准入依据。新增 20 条实测记录，更新 10 条既有记录，沿用 4 个配置。可见光比较共 67 篇、1182 条，含模拟。[逐图核查](LI_INVERSE_REVIEW_2026-11-14.md#2026-12-13--绿光附近的实测焦移与两只六色镜)
+- [三色共焦](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#sample-three-color-common-focus)增加 532 nm 附近的五个扫描波长、设计点最大焦差、偏振角效率概述和超连续谱焦斑与 Airy 参考的对照。20 nm 内仍有色散。532 nm 只作该曲线的归一化基准。三色宽度相对差由本库复算。
+- [可见光透射聚焦](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#sample-transmissive-visible-focus)补六色 NA 0.3 的共同焦面条件、宽度和效率，以及 NA 0.7 的六条焦斑曲线位置。[相机标靶](https://selinlee.github.io/lens-evidence-atlas/requirements-camera.html#sample-rgb-target-detail)补九幅实拍。论文用途表新增聚焦器件验证并补全成像条件。上述任务未给统一验收阈值。[待补原始证据](EVIDENCE_BACKLOG.md#quality-001h-绿光附近轴扫与六色焦斑)
+- [PR #357](https://github.com/SelinLee/lens-evidence-atlas/pull/357) 合入 e78da61，[Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/49004268879) 验收通过。公开站独立无头 Chrome 核验 Choi 的 11 条应用结果、8 条记录、18 次散点读数、出版图与补件、322 个文件。
+- **本地验收**　数据校验、501 项测试、构建及差异检查通过。本机独立无头 Google Chrome 核对 38 项应用读数、31 条记录、70 次散点读数、5 次引用往返、六种视口、CSV 与 SVG、两份 PMC 原作 PDF 和 322 个构建文件。

@@ -528,8 +528,8 @@
       "title": "Li 等 2022 正式论文 PDF（PMC 原刊副本）",
       "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/PMC9064995.1.pdf",
       "kind": "peer_reviewed_paper",
-      "scope": "11 页，5,138,064 字节，SHA-256 2b334f70e30940e7e2ea5c795a6140846dd98aac48d8279cf9fbb3c4c3ba4f7a。核 pp.4–5 Fig. 3g–j、p.7 Fig. 5、pp.8–9 Figs. 6–7 与图注和正文。",
-      "checked_on": "2026-11-30",
+      "scope": "11 页，5,138,064 字节，SHA-256 2b334f70e30940e7e2ea5c795a6140846dd98aac48d8279cf9fbb3c4c3ba4f7a。核 pp.4–5 Fig. 3g–j、p.7 Fig. 5、pp.8–9 Figs. 6–7 与图注和正文。 复核 pp.4–7 Figs. 3–5 的轴向互差、光源、共同焦面与标靶条件。",
+      "checked_on": "2026-12-13",
       "publication_source": "li_inverse_2022"
     },
     {
@@ -537,8 +537,8 @@
       "title": "Li 等 2022 正式补件 PDF（PMC 原刊副本）",
       "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf",
       "kind": "supplementary_material",
-      "scope": "18 页，1,992,395 字节，SHA-256 4c8ccd55b05515fff4a32458a7120195ba4d7566e3072d307e4690b128ddab96。核 p.6 Fig. S4、p.11 Fig. S11、p.15 Fig. S17 和 Table S2、p.17 Fig. S18A,B。",
-      "checked_on": "2026-11-30",
+      "scope": "18 页，1,992,395 字节，SHA-256 4c8ccd55b05515fff4a32458a7120195ba4d7566e3072d307e4690b128ddab96。核 p.6 Fig. S4、p.11 Fig. S11、p.15 Fig. S17 和 Table S2、p.17 Fig. S18A,B。 复核 pp.8–14 Figs. S7–S16 和 Table S1，逐项区分不同 NA 的实测、曲线及理想参考。",
+      "checked_on": "2026-12-13",
       "publication_source": "li_inverse_2022"
     },
     {
@@ -41817,6 +41817,24 @@
               "note": "不把主文概述约0.5/5nm变成逐波长精确线宽；窄线宽Strehl与宽光谱FWHM分行。",
               "basis": "reported_configuration",
               "checked_on": "2026-11-14"
+            },
+            "efficiency_protocol": {
+              "value": "RGB 绝对聚焦效率约 15% · 偏振角扫描",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.4 右栏 Fig. 3f 对应段落，焦斑功率与入射功率之比，p.5 Fig. 3f",
+              "note": "488、532、658 nm 三色的实测曲线，横轴为入射偏振角 0–180°，纵轴为绝对效率 0–20%。约 15% 出自正文概述，未标为均值。逐角逐色数表、焦斑积分半径、入射功率采样范围与焦面设置待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sample_wavelengths_nm": [
+                488,
+                532,
+                658
+              ],
+              "reported_approximate_pct": 15,
+              "statistic": "qualitative_summary",
+              "denominator": "incident_power",
+              "integration_radius_um": null,
+              "per_angle_values": null
             }
           }
         },
@@ -42659,12 +42677,43 @@
             },
             "fwhm_um": {
               "value": 0.45,
-              "source": "li_inverse_si_2022",
-              "location": "SI p.9 Fig.S8后正文，488nm对应450nm",
-              "note": "直接采用作者正文数值，nm÷1000→μm；S7剖面横轴x，S8标量FWHM未另分x/y，故保留未分方向字段。不填理想358/391/483nm，不套二极管Strehl。",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.9 Fig. S8 下方正文，第 1 项（488 nm）",
+              "note": "作者印出的 450 nm 除以 1000 得 μm。Fig. S7 剖面沿 x，Fig. S8 宽度未另分方向。超连续谱照明，与激光二极管下的 Strehl 分开。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-13",
               "display": "0.450"
+            },
+            "psf_protocol": {
+              "value": "超连续谱 · 焦面 XY 分布与 x 向剖线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.8 Fig. S7A 和 S7D，pp.9–10 Fig. S9B 及正文",
+              "note": "实线为实测，虚线为理想 Airy 剖面。超连续谱光源最小线宽范围为 4–7 nm，激光二极管为 0.5–1 nm。未见本组单独给出逐色调焦记录。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "common_plane": null
+            },
+            "diffraction_limited_reference_fwhm_um": {
+              "value": 0.358,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.9 Fig. S8 下方正文，第 1 项（488 nm）",
+              "note": "作者印出的理想 Airy 参考 358 nm，按 1000 nm/μm 换算。",
+              "basis": "model",
+              "checked_on": "2026-12-13",
+              "calculation_origin": "authors",
+              "reference_model": "ideal_airy_function",
+              "direction": "unspecified"
+            },
+            "psf_fwhm_relative_to_model_pct": {
+              "value": 25.7,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.9 Fig. S8 下方正文，第 1 项（488 nm），p.10 Fig. S9 后的光谱解释",
+              "note": "本库按 100 × (450 − 358) / 358 计算。作者认为较大的光源线宽会展宽焦斑并产生拖尾，未单独量化残余色差贡献。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-13",
+              "calculation_origin": "atlas",
+              "direction": "unspecified",
+              "reference_metric": "diffraction_limited_reference_fwhm_um"
             }
           }
         },
@@ -42743,12 +42792,43 @@
             },
             "fwhm_um": {
               "value": 0.468,
-              "source": "li_inverse_si_2022",
-              "location": "SI p.9 Fig.S8后正文，532nm对应468nm",
-              "note": "直接采用作者正文数值，nm÷1000→μm；S7剖面横轴x，S8标量FWHM未另分x/y，故保留未分方向字段。不填理想358/391/483nm，不套二极管Strehl。",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.9 Fig. S8 下方正文，第 2 项（532 nm）",
+              "note": "作者印出的 468 nm 除以 1000 得 μm。Fig. S7 剖面沿 x，Fig. S8 宽度未另分方向。超连续谱照明，与激光二极管下的 Strehl 分开。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-13",
               "display": "0.468"
+            },
+            "psf_protocol": {
+              "value": "超连续谱 · 焦面 XY 分布与 x 向剖线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.8 Fig. S7B 和 S7E，pp.9–10 Fig. S9B 及正文",
+              "note": "实线为实测，虚线为理想 Airy 剖面。超连续谱光源最小线宽范围为 4–7 nm，激光二极管为 0.5–1 nm。未见本组单独给出逐色调焦记录。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "common_plane": null
+            },
+            "diffraction_limited_reference_fwhm_um": {
+              "value": 0.391,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.9 Fig. S8 下方正文，第 2 项（532 nm）",
+              "note": "作者印出的理想 Airy 参考 391 nm，按 1000 nm/μm 换算。",
+              "basis": "model",
+              "checked_on": "2026-12-13",
+              "calculation_origin": "authors",
+              "reference_model": "ideal_airy_function",
+              "direction": "unspecified"
+            },
+            "psf_fwhm_relative_to_model_pct": {
+              "value": 19.69,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.9 Fig. S8 下方正文，第 2 项（532 nm），p.10 Fig. S9 后的光谱解释",
+              "note": "本库按 100 × (468 − 391) / 391 计算。作者认为较大的光源线宽会展宽焦斑并产生拖尾，未单独量化残余色差贡献。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-13",
+              "calculation_origin": "atlas",
+              "direction": "unspecified",
+              "reference_metric": "diffraction_limited_reference_fwhm_um"
             }
           }
         },
@@ -42827,12 +42907,43 @@
             },
             "fwhm_um": {
               "value": 0.52,
-              "source": "li_inverse_si_2022",
-              "location": "SI p.9 Fig.S8后正文，658nm对应520nm",
-              "note": "直接采用作者正文数值，nm÷1000→μm；S7剖面横轴x，S8标量FWHM未另分x/y，故保留未分方向字段。不填理想358/391/483nm，不套二极管Strehl。",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.9 Fig. S8 下方正文，第 3 项（658 nm）",
+              "note": "作者印出的 520 nm 除以 1000 得 μm。Fig. S7 剖面沿 x，Fig. S8 宽度未另分方向。超连续谱照明，与激光二极管下的 Strehl 分开。",
               "basis": "measured",
-              "checked_on": "2026-11-14",
+              "checked_on": "2026-12-13",
               "display": "0.520"
+            },
+            "psf_protocol": {
+              "value": "超连续谱 · 焦面 XY 分布与 x 向剖线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.8 Fig. S7C 和 S7F，pp.9–10 Fig. S9B 及正文",
+              "note": "实线为实测，虚线为理想 Airy 剖面。超连续谱光源最小线宽范围为 4–7 nm，激光二极管为 0.5–1 nm。未见本组单独给出逐色调焦记录。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "common_plane": null
+            },
+            "diffraction_limited_reference_fwhm_um": {
+              "value": 0.483,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.9 Fig. S8 下方正文，第 3 项（658 nm）",
+              "note": "作者印出的理想 Airy 参考 483 nm，按 1000 nm/μm 换算。",
+              "basis": "model",
+              "checked_on": "2026-12-13",
+              "calculation_origin": "authors",
+              "reference_model": "ideal_airy_function",
+              "direction": "unspecified"
+            },
+            "psf_fwhm_relative_to_model_pct": {
+              "value": 7.66,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.9 Fig. S8 下方正文，第 3 项（658 nm），p.10 Fig. S9 后的光谱解释",
+              "note": "本库按 100 × (520 − 483) / 483 计算。作者认为较大的光源线宽会展宽焦斑并产生拖尾，未单独量化残余色差贡献。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-13",
+              "calculation_origin": "atlas",
+              "direction": "unspecified",
+              "reference_metric": "diffraction_limited_reference_fwhm_um"
             }
           }
         },
@@ -43077,6 +43188,29 @@
                 "li_inverse_2022",
                 "li_inverse_si_2022"
               ]
+            },
+            "psf_protocol": {
+              "value": "六个设计波长在同一焦面测量",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.6 Fig. 4e，490 nm 与图下左栏末句至右栏首句，补件 p.11 Fig. S12A",
+              "note": "图中给归一化 XY 强度和 FWHM 印字。共同焦面的绝对位置与参考波长未给。作者将焦斑尾部与较宽的光源谱线联系起来。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "li_inverse_pmc_pdf_2022",
+                "li_inverse_pmc_si_2022"
+              ],
+              "common_plane": true,
+              "sample_wavelengths_nm": [
+                490,
+                520,
+                540,
+                570,
+                610,
+                650
+              ],
+              "reference_wavelength_nm": null,
+              "reference_plane_um": null
             }
           }
         },
@@ -43193,6 +43327,29 @@
                 "li_inverse_2022",
                 "li_inverse_si_2022"
               ]
+            },
+            "psf_protocol": {
+              "value": "六个设计波长在同一焦面测量",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.6 Fig. 4f，520 nm 与图下左栏末句至右栏首句，补件 p.11 Fig. S12B",
+              "note": "图中给归一化 XY 强度和 FWHM 印字。共同焦面的绝对位置与参考波长未给。作者将焦斑尾部与较宽的光源谱线联系起来。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "li_inverse_pmc_pdf_2022",
+                "li_inverse_pmc_si_2022"
+              ],
+              "common_plane": true,
+              "sample_wavelengths_nm": [
+                490,
+                520,
+                540,
+                570,
+                610,
+                650
+              ],
+              "reference_wavelength_nm": null,
+              "reference_plane_um": null
             }
           }
         },
@@ -43309,6 +43466,29 @@
                 "li_inverse_2022",
                 "li_inverse_si_2022"
               ]
+            },
+            "psf_protocol": {
+              "value": "六个设计波长在同一焦面测量",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.6 Fig. 4g，540 nm 与图下左栏末句至右栏首句，补件 p.11 Fig. S12C",
+              "note": "图中给归一化 XY 强度和 FWHM 印字。共同焦面的绝对位置与参考波长未给。作者将焦斑尾部与较宽的光源谱线联系起来。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "li_inverse_pmc_pdf_2022",
+                "li_inverse_pmc_si_2022"
+              ],
+              "common_plane": true,
+              "sample_wavelengths_nm": [
+                490,
+                520,
+                540,
+                570,
+                610,
+                650
+              ],
+              "reference_wavelength_nm": null,
+              "reference_plane_um": null
             }
           }
         },
@@ -43425,6 +43605,29 @@
                 "li_inverse_2022",
                 "li_inverse_si_2022"
               ]
+            },
+            "psf_protocol": {
+              "value": "六个设计波长在同一焦面测量",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.6 Fig. 4h，570 nm 与图下左栏末句至右栏首句，补件 p.11 Fig. S12D",
+              "note": "图中给归一化 XY 强度和 FWHM 印字。共同焦面的绝对位置与参考波长未给。作者将焦斑尾部与较宽的光源谱线联系起来。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "li_inverse_pmc_pdf_2022",
+                "li_inverse_pmc_si_2022"
+              ],
+              "common_plane": true,
+              "sample_wavelengths_nm": [
+                490,
+                520,
+                540,
+                570,
+                610,
+                650
+              ],
+              "reference_wavelength_nm": null,
+              "reference_plane_um": null
             }
           }
         },
@@ -43541,6 +43744,29 @@
                 "li_inverse_2022",
                 "li_inverse_si_2022"
               ]
+            },
+            "psf_protocol": {
+              "value": "六个设计波长在同一焦面测量",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.6 Fig. 4i，610 nm 与图下左栏末句至右栏首句，补件 p.11 Fig. S12E",
+              "note": "图中给归一化 XY 强度和 FWHM 印字。共同焦面的绝对位置与参考波长未给。作者将焦斑尾部与较宽的光源谱线联系起来。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "li_inverse_pmc_pdf_2022",
+                "li_inverse_pmc_si_2022"
+              ],
+              "common_plane": true,
+              "sample_wavelengths_nm": [
+                490,
+                520,
+                540,
+                570,
+                610,
+                650
+              ],
+              "reference_wavelength_nm": null,
+              "reference_plane_um": null
             }
           }
         },
@@ -43657,6 +43883,29 @@
                 "li_inverse_2022",
                 "li_inverse_si_2022"
               ]
+            },
+            "psf_protocol": {
+              "value": "六个设计波长在同一焦面测量",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.6 Fig. 4j，650 nm 与图下左栏末句至右栏首句，补件 p.11 Fig. S12F",
+              "note": "图中给归一化 XY 强度和 FWHM 印字。共同焦面的绝对位置与参考波长未给。作者将焦斑尾部与较宽的光源谱线联系起来。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "li_inverse_pmc_pdf_2022",
+                "li_inverse_pmc_si_2022"
+              ],
+              "common_plane": true,
+              "sample_wavelengths_nm": [
+                490,
+                520,
+                540,
+                570,
+                610,
+                650
+              ],
+              "reference_wavelength_nm": null,
+              "reference_plane_um": null
             }
           }
         },
@@ -44250,6 +44499,1677 @@
                 "li_inverse_2022",
                 "li_inverse_si_2022"
               ]
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb2_na07_scan_522",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm RGB 镜 · 绿光附近轴扫 · 522 nm",
+          "module": "",
+          "variant": "2 mm RGB 镜 · 绿光附近轴扫 · 522 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb2_na07",
+          "illumination_id": "scan_522",
+          "visible_light_use": true,
+          "measurement_scope": "同一 NA 0.7 的三色镜。设计绿光 532 nm 附近实测 XZ 分布。该扫描只验证设计点附近的色散，不能据此扩大标称消色差范围。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 522,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 1 行（522 nm）",
+              "note": "实测图左侧印字。只有 532 nm 属于原三色设计。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "design_wavelength": false
+            },
+            "illumination": {
+              "value": "522 nm · 532 nm 设计点附近扫描",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 1 行（522 nm） 和图注",
+              "note": "该图未单列各点入射线宽。20 nm 为这组扫描的光谱跨度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "sample_wavelengths_nm": [
+                522
+              ]
+            },
+            "chromatic": {
+              "value": "实测轴向峰位随波长移动，缺逐色峰位表",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 1 行（522 nm） 与图后正文",
+              "note": "横轴 ΔZ（μm），标出 −50、−25、0、25、50。轴向零点未明示。作者称 20 nm 内仍能聚焦，同时明确观察到色散。未估读峰位或焦移。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "reference_plane_um": null,
+              "reference_wavelength_nm": null,
+              "peak_position_um": null
+            },
+            "efficiency_protocol": {
+              "value": "相对 532 nm 归一化的聚焦曲线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10B、图注与图后正文",
+              "note": "横轴 520–545 nm，纵轴为归一化聚焦效率，刻度 0.8–1.2。正文又称聚焦强度。无逐点印字、积分范围和入射功率分母。532 nm 是曲线归一化参考，不能由此判定 ΔZ 零点。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-13",
+              "normalization_wavelength_nm": 532,
+              "absolute_efficiency_pct": null,
+              "tabulated_values": null
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb2_na07_scan_527",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm RGB 镜 · 绿光附近轴扫 · 527 nm",
+          "module": "",
+          "variant": "2 mm RGB 镜 · 绿光附近轴扫 · 527 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb2_na07",
+          "illumination_id": "scan_527",
+          "visible_light_use": true,
+          "measurement_scope": "同一 NA 0.7 的三色镜。设计绿光 532 nm 附近实测 XZ 分布。该扫描只验证设计点附近的色散，不能据此扩大标称消色差范围。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 527,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 2 行（527 nm）",
+              "note": "实测图左侧印字。只有 532 nm 属于原三色设计。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "design_wavelength": false
+            },
+            "illumination": {
+              "value": "527 nm · 532 nm 设计点附近扫描",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 2 行（527 nm） 和图注",
+              "note": "该图未单列各点入射线宽。20 nm 为这组扫描的光谱跨度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "sample_wavelengths_nm": [
+                527
+              ]
+            },
+            "chromatic": {
+              "value": "实测轴向峰位随波长移动，缺逐色峰位表",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 2 行（527 nm） 与图后正文",
+              "note": "横轴 ΔZ（μm），标出 −50、−25、0、25、50。轴向零点未明示。作者称 20 nm 内仍能聚焦，同时明确观察到色散。未估读峰位或焦移。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "reference_plane_um": null,
+              "reference_wavelength_nm": null,
+              "peak_position_um": null
+            },
+            "efficiency_protocol": {
+              "value": "相对 532 nm 归一化的聚焦曲线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10B、图注与图后正文",
+              "note": "横轴 520–545 nm，纵轴为归一化聚焦效率，刻度 0.8–1.2。正文又称聚焦强度。无逐点印字、积分范围和入射功率分母。532 nm 是曲线归一化参考，不能由此判定 ΔZ 零点。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-13",
+              "normalization_wavelength_nm": 532,
+              "absolute_efficiency_pct": null,
+              "tabulated_values": null
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb2_na07_scan_532",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm RGB 镜 · 绿光附近轴扫 · 532 nm",
+          "module": "",
+          "variant": "2 mm RGB 镜 · 绿光附近轴扫 · 532 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb2_na07",
+          "illumination_id": "scan_532",
+          "visible_light_use": true,
+          "measurement_scope": "同一 NA 0.7 的三色镜。设计绿光 532 nm 附近实测 XZ 分布。该扫描只验证设计点附近的色散，不能据此扩大标称消色差范围。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 532,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 3 行（532 nm）",
+              "note": "实测图左侧印字。只有 532 nm 属于原三色设计。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "design_wavelength": true
+            },
+            "illumination": {
+              "value": "532 nm · 532 nm 设计点附近扫描",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 3 行（532 nm） 和图注",
+              "note": "该图未单列各点入射线宽。20 nm 为这组扫描的光谱跨度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "sample_wavelengths_nm": [
+                532
+              ]
+            },
+            "chromatic": {
+              "value": "实测轴向峰位随波长移动，缺逐色峰位表",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 3 行（532 nm） 与图后正文",
+              "note": "横轴 ΔZ（μm），标出 −50、−25、0、25、50。轴向零点未明示。作者称 20 nm 内仍能聚焦，同时明确观察到色散。未估读峰位或焦移。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "reference_plane_um": null,
+              "reference_wavelength_nm": null,
+              "peak_position_um": null
+            },
+            "efficiency_protocol": {
+              "value": "相对 532 nm 归一化的聚焦曲线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10B、图注与图后正文",
+              "note": "横轴 520–545 nm，纵轴为归一化聚焦效率，刻度 0.8–1.2。正文又称聚焦强度。无逐点印字、积分范围和入射功率分母。532 nm 是曲线归一化参考，不能由此判定 ΔZ 零点。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-13",
+              "normalization_wavelength_nm": 532,
+              "absolute_efficiency_pct": null,
+              "tabulated_values": null
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb2_na07_scan_537",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm RGB 镜 · 绿光附近轴扫 · 537 nm",
+          "module": "",
+          "variant": "2 mm RGB 镜 · 绿光附近轴扫 · 537 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb2_na07",
+          "illumination_id": "scan_537",
+          "visible_light_use": true,
+          "measurement_scope": "同一 NA 0.7 的三色镜。设计绿光 532 nm 附近实测 XZ 分布。该扫描只验证设计点附近的色散，不能据此扩大标称消色差范围。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 537,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 4 行（537 nm）",
+              "note": "实测图左侧印字。只有 532 nm 属于原三色设计。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "design_wavelength": false
+            },
+            "illumination": {
+              "value": "537 nm · 532 nm 设计点附近扫描",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 4 行（537 nm） 和图注",
+              "note": "该图未单列各点入射线宽。20 nm 为这组扫描的光谱跨度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "sample_wavelengths_nm": [
+                537
+              ]
+            },
+            "chromatic": {
+              "value": "实测轴向峰位随波长移动，缺逐色峰位表",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 4 行（537 nm） 与图后正文",
+              "note": "横轴 ΔZ（μm），标出 −50、−25、0、25、50。轴向零点未明示。作者称 20 nm 内仍能聚焦，同时明确观察到色散。未估读峰位或焦移。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "reference_plane_um": null,
+              "reference_wavelength_nm": null,
+              "peak_position_um": null
+            },
+            "efficiency_protocol": {
+              "value": "相对 532 nm 归一化的聚焦曲线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10B、图注与图后正文",
+              "note": "横轴 520–545 nm，纵轴为归一化聚焦效率，刻度 0.8–1.2。正文又称聚焦强度。无逐点印字、积分范围和入射功率分母。532 nm 是曲线归一化参考，不能由此判定 ΔZ 零点。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-13",
+              "normalization_wavelength_nm": 532,
+              "absolute_efficiency_pct": null,
+              "tabulated_values": null
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb2_na07_scan_542",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm RGB 镜 · 绿光附近轴扫 · 542 nm",
+          "module": "",
+          "variant": "2 mm RGB 镜 · 绿光附近轴扫 · 542 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb2_na07",
+          "illumination_id": "scan_542",
+          "visible_light_use": true,
+          "measurement_scope": "同一 NA 0.7 的三色镜。设计绿光 532 nm 附近实测 XZ 分布。该扫描只验证设计点附近的色散，不能据此扩大标称消色差范围。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 542,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 5 行（542 nm）",
+              "note": "实测图左侧印字。只有 532 nm 属于原三色设计。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "design_wavelength": false
+            },
+            "illumination": {
+              "value": "542 nm · 532 nm 设计点附近扫描",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 5 行（542 nm） 和图注",
+              "note": "该图未单列各点入射线宽。20 nm 为这组扫描的光谱跨度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "sample_wavelengths_nm": [
+                542
+              ]
+            },
+            "chromatic": {
+              "value": "实测轴向峰位随波长移动，缺逐色峰位表",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10A 自上而下第 5 行（542 nm） 与图后正文",
+              "note": "横轴 ΔZ（μm），标出 −50、−25、0、25、50。轴向零点未明示。作者称 20 nm 内仍能聚焦，同时明确观察到色散。未估读峰位或焦移。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "reference_plane_um": null,
+              "reference_wavelength_nm": null,
+              "peak_position_um": null
+            },
+            "efficiency_protocol": {
+              "value": "相对 532 nm 归一化的聚焦曲线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.10 Fig. S10B、图注与图后正文",
+              "note": "横轴 520–545 nm，纵轴为归一化聚焦效率，刻度 0.8–1.2。正文又称聚焦强度。无逐点印字、积分范围和入射功率分母。532 nm 是曲线归一化参考，不能由此判定 ΔZ 零点。",
+              "basis": "derived_from_measurement",
+              "checked_on": "2026-12-13",
+              "normalization_wavelength_nm": 532,
+              "absolute_efficiency_pct": null,
+              "tabulated_values": null
+            }
+          }
+        },
+        {
+          "id": "li2022_six2_na07_profile_490",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm 六色镜 · NA 0.7 · 490 nm",
+          "module": "",
+          "variant": "2 mm 六色镜 · NA 0.7 · 490 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "six2_na07",
+          "illumination_id": "profile_490",
+          "visible_light_use": true,
+          "measurement_scope": "实测焦面光斑和剖线。沿用同一六色 NA 0.7 器件，主文 NA 0.3 镜的共同焦面条件及数值不移入本镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 490,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.13 Fig. S14A、Fig. S15A（490 nm）",
+              "note": "实测焦面图顶端及图注逐色标明。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "超连续谱光源；六中心波长光谱FWHM范围4.5–7nm",
+              "source": "li_inverse_si_2022",
+              "location": "SI p.12 Fig.S13及正文；主文p.6",
+              "note": "范围来自作者测量，不逐点分派5nm常数；不当作器件连续消色差工作带宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14",
+              "sourceIds": [
+                "li_inverse_si_2022",
+                "li_inverse_2022"
+              ]
+            },
+            "psf_protocol": {
+              "value": "焦面 XY 强度及 x 向归一化剖线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.13 Fig. S14A、Fig. S15A（490 nm），主文 p.6 Fig. 4d 三角形系列",
+              "note": "横向范围 −3 至 3 μm。S15 实线为实测，虚线为 Airy 参考。Fig. 4d 有宽度曲线，无逐色数字。共同焦面、原始采样及逐色轴向焦位待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "li_inverse_pmc_si_2022",
+                "li_inverse_pmc_pdf_2022"
+              ],
+              "common_plane": null,
+              "axis": "x",
+              "sample_wavelengths_nm": [
+                490
+              ]
+            },
+            "fwhm_um": {
+              "value": null,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.6 Fig. 4d，NA 0.7 红色三角形，490 nm",
+              "note": "只给曲线。Fig. 4e–j 印出的宽度属于 NA 0.3。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有曲线，未给数表"
+            }
+          }
+        },
+        {
+          "id": "li2022_six2_na07_profile_520",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm 六色镜 · NA 0.7 · 520 nm",
+          "module": "",
+          "variant": "2 mm 六色镜 · NA 0.7 · 520 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "six2_na07",
+          "illumination_id": "profile_520",
+          "visible_light_use": true,
+          "measurement_scope": "实测焦面光斑和剖线。沿用同一六色 NA 0.7 器件，主文 NA 0.3 镜的共同焦面条件及数值不移入本镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 520,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.13 Fig. S14B、Fig. S15B（520 nm）",
+              "note": "实测焦面图顶端及图注逐色标明。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "超连续谱光源；六中心波长光谱FWHM范围4.5–7nm",
+              "source": "li_inverse_si_2022",
+              "location": "SI p.12 Fig.S13及正文；主文p.6",
+              "note": "范围来自作者测量，不逐点分派5nm常数；不当作器件连续消色差工作带宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14",
+              "sourceIds": [
+                "li_inverse_si_2022",
+                "li_inverse_2022"
+              ]
+            },
+            "psf_protocol": {
+              "value": "焦面 XY 强度及 x 向归一化剖线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.13 Fig. S14B、Fig. S15B（520 nm），主文 p.6 Fig. 4d 三角形系列",
+              "note": "横向范围 −3 至 3 μm。S15 实线为实测，虚线为 Airy 参考。Fig. 4d 有宽度曲线，无逐色数字。共同焦面、原始采样及逐色轴向焦位待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "li_inverse_pmc_si_2022",
+                "li_inverse_pmc_pdf_2022"
+              ],
+              "common_plane": null,
+              "axis": "x",
+              "sample_wavelengths_nm": [
+                520
+              ]
+            },
+            "fwhm_um": {
+              "value": null,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.6 Fig. 4d，NA 0.7 红色三角形，520 nm",
+              "note": "只给曲线。Fig. 4e–j 印出的宽度属于 NA 0.3。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有曲线，未给数表"
+            }
+          }
+        },
+        {
+          "id": "li2022_six2_na07_profile_540",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm 六色镜 · NA 0.7 · 540 nm",
+          "module": "",
+          "variant": "2 mm 六色镜 · NA 0.7 · 540 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "six2_na07",
+          "illumination_id": "profile_540",
+          "visible_light_use": true,
+          "measurement_scope": "实测焦面光斑和剖线。沿用同一六色 NA 0.7 器件，主文 NA 0.3 镜的共同焦面条件及数值不移入本镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 540,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.13 Fig. S14C、Fig. S15C（540 nm）",
+              "note": "实测焦面图顶端及图注逐色标明。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "超连续谱光源；六中心波长光谱FWHM范围4.5–7nm",
+              "source": "li_inverse_si_2022",
+              "location": "SI p.12 Fig.S13及正文；主文p.6",
+              "note": "范围来自作者测量，不逐点分派5nm常数；不当作器件连续消色差工作带宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14",
+              "sourceIds": [
+                "li_inverse_si_2022",
+                "li_inverse_2022"
+              ]
+            },
+            "psf_protocol": {
+              "value": "焦面 XY 强度及 x 向归一化剖线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.13 Fig. S14C、Fig. S15C（540 nm），主文 p.6 Fig. 4d 三角形系列",
+              "note": "横向范围 −3 至 3 μm。S15 实线为实测，虚线为 Airy 参考。Fig. 4d 有宽度曲线，无逐色数字。共同焦面、原始采样及逐色轴向焦位待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "li_inverse_pmc_si_2022",
+                "li_inverse_pmc_pdf_2022"
+              ],
+              "common_plane": null,
+              "axis": "x",
+              "sample_wavelengths_nm": [
+                540
+              ]
+            },
+            "fwhm_um": {
+              "value": null,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.6 Fig. 4d，NA 0.7 红色三角形，540 nm",
+              "note": "只给曲线。Fig. 4e–j 印出的宽度属于 NA 0.3。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有曲线，未给数表"
+            }
+          }
+        },
+        {
+          "id": "li2022_six2_na07_profile_570",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm 六色镜 · NA 0.7 · 570 nm",
+          "module": "",
+          "variant": "2 mm 六色镜 · NA 0.7 · 570 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "six2_na07",
+          "illumination_id": "profile_570",
+          "visible_light_use": true,
+          "measurement_scope": "实测焦面光斑和剖线。沿用同一六色 NA 0.7 器件，主文 NA 0.3 镜的共同焦面条件及数值不移入本镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 570,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.13 Fig. S14D、Fig. S15D（570 nm）",
+              "note": "实测焦面图顶端及图注逐色标明。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "超连续谱光源；六中心波长光谱FWHM范围4.5–7nm",
+              "source": "li_inverse_si_2022",
+              "location": "SI p.12 Fig.S13及正文；主文p.6",
+              "note": "范围来自作者测量，不逐点分派5nm常数；不当作器件连续消色差工作带宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14",
+              "sourceIds": [
+                "li_inverse_si_2022",
+                "li_inverse_2022"
+              ]
+            },
+            "psf_protocol": {
+              "value": "焦面 XY 强度及 x 向归一化剖线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.13 Fig. S14D、Fig. S15D（570 nm），主文 p.6 Fig. 4d 三角形系列",
+              "note": "横向范围 −3 至 3 μm。S15 实线为实测，虚线为 Airy 参考。Fig. 4d 有宽度曲线，无逐色数字。共同焦面、原始采样及逐色轴向焦位待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "li_inverse_pmc_si_2022",
+                "li_inverse_pmc_pdf_2022"
+              ],
+              "common_plane": null,
+              "axis": "x",
+              "sample_wavelengths_nm": [
+                570
+              ]
+            },
+            "fwhm_um": {
+              "value": null,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.6 Fig. 4d，NA 0.7 红色三角形，570 nm",
+              "note": "只给曲线。Fig. 4e–j 印出的宽度属于 NA 0.3。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有曲线，未给数表"
+            }
+          }
+        },
+        {
+          "id": "li2022_six2_na07_profile_610",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm 六色镜 · NA 0.7 · 610 nm",
+          "module": "",
+          "variant": "2 mm 六色镜 · NA 0.7 · 610 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "six2_na07",
+          "illumination_id": "profile_610",
+          "visible_light_use": true,
+          "measurement_scope": "实测焦面光斑和剖线。沿用同一六色 NA 0.7 器件，主文 NA 0.3 镜的共同焦面条件及数值不移入本镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 610,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.13 Fig. S14E、Fig. S15E（610 nm）",
+              "note": "实测焦面图顶端及图注逐色标明。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "超连续谱光源；六中心波长光谱FWHM范围4.5–7nm",
+              "source": "li_inverse_si_2022",
+              "location": "SI p.12 Fig.S13及正文；主文p.6",
+              "note": "范围来自作者测量，不逐点分派5nm常数；不当作器件连续消色差工作带宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14",
+              "sourceIds": [
+                "li_inverse_si_2022",
+                "li_inverse_2022"
+              ]
+            },
+            "psf_protocol": {
+              "value": "焦面 XY 强度及 x 向归一化剖线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.13 Fig. S14E、Fig. S15E（610 nm），主文 p.6 Fig. 4d 三角形系列",
+              "note": "横向范围 −3 至 3 μm。S15 实线为实测，虚线为 Airy 参考。Fig. 4d 有宽度曲线，无逐色数字。共同焦面、原始采样及逐色轴向焦位待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "li_inverse_pmc_si_2022",
+                "li_inverse_pmc_pdf_2022"
+              ],
+              "common_plane": null,
+              "axis": "x",
+              "sample_wavelengths_nm": [
+                610
+              ]
+            },
+            "fwhm_um": {
+              "value": null,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.6 Fig. 4d，NA 0.7 红色三角形，610 nm",
+              "note": "只给曲线。Fig. 4e–j 印出的宽度属于 NA 0.3。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有曲线，未给数表"
+            }
+          }
+        },
+        {
+          "id": "li2022_six2_na07_profile_650",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm 六色镜 · NA 0.7 · 650 nm",
+          "module": "",
+          "variant": "2 mm 六色镜 · NA 0.7 · 650 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "six2_na07",
+          "illumination_id": "profile_650",
+          "visible_light_use": true,
+          "measurement_scope": "实测焦面光斑和剖线。沿用同一六色 NA 0.7 器件，主文 NA 0.3 镜的共同焦面条件及数值不移入本镜。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.7实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.7,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.7实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 650,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.13 Fig. S14F、Fig. S15F（650 nm）",
+              "note": "实测焦面图顶端及图注逐色标明。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "超连续谱光源；六中心波长光谱FWHM范围4.5–7nm",
+              "source": "li_inverse_si_2022",
+              "location": "SI p.12 Fig.S13及正文；主文p.6",
+              "note": "范围来自作者测量，不逐点分派5nm常数；不当作器件连续消色差工作带宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14",
+              "sourceIds": [
+                "li_inverse_si_2022",
+                "li_inverse_2022"
+              ]
+            },
+            "psf_protocol": {
+              "value": "焦面 XY 强度及 x 向归一化剖线",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.13 Fig. S14F、Fig. S15F（650 nm），主文 p.6 Fig. 4d 三角形系列",
+              "note": "横向范围 −3 至 3 μm。S15 实线为实测，虚线为 Airy 参考。Fig. 4d 有宽度曲线，无逐色数字。共同焦面、原始采样及逐色轴向焦位待核。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "li_inverse_pmc_si_2022",
+                "li_inverse_pmc_pdf_2022"
+              ],
+              "common_plane": null,
+              "axis": "x",
+              "sample_wavelengths_nm": [
+                650
+              ]
+            },
+            "fwhm_um": {
+              "value": null,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.6 Fig. 4d，NA 0.7 红色三角形，650 nm",
+              "note": "只给曲线。Fig. 4e–j 印出的宽度属于 NA 0.3。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有曲线，未给数表"
+            }
+          }
+        },
+        {
+          "id": "li2022_six2_na03_usaf_490",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm 六色镜 · 第 7 组标靶 · 490 nm",
+          "module": "",
+          "variant": "2 mm 六色镜 · 第 7 组标靶 · 490 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "six2_na03",
+          "illumination_id": "usaf_490",
+          "visible_light_use": true,
+          "measurement_scope": "NA 0.3 实物的独立标靶实拍。未见定量可辨阈值、通道配准或换色调焦记录。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.3实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.3实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 490,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16A（490 nm）与图注",
+              "note": "按图注明示的照明波长记录。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "490 nm · USAF 第 7 组",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16A（490 nm）与图注",
+              "note": "Fig. S16A 标尺 30 μm。未逐组元标注可辨性。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target_group": 7,
+              "refocus_between_colors": null,
+              "sample_wavelengths_nm": [
+                490
+              ]
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16A（490 nm）与图注",
+              "note": "仅有标靶实拍，未给逐频对比度、最细线宽判据或原始图像数组。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有实拍，MTF 待补"
+            }
+          }
+        },
+        {
+          "id": "li2022_six2_na03_usaf_520",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm 六色镜 · 第 7 组标靶 · 520 nm",
+          "module": "",
+          "variant": "2 mm 六色镜 · 第 7 组标靶 · 520 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "six2_na03",
+          "illumination_id": "usaf_520",
+          "visible_light_use": true,
+          "measurement_scope": "NA 0.3 实物的独立标靶实拍。未见定量可辨阈值、通道配准或换色调焦记录。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.3实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.3实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 520,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16B（520 nm）与图注",
+              "note": "按图注明示的照明波长记录。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "520 nm · USAF 第 7 组",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16B（520 nm）与图注",
+              "note": "Fig. S16A 标尺 30 μm。未逐组元标注可辨性。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target_group": 7,
+              "refocus_between_colors": null,
+              "sample_wavelengths_nm": [
+                520
+              ]
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16B（520 nm）与图注",
+              "note": "仅有标靶实拍，未给逐频对比度、最细线宽判据或原始图像数组。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有实拍，MTF 待补"
+            }
+          }
+        },
+        {
+          "id": "li2022_six2_na03_usaf_540",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm 六色镜 · 第 7 组标靶 · 540 nm",
+          "module": "",
+          "variant": "2 mm 六色镜 · 第 7 组标靶 · 540 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "six2_na03",
+          "illumination_id": "usaf_540",
+          "visible_light_use": true,
+          "measurement_scope": "NA 0.3 实物的独立标靶实拍。未见定量可辨阈值、通道配准或换色调焦记录。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.3实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.3实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 540,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16C（540 nm）与图注",
+              "note": "按图注明示的照明波长记录。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "540 nm · USAF 第 7 组",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16C（540 nm）与图注",
+              "note": "Fig. S16A 标尺 30 μm。未逐组元标注可辨性。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target_group": 7,
+              "refocus_between_colors": null,
+              "sample_wavelengths_nm": [
+                540
+              ]
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16C（540 nm）与图注",
+              "note": "仅有标靶实拍，未给逐频对比度、最细线宽判据或原始图像数组。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有实拍，MTF 待补"
+            }
+          }
+        },
+        {
+          "id": "li2022_six2_na03_usaf_570",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm 六色镜 · 第 7 组标靶 · 570 nm",
+          "module": "",
+          "variant": "2 mm 六色镜 · 第 7 组标靶 · 570 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "six2_na03",
+          "illumination_id": "usaf_570",
+          "visible_light_use": true,
+          "measurement_scope": "NA 0.3 实物的独立标靶实拍。未见定量可辨阈值、通道配准或换色调焦记录。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.3实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.3实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 570,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16D（570 nm）与图注",
+              "note": "按图注明示的照明波长记录。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "570 nm · USAF 第 7 组",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16D（570 nm）与图注",
+              "note": "Fig. S16A 标尺 30 μm。未逐组元标注可辨性。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target_group": 7,
+              "refocus_between_colors": null,
+              "sample_wavelengths_nm": [
+                570
+              ]
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16D（570 nm）与图注",
+              "note": "仅有标靶实拍，未给逐频对比度、最细线宽判据或原始图像数组。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有实拍，MTF 待补"
+            }
+          }
+        },
+        {
+          "id": "li2022_six2_na03_usaf_610",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm 六色镜 · 第 7 组标靶 · 610 nm",
+          "module": "",
+          "variant": "2 mm 六色镜 · 第 7 组标靶 · 610 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "six2_na03",
+          "illumination_id": "usaf_610",
+          "visible_light_use": true,
+          "measurement_scope": "NA 0.3 实物的独立标靶实拍。未见定量可辨阈值、通道配准或换色调焦记录。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.3实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.3实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 610,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16E（610 nm）与图注",
+              "note": "按图注明示的照明波长记录。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "610 nm · USAF 第 7 组",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16E（610 nm）与图注",
+              "note": "Fig. S16A 标尺 30 μm。未逐组元标注可辨性。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target_group": 7,
+              "refocus_between_colors": null,
+              "sample_wavelengths_nm": [
+                610
+              ]
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16E（610 nm）与图注",
+              "note": "仅有标靶实拍，未给逐频对比度、最细线宽判据或原始图像数组。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有实拍，MTF 待补"
+            }
+          }
+        },
+        {
+          "id": "li2022_six2_na03_usaf_650",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 2 mm 六色镜 · 第 7 组标靶 · 650 nm",
+          "module": "",
+          "variant": "2 mm 六色镜 · 第 7 组标靶 · 650 nm",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "six2_na03",
+          "illumination_id": "usaf_650",
+          "visible_light_use": true,
+          "measurement_scope": "NA 0.3 实物的独立标靶实拍。未见定量可辨阈值、通道配准或换色调焦记录。",
+          "values": {
+            "diameter_um": {
+              "value": 2000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文2mm×1000→2000μm。Li2022同一研究，D2000μm/NA0.3实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D2000μm/NA0.3实制六色镜，离散490/520/540/570/610/650nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "wavelength_nm": {
+              "value": 650,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16F（650 nm）与图注",
+              "note": "按图注明示的照明波长记录。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "650 nm · USAF 第 7 组",
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16F（650 nm）与图注",
+              "note": "Fig. S16A 标尺 30 μm。未逐组元标注可辨性。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target_group": 7,
+              "refocus_between_colors": null,
+              "sample_wavelengths_nm": [
+                650
+              ]
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "li_inverse_pmc_si_2022",
+              "location": "补件 p.14 Fig. S16F（650 nm）与图注",
+              "note": "仅有标靶实拍，未给逐频对比度、最细线宽判据或原始图像数组。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有实拍，MTF 待补"
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb10_na03_usaf_blue",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 1 cm RGB 镜 · 第 7 组标靶 · 蓝光",
+          "module": "",
+          "variant": "1 cm RGB 镜 · 第 7 组标靶 · 蓝光",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb10_na03",
+          "illumination_id": "usaf_blue",
+          "visible_light_use": true,
+          "measurement_scope": "NA 0.3 实物的独立标靶实拍。未见定量可辨阈值、通道配准或换色调焦记录。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文10mm×1000→10000μm。Li2022同一研究，D10000μm/NA0.3实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D10000μm/NA0.3实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "illumination": {
+              "value": "蓝光 · USAF 第 7 组",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.7 Fig. 5g（蓝光）与图注",
+              "note": "Fig. 5g–i 标尺 30 μm。图注仅给照明颜色，未将独立焦斑测试的波长移作本图实测波长。未逐组元标注可辨性。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target_group": 7,
+              "refocus_between_colors": null,
+              "color_channel": "blue"
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.7 Fig. 5g（蓝光）与图注",
+              "note": "仅有标靶实拍，未给逐频对比度、最细线宽判据或原始图像数组。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有实拍，MTF 待补"
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb10_na03_usaf_green",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 1 cm RGB 镜 · 第 7 组标靶 · 绿光",
+          "module": "",
+          "variant": "1 cm RGB 镜 · 第 7 组标靶 · 绿光",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb10_na03",
+          "illumination_id": "usaf_green",
+          "visible_light_use": true,
+          "measurement_scope": "NA 0.3 实物的独立标靶实拍。未见定量可辨阈值、通道配准或换色调焦记录。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文10mm×1000→10000μm。Li2022同一研究，D10000μm/NA0.3实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D10000μm/NA0.3实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "illumination": {
+              "value": "绿光 · USAF 第 7 组",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.7 Fig. 5h（绿光）与图注",
+              "note": "Fig. 5g–i 标尺 30 μm。图注仅给照明颜色，未将独立焦斑测试的波长移作本图实测波长。未逐组元标注可辨性。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target_group": 7,
+              "refocus_between_colors": null,
+              "color_channel": "green"
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.7 Fig. 5h（绿光）与图注",
+              "note": "仅有标靶实拍，未给逐频对比度、最细线宽判据或原始图像数组。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有实拍，MTF 待补"
+            }
+          }
+        },
+        {
+          "id": "li2022_rgb10_na03_usaf_red",
+          "achromatic_type": "discrete",
+          "model": "Li 2022 · 1 cm RGB 镜 · 第 7 组标靶 · 红光",
+          "module": "",
+          "variant": "1 cm RGB 镜 · 第 7 组标靶 · 红光",
+          "evidence_type": "study",
+          "study_id": "li2022",
+          "specimen_id": "rgb10_na03",
+          "illumination_id": "usaf_red",
+          "visible_light_use": true,
+          "measurement_scope": "NA 0.3 实物的独立标靶实拍。未见定量可辨阈值、通道配准或换色调焦记录。",
+          "values": {
+            "diameter_um": {
+              "value": 10000,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.4–7 Large-scale inverse-designed polychromatic metalenses；Fig.3/4/5图注",
+              "note": "原文10mm×1000→10000μm。Li2022同一研究，D10000μm/NA0.3实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "na": {
+              "value": 0.3,
+              "source": "li_inverse_2022",
+              "location": "PDF pp.5–7 Fig.3/4/5图注与相应正文",
+              "note": "Li2022同一研究，D10000μm/NA0.3实制RGB镜，离散488/532/658nm；同一specimen的谱点/光源测量不计新实物。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "TiO2鳍结构高600nm；不含基底，不把约210nm ALD沉积工艺厚度当最终鳍高。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "material": {
+              "value": "TiO2纳米鳍 / fused silica；h=600nm，方格周期p=400nm",
+              "source": "li_inverse_2022",
+              "location": "PDF p.4器件结构段；p.10 Methods/Fabrication",
+              "note": "矩形各向异性单元与单元轴平行；径向参数布局/偏振转换共同实现作者所称偏振不敏感聚焦。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-14"
+            },
+            "illumination": {
+              "value": "红光 · USAF 第 7 组",
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.7 Fig. 5i（红光）与图注",
+              "note": "Fig. 5g–i 标尺 30 μm。图注仅给照明颜色，未将独立焦斑测试的波长移作本图实测波长。未逐组元标注可辨性。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target_group": 7,
+              "refocus_between_colors": null,
+              "color_channel": "red"
+            },
+            "mtf_curve": {
+              "value": null,
+              "source": "li_inverse_pmc_pdf_2022",
+              "location": "主文 p.7 Fig. 5i（红光）与图注",
+              "note": "仅有标靶实拍，未给逐频对比度、最细线宽判据或原始图像数组。",
+              "basis": "unresolved",
+              "checked_on": "2026-12-13",
+              "display": "有实拍，MTF 待补"
             }
           }
         },

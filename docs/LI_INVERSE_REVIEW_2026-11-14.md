@@ -79,3 +79,29 @@ Strehl比较实测与理想Airy，主文图注明确峰值按Airy参考归一化
 | 微型液晶 VR，动态 | 红色跑猫的四幅实拍图由作者标为 0、180、460、600 ms。作者报告近眼显示器刷新率 60 Hz。公开 MP4 的视频流 0 为 H.264、1920 × 1080、25 帧/秒、250 帧、10.000 s，由本库 ffprobe 读取并抽帧核对内容。原文未给相机采样率、光电时序、运动到光子延迟或面板每眼分辨率。图示时刻按论文印字保存。[Fig. 7](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/PMC9064995.1.pdf#page=9) · [原始发布视频](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM2_ESM.mp4) |
 
 本机独立无头 Chrome 从 PMC 原刊对象取得主文、SI、视频和 XML。主文 5,138,064 字节，SHA-256 `2b334f70e30940e7e2ea5c795a6140846dd98aac48d8279cf9fbb3c4c3ba4f7a`；SI 1,992,395 字节，`4c8ccd55b05515fff4a32458a7120195ba4d7566e3072d307e4690b128ddab96`；视频 2,596,485 字节，`07f265f8411215c454ce585ec446fd2a251b5a893bf3f8371bd670ecdf7b3d74`。主文、补件和视频按同一研究归组。材料作为外部原文链接提供。
+
+## 2026-12-13 · 绿光附近的实测焦移与两只六色镜
+
+沿 Choi 2025 补件参考文献 S5，按 DOI 复查同一篇 Li、Pestourie 等 2022。2026-12-13 从 PMC 原刊对象重取[主文](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/PMC9064995.1.pdf)和[正式补件](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf)，SHA-256 与 11 月 30 日记录相同。逐页核主文 Figs. 3–5 和补件 pp.8–10、12–14 的原图、图注及正文。4 个实物配置、46 条超透镜记录共用一个文献编号。
+
+### 2 mm、NA 0.7 三色镜
+
+[主文 p.4](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/PMC9064995.1.pdf#page=4)与 [Fig. 3c、f](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/PMC9064995.1.pdf#page=5)给出 488、532、658 nm 的实测轴向峰位最大互差约 1.5 μm。三色绝对聚焦效率约 15%，定义为焦斑内功率除以入射功率。偏振角轴为 0–180°，效率轴为 0–20%。正文是三色概述，没有给出逐角逐色数字、跨色平均方法或焦斑积分半径。
+
+[Fig. S10A–B](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf#page=10)另测 522、527、532、537、542 nm。A 的横轴是 ΔZ（μm），标出 −50 至 50，随波长增加主亮区向较小 ΔZ 移动。作者明确观察到色散。图中没有给出逐色峰位或相对坐标的零点定义。B 的横轴为 520–545 nm，纵轴为归一化聚焦效率，刻度 0.8–1.2。正文又称聚焦强度。532 nm 是归一化基准。没有把该波长当作轴向零点，或把归一化的 1 换算成绝对效率 100%。20 nm 是扫描跨度，离散三色共焦结论不变。
+
+[补件 p.8 Fig. S7](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf#page=8)使用超连续谱光源。[p.9 Fig. S8 下方正文](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf#page=9)按三色顺序印出实测及 Airy 参考宽度。下列相对差由本库按 100 × (实测 − 参考) / 参考 计算。
+
+| 波长 (nm) | 实测 FWHM (nm) | 理想 Airy FWHM (nm) | 相对差 |
+| ---: | ---: | ---: | ---: |
+| 488 | 450 | 358 | +25.70% |
+| 532 | 468 | 391 | +19.69% |
+| 658 | 520 | 483 | +7.66% |
+
+作者在 Fig. S9 后将展宽和拖尾联系到光源线宽，超连续谱为 4–7 nm，激光二极管为 0.5–1 nm。不同光源对应的 Strehl 与 FWHM 分开。缺同面窄带对照以及逐谱点轴向峰位数表，不能从宽度差中分离残余色差贡献。
+
+### 六色与厘米级实物
+
+- [主文 Fig. 4c–j](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/PMC9064995.1.pdf#page=6)及前一页右栏末句给 2 mm、NA 0.3 镜六色最大互差 500 nm（0.5 μm），明确六个横向焦斑在共同焦面测量，未注明参考色。聚焦效率按 [Table S1](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf#page=14)逐列核对，范围 7.2–8.7%。积分半径、效率采集面的选择待核。
+- 同口径 NA 0.7 镜按 [Figs. S14、S15](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf#page=13)各图 A–F 展开 490、520、540、570、610、650 nm。焦面图和 x 向实测剖线分别对照 Airy 模型。主文 Fig. 4d 的红色三角形没有逐点印字。FWHM、轴向峰位和逐色效率仍留空。
+- [Fig. S16A–F](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/41467_2022_29973_MOESM1_ESM.pdf#page=14)按图注给 NA 0.3 六色镜的六个实拍波长。[Fig. 5g–i](https://pmc-oa-opendata.s3.amazonaws.com/PMC9064995.1/PMC9064995.1.pdf#page=7)为 1 cm、NA 0.3 三色镜，只按标靶图注明示的蓝、绿、红光登记。两镜的 9 幅第 7 组靶像均未给出独立的最细可辨判据。原 2 mm RGB 镜的 2.2 μm 线宽不外推。
