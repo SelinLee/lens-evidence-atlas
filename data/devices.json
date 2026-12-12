@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-13",
   "sources": [
     {
       "id": "apple_phone",
@@ -5868,6 +5868,33 @@
       "scope": "2026-12-03 OpenAlex 207 引、Crossref 183 引。",
       "checked_on": "2026-12-03",
       "publication_source": "lin_freeform_2019"
+    },
+    {
+      "id": "backer_doublet_2019",
+      "title": "Backer（2019）· Computational inverse design for cascaded systems of metasurface optics",
+      "url": "https://doi.org/10.1364/OE.27.030308",
+      "doi": "10.1364/oe.27.030308",
+      "kind": "peer_reviewed_paper",
+      "scope": "Optics Express 27(21), 30308–30331。§4.1 的双面镜针对可见光宽带消色差，另有后表面单层对照。",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "backer_author_2019",
+      "title": "Backer · 双面消色差镜作者稿",
+      "url": "https://arxiv.org/pdf/1906.10753",
+      "publication_source": "backer_doublet_2019",
+      "kind": "publication_archive",
+      "scope": "arXiv:1906.10753，作者稿 pp.10–13，Figs. 2–3。正文和 Fig. 3 的轴向尺度有差异。PDF SHA-256 4968ec322eec4d9ef8b52eff4d13f851f74937678286da2850aacffd34807471。",
+      "checked_on": "2026-12-13"
+    },
+    {
+      "id": "backer_openalex_2019",
+      "title": "Backer 2019 · OpenAlex 引用记录",
+      "url": "https://api.openalex.org/works/W2953953633",
+      "kind": "repository_metadata",
+      "publication_source": "backer_doublet_2019",
+      "scope": "2026-12-13 OpenAlex 106 引，Crossref 98 引，符合经典原作条件。",
+      "checked_on": "2026-12-13"
     }
   ],
   "domains": {
@@ -264030,6 +264057,1317 @@
               "integration_region": "within_radius_of_two_fwhm",
               "integration_radius_fwhm": 2,
               "model_method": "lpa"
+            }
+          }
+        },
+        {
+          "id": "backer2019_design",
+          "study_id": "backer2019",
+          "specimen_id": "doublet",
+          "model": "Backer 2019 · 双面消色差镜",
+          "module": "",
+          "variant": "结构与共同设计焦面",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "双面 TiO₂ 相位结构，480–640 nm 宽带目标。中央 XZ 截面上的九个离散优化谱点，作者模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 800,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "二维 XZ 中央截面优化，作者假定对称孔径。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 2000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.10 §4 首段和 p.12 §4.1 首段",
+              "note": "设计后焦距 2 mm，由第二超表面向像方量取。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "reference_plane": "rear_metasurface",
+              "original_value": 2,
+              "original_unit": "mm"
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "两超表面分布在同一块 1 mm 厚玻璃基底的前后两面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "original_value": 1,
+              "original_unit": "mm"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段，九个正入射平面波",
+              "note": "平面波沿光轴正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "lambda_min_nm": {
+              "value": 480,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段，九个正入射平面波",
+              "note": "带宽设计短端，亦为首个优化波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "lambda_max_nm": {
+              "value": 640,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段，九个正入射平面波",
+              "note": "带宽设计长端，亦为末个优化波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "material": {
+              "value": "玻璃两面的方截面 TiO₂ 纳米柱",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.10 §4 首段、p.11 Fig. 2a–b 及 p.12 首段",
+              "note": "前后两面分别优化纳米柱宽度。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "height_nm": {
+              "value": 600,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.6，FDTD 参数扫描段与 p.10 §4 首段",
+              "note": "三例共用的方柱结构库高度。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "lattice_period_nm": {
+              "value": 400,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.6 元胞参数扫描段与 p.12 §4.1 首段",
+              "note": "双面元胞节距。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "polarization": {
+              "value": "作者按偏振无关设计",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.11 §4.1 首段",
+              "note": "作者采用方形截面元胞，未列出逐偏振的实测焦位。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "chromatic": {
+              "value": "在九个优化波长比较固定像面聚焦",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 末句至 p.13 首句与 Fig. 3a",
+              "note": "正文称九个波长的峰位均在末面后 2 mm。图上 z 轴为 190–210 μm，虚线标为 200 μm，未说明与末面距离的换算关系。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "傅里叶光学模拟的共同像面强度及 XZ 焦区",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 末句至 p.13 首句与 Fig. 3a",
+              "note": "Fig. 2d 的横轴是 x（μm），纵轴是强度（任意单位）。双面和单面 XZ 图共享强度色标。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "efficiency_protocol": {
+              "value": "固定像面，约 1.6 μm 半径内的入射光强份额",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 末段，p.11 Fig. 2e",
+              "note": "Fig. 2e 的横轴为波长（nm），纵轴为无量纲光学效率。聚焦和两层总透射分别绘制，缺逐点数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "integration_region": "circle_at_image_plane",
+              "integration_radius_um": 1.6,
+              "approximate": true,
+              "denominator": "incident_power_on_metalens"
+            }
+          }
+        },
+        {
+          "id": "backer2019_480",
+          "study_id": "backer2019",
+          "specimen_id": "doublet",
+          "model": "Backer 2019 · 双面消色差镜",
+          "module": "",
+          "variant": "480 nm · 前后表面共同优化",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "双面 TiO₂ 相位结构，480–640 nm 宽带目标。中央 XZ 截面上的九个离散优化谱点，作者模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 800,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "二维 XZ 中央截面优化，作者假定对称孔径。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 2000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.10 §4 首段和 p.12 §4.1 首段",
+              "note": "设计后焦距 2 mm，由第二超表面向像方量取。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "reference_plane": "rear_metasurface",
+              "original_value": 2,
+              "original_unit": "mm"
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "两超表面分布在同一块 1 mm 厚玻璃基底的前后两面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "original_value": 1,
+              "original_unit": "mm"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段，九个正入射平面波",
+              "note": "平面波沿光轴正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "wavelength_nm": {
+              "value": 480,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 1 列（480 nm）",
+              "note": "取自上排图头的波长标注，§4.1 列出 20 nm 步长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "双面镜 XZ 焦区和共同像面横向强度",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 1 列（480 nm） 及 p.11 Fig. 2d",
+              "note": "横向范围 −10 至 10 μm 的 XZ 图使用任意单位光强。原文未按颜色列出半高全宽。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "simulated_focal_um": {
+              "value": null,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 1 列（480 nm），p.13 首句",
+              "note": "正文称九个波长的峰位均在末面后 2 mm。图上 z 轴为 190–210 μm，虚线标为 200 μm，未说明与末面距离的换算关系。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "display": "正文与图轴尺度待核",
+              "reference_plane": "rear_metasurface"
+            },
+            "efficiency_protocol": {
+              "value": "固定像面，约 1.6 μm 半径内的入射光强份额",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 末段，p.11 Fig. 2e",
+              "note": "Fig. 2e 的横轴为波长（nm），纵轴为无量纲光学效率。聚焦和两层总透射分别绘制，缺逐点数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "integration_region": "circle_at_image_plane",
+              "integration_radius_um": 1.6,
+              "approximate": true,
+              "denominator": "incident_power_on_metalens"
+            }
+          }
+        },
+        {
+          "id": "backer2019_500",
+          "study_id": "backer2019",
+          "specimen_id": "doublet",
+          "model": "Backer 2019 · 双面消色差镜",
+          "module": "",
+          "variant": "500 nm · 前后表面共同优化",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "双面 TiO₂ 相位结构，480–640 nm 宽带目标。中央 XZ 截面上的九个离散优化谱点，作者模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 800,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "二维 XZ 中央截面优化，作者假定对称孔径。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 2000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.10 §4 首段和 p.12 §4.1 首段",
+              "note": "设计后焦距 2 mm，由第二超表面向像方量取。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "reference_plane": "rear_metasurface",
+              "original_value": 2,
+              "original_unit": "mm"
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "两超表面分布在同一块 1 mm 厚玻璃基底的前后两面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "original_value": 1,
+              "original_unit": "mm"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段，九个正入射平面波",
+              "note": "平面波沿光轴正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "wavelength_nm": {
+              "value": 500,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 2 列（500 nm）",
+              "note": "取自上排图头的波长标注，§4.1 列出 20 nm 步长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "双面镜 XZ 焦区和共同像面横向强度",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 2 列（500 nm） 及 p.11 Fig. 2d",
+              "note": "横向范围 −10 至 10 μm 的 XZ 图使用任意单位光强。原文未按颜色列出半高全宽。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "simulated_focal_um": {
+              "value": null,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 2 列（500 nm），p.13 首句",
+              "note": "正文称九个波长的峰位均在末面后 2 mm。图上 z 轴为 190–210 μm，虚线标为 200 μm，未说明与末面距离的换算关系。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "display": "正文与图轴尺度待核",
+              "reference_plane": "rear_metasurface"
+            },
+            "efficiency_protocol": {
+              "value": "固定像面，约 1.6 μm 半径内的入射光强份额",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 末段，p.11 Fig. 2e",
+              "note": "Fig. 2e 的横轴为波长（nm），纵轴为无量纲光学效率。聚焦和两层总透射分别绘制，缺逐点数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "integration_region": "circle_at_image_plane",
+              "integration_radius_um": 1.6,
+              "approximate": true,
+              "denominator": "incident_power_on_metalens"
+            }
+          }
+        },
+        {
+          "id": "backer2019_520",
+          "study_id": "backer2019",
+          "specimen_id": "doublet",
+          "model": "Backer 2019 · 双面消色差镜",
+          "module": "",
+          "variant": "520 nm · 前后表面共同优化",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "双面 TiO₂ 相位结构，480–640 nm 宽带目标。中央 XZ 截面上的九个离散优化谱点，作者模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 800,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "二维 XZ 中央截面优化，作者假定对称孔径。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 2000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.10 §4 首段和 p.12 §4.1 首段",
+              "note": "设计后焦距 2 mm，由第二超表面向像方量取。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "reference_plane": "rear_metasurface",
+              "original_value": 2,
+              "original_unit": "mm"
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "两超表面分布在同一块 1 mm 厚玻璃基底的前后两面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "original_value": 1,
+              "original_unit": "mm"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段，九个正入射平面波",
+              "note": "平面波沿光轴正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "wavelength_nm": {
+              "value": 520,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 3 列（520 nm）",
+              "note": "取自上排图头的波长标注，§4.1 列出 20 nm 步长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "双面镜 XZ 焦区和共同像面横向强度",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 3 列（520 nm） 及 p.11 Fig. 2d",
+              "note": "横向范围 −10 至 10 μm 的 XZ 图使用任意单位光强。原文未按颜色列出半高全宽。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "simulated_focal_um": {
+              "value": null,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 3 列（520 nm），p.13 首句",
+              "note": "正文称九个波长的峰位均在末面后 2 mm。图上 z 轴为 190–210 μm，虚线标为 200 μm，未说明与末面距离的换算关系。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "display": "正文与图轴尺度待核",
+              "reference_plane": "rear_metasurface"
+            },
+            "efficiency_protocol": {
+              "value": "固定像面，约 1.6 μm 半径内的入射光强份额",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 末段，p.11 Fig. 2e",
+              "note": "Fig. 2e 的横轴为波长（nm），纵轴为无量纲光学效率。聚焦和两层总透射分别绘制，缺逐点数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "integration_region": "circle_at_image_plane",
+              "integration_radius_um": 1.6,
+              "approximate": true,
+              "denominator": "incident_power_on_metalens"
+            }
+          }
+        },
+        {
+          "id": "backer2019_540",
+          "study_id": "backer2019",
+          "specimen_id": "doublet",
+          "model": "Backer 2019 · 双面消色差镜",
+          "module": "",
+          "variant": "540 nm · 前后表面共同优化",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "双面 TiO₂ 相位结构，480–640 nm 宽带目标。中央 XZ 截面上的九个离散优化谱点，作者模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 800,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "二维 XZ 中央截面优化，作者假定对称孔径。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 2000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.10 §4 首段和 p.12 §4.1 首段",
+              "note": "设计后焦距 2 mm，由第二超表面向像方量取。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "reference_plane": "rear_metasurface",
+              "original_value": 2,
+              "original_unit": "mm"
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "两超表面分布在同一块 1 mm 厚玻璃基底的前后两面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "original_value": 1,
+              "original_unit": "mm"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段，九个正入射平面波",
+              "note": "平面波沿光轴正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "wavelength_nm": {
+              "value": 540,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 4 列（540 nm）",
+              "note": "取自上排图头的波长标注，§4.1 列出 20 nm 步长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "双面镜 XZ 焦区和共同像面横向强度",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 4 列（540 nm） 及 p.11 Fig. 2d",
+              "note": "横向范围 −10 至 10 μm 的 XZ 图使用任意单位光强。原文未按颜色列出半高全宽。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "simulated_focal_um": {
+              "value": null,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 4 列（540 nm），p.13 首句",
+              "note": "正文称九个波长的峰位均在末面后 2 mm。图上 z 轴为 190–210 μm，虚线标为 200 μm，未说明与末面距离的换算关系。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "display": "正文与图轴尺度待核",
+              "reference_plane": "rear_metasurface"
+            },
+            "efficiency_protocol": {
+              "value": "固定像面，约 1.6 μm 半径内的入射光强份额",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 末段，p.11 Fig. 2e",
+              "note": "Fig. 2e 的横轴为波长（nm），纵轴为无量纲光学效率。聚焦和两层总透射分别绘制，缺逐点数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "integration_region": "circle_at_image_plane",
+              "integration_radius_um": 1.6,
+              "approximate": true,
+              "denominator": "incident_power_on_metalens"
+            }
+          }
+        },
+        {
+          "id": "backer2019_560",
+          "study_id": "backer2019",
+          "specimen_id": "doublet",
+          "model": "Backer 2019 · 双面消色差镜",
+          "module": "",
+          "variant": "560 nm · 前后表面共同优化",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "双面 TiO₂ 相位结构，480–640 nm 宽带目标。中央 XZ 截面上的九个离散优化谱点，作者模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 800,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "二维 XZ 中央截面优化，作者假定对称孔径。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 2000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.10 §4 首段和 p.12 §4.1 首段",
+              "note": "设计后焦距 2 mm，由第二超表面向像方量取。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "reference_plane": "rear_metasurface",
+              "original_value": 2,
+              "original_unit": "mm"
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "两超表面分布在同一块 1 mm 厚玻璃基底的前后两面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "original_value": 1,
+              "original_unit": "mm"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段，九个正入射平面波",
+              "note": "平面波沿光轴正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "wavelength_nm": {
+              "value": 560,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 5 列（560 nm）",
+              "note": "取自上排图头的波长标注，§4.1 列出 20 nm 步长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "双面镜 XZ 焦区和共同像面横向强度",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 5 列（560 nm） 及 p.11 Fig. 2d",
+              "note": "横向范围 −10 至 10 μm 的 XZ 图使用任意单位光强。原文未按颜色列出半高全宽。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "simulated_focal_um": {
+              "value": null,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 5 列（560 nm），p.13 首句",
+              "note": "正文称九个波长的峰位均在末面后 2 mm。图上 z 轴为 190–210 μm，虚线标为 200 μm，未说明与末面距离的换算关系。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "display": "正文与图轴尺度待核",
+              "reference_plane": "rear_metasurface"
+            },
+            "efficiency_protocol": {
+              "value": "固定像面，约 1.6 μm 半径内的入射光强份额",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 末段，p.11 Fig. 2e",
+              "note": "Fig. 2e 的横轴为波长（nm），纵轴为无量纲光学效率。聚焦和两层总透射分别绘制，缺逐点数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "integration_region": "circle_at_image_plane",
+              "integration_radius_um": 1.6,
+              "approximate": true,
+              "denominator": "incident_power_on_metalens"
+            }
+          }
+        },
+        {
+          "id": "backer2019_580",
+          "study_id": "backer2019",
+          "specimen_id": "doublet",
+          "model": "Backer 2019 · 双面消色差镜",
+          "module": "",
+          "variant": "580 nm · 前后表面共同优化",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "双面 TiO₂ 相位结构，480–640 nm 宽带目标。中央 XZ 截面上的九个离散优化谱点，作者模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 800,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "二维 XZ 中央截面优化，作者假定对称孔径。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 2000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.10 §4 首段和 p.12 §4.1 首段",
+              "note": "设计后焦距 2 mm，由第二超表面向像方量取。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "reference_plane": "rear_metasurface",
+              "original_value": 2,
+              "original_unit": "mm"
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "两超表面分布在同一块 1 mm 厚玻璃基底的前后两面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "original_value": 1,
+              "original_unit": "mm"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段，九个正入射平面波",
+              "note": "平面波沿光轴正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "wavelength_nm": {
+              "value": 580,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 6 列（580 nm）",
+              "note": "取自上排图头的波长标注，§4.1 列出 20 nm 步长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "双面镜 XZ 焦区和共同像面横向强度",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 6 列（580 nm） 及 p.11 Fig. 2d",
+              "note": "横向范围 −10 至 10 μm 的 XZ 图使用任意单位光强。原文未按颜色列出半高全宽。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "simulated_focal_um": {
+              "value": null,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 6 列（580 nm），p.13 首句",
+              "note": "正文称九个波长的峰位均在末面后 2 mm。图上 z 轴为 190–210 μm，虚线标为 200 μm，未说明与末面距离的换算关系。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "display": "正文与图轴尺度待核",
+              "reference_plane": "rear_metasurface"
+            },
+            "efficiency_protocol": {
+              "value": "固定像面，约 1.6 μm 半径内的入射光强份额",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 末段，p.11 Fig. 2e",
+              "note": "Fig. 2e 的横轴为波长（nm），纵轴为无量纲光学效率。聚焦和两层总透射分别绘制，缺逐点数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "integration_region": "circle_at_image_plane",
+              "integration_radius_um": 1.6,
+              "approximate": true,
+              "denominator": "incident_power_on_metalens"
+            }
+          }
+        },
+        {
+          "id": "backer2019_600",
+          "study_id": "backer2019",
+          "specimen_id": "doublet",
+          "model": "Backer 2019 · 双面消色差镜",
+          "module": "",
+          "variant": "600 nm · 前后表面共同优化",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "双面 TiO₂ 相位结构，480–640 nm 宽带目标。中央 XZ 截面上的九个离散优化谱点，作者模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 800,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "二维 XZ 中央截面优化，作者假定对称孔径。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 2000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.10 §4 首段和 p.12 §4.1 首段",
+              "note": "设计后焦距 2 mm，由第二超表面向像方量取。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "reference_plane": "rear_metasurface",
+              "original_value": 2,
+              "original_unit": "mm"
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "两超表面分布在同一块 1 mm 厚玻璃基底的前后两面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "original_value": 1,
+              "original_unit": "mm"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段，九个正入射平面波",
+              "note": "平面波沿光轴正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "wavelength_nm": {
+              "value": 600,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 7 列（600 nm）",
+              "note": "取自上排图头的波长标注，§4.1 列出 20 nm 步长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "双面镜 XZ 焦区和共同像面横向强度",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 7 列（600 nm） 及 p.11 Fig. 2d",
+              "note": "横向范围 −10 至 10 μm 的 XZ 图使用任意单位光强。原文未按颜色列出半高全宽。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "simulated_focal_um": {
+              "value": null,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 7 列（600 nm），p.13 首句",
+              "note": "正文称九个波长的峰位均在末面后 2 mm。图上 z 轴为 190–210 μm，虚线标为 200 μm，未说明与末面距离的换算关系。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "display": "正文与图轴尺度待核",
+              "reference_plane": "rear_metasurface"
+            },
+            "efficiency_protocol": {
+              "value": "固定像面，约 1.6 μm 半径内的入射光强份额",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 末段，p.11 Fig. 2e",
+              "note": "Fig. 2e 的横轴为波长（nm），纵轴为无量纲光学效率。聚焦和两层总透射分别绘制，缺逐点数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "integration_region": "circle_at_image_plane",
+              "integration_radius_um": 1.6,
+              "approximate": true,
+              "denominator": "incident_power_on_metalens"
+            }
+          }
+        },
+        {
+          "id": "backer2019_620",
+          "study_id": "backer2019",
+          "specimen_id": "doublet",
+          "model": "Backer 2019 · 双面消色差镜",
+          "module": "",
+          "variant": "620 nm · 前后表面共同优化",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "双面 TiO₂ 相位结构，480–640 nm 宽带目标。中央 XZ 截面上的九个离散优化谱点，作者模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 800,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "二维 XZ 中央截面优化，作者假定对称孔径。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 2000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.10 §4 首段和 p.12 §4.1 首段",
+              "note": "设计后焦距 2 mm，由第二超表面向像方量取。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "reference_plane": "rear_metasurface",
+              "original_value": 2,
+              "original_unit": "mm"
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "两超表面分布在同一块 1 mm 厚玻璃基底的前后两面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "original_value": 1,
+              "original_unit": "mm"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段，九个正入射平面波",
+              "note": "平面波沿光轴正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "wavelength_nm": {
+              "value": 620,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 8 列（620 nm）",
+              "note": "取自上排图头的波长标注，§4.1 列出 20 nm 步长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "双面镜 XZ 焦区和共同像面横向强度",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 8 列（620 nm） 及 p.11 Fig. 2d",
+              "note": "横向范围 −10 至 10 μm 的 XZ 图使用任意单位光强。原文未按颜色列出半高全宽。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "simulated_focal_um": {
+              "value": null,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 8 列（620 nm），p.13 首句",
+              "note": "正文称九个波长的峰位均在末面后 2 mm。图上 z 轴为 190–210 μm，虚线标为 200 μm，未说明与末面距离的换算关系。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "display": "正文与图轴尺度待核",
+              "reference_plane": "rear_metasurface"
+            },
+            "efficiency_protocol": {
+              "value": "固定像面，约 1.6 μm 半径内的入射光强份额",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 末段，p.11 Fig. 2e",
+              "note": "Fig. 2e 的横轴为波长（nm），纵轴为无量纲光学效率。聚焦和两层总透射分别绘制，缺逐点数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "integration_region": "circle_at_image_plane",
+              "integration_radius_um": 1.6,
+              "approximate": true,
+              "denominator": "incident_power_on_metalens"
+            }
+          }
+        },
+        {
+          "id": "backer2019_640",
+          "study_id": "backer2019",
+          "specimen_id": "doublet",
+          "model": "Backer 2019 · 双面消色差镜",
+          "module": "",
+          "variant": "640 nm · 前后表面共同优化",
+          "evidence_type": "study",
+          "achromatic_type": "continuous",
+          "visible_light_use": true,
+          "measurement_scope": "双面 TiO₂ 相位结构，480–640 nm 宽带目标。中央 XZ 截面上的九个离散优化谱点，作者模拟。",
+          "values": {
+            "diameter_um": {
+              "value": 800,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "二维 XZ 中央截面优化，作者假定对称孔径。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "design_focal_um": {
+              "value": 2000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.10 §4 首段和 p.12 §4.1 首段",
+              "note": "设计后焦距 2 mm，由第二超表面向像方量取。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "reference_plane": "rear_metasurface",
+              "original_value": 2,
+              "original_unit": "mm"
+            },
+            "inter_lens_spacing_um": {
+              "value": 1000,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段与 p.11 Fig. 2a",
+              "note": "两超表面分布在同一块 1 mm 厚玻璃基底的前后两面。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "original_value": 1,
+              "original_unit": "mm"
+            },
+            "simulated_incidence_deg": {
+              "value": 0,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 首段，九个正入射平面波",
+              "note": "平面波沿光轴正入射。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "angle_reference": "incident_wavevector_to_optical_axis"
+            },
+            "wavelength_nm": {
+              "value": 640,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 9 列（640 nm）",
+              "note": "取自上排图头的波长标注，§4.1 列出 20 nm 步长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "双面镜 XZ 焦区和共同像面横向强度",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 9 列（640 nm） 及 p.11 Fig. 2d",
+              "note": "横向范围 −10 至 10 μm 的 XZ 图使用任意单位光强。原文未按颜色列出半高全宽。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "simulated_focal_um": {
+              "value": null,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3a 第 9 列（640 nm），p.13 首句",
+              "note": "正文称九个波长的峰位均在末面后 2 mm。图上 z 轴为 190–210 μm，虚线标为 200 μm，未说明与末面距离的换算关系。",
+              "basis": "unresolved",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "display": "正文与图轴尺度待核",
+              "reference_plane": "rear_metasurface"
+            },
+            "efficiency_protocol": {
+              "value": "固定像面，约 1.6 μm 半径内的入射光强份额",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.12 §4.1 末段，p.11 Fig. 2e",
+              "note": "Fig. 2e 的横轴为波长（nm），纵轴为无量纲光学效率。聚焦和两层总透射分别绘制，缺逐点数表。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13",
+              "integration_region": "circle_at_image_plane",
+              "integration_radius_um": 1.6,
+              "approximate": true,
+              "denominator": "incident_power_on_metalens"
+            }
+          }
+        },
+        {
+          "id": "backer2019_control_480",
+          "study_id": "backer2019",
+          "specimen_id": "rear_only",
+          "model": "Backer 2019 · 单面镜对照",
+          "module": "",
+          "variant": "480 nm · 仅优化后表面",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "双面镜对照。前表面设为恒定相位并完全透射，仅后表面参与优化。",
+          "comparison_exclusion": "作者用该镜比较轴向副峰与主焦区强度，未证实单面镜在九个波长共焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 480,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 1 列（480 nm）",
+              "note": "下排图头的波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "仅优化后表面的 XZ 强度图",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 1 列（480 nm） 及 p.13 首段",
+              "note": "与双面镜共用强度色标。正文仅定性报告目标面信号减弱、出现多个离面峰。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "backer2019_control_500",
+          "study_id": "backer2019",
+          "specimen_id": "rear_only",
+          "model": "Backer 2019 · 单面镜对照",
+          "module": "",
+          "variant": "500 nm · 仅优化后表面",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "双面镜对照。前表面设为恒定相位并完全透射，仅后表面参与优化。",
+          "comparison_exclusion": "作者用该镜比较轴向副峰与主焦区强度，未证实单面镜在九个波长共焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 500,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 2 列（500 nm）",
+              "note": "下排图头的波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "仅优化后表面的 XZ 强度图",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 2 列（500 nm） 及 p.13 首段",
+              "note": "与双面镜共用强度色标。正文仅定性报告目标面信号减弱、出现多个离面峰。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "backer2019_control_520",
+          "study_id": "backer2019",
+          "specimen_id": "rear_only",
+          "model": "Backer 2019 · 单面镜对照",
+          "module": "",
+          "variant": "520 nm · 仅优化后表面",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "双面镜对照。前表面设为恒定相位并完全透射，仅后表面参与优化。",
+          "comparison_exclusion": "作者用该镜比较轴向副峰与主焦区强度，未证实单面镜在九个波长共焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 520,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 3 列（520 nm）",
+              "note": "下排图头的波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "仅优化后表面的 XZ 强度图",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 3 列（520 nm） 及 p.13 首段",
+              "note": "与双面镜共用强度色标。正文仅定性报告目标面信号减弱、出现多个离面峰。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "backer2019_control_540",
+          "study_id": "backer2019",
+          "specimen_id": "rear_only",
+          "model": "Backer 2019 · 单面镜对照",
+          "module": "",
+          "variant": "540 nm · 仅优化后表面",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "双面镜对照。前表面设为恒定相位并完全透射，仅后表面参与优化。",
+          "comparison_exclusion": "作者用该镜比较轴向副峰与主焦区强度，未证实单面镜在九个波长共焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 540,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 4 列（540 nm）",
+              "note": "下排图头的波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "仅优化后表面的 XZ 强度图",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 4 列（540 nm） 及 p.13 首段",
+              "note": "与双面镜共用强度色标。正文仅定性报告目标面信号减弱、出现多个离面峰。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "backer2019_control_560",
+          "study_id": "backer2019",
+          "specimen_id": "rear_only",
+          "model": "Backer 2019 · 单面镜对照",
+          "module": "",
+          "variant": "560 nm · 仅优化后表面",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "双面镜对照。前表面设为恒定相位并完全透射，仅后表面参与优化。",
+          "comparison_exclusion": "作者用该镜比较轴向副峰与主焦区强度，未证实单面镜在九个波长共焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 560,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 5 列（560 nm）",
+              "note": "下排图头的波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "仅优化后表面的 XZ 强度图",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 5 列（560 nm） 及 p.13 首段",
+              "note": "与双面镜共用强度色标。正文仅定性报告目标面信号减弱、出现多个离面峰。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "backer2019_control_580",
+          "study_id": "backer2019",
+          "specimen_id": "rear_only",
+          "model": "Backer 2019 · 单面镜对照",
+          "module": "",
+          "variant": "580 nm · 仅优化后表面",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "双面镜对照。前表面设为恒定相位并完全透射，仅后表面参与优化。",
+          "comparison_exclusion": "作者用该镜比较轴向副峰与主焦区强度，未证实单面镜在九个波长共焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 580,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 6 列（580 nm）",
+              "note": "下排图头的波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "仅优化后表面的 XZ 强度图",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 6 列（580 nm） 及 p.13 首段",
+              "note": "与双面镜共用强度色标。正文仅定性报告目标面信号减弱、出现多个离面峰。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "backer2019_control_600",
+          "study_id": "backer2019",
+          "specimen_id": "rear_only",
+          "model": "Backer 2019 · 单面镜对照",
+          "module": "",
+          "variant": "600 nm · 仅优化后表面",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "双面镜对照。前表面设为恒定相位并完全透射，仅后表面参与优化。",
+          "comparison_exclusion": "作者用该镜比较轴向副峰与主焦区强度，未证实单面镜在九个波长共焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 600,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 7 列（600 nm）",
+              "note": "下排图头的波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "仅优化后表面的 XZ 强度图",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 7 列（600 nm） 及 p.13 首段",
+              "note": "与双面镜共用强度色标。正文仅定性报告目标面信号减弱、出现多个离面峰。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "backer2019_control_620",
+          "study_id": "backer2019",
+          "specimen_id": "rear_only",
+          "model": "Backer 2019 · 单面镜对照",
+          "module": "",
+          "variant": "620 nm · 仅优化后表面",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "双面镜对照。前表面设为恒定相位并完全透射，仅后表面参与优化。",
+          "comparison_exclusion": "作者用该镜比较轴向副峰与主焦区强度，未证实单面镜在九个波长共焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 620,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 8 列（620 nm）",
+              "note": "下排图头的波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "仅优化后表面的 XZ 强度图",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 8 列（620 nm） 及 p.13 首段",
+              "note": "与双面镜共用强度色标。正文仅定性报告目标面信号减弱、出现多个离面峰。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            }
+          }
+        },
+        {
+          "id": "backer2019_control_640",
+          "study_id": "backer2019",
+          "specimen_id": "rear_only",
+          "model": "Backer 2019 · 单面镜对照",
+          "module": "",
+          "variant": "640 nm · 仅优化后表面",
+          "evidence_type": "study",
+          "visible_light_use": true,
+          "measurement_scope": "双面镜对照。前表面设为恒定相位并完全透射，仅后表面参与优化。",
+          "comparison_exclusion": "作者用该镜比较轴向副峰与主焦区强度，未证实单面镜在九个波长共焦。",
+          "values": {
+            "wavelength_nm": {
+              "value": 640,
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 9 列（640 nm）",
+              "note": "下排图头的波长。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
+            },
+            "psf_protocol": {
+              "value": "仅优化后表面的 XZ 强度图",
+              "source": "backer_author_2019",
+              "location": "作者稿 p.13 Fig. 3b 第 9 列（640 nm） 及 p.13 首段",
+              "note": "与双面镜共用强度色标。正文仅定性报告目标面信号减弱、出现多个离面峰。",
+              "basis": "model",
+              "calculation_origin": "authors",
+              "checked_on": "2026-12-13"
             }
           }
         }

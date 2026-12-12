@@ -2384,3 +2384,12 @@ Elsawy 等 2021 的参考文献 86 指向 Lin 等的 *Topology optimization of f
 UI-HYBRID-COMPARE 按研究和配置核对折射镜与超表面共同参与聚焦或像差校正的记录。当前公开比较含 Chen 2018、Sawant 2019、Sawant 2021、Chen 2024（AR）、Liu 2024、Zang 2024、Zhang 2025 和 Sun 2025，共 8 篇、19 个配置和 90 条记录。数据文件中每篇的结构说明、证据边界和原文定位见 metalens 域的 `refractive_hybrids`。Sawant 2019 是镜组模型，实测棱镜另计。Wu 2025 的五片球面镜与校正片符合结构定义，沿用 12 月 3 日的选文复核决定保留底稿。Sun 的裸镜和 Sawant 的单色球差校正对照沿用各自的比较准入状态。[Sawant 2019 Fig. 2](https://doi.org/10.1002/adma.201805555) · [Wu §§2–3](https://doi.org/10.3390/s25103202) · [Sun §2.4](https://doi.org/10.1021/acsnano.5c11908)
 
 这里采用镜组层级的定义。Richards 2023 采用折射微透镜与分区衍射元件。Balli 2020、2021 采用相位板与纳米柱或纳米孔，作者还在部分设计中讨论双曲面厚度层的光焦度。这几种结构均可在全部文献视图查看。[Richards Fig. 1](https://doi.org/10.1038/s41467-023-38858-y) · [Balli 2020 Figs. 1–3](https://doi.org/10.1038/s41467-020-17646-y) · [Balli 2021 §2](https://doi.org/10.1515/nanoph-2020-0550)
+
+## 2026-12-13 · v0.3.179 · Backer 双面可见光消色差镜
+
+沿 Elsawy 等 2021 的参考文献 88，补入 Backer 的 *Computational inverse design for cascaded systems of metasurface optics*。§4.1 明确优化光学消色差。2026-12-13 核得 OpenAlex 106 引、Crossref 98 引，满足经典原作准入。核验依据是作者稿，期刊目录确认卷期和页码，出版版 PDF 入口返回验证页。[期刊目录](https://opg.optica.org/oe/issue.cfm?issue=21&volume=27) · [OpenAlex](https://api.openalex.org/works/W2953953633) · [Crossref](https://api.crossref.org/works/10.1364/OE.27.030308)
+
+- 玻璃基底两面的 TiO₂ 超表面相隔 1 mm。口径 800 μm，设计后焦距 2 mm，按作者定义从第二面量取。宽带目标为 480–640 nm。二维模拟使用 480、500、520、540、560、580、600、620、640 nm 九个正入射平面波。Fig. 3a 对应双面结构，另保留 Fig. 3b 单面镜的九个对照谱点。共新增 10 条可见光比较记录，累计 67 篇、1157 条，含模拟。平板基底两面均为超表面，折超混合筛选仍有 8 篇、90 条。[结构和效率曲线](https://arxiv.org/pdf/1906.10753#page=11) · [模型条件](https://arxiv.org/pdf/1906.10753#page=12)
+- 正文称九个波长的强度峰指向后表面后 2 mm。Fig. 3a 纵轴为 190–210 μm，虚线在 200 μm，未指明坐标原点与末面的关系。双面镜逐色峰位和残余焦移留空。Fig. 3b 的单面镜出现离面副峰。Fig. 2d–e 给出横向像面强度、透射和聚焦效率曲线，积分半径约 1.6 μm，分母为入射光强。缺 NA、逐色宽度、效率表、MTF 和实测数据。[作者稿 §4.1 与 Fig. 3](https://arxiv.org/pdf/1906.10753#page=13)
+- 用途表记录光束聚焦模拟与宽带成像展望。可见光逆设计任务增加 12 个可回查的结果，包含结构、焦位坐标、九个谱点和固定像面收光条件。未查到系统验收阈值。[应用任务](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#sample-visible-focus-inverse-design) · [原始数据和候选核查](EVIDENCE_BACKLOG.md#backer-2019-的数据与后续引用)
+- 前一批三色镜经 PR #354 发布，合并版本 e6e0c247。独立无头 Chrome 复验 11 项应用结果、22 次散点读数、MIT 馆藏 PDF 与 321 个构建文件。[PR #354](https://github.com/SelinLee/lens-evidence-atlas/pull/354) · [Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/47080604093)
