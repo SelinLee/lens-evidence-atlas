@@ -2409,3 +2409,11 @@ UI-HYBRID-COMPARE 按研究和配置核对折射镜与超表面共同参与聚�
 - [可见光透射聚焦](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#sample-transmissive-visible-focus)补六色 NA 0.3 的共同焦面条件、宽度和效率，以及 NA 0.7 的六条焦斑曲线位置。[相机标靶](https://selinlee.github.io/lens-evidence-atlas/requirements-camera.html#sample-rgb-target-detail)补九幅实拍。论文用途表新增聚焦器件验证并补全成像条件。上述任务未给统一验收阈值。[待补原始证据](EVIDENCE_BACKLOG.md#quality-001h-绿光附近轴扫与六色焦斑)
 - [PR #357](https://github.com/SelinLee/lens-evidence-atlas/pull/357) 合入 e78da61，[Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/49004268879) 验收通过。公开站独立无头 Chrome 核验 Choi 的 11 条应用结果、8 条记录、18 次散点读数、出版图与补件、322 个文件。
 - **本地验收**　数据校验、501 项测试、构建及差异检查通过。本机独立无头 Google Chrome 核对 38 项应用读数、31 条记录、70 次散点读数、5 次引用往返、六种视口、CSV 与 SVG、两份 PMC 原作 PDF 和 322 个构建文件。
+
+## 2026-12-13 · v0.3.182 · Li 2021 双色标靶与照明带宽
+
+- **补录范围**　从 Li 2022 的前作比较核回 [Li 2021 同族专利](LI_2021_PATENT_PSF_MTF_EVIDENCE_2026-11-25.md#2026-12-13-标靶照明与聚焦条件)。沿用一篇、两个标靶配置，新增六幅双色和九幅带宽对照，更新六条单色照明和两条聚焦效率缺口。可见光筛选共 67 篇、1197 条，含设计和模拟。未新增论文。
+- **应用**　逐篇用途表保留 VR 与 AR，补相机与聚焦。 [相机标靶](https://selinlee.github.io/lens-evidence-atlas/requirements-camera.html#sample-rgb-target-detail) 新增 19 项，含 NA 0.3 的三色、两镜的双色、拍靶光路和 5、15、30 nm 三档线宽。后两排只存图列。[三色共焦](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#sample-three-color-common-focus) 新增七项，含 NA 0.7 最大焦差、三条 X 向宽度及三条 Strehl。532 nm 方向 MTF 样片未定，只列证据缺口。未将后文概述的效率移入前作。
+- **查漏**　Semantic Scholar 返回 324 条施引记录，按题名、DOI 和年份初筛。[筛查记录](EVIDENCE_BACKLOG.md#quality-001df-可见光标靶与施引原作复核--2026-12-13) 注明全文、摘要和未决候选。Jeon 2026 逐色焦距不同，未纳入。后续核 Chen 2018 的裸镜与折超混合镜。
+- [PR #358](https://github.com/SelinLee/lens-evidence-atlas/pull/358) 已合入 e48fe4c，[Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/49005381329) 成功。上批 Li 2022 公开站的独立无头 Chrome 已验证 38 项应用结果、31 条器件记录、70 次散点读数、两份原作 PDF 及 322 个文件。
+- **本地验收**　校验、504 项测试、构建和差异检查通过。独立无头 Google Chrome 核验两张应用表、29 项读数与 25 条器件跳转、36 次散点读数、三组坐标下的九项图例、五次引用往返、六种视口、CSV 与 SVG、两份原始 PDF 和 322 个构建文件。
