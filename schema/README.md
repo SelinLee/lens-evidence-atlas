@@ -63,6 +63,8 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 
 `diffraction_limited_reference_fwhm_um` 标记作者理想模型、相应实测或模拟波长及 `psf_protocol`。理想模型可为 Airy 参考或理想相位掩模传播，切线方向未知可记录为 `unspecified`。实物与等 NA 缩比模型的宽度使用对应字段。
 
+`atlas_airy_reference_fwhm_um` 仅存本库依据原文公式计算的理想圆瞳参考。要求 `basis=model`、`calculation_origin=atlas`、`reference_model=circular_pupil_airy_fwhm`、`evaluation_plane=ideal_focus_at_each_wavelength`。以本行的 `wavelength_nm`、`na` 核对记录的 `input_wavelength_nm` 和 `input_na`，按 0.514 × λ(nm) ÷ (1000 × NA) 计算，以 `decimal_places` 指示小数位。保留原作公式、波长和孔径位置。实测共面 PSF 的 `fwhm_um` 需要独立测量依据，第一暗环、设计焦移和宽度变化不得由该值替代。
+
 当同篇有多种制程而定量表征归属未明确时，可用`configuration_role: unassigned_measurement_set`保留该测量配置，`candidate_specimen_ids`列至少两个同study中存在且不同的候选结构配置。样本名和`measurement_scope`须明确待核且非额外独立实物；不能仅据共同几何/定性成像就将整组PSF/效率复制给每个候选。
 
 `incident_power_uw`与`focused_power_uw`保存原表的μW光功率，须有实际波长、`basis: measured`、`quantity: optical_power`、`original_unit: μW`和`efficiency_protocol`，非负且保留原列头/数值精度。原列名写intensity但单位为μW时按功率量纲说明，不当W/m²；未知积分焦圈/功率计/校准继续注明。作者由功率比给出的效率可为`derived_from_measurement`/`calculation_origin: authors`，与模拟百分数分开；本库只做舍入一致性检查时不覆盖作者值或创建新测量。

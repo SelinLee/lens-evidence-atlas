@@ -54,6 +54,15 @@ export function validateDevices(d,catalog){
     !control||control.study_id!==r.study_id||control.specimen_id===r.specimen_id||
     !isSpectrum(v.sample_wavelengths_nm)||!isSpectrum(v.control_wavelengths_nm))errors.push('focus shift control and sampled spectra');
   }
+  if(k==='atlas_airy_reference_fwhm_um' && v.value!==null){
+   const wave=r.values.wavelength_nm?.value,na=r.values.na?.value;
+   if(!(wave>0&&na>0)||v.basis!=='model'||v.calculation_origin!=='atlas'||
+    v.reference_model!=='circular_pupil_airy_fwhm'||v.evaluation_plane!=='ideal_focus_at_each_wavelength'||
+    v.input_wavelength_nm!==wave||v.input_na!==na||v.coefficient!==0.514||
+    !Number.isInteger(v.decimal_places)||v.decimal_places<0||v.decimal_places>9||
+    v.value<=0||v.value!==Number((0.514*wave/(1000*na)).toFixed(v.decimal_places)))
+    errors.push('atlas Airy FWHM reference context');
+  }
   if(k==='atlas_line_profile_fwhm_um' && v.value!==null){
    const psf=r.values.psf_protocol,profile=psf?.published_1d_profile;
    const crossings=v.crossings_um,pairs=v.crossing_rows;

@@ -2417,3 +2417,11 @@ UI-HYBRID-COMPARE 按研究和配置核对折射镜与超表面共同参与聚�
 - **查漏**　Semantic Scholar 返回 324 条施引记录，按题名、DOI 和年份初筛。[筛查记录](EVIDENCE_BACKLOG.md#quality-001df-可见光标靶与施引原作复核--2026-12-13) 注明全文、摘要和未决候选。Jeon 2026 逐色焦距不同，未纳入。后续核 Chen 2018 的裸镜与折超混合镜。
 - [PR #358](https://github.com/SelinLee/lens-evidence-atlas/pull/358) 已合入 e48fe4c，[Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/49005381329) 成功。上批 Li 2022 公开站的独立无头 Chrome 已验证 38 项应用结果、31 条器件记录、70 次散点读数、两份原作 PDF 及 322 个文件。
 - **本地验收**　校验、504 项测试、构建和差异检查通过。独立无头 Google Chrome 核验两张应用表、29 项读数与 25 条器件跳转、36 次散点读数、三组坐标下的九项图例、五次引用往返、六种视口、CSV 与 SVG、两份原始 PDF 和 322 个构建文件。
+
+## 2026-12-13 · v0.3.183 · Chen 2018 折超混合镜与裸镜的配对实验
+
+- 新增六条裸球面镜对照，复核并更新同一研究的 35 条记录。原有七个配置保持不变。六条参考保留在底稿并从应用表链接两排同图，未进入消色差散点。可见光筛选仍为 67 篇、1197 条，包含设计与模拟。[原始位置及公式](CHEN_METACORRECTOR_REVIEW_2026-11-19.md#2026-12-13-同一靶区的裸镜与混合镜)
+- [相机固定面对照](https://selinlee.github.io/lens-evidence-atlas/requirements-camera.html#sample-fixed-plane-visible) 补六列滤片比较。分别记录 460 nm 固定靶镜距和 458 nm 固定相机面，更新白光彩边和偏振条件。[折超混合镜聚焦](https://selinlee.github.io/lens-evidence-atlas/requirements-beam.html#sample-visible-hybrid-focus) 补六个本库复算的理想 Airy 焦宽和 500 nm 偏振效率实验。七个轴扫点的 5 μm 步长可筛选。未从曲线估算实测值。
+- [施引与题名筛查](EVIDENCE_BACKLOG.md#quality-001ba--2026-12-13--六组换镜对照与可见光候选) 发现 Fröch 2025 的晶硅镜值得继续核查。Zhan 2026 有可见与近红外混合照明实测，尚未达到选文门槛。下一篇沿 Table 1 核对 Lin 2019 的阵列。
+- [PR #359](https://github.com/SelinLee/lens-evidence-atlas/pull/359) 已合入 dcf6caa，[Pages](https://github.com/SelinLee/lens-evidence-atlas/actions/runs/49007681412) 验收通过。Li 2021 公开站 29 项应用读数、25 条记录、36 次散点读数、两份 PDF 和 322 个文件均已复核。
+- 本批数据校验、508 项测试、构建和差异检查通过。独立无头 Google Chrome 在本地核验两张应用表、34 项应用读数、24 条记录跳转、64 次散点读数、六次引用往返、六种视口、CSV 与 SVG、两份 NUS PDF、裸镜排除及 322 个文件的 SHA-256。

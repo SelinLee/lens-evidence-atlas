@@ -11,7 +11,7 @@ const lens = createWorkspace(catalog, data).domains.find(domain => domain.id ===
 const rows = lens.rows.filter(row => row.study_id === 'chen2018metacorrector');
 
 test('Chen 2018 preserves direct axial scans, fixed-plane spots and the two imaging reference wavelengths', () => {
-  assert.equal(rows.length, 43);
+  assert.equal(rows.length, 49);
   assert.equal(new Set(rows.map(row => row.specimen_id)).size, 7);
   assert.deepEqual(groupRows(rows).map(group => group.paper), ['device-chen_metacorrector_pdf_2018']);
   assert.ok(rows.every(row => hasVisibleLight(lens, row)));
@@ -68,4 +68,77 @@ test('Chen application results use the physical camera and the modeled immersion
   assert.deepEqual(modeled.wavefront_field_angles_deg, [0, 0.75, 1.5]);
   assert.equal(modeled.rms_criterion_operator, '<');
   assert.equal(rows.find(r => r.id.endsWith('_hybrid_white')).values.chromatic.lateral_shift_um, null);
+});
+
+const bySuffix = suffix => rows.find(row => row.id === 'chen2018metacorrector_' + suffix);
+const wavelengths = [458, 488, 530, 580, 620, 660];
+const spotWaves = [460, 490, 530, 570, 630, 700];
+
+test('S8 keeps the uncorrected controls and the two conjugate constraints separate', () => {
+  for (const [column, wave] of wavelengths.entries()) {
+    const control = bySuffix('bare_imaging_' + wave);
+    const corrected = bySuffix('hybrid_imaging_' + wave);
+    assert.ok(control.comparison_exclusion && !corrected.comparison_exclusion);
+    assert.equal(control.specimen_id, 'bare');
+    assert.equal(control.values.wavelength_nm.value, wave);
+    assert.equal(control.values.diameter_um.value, 5500);
+    assert.equal(control.values.imaging_capture_protocol.iris_diameter_um, 1500);
+    assert.equal(control.values.chromatic.paired_hybrid_id, corrected.id);
+    assert.equal(corrected.values.chromatic.paired_control_id, control.id);
+    assert.equal(control.values.chromatic.value.includes('明显模糊'), wave > 530);
+    assert.ok(control.values.wavelength_nm.location.includes('S8a 上排第 ' + (column + 1)));
+    const capture = corrected.values.imaging_capture_protocol;
+    assert.ok(capture.location.includes('S8b 下排第 ' + (column + 1)));
+    assert.equal(capture.camera_plane_reference_nm, 458);
+    assert.equal(capture.object_distance_reference_nm, 460);
+    assert.equal(capture.refocus_between_colors, false);
+    assert.equal(control.values.polarization, undefined);
+    assert.equal(corrected.values.polarization.polarizer_axes, 'crossed');
+    assert.equal(corrected.values.chromatic.lateral_shift_um, null);
+  }
+});
+
+test('Chen fixed-plane spot and scan sampling cannot be mistaken for raw results', () => {
+  const spots = spotWaves.map(w => bySuffix('hybrid_spot_' + w));
+  assert.deepEqual(axisPoints(spots, 'wavelength_nm', 'atlas_airy_reference_fwhm_um').map(p => p.y),
+    [3.153, 3.358, 3.632, 3.906, 4.318, 4.797]);
+  assert.equal(axisPoints(spots, 'wavelength_nm', 'fwhm_um').length, 0);
+  for (const r of spots) {
+    assert.equal(r.values.atlas_airy_reference_fwhm_um.basis, 'model');
+    assert.equal(r.values.atlas_airy_reference_fwhm_um.calculation_origin, 'atlas');
+    assert.equal(r.values.psf_protocol.focal_plane_reference_wavelength_nm, 460);
+    assert.equal(r.values.illuminated_aperture_diameter_um.value, 1500);
+  }
+  for (const id of ['hybrid', 'bare']) {
+    const scan = rows.filter(r => r.specimen_id === id && r.id.includes('_axial_'));
+    assert.equal(scan.filter(r => r.values.axial_scan_step_um.value === 5).length, 7);
+    assert.equal(axisPoints(scan, 'wavelength_nm', 'measured_focal_um').length, 0);
+    assert.equal(bySuffix(id + '_white').values.chromatic.lateral_shift_um, null);
+  }
+  assert.deepEqual(rows.filter(r => r.values.illumination_bandwidth_nm?.value === 10).map(r => r.id),
+    ['chen2018metacorrector_hybrid_efficiency_peak']);
+});
+
+test('the ideal width recomputation requires audited inputs, units and model attribution', () => {
+  const one = structuredClone(data);
+  const cell = one.domains.metalens.rows.find(r => r.id === 'chen2018metacorrector_hybrid_spot_630')
+    .values.atlas_airy_reference_fwhm_um;
+  for (const [key, bad] of Object.entries({value: 4318, basis: 'measured', calculation_origin: 'authors',
+    input_wavelength_nm: 640, input_na: .3, coefficient: 1.22, evaluation_plane: 'fixed_plane'})) {
+    const before = cell[key];
+    cell[key] = bad;
+    assert.throws(() => validateDevices(one, catalog), /atlas Airy FWHM reference context/);
+    cell[key] = before;
+  }
+});
+
+test('Chen application comparisons route to the correct filter or PSF sample', () => {
+  const requirements = JSON.parse(readFileSync(new URL('../data/application_requirements.json', import.meta.url)));
+  const readings = id => requirements.applications.flatMap(a => a.tasks).flatMap(t => t.metrics)
+    .find(m => m.id === id).results.filter(r => r.study_id === 'chen2018metacorrector');
+  assert.deepEqual(readings('paired-filter-images').map(r => r.record_id),
+    wavelengths.map(w => bySuffix('hybrid_imaging_' + w).id));
+  assert.deepEqual(readings('fixed-spot-reference').map(r => r.record_id),
+    spotWaves.map(w => bySuffix('hybrid_spot_' + w).id));
+  assert.ok(readings('fixed-spot-reference').every(r => r.anchor === '#page=10' && r.kind.includes('本库复算')));
 });

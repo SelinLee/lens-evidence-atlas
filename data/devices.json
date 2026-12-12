@@ -2250,8 +2250,8 @@
       "title": "Chen et al. (2018), Broadband Achromatic Metasurface-Refractive Optics",
       "url": "https://www.ece.nus.edu.sg/stfpage/eleqc/Weiting-NL2018.pdf",
       "kind": "peer_reviewed_paper",
-      "scope": "作者组公开的 Nano Letters 正式版。复核 pp.7804–7807 Figs. 3–5 的轴向扫描、固定面焦斑、滤片标靶和高 NA 油浸物镜模型。",
-      "checked_on": "2026-12-01",
+      "scope": "作者组公开的 Nano Letters 正式版。复核 pp.7804–7807 Figs. 3–5 的轴向扫描、固定面焦斑、滤片标靶和高 NA 油浸物镜模型。 复核 pp.7804–7806 Figs. 3–4 与照明、固定靶距及白光边缘说明。",
+      "checked_on": "2026-12-13",
       "doi": "10.1021/acs.nanolett.8b03567"
     },
     {
@@ -2259,8 +2259,8 @@
       "title": "Chen et al. · 作者补件",
       "url": "https://www.ece.nus.edu.sg/stfpage/eleqc/Weiting-NL2018-SI.pdf",
       "kind": "supplementary_material",
-      "scope": "作者组 14 页补件。复核 pp.3–4 测量与成像方法、p.10 S6 和 pp.12–14 S8–S10。S8 的行内镜组标签和图注次序冲突，S9 图注明确校正后仍有弱横向色移。",
-      "checked_on": "2026-12-01",
+      "scope": "作者组 14 页补件。复核 pp.3–4 测量与成像方法、p.10 S6 和 pp.12–14 S8–S10。S8 的行内镜组标签和图注次序冲突，S9 图注明确校正后仍有弱横向色移。 复核 pp.3–4、S4–S9 的光路、偏振、焦面及标靶。S8 的行标题与图注首句相反。S6 的理论公式只用于本库理想参考。",
+      "checked_on": "2026-12-13",
       "publication_source": "chen_metacorrector_pdf_2018"
     },
     {
@@ -11372,6 +11372,22 @@
             {
               "source": "arbabi_metamolecule_2016",
               "location": "主文 p631 左栏 perfect phase mask 段"
+            }
+          ]
+        },
+        {
+          "id": "atlas_airy_reference_fwhm_um",
+          "label": "本库复算 · 理想 Airy 焦斑 FWHM (μm)",
+          "definition": "按原作圆瞳衍射公式 0.514λ/NA 复算的理想焦斑半高全宽。使用该谱点的波长和被测镜组的数值孔径。",
+          "conditions": "在理想焦面比较。输入波长以 nm 记录，结果换算为 μm。此值不代表实测焦宽、第一暗环直径或残余色差。",
+          "numeric": true,
+          "axis_bounds": {
+            "min": 0
+          },
+          "definition_refs": [
+            {
+              "source": "chen_metacorrector_si_2018",
+              "location": "p.10 Fig. S6a 图注及公式，恒定 NA = 0.075"
             }
           ]
         },
@@ -168803,6 +168819,28 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3c 第 1 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3c 第 1 行",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
             }
           }
         },
@@ -168887,6 +168925,28 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3c 第 2 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3c 第 2 行",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
             }
           }
         },
@@ -168971,6 +169031,28 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3c 第 3 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3c 第 3 行",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
             }
           }
         },
@@ -169055,6 +169137,28 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3c 第 4 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3c 第 4 行",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
             }
           }
         },
@@ -169139,6 +169243,28 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3c 第 5 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3c 第 5 行",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
             }
           }
         },
@@ -169223,6 +169349,28 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3c 第 6 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3c 第 6 行",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
             }
           }
         },
@@ -169307,6 +169455,28 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3c 第 7 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3c 第 7 行",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
             }
           }
         },
@@ -169369,10 +169539,10 @@
             "psf_protocol": {
               "value": "取 460 nm 焦面，测其余波长 PSF",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3e 自左向右第 1 列，460 nm",
-              "note": "Olympus 10× NA 0.3，200 mm 筒镜。1.5 mm 虹膜限束，焦斑剖面横轴约 −17 至 17 μm，纵轴为归一化强度。",
+              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3e 自左向右第 1 列，460 nm 与 Fig. 3 图注",
+              "note": "Olympus 10×、NA 0.3 采集物镜配 200 mm 筒镜。标尺 5 μm，归一化剖面横轴 −17 至 17 μm。与各自的 460 nm 参考面对应，未给跨镜组共用的绝对轴向位置。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -169380,7 +169550,13 @@
               "focal_plane_reference_wavelength_nm": 460,
               "relay_objective_magnification": 10,
               "relay_objective_na": 0.3,
-              "illumination_iris_um": 1500
+              "illumination_iris_um": 1500,
+              "scale_bar_um": 5,
+              "profile_axis_um": [
+                -17,
+                17
+              ],
+              "tube_lens_focal_length_mm": 200
             },
             "fwhm_um": {
               "value": null,
@@ -169389,6 +169565,48 @@
               "note": "图给归一化剖面，逐色 FWHM 与剖面物方像素标定待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 末段与主文 p.7805 右栏，Fig. 3e 第 1 列",
+              "note": "焦斑比较用直径 1.5 mm 虹膜限束。1.5 mm × 1000 = 1500 μm。与裸球面镜的物理直径分开。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3e 第 1 列",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "atlas_airy_reference_fwhm_um": {
+              "value": 3.153,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.10 Fig. S6a 公式，主文 p.7804 Fig. 3e 第 1 列 的波长",
+              "note": "本库用原作公式代入 460 nm 与 NA 0.075，计算 0.514 × 460 ÷ 1000 ÷ 0.075，保留三位小数。只作理想焦面基准。固定在 460 nm 焦面测得的宽度仍缺数表。",
+              "basis": "model",
+              "checked_on": "2026-12-13",
+              "calculation_origin": "atlas",
+              "reference_model": "circular_pupil_airy_fwhm",
+              "evaluation_plane": "ideal_focus_at_each_wavelength",
+              "input_wavelength_nm": 460,
+              "input_na": 0.075,
+              "coefficient": 0.514,
+              "decimal_places": 3,
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -169451,10 +169669,10 @@
             "psf_protocol": {
               "value": "取 460 nm 焦面，测其余波长 PSF",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3e 自左向右第 2 列，490 nm",
-              "note": "Olympus 10× NA 0.3，200 mm 筒镜。1.5 mm 虹膜限束，焦斑剖面横轴约 −17 至 17 μm，纵轴为归一化强度。",
+              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3e 自左向右第 2 列，490 nm 与 Fig. 3 图注",
+              "note": "Olympus 10×、NA 0.3 采集物镜配 200 mm 筒镜。标尺 5 μm，归一化剖面横轴 −17 至 17 μm。与各自的 460 nm 参考面对应，未给跨镜组共用的绝对轴向位置。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -169462,7 +169680,13 @@
               "focal_plane_reference_wavelength_nm": 460,
               "relay_objective_magnification": 10,
               "relay_objective_na": 0.3,
-              "illumination_iris_um": 1500
+              "illumination_iris_um": 1500,
+              "scale_bar_um": 5,
+              "profile_axis_um": [
+                -17,
+                17
+              ],
+              "tube_lens_focal_length_mm": 200
             },
             "fwhm_um": {
               "value": null,
@@ -169471,6 +169695,48 @@
               "note": "图给归一化剖面，逐色 FWHM 与剖面物方像素标定待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 末段与主文 p.7805 右栏，Fig. 3e 第 2 列",
+              "note": "焦斑比较用直径 1.5 mm 虹膜限束。1.5 mm × 1000 = 1500 μm。与裸球面镜的物理直径分开。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3e 第 2 列",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "atlas_airy_reference_fwhm_um": {
+              "value": 3.358,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.10 Fig. S6a 公式，主文 p.7804 Fig. 3e 第 2 列 的波长",
+              "note": "本库用原作公式代入 490 nm 与 NA 0.075，计算 0.514 × 490 ÷ 1000 ÷ 0.075，保留三位小数。只作理想焦面基准。固定在 460 nm 焦面测得的宽度仍缺数表。",
+              "basis": "model",
+              "checked_on": "2026-12-13",
+              "calculation_origin": "atlas",
+              "reference_model": "circular_pupil_airy_fwhm",
+              "evaluation_plane": "ideal_focus_at_each_wavelength",
+              "input_wavelength_nm": 490,
+              "input_na": 0.075,
+              "coefficient": 0.514,
+              "decimal_places": 3,
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -169533,10 +169799,10 @@
             "psf_protocol": {
               "value": "取 460 nm 焦面，测其余波长 PSF",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3e 自左向右第 3 列，530 nm",
-              "note": "Olympus 10× NA 0.3，200 mm 筒镜。1.5 mm 虹膜限束，焦斑剖面横轴约 −17 至 17 μm，纵轴为归一化强度。",
+              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3e 自左向右第 3 列，530 nm 与 Fig. 3 图注",
+              "note": "Olympus 10×、NA 0.3 采集物镜配 200 mm 筒镜。标尺 5 μm，归一化剖面横轴 −17 至 17 μm。与各自的 460 nm 参考面对应，未给跨镜组共用的绝对轴向位置。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -169544,7 +169810,13 @@
               "focal_plane_reference_wavelength_nm": 460,
               "relay_objective_magnification": 10,
               "relay_objective_na": 0.3,
-              "illumination_iris_um": 1500
+              "illumination_iris_um": 1500,
+              "scale_bar_um": 5,
+              "profile_axis_um": [
+                -17,
+                17
+              ],
+              "tube_lens_focal_length_mm": 200
             },
             "fwhm_um": {
               "value": null,
@@ -169553,6 +169825,48 @@
               "note": "图给归一化剖面，逐色 FWHM 与剖面物方像素标定待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 末段与主文 p.7805 右栏，Fig. 3e 第 3 列",
+              "note": "焦斑比较用直径 1.5 mm 虹膜限束。1.5 mm × 1000 = 1500 μm。与裸球面镜的物理直径分开。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3e 第 3 列",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "atlas_airy_reference_fwhm_um": {
+              "value": 3.632,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.10 Fig. S6a 公式，主文 p.7804 Fig. 3e 第 3 列 的波长",
+              "note": "本库用原作公式代入 530 nm 与 NA 0.075，计算 0.514 × 530 ÷ 1000 ÷ 0.075，保留三位小数。只作理想焦面基准。固定在 460 nm 焦面测得的宽度仍缺数表。",
+              "basis": "model",
+              "checked_on": "2026-12-13",
+              "calculation_origin": "atlas",
+              "reference_model": "circular_pupil_airy_fwhm",
+              "evaluation_plane": "ideal_focus_at_each_wavelength",
+              "input_wavelength_nm": 530,
+              "input_na": 0.075,
+              "coefficient": 0.514,
+              "decimal_places": 3,
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -169615,10 +169929,10 @@
             "psf_protocol": {
               "value": "取 460 nm 焦面，测其余波长 PSF",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3e 自左向右第 4 列，570 nm",
-              "note": "Olympus 10× NA 0.3，200 mm 筒镜。1.5 mm 虹膜限束，焦斑剖面横轴约 −17 至 17 μm，纵轴为归一化强度。",
+              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3e 自左向右第 4 列，570 nm 与 Fig. 3 图注",
+              "note": "Olympus 10×、NA 0.3 采集物镜配 200 mm 筒镜。标尺 5 μm，归一化剖面横轴 −17 至 17 μm。与各自的 460 nm 参考面对应，未给跨镜组共用的绝对轴向位置。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -169626,7 +169940,13 @@
               "focal_plane_reference_wavelength_nm": 460,
               "relay_objective_magnification": 10,
               "relay_objective_na": 0.3,
-              "illumination_iris_um": 1500
+              "illumination_iris_um": 1500,
+              "scale_bar_um": 5,
+              "profile_axis_um": [
+                -17,
+                17
+              ],
+              "tube_lens_focal_length_mm": 200
             },
             "fwhm_um": {
               "value": null,
@@ -169635,6 +169955,48 @@
               "note": "图给归一化剖面，逐色 FWHM 与剖面物方像素标定待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 末段与主文 p.7805 右栏，Fig. 3e 第 4 列",
+              "note": "焦斑比较用直径 1.5 mm 虹膜限束。1.5 mm × 1000 = 1500 μm。与裸球面镜的物理直径分开。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3e 第 4 列",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "atlas_airy_reference_fwhm_um": {
+              "value": 3.906,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.10 Fig. S6a 公式，主文 p.7804 Fig. 3e 第 4 列 的波长",
+              "note": "本库用原作公式代入 570 nm 与 NA 0.075，计算 0.514 × 570 ÷ 1000 ÷ 0.075，保留三位小数。只作理想焦面基准。固定在 460 nm 焦面测得的宽度仍缺数表。",
+              "basis": "model",
+              "checked_on": "2026-12-13",
+              "calculation_origin": "atlas",
+              "reference_model": "circular_pupil_airy_fwhm",
+              "evaluation_plane": "ideal_focus_at_each_wavelength",
+              "input_wavelength_nm": 570,
+              "input_na": 0.075,
+              "coefficient": 0.514,
+              "decimal_places": 3,
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -169697,10 +170059,10 @@
             "psf_protocol": {
               "value": "取 460 nm 焦面，测其余波长 PSF",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3e 自左向右第 5 列，630 nm",
-              "note": "Olympus 10× NA 0.3，200 mm 筒镜。1.5 mm 虹膜限束，焦斑剖面横轴约 −17 至 17 μm，纵轴为归一化强度。",
+              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3e 自左向右第 5 列，630 nm 与 Fig. 3 图注",
+              "note": "Olympus 10×、NA 0.3 采集物镜配 200 mm 筒镜。标尺 5 μm，归一化剖面横轴 −17 至 17 μm。与各自的 460 nm 参考面对应，未给跨镜组共用的绝对轴向位置。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -169708,7 +170070,13 @@
               "focal_plane_reference_wavelength_nm": 460,
               "relay_objective_magnification": 10,
               "relay_objective_na": 0.3,
-              "illumination_iris_um": 1500
+              "illumination_iris_um": 1500,
+              "scale_bar_um": 5,
+              "profile_axis_um": [
+                -17,
+                17
+              ],
+              "tube_lens_focal_length_mm": 200
             },
             "fwhm_um": {
               "value": null,
@@ -169717,6 +170085,48 @@
               "note": "图给归一化剖面，逐色 FWHM 与剖面物方像素标定待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 末段与主文 p.7805 右栏，Fig. 3e 第 5 列",
+              "note": "焦斑比较用直径 1.5 mm 虹膜限束。1.5 mm × 1000 = 1500 μm。与裸球面镜的物理直径分开。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3e 第 5 列",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "atlas_airy_reference_fwhm_um": {
+              "value": 4.318,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.10 Fig. S6a 公式，主文 p.7804 Fig. 3e 第 5 列 的波长",
+              "note": "本库用原作公式代入 630 nm 与 NA 0.075，计算 0.514 × 630 ÷ 1000 ÷ 0.075，保留三位小数。只作理想焦面基准。固定在 460 nm 焦面测得的宽度仍缺数表。",
+              "basis": "model",
+              "checked_on": "2026-12-13",
+              "calculation_origin": "atlas",
+              "reference_model": "circular_pupil_airy_fwhm",
+              "evaluation_plane": "ideal_focus_at_each_wavelength",
+              "input_wavelength_nm": 630,
+              "input_na": 0.075,
+              "coefficient": 0.514,
+              "decimal_places": 3,
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -169779,10 +170189,10 @@
             "psf_protocol": {
               "value": "取 460 nm 焦面，测其余波长 PSF",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3e 自左向右第 6 列，700 nm",
-              "note": "Olympus 10× NA 0.3，200 mm 筒镜。1.5 mm 虹膜限束，焦斑剖面横轴约 −17 至 17 μm，纵轴为归一化强度。",
+              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3e 自左向右第 6 列，700 nm 与 Fig. 3 图注",
+              "note": "Olympus 10×、NA 0.3 采集物镜配 200 mm 筒镜。标尺 5 μm，归一化剖面横轴 −17 至 17 μm。与各自的 460 nm 参考面对应，未给跨镜组共用的绝对轴向位置。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -169790,7 +170200,13 @@
               "focal_plane_reference_wavelength_nm": 460,
               "relay_objective_magnification": 10,
               "relay_objective_na": 0.3,
-              "illumination_iris_um": 1500
+              "illumination_iris_um": 1500,
+              "scale_bar_um": 5,
+              "profile_axis_um": [
+                -17,
+                17
+              ],
+              "tube_lens_focal_length_mm": 200
             },
             "fwhm_um": {
               "value": null,
@@ -169799,6 +170215,48 @@
               "note": "图给归一化剖面，逐色 FWHM 与剖面物方像素标定待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 末段与主文 p.7805 右栏，Fig. 3e 第 6 列",
+              "note": "焦斑比较用直径 1.5 mm 虹膜限束。1.5 mm × 1000 = 1500 μm。与裸球面镜的物理直径分开。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 3e 第 6 列",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "atlas_airy_reference_fwhm_um": {
+              "value": 4.797,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.10 Fig. S6a 公式，主文 p.7804 Fig. 3e 第 6 列 的波长",
+              "note": "本库用原作公式代入 700 nm 与 NA 0.075，计算 0.514 × 700 ÷ 1000 ÷ 0.075，保留三位小数。只作理想焦面基准。固定在 460 nm 焦面测得的宽度仍缺数表。",
+              "basis": "model",
+              "checked_on": "2026-12-13",
+              "calculation_origin": "atlas",
+              "reference_model": "circular_pupil_airy_fwhm",
+              "evaluation_plane": "ideal_focus_at_each_wavelength",
+              "input_wavelength_nm": 700,
+              "input_na": 0.075,
+              "coefficient": 0.514,
+              "decimal_places": 3,
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -169934,6 +170392,19 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3d 第 1 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -169990,6 +170461,19 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3d 第 2 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170046,6 +170530,19 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3d 第 3 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170102,6 +170599,19 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3d 第 4 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170158,6 +170668,19 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3d 第 5 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170214,6 +170737,19 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3d 第 6 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170270,6 +170806,19 @@
               "note": "轴向强度截面有图，逐波长峰位和绝对焦距数值待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "axial_scan_step_um": {
+              "value": 5,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3，ZST225B 步进与主文 p.7804 Fig. 3d 第 7 行",
+              "note": "改变 Nikon 50× 采集物镜沿光轴的位置，单色相机采集各平面。步长只表示扫描采样间距。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "axis": "z",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170317,10 +170866,10 @@
             "psf_protocol": {
               "value": "取 460 nm 焦面，测其余波长 PSF",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3f 自左向右第 1 列，460 nm",
-              "note": "Olympus 10× NA 0.3，200 mm 筒镜。1.5 mm 虹膜限束，焦斑剖面横轴约 −17 至 17 μm，纵轴为归一化强度。",
+              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3f 自左向右第 1 列，460 nm 与 Fig. 3 图注",
+              "note": "Olympus 10×、NA 0.3 采集物镜配 200 mm 筒镜。标尺 5 μm，归一化剖面横轴 −17 至 17 μm。与各自的 460 nm 参考面对应，未给跨镜组共用的绝对轴向位置。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -170328,7 +170877,13 @@
               "focal_plane_reference_wavelength_nm": 460,
               "relay_objective_magnification": 10,
               "relay_objective_na": 0.3,
-              "illumination_iris_um": 1500
+              "illumination_iris_um": 1500,
+              "scale_bar_um": 5,
+              "profile_axis_um": [
+                -17,
+                17
+              ],
+              "tube_lens_focal_length_mm": 200
             },
             "fwhm_um": {
               "value": null,
@@ -170337,6 +170892,20 @@
               "note": "图给归一化剖面，逐色 FWHM 与剖面物方像素标定待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 末段与主文 p.7805 右栏，Fig. 3f 第 1 列",
+              "note": "焦斑比较用直径 1.5 mm 虹膜限束。1.5 mm × 1000 = 1500 μm。与裸球面镜的物理直径分开。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170384,10 +170953,10 @@
             "psf_protocol": {
               "value": "取 460 nm 焦面，测其余波长 PSF",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3f 自左向右第 2 列，490 nm",
-              "note": "Olympus 10× NA 0.3，200 mm 筒镜。1.5 mm 虹膜限束，焦斑剖面横轴约 −17 至 17 μm，纵轴为归一化强度。",
+              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3f 自左向右第 2 列，490 nm 与 Fig. 3 图注",
+              "note": "Olympus 10×、NA 0.3 采集物镜配 200 mm 筒镜。标尺 5 μm，归一化剖面横轴 −17 至 17 μm。与各自的 460 nm 参考面对应，未给跨镜组共用的绝对轴向位置。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -170395,7 +170964,13 @@
               "focal_plane_reference_wavelength_nm": 460,
               "relay_objective_magnification": 10,
               "relay_objective_na": 0.3,
-              "illumination_iris_um": 1500
+              "illumination_iris_um": 1500,
+              "scale_bar_um": 5,
+              "profile_axis_um": [
+                -17,
+                17
+              ],
+              "tube_lens_focal_length_mm": 200
             },
             "fwhm_um": {
               "value": null,
@@ -170404,6 +170979,20 @@
               "note": "图给归一化剖面，逐色 FWHM 与剖面物方像素标定待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 末段与主文 p.7805 右栏，Fig. 3f 第 2 列",
+              "note": "焦斑比较用直径 1.5 mm 虹膜限束。1.5 mm × 1000 = 1500 μm。与裸球面镜的物理直径分开。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170451,10 +171040,10 @@
             "psf_protocol": {
               "value": "取 460 nm 焦面，测其余波长 PSF",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3f 自左向右第 3 列，530 nm",
-              "note": "Olympus 10× NA 0.3，200 mm 筒镜。1.5 mm 虹膜限束，焦斑剖面横轴约 −17 至 17 μm，纵轴为归一化强度。",
+              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3f 自左向右第 3 列，530 nm 与 Fig. 3 图注",
+              "note": "Olympus 10×、NA 0.3 采集物镜配 200 mm 筒镜。标尺 5 μm，归一化剖面横轴 −17 至 17 μm。与各自的 460 nm 参考面对应，未给跨镜组共用的绝对轴向位置。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -170462,7 +171051,13 @@
               "focal_plane_reference_wavelength_nm": 460,
               "relay_objective_magnification": 10,
               "relay_objective_na": 0.3,
-              "illumination_iris_um": 1500
+              "illumination_iris_um": 1500,
+              "scale_bar_um": 5,
+              "profile_axis_um": [
+                -17,
+                17
+              ],
+              "tube_lens_focal_length_mm": 200
             },
             "fwhm_um": {
               "value": null,
@@ -170471,6 +171066,20 @@
               "note": "图给归一化剖面，逐色 FWHM 与剖面物方像素标定待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 末段与主文 p.7805 右栏，Fig. 3f 第 3 列",
+              "note": "焦斑比较用直径 1.5 mm 虹膜限束。1.5 mm × 1000 = 1500 μm。与裸球面镜的物理直径分开。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170518,10 +171127,10 @@
             "psf_protocol": {
               "value": "取 460 nm 焦面，测其余波长 PSF",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3f 自左向右第 4 列，570 nm",
-              "note": "Olympus 10× NA 0.3，200 mm 筒镜。1.5 mm 虹膜限束，焦斑剖面横轴约 −17 至 17 μm，纵轴为归一化强度。",
+              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3f 自左向右第 4 列，570 nm 与 Fig. 3 图注",
+              "note": "Olympus 10×、NA 0.3 采集物镜配 200 mm 筒镜。标尺 5 μm，归一化剖面横轴 −17 至 17 μm。与各自的 460 nm 参考面对应，未给跨镜组共用的绝对轴向位置。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -170529,7 +171138,13 @@
               "focal_plane_reference_wavelength_nm": 460,
               "relay_objective_magnification": 10,
               "relay_objective_na": 0.3,
-              "illumination_iris_um": 1500
+              "illumination_iris_um": 1500,
+              "scale_bar_um": 5,
+              "profile_axis_um": [
+                -17,
+                17
+              ],
+              "tube_lens_focal_length_mm": 200
             },
             "fwhm_um": {
               "value": null,
@@ -170538,6 +171153,20 @@
               "note": "图给归一化剖面，逐色 FWHM 与剖面物方像素标定待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 末段与主文 p.7805 右栏，Fig. 3f 第 4 列",
+              "note": "焦斑比较用直径 1.5 mm 虹膜限束。1.5 mm × 1000 = 1500 μm。与裸球面镜的物理直径分开。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170585,10 +171214,10 @@
             "psf_protocol": {
               "value": "取 460 nm 焦面，测其余波长 PSF",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3f 自左向右第 5 列，630 nm",
-              "note": "Olympus 10× NA 0.3，200 mm 筒镜。1.5 mm 虹膜限束，焦斑剖面横轴约 −17 至 17 μm，纵轴为归一化强度。",
+              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3f 自左向右第 5 列，630 nm 与 Fig. 3 图注",
+              "note": "Olympus 10×、NA 0.3 采集物镜配 200 mm 筒镜。标尺 5 μm，归一化剖面横轴 −17 至 17 μm。与各自的 460 nm 参考面对应，未给跨镜组共用的绝对轴向位置。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -170596,7 +171225,13 @@
               "focal_plane_reference_wavelength_nm": 460,
               "relay_objective_magnification": 10,
               "relay_objective_na": 0.3,
-              "illumination_iris_um": 1500
+              "illumination_iris_um": 1500,
+              "scale_bar_um": 5,
+              "profile_axis_um": [
+                -17,
+                17
+              ],
+              "tube_lens_focal_length_mm": 200
             },
             "fwhm_um": {
               "value": null,
@@ -170605,6 +171240,20 @@
               "note": "图给归一化剖面，逐色 FWHM 与剖面物方像素标定待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 末段与主文 p.7805 右栏，Fig. 3f 第 5 列",
+              "note": "焦斑比较用直径 1.5 mm 虹膜限束。1.5 mm × 1000 = 1500 μm。与裸球面镜的物理直径分开。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170652,10 +171301,10 @@
             "psf_protocol": {
               "value": "取 460 nm 焦面，测其余波长 PSF",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3f 自左向右第 6 列，700 nm",
-              "note": "Olympus 10× NA 0.3，200 mm 筒镜。1.5 mm 虹膜限束，焦斑剖面横轴约 −17 至 17 μm，纵轴为归一化强度。",
+              "location": "补件 pp3–4 Focal spot and imaging measurement；p8 Fig. S4a；主文 p7804 Fig. 3f 自左向右第 6 列，700 nm 与 Fig. 3 图注",
+              "note": "Olympus 10×、NA 0.3 采集物镜配 200 mm 筒镜。标尺 5 μm，归一化剖面横轴 −17 至 17 μm。与各自的 460 nm 参考面对应，未给跨镜组共用的绝对轴向位置。",
               "basis": "reported_configuration",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -170663,7 +171312,13 @@
               "focal_plane_reference_wavelength_nm": 460,
               "relay_objective_magnification": 10,
               "relay_objective_na": 0.3,
-              "illumination_iris_um": 1500
+              "illumination_iris_um": 1500,
+              "scale_bar_um": 5,
+              "profile_axis_um": [
+                -17,
+                17
+              ],
+              "tube_lens_focal_length_mm": 200
             },
             "fwhm_um": {
               "value": null,
@@ -170672,6 +171327,20 @@
               "note": "图给归一化剖面，逐色 FWHM 与剖面物方像素标定待补。",
               "basis": "unresolved",
               "checked_on": "2026-11-19"
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 末段与主文 p.7805 右栏，Fig. 3f 第 6 列",
+              "note": "焦斑比较用直径 1.5 mm 虹膜限束。1.5 mm × 1000 = 1500 μm。与裸球面镜的物理直径分开。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170758,6 +171427,28 @@
               "incident_beam_um": 1500,
               "test_polarizers": "crossed",
               "reference_polarizers": "parallel"
+            },
+            "illumination_bandwidth_nm": {
+              "value": 10,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.4 Focusing efficiency measurement 首句与主文 p.7804 Fig. 3a 图注",
+              "note": "NKT SuperK 和 Varia 可调激光的波长扫描带宽，未列谱宽判据。仅用于该测量。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "illuminated_aperture_diameter_um": {
+              "value": 1500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.4 聚焦效率方法，Fig. 3a 光束直径说明",
+              "note": "入射光束直径 1.5 mm，与校正片直径匹配。未提供收集焦区直径。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "original_value": 1.5,
+              "original_unit": "mm"
             }
           }
         },
@@ -170898,10 +171589,10 @@
             "illumination": {
               "value": "非相干光源、带通滤片、固定靶镜距",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 p4 成像段、S4b、S7；主文 p7805 Fig. 4a 第 1 行左列，458 nm；补件 p.12 Fig. S8，面板行标题与图注首句",
-              "note": "正文对焦写 460 nm，SI pp.4、12 写 458 nm；其余谱点保持固定。Fig. 4a 是同一混合镜，图像按照明色后期着色。S8 行标题写上排裸镜、下排加校正片，图注首句次序倒置；镜组归属以 Fig. 4a 与 S8 行标题交叉核对。",
+              "location": "主文 p.7805 Fig. 4a 第 1 行左列 与补件 p.12 Fig. S8b 下排第 1 列，458 nm，补件 pp.3–4、S4b、S7",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。S8 图注按 458 nm 对焦后固定相机面。主文对混合镜写 460 nm 对焦后固定靶镜距，未给轴向坐标。 Fig. 4a 的颜色经过后处理，不能据此独立测量通道响应。",
               "basis": "reported_configuration",
-              "checked_on": "2026-12-01",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -170915,11 +171606,41 @@
             "chromatic": {
               "value": "固定靶距的 USAF 图像",
               "source": "chen_metacorrector_pdf_2018",
-              "location": "主文 p7805 Fig. 4a 第 1 行左列，458 nm",
+              "location": "主文 p.7805 Fig. 4a 第 1 行左列 与图注，补件 p.12 Fig. S8b 下排第 1 列，458 nm",
               "note": "图注称 Group 7 第一条线宽 3.91 μm。此数为靶标几何，未逐点声明限分辨率或色差。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
-              "target_line_width_um": 3.91
+              "checked_on": "2026-12-13",
+              "target_line_width_um": 3.91,
+              "paired_control_id": "chen2018metacorrector_bare_imaging_458",
+              "lateral_shift_um": null
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 4a",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "imaging_capture_protocol": {
+              "value": "458 nm 固定相机面，正文另述 460 nm 固定靶距",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8b 下排第 1 列，458 nm 与图注，补件 p.4 成像段，主文 p.7805 Fig. 4a 第 1 行左列、p.7805 右栏末段",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。S8 图注按 458 nm 对焦后固定相机面。主文对混合镜写 460 nm 对焦后固定靶镜距，未给轴向坐标。 混合镜采用 UI-1540SE 彩色相机，图像按入射颜色后处理。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 15,
+              "detector": "IDS UI-1540SE",
+              "camera_plane_reference_nm": 458,
+              "object_distance_reference_nm": 460,
+              "refocus_between_colors": false,
+              "processing_stage": "color_adjusted",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -170982,10 +171703,10 @@
             "illumination": {
               "value": "非相干光源、带通滤片、固定靶镜距",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 p4 成像段、S4b、S7；主文 p7805 Fig. 4a 第 2 行左列，488 nm；补件 p.12 Fig. S8，面板行标题与图注首句",
-              "note": "正文对焦写 460 nm，SI pp.4、12 写 458 nm；其余谱点保持固定。Fig. 4a 是同一混合镜，图像按照明色后期着色。S8 行标题写上排裸镜、下排加校正片，图注首句次序倒置；镜组归属以 Fig. 4a 与 S8 行标题交叉核对。",
+              "location": "主文 p.7805 Fig. 4a 第 2 行左列 与补件 p.12 Fig. S8b 下排第 2 列，488 nm，补件 pp.3–4、S4b、S7",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。S8 图注按 458 nm 对焦后固定相机面。主文对混合镜写 460 nm 对焦后固定靶镜距，未给轴向坐标。 Fig. 4a 的颜色经过后处理，不能据此独立测量通道响应。",
               "basis": "reported_configuration",
-              "checked_on": "2026-12-01",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -170999,11 +171720,41 @@
             "chromatic": {
               "value": "固定靶距的 USAF 图像",
               "source": "chen_metacorrector_pdf_2018",
-              "location": "主文 p7805 Fig. 4a 第 2 行左列，488 nm",
+              "location": "主文 p.7805 Fig. 4a 第 2 行左列 与图注，补件 p.12 Fig. S8b 下排第 2 列，488 nm",
               "note": "图注称 Group 7 第一条线宽 3.91 μm。此数为靶标几何，未逐点声明限分辨率或色差。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
-              "target_line_width_um": 3.91
+              "checked_on": "2026-12-13",
+              "target_line_width_um": 3.91,
+              "paired_control_id": "chen2018metacorrector_bare_imaging_488",
+              "lateral_shift_um": null
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 4a",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "imaging_capture_protocol": {
+              "value": "458 nm 固定相机面，正文另述 460 nm 固定靶距",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8b 下排第 2 列，488 nm 与图注，补件 p.4 成像段，主文 p.7805 Fig. 4a 第 2 行左列、p.7805 右栏末段",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。S8 图注按 458 nm 对焦后固定相机面。主文对混合镜写 460 nm 对焦后固定靶镜距，未给轴向坐标。 混合镜采用 UI-1540SE 彩色相机，图像按入射颜色后处理。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 15,
+              "detector": "IDS UI-1540SE",
+              "camera_plane_reference_nm": 458,
+              "object_distance_reference_nm": 460,
+              "refocus_between_colors": false,
+              "processing_stage": "color_adjusted",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -171066,10 +171817,10 @@
             "illumination": {
               "value": "非相干光源、带通滤片、固定靶镜距",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 p4 成像段、S4b、S7；主文 p7805 Fig. 4a 第 3 行左列，530 nm；补件 p.12 Fig. S8，面板行标题与图注首句",
-              "note": "正文对焦写 460 nm，SI pp.4、12 写 458 nm；其余谱点保持固定。Fig. 4a 是同一混合镜，图像按照明色后期着色。S8 行标题写上排裸镜、下排加校正片，图注首句次序倒置；镜组归属以 Fig. 4a 与 S8 行标题交叉核对。",
+              "location": "主文 p.7805 Fig. 4a 第 3 行左列 与补件 p.12 Fig. S8b 下排第 3 列，530 nm，补件 pp.3–4、S4b、S7",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。S8 图注按 458 nm 对焦后固定相机面。主文对混合镜写 460 nm 对焦后固定靶镜距，未给轴向坐标。 Fig. 4a 的颜色经过后处理，不能据此独立测量通道响应。",
               "basis": "reported_configuration",
-              "checked_on": "2026-12-01",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -171083,11 +171834,41 @@
             "chromatic": {
               "value": "固定靶距的 USAF 图像",
               "source": "chen_metacorrector_pdf_2018",
-              "location": "主文 p7805 Fig. 4a 第 3 行左列，530 nm",
+              "location": "主文 p.7805 Fig. 4a 第 3 行左列 与图注，补件 p.12 Fig. S8b 下排第 3 列，530 nm",
               "note": "图注称 Group 7 第一条线宽 3.91 μm。此数为靶标几何，未逐点声明限分辨率或色差。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
-              "target_line_width_um": 3.91
+              "checked_on": "2026-12-13",
+              "target_line_width_um": 3.91,
+              "paired_control_id": "chen2018metacorrector_bare_imaging_530",
+              "lateral_shift_um": null
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 4a",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "imaging_capture_protocol": {
+              "value": "458 nm 固定相机面，正文另述 460 nm 固定靶距",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8b 下排第 3 列，530 nm 与图注，补件 p.4 成像段，主文 p.7805 Fig. 4a 第 3 行左列、p.7805 右栏末段",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。S8 图注按 458 nm 对焦后固定相机面。主文对混合镜写 460 nm 对焦后固定靶镜距，未给轴向坐标。 混合镜采用 UI-1540SE 彩色相机，图像按入射颜色后处理。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 15,
+              "detector": "IDS UI-1540SE",
+              "camera_plane_reference_nm": 458,
+              "object_distance_reference_nm": 460,
+              "refocus_between_colors": false,
+              "processing_stage": "color_adjusted",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -171150,10 +171931,10 @@
             "illumination": {
               "value": "非相干光源、带通滤片、固定靶镜距",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 p4 成像段、S4b、S7；主文 p7805 Fig. 4a 第 1 行右列，580 nm；补件 p.12 Fig. S8，面板行标题与图注首句",
-              "note": "正文对焦写 460 nm，SI pp.4、12 写 458 nm；其余谱点保持固定。Fig. 4a 是同一混合镜，图像按照明色后期着色。S8 行标题写上排裸镜、下排加校正片，图注首句次序倒置；镜组归属以 Fig. 4a 与 S8 行标题交叉核对。",
+              "location": "主文 p.7805 Fig. 4a 第 1 行右列 与补件 p.12 Fig. S8b 下排第 4 列，580 nm，补件 pp.3–4、S4b、S7",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。S8 图注按 458 nm 对焦后固定相机面。主文对混合镜写 460 nm 对焦后固定靶镜距，未给轴向坐标。 Fig. 4a 的颜色经过后处理，不能据此独立测量通道响应。",
               "basis": "reported_configuration",
-              "checked_on": "2026-12-01",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -171167,11 +171948,41 @@
             "chromatic": {
               "value": "固定靶距的 USAF 图像",
               "source": "chen_metacorrector_pdf_2018",
-              "location": "主文 p7805 Fig. 4a 第 1 行右列，580 nm",
+              "location": "主文 p.7805 Fig. 4a 第 1 行右列 与图注，补件 p.12 Fig. S8b 下排第 4 列，580 nm",
               "note": "图注称 Group 7 第一条线宽 3.91 μm。此数为靶标几何，未逐点声明限分辨率或色差。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
-              "target_line_width_um": 3.91
+              "checked_on": "2026-12-13",
+              "target_line_width_um": 3.91,
+              "paired_control_id": "chen2018metacorrector_bare_imaging_580",
+              "lateral_shift_um": null
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 4a",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "imaging_capture_protocol": {
+              "value": "458 nm 固定相机面，正文另述 460 nm 固定靶距",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8b 下排第 4 列，580 nm 与图注，补件 p.4 成像段，主文 p.7805 Fig. 4a 第 1 行右列、p.7805 右栏末段",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。S8 图注按 458 nm 对焦后固定相机面。主文对混合镜写 460 nm 对焦后固定靶镜距，未给轴向坐标。 混合镜采用 UI-1540SE 彩色相机，图像按入射颜色后处理。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 15,
+              "detector": "IDS UI-1540SE",
+              "camera_plane_reference_nm": 458,
+              "object_distance_reference_nm": 460,
+              "refocus_between_colors": false,
+              "processing_stage": "color_adjusted",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -171234,10 +172045,10 @@
             "illumination": {
               "value": "非相干光源、带通滤片、固定靶镜距",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 p4 成像段、S4b、S7；主文 p7805 Fig. 4a 第 2 行右列，620 nm；补件 p.12 Fig. S8，面板行标题与图注首句",
-              "note": "正文对焦写 460 nm，SI pp.4、12 写 458 nm；其余谱点保持固定。Fig. 4a 是同一混合镜，图像按照明色后期着色。S8 行标题写上排裸镜、下排加校正片，图注首句次序倒置；镜组归属以 Fig. 4a 与 S8 行标题交叉核对。",
+              "location": "主文 p.7805 Fig. 4a 第 2 行右列 与补件 p.12 Fig. S8b 下排第 5 列，620 nm，补件 pp.3–4、S4b、S7",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。S8 图注按 458 nm 对焦后固定相机面。主文对混合镜写 460 nm 对焦后固定靶镜距，未给轴向坐标。 Fig. 4a 的颜色经过后处理，不能据此独立测量通道响应。",
               "basis": "reported_configuration",
-              "checked_on": "2026-12-01",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -171251,11 +172062,41 @@
             "chromatic": {
               "value": "固定靶距的 USAF 图像",
               "source": "chen_metacorrector_pdf_2018",
-              "location": "主文 p7805 Fig. 4a 第 2 行右列，620 nm",
+              "location": "主文 p.7805 Fig. 4a 第 2 行右列 与图注，补件 p.12 Fig. S8b 下排第 5 列，620 nm",
               "note": "图注称 Group 7 第一条线宽 3.91 μm。此数为靶标几何，未逐点声明限分辨率或色差。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
-              "target_line_width_um": 3.91
+              "checked_on": "2026-12-13",
+              "target_line_width_um": 3.91,
+              "paired_control_id": "chen2018metacorrector_bare_imaging_620",
+              "lateral_shift_um": null
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 4a",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "imaging_capture_protocol": {
+              "value": "458 nm 固定相机面，正文另述 460 nm 固定靶距",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8b 下排第 5 列，620 nm 与图注，补件 p.4 成像段，主文 p.7805 Fig. 4a 第 2 行右列、p.7805 右栏末段",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。S8 图注按 458 nm 对焦后固定相机面。主文对混合镜写 460 nm 对焦后固定靶镜距，未给轴向坐标。 混合镜采用 UI-1540SE 彩色相机，图像按入射颜色后处理。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 15,
+              "detector": "IDS UI-1540SE",
+              "camera_plane_reference_nm": 458,
+              "object_distance_reference_nm": 460,
+              "refocus_between_colors": false,
+              "processing_stage": "color_adjusted",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -171318,10 +172159,10 @@
             "illumination": {
               "value": "非相干光源、带通滤片、固定靶镜距",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 p4 成像段、S4b、S7；主文 p7805 Fig. 4a 第 3 行右列，660 nm；补件 p.12 Fig. S8，面板行标题与图注首句",
-              "note": "正文对焦写 460 nm，SI pp.4、12 写 458 nm；其余谱点保持固定。Fig. 4a 是同一混合镜，图像按照明色后期着色。S8 行标题写上排裸镜、下排加校正片，图注首句次序倒置；镜组归属以 Fig. 4a 与 S8 行标题交叉核对。",
+              "location": "主文 p.7805 Fig. 4a 第 3 行右列 与补件 p.12 Fig. S8b 下排第 6 列，660 nm，补件 pp.3–4、S4b、S7",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。S8 图注按 458 nm 对焦后固定相机面。主文对混合镜写 460 nm 对焦后固定靶镜距，未给轴向坐标。 Fig. 4a 的颜色经过后处理，不能据此独立测量通道响应。",
               "basis": "reported_configuration",
-              "checked_on": "2026-12-01",
+              "checked_on": "2026-12-13",
               "sourceIds": [
                 "chen_metacorrector_si_2018",
                 "chen_metacorrector_pdf_2018"
@@ -171335,11 +172176,41 @@
             "chromatic": {
               "value": "固定靶距的 USAF 图像",
               "source": "chen_metacorrector_pdf_2018",
-              "location": "主文 p7805 Fig. 4a 第 3 行右列，660 nm",
+              "location": "主文 p.7805 Fig. 4a 第 3 行右列 与图注，补件 p.12 Fig. S8b 下排第 6 列，660 nm",
               "note": "图注称 Group 7 第一条线宽 3.91 μm。此数为靶标几何，未逐点声明限分辨率或色差。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
-              "target_line_width_um": 3.91
+              "checked_on": "2026-12-13",
+              "target_line_width_um": 3.91,
+              "paired_control_id": "chen2018metacorrector_bare_imaging_660",
+              "lateral_shift_um": null
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 4a",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "imaging_capture_protocol": {
+              "value": "458 nm 固定相机面，正文另述 460 nm 固定靶距",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8b 下排第 6 列，660 nm 与图注，补件 p.4 成像段，主文 p.7805 Fig. 4a 第 3 行右列、p.7805 右栏末段",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。S8 图注按 458 nm 对焦后固定相机面。主文对混合镜写 460 nm 对焦后固定靶镜距，未给轴向坐标。 混合镜采用 UI-1540SE 彩色相机，图像按入射颜色后处理。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 15,
+              "detector": "IDS UI-1540SE",
+              "camera_plane_reference_nm": 458,
+              "object_distance_reference_nm": 460,
+              "refocus_between_colors": false,
+              "processing_stage": "color_adjusted",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -171407,17 +172278,44 @@
             "chromatic": {
               "value": "白光实拍中校正后仍有轻微横向色移",
               "source": "chen_metacorrector_si_2018",
-              "location": "补件 p.13 Fig. S9a、b 图像和图注末三句",
-              "note": "光轴中心约在第 7 组首个图案。作者将剩余色移归因于残余色差与其他离轴像差共同作用。25 μm 为未裁图的标尺；定量场角、RGB 通道位置及相对位移待补。",
+              "location": "补件 p.13 Fig. S9a 与图注，主文 pp.7805–7806 Fig. 4b 与白光段",
+              "note": "白光大视场原图。光轴中心约在第 7 组首个图案。校正后仍有轻微横向色移，作者提及残余色差及其他离轴像差。 缺通道配对、视场角和横向位移数表。",
               "basis": "measured",
-              "checked_on": "2026-12-01",
+              "checked_on": "2026-12-13",
               "sourceIds": [
-                "chen_metacorrector_pdf_2018",
-                "chen_metacorrector_si_2018"
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
               ],
               "scale_bar_um": 25,
               "lateral_shift_um": null,
-              "field_angle_deg": null
+              "field_angle_deg": null,
+              "field_point_deg": null,
+              "color_channel_pair": null
+            },
+            "polarization": {
+              "value": "交叉线偏振器抑制背景",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.3 Focal spot and imaging measurement，Fig. 4b",
+              "note": "作者明确列出 Fig. 3c、3e、4a、4b。未逐幅指定各偏振器的绝对角度。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "polarizer_axes": "crossed"
+            },
+            "imaging_capture_protocol": {
+              "value": "白光彩色相机原图，S9 为未裁画面",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.4 与 p.13 Fig. S9a，主文 p.7805 Fig. 4 图注",
+              "note": "Fig. 4b、c 为彩色相机直出。未给独立的各通道像面、曝光或像素阵列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 25,
+              "detector": "IDS UI-1540SE",
+              "processing_stage": "captured",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
             }
           }
         },
@@ -171456,15 +172354,503 @@
             },
             "chromatic": {
               "value": "白光 USAF 对照",
-              "source": "chen_metacorrector_pdf_2018",
-              "location": "主文 pp7805–7806 Fig. 4c；补件 S9",
-              "note": "定性展示白光边缘和模糊。缺定量横向通道坐标、MTF 与场角。",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.13 Fig. S9b 与图注，主文 pp.7805–7806 Fig. 4c 与白光段",
+              "note": "白光大视场原图。光轴中心约在第 7 组首个图案。裸镜可见模糊和朝不同方向散开的彩边。 缺通道配对、视场角和横向位移数表。",
               "basis": "measured",
-              "checked_on": "2026-11-19",
+              "checked_on": "2026-12-13",
               "sourceIds": [
-                "chen_metacorrector_pdf_2018",
-                "chen_metacorrector_si_2018"
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ],
+              "scale_bar_um": 25,
+              "lateral_shift_um": null,
+              "field_point_deg": null,
+              "color_channel_pair": null
+            },
+            "imaging_capture_protocol": {
+              "value": "白光彩色相机原图，S9 为未裁画面",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.4 与 p.13 Fig. S9b，主文 p.7805 Fig. 4 图注",
+              "note": "Fig. 4b、c 为彩色相机直出。未给独立的各通道像面、曝光或像素阵列。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 25,
+              "detector": "IDS UI-1540SE",
+              "processing_stage": "captured",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
               ]
+            }
+          }
+        },
+        {
+          "id": "chen2018metacorrector_bare_imaging_458",
+          "comparison_exclusion": "裸球面参考及未加校正片的 Zeiss 光学模型。",
+          "study_id": "chen2018metacorrector",
+          "specimen_id": "bare",
+          "model": "Chen 2018 · 裸球面镜对照 · 458 nm · USAF 实拍",
+          "variant": "球面折射镜实测对照",
+          "module": "",
+          "visible_light_use": true,
+          "evidence_type": "study",
+          "measurement_scope": "S8 上排对应同一裸镜。只供与下排混合镜配对，不计为独立消色差器件。",
+          "values": {
+            "material": {
+              "value": "LA4249 球面平凸熔融石英镜",
+              "source": "chen_metacorrector_pdf_2018",
+              "location": "主文 p7802 Fig. 1a；pp7804–7805 Fig. 3d/f",
+              "note": "同一折射镜，移除超表面校正片。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "wavelength_nm": {
+              "value": 458,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 1 列，458 nm",
+              "note": "按该列带通滤片中心波长记录。滤片带宽未给。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "非相干照明，带通滤片",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 1 列，458 nm 与 S8 图注",
+              "note": "USAF 靶标。滤片中心和照明带宽分列，不能套用效率激光的 10 nm 带宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "imaging_capture_protocol": {
+              "value": "458 nm 固定相机面，裸镜后焦面虹膜 1.5 mm",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 1 列，458 nm 与图注，主文 p.7806 左栏首段",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。 原文给裸镜直径约 5.5 mm，虹膜用来限制通光。未单列上排的绝对像距、曝光和偏振设置。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 15,
+              "camera_plane_reference_nm": 458,
+              "refocus_between_colors": false,
+              "iris_diameter_um": 1500,
+              "iris_position": "back_focal_plane",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "diameter_um": {
+              "value": 5500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8 图注，裸球面镜直径说明",
+              "note": "物理直径约 5.5 mm，乘 1000 换算为 μm。后焦面虹膜另为 1.5 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "approximate": true,
+              "display": "约 5500 μm",
+              "original_value": 5.5,
+              "original_unit": "mm"
+            },
+            "chromatic": {
+              "value": "裸镜固定面标靶",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 1 列，458 nm 及 S8 图注",
+              "note": "作者的明显模糊描述限定在大于 530 nm，未对本列单独给定可辨阈值。 无逐色像移或定量对比度。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "paired_hybrid_id": "chen2018metacorrector_hybrid_imaging_458",
+              "lateral_shift_um": null
+            }
+          }
+        },
+        {
+          "id": "chen2018metacorrector_bare_imaging_488",
+          "comparison_exclusion": "裸球面参考及未加校正片的 Zeiss 光学模型。",
+          "study_id": "chen2018metacorrector",
+          "specimen_id": "bare",
+          "model": "Chen 2018 · 裸球面镜对照 · 488 nm · USAF 实拍",
+          "variant": "球面折射镜实测对照",
+          "module": "",
+          "visible_light_use": true,
+          "evidence_type": "study",
+          "measurement_scope": "S8 上排对应同一裸镜。只供与下排混合镜配对，不计为独立消色差器件。",
+          "values": {
+            "material": {
+              "value": "LA4249 球面平凸熔融石英镜",
+              "source": "chen_metacorrector_pdf_2018",
+              "location": "主文 p7802 Fig. 1a；pp7804–7805 Fig. 3d/f",
+              "note": "同一折射镜，移除超表面校正片。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "wavelength_nm": {
+              "value": 488,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 2 列，488 nm",
+              "note": "按该列带通滤片中心波长记录。滤片带宽未给。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "非相干照明，带通滤片",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 2 列，488 nm 与 S8 图注",
+              "note": "USAF 靶标。滤片中心和照明带宽分列，不能套用效率激光的 10 nm 带宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "imaging_capture_protocol": {
+              "value": "458 nm 固定相机面，裸镜后焦面虹膜 1.5 mm",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 2 列，488 nm 与图注，主文 p.7806 左栏首段",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。 原文给裸镜直径约 5.5 mm，虹膜用来限制通光。未单列上排的绝对像距、曝光和偏振设置。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 15,
+              "camera_plane_reference_nm": 458,
+              "refocus_between_colors": false,
+              "iris_diameter_um": 1500,
+              "iris_position": "back_focal_plane",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "diameter_um": {
+              "value": 5500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8 图注，裸球面镜直径说明",
+              "note": "物理直径约 5.5 mm，乘 1000 换算为 μm。后焦面虹膜另为 1.5 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "approximate": true,
+              "display": "约 5500 μm",
+              "original_value": 5.5,
+              "original_unit": "mm"
+            },
+            "chromatic": {
+              "value": "裸镜固定面标靶",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 2 列，488 nm 及 S8 图注",
+              "note": "作者的明显模糊描述限定在大于 530 nm，未对本列单独给定可辨阈值。 无逐色像移或定量对比度。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "paired_hybrid_id": "chen2018metacorrector_hybrid_imaging_488",
+              "lateral_shift_um": null
+            }
+          }
+        },
+        {
+          "id": "chen2018metacorrector_bare_imaging_530",
+          "comparison_exclusion": "裸球面参考及未加校正片的 Zeiss 光学模型。",
+          "study_id": "chen2018metacorrector",
+          "specimen_id": "bare",
+          "model": "Chen 2018 · 裸球面镜对照 · 530 nm · USAF 实拍",
+          "variant": "球面折射镜实测对照",
+          "module": "",
+          "visible_light_use": true,
+          "evidence_type": "study",
+          "measurement_scope": "S8 上排对应同一裸镜。只供与下排混合镜配对，不计为独立消色差器件。",
+          "values": {
+            "material": {
+              "value": "LA4249 球面平凸熔融石英镜",
+              "source": "chen_metacorrector_pdf_2018",
+              "location": "主文 p7802 Fig. 1a；pp7804–7805 Fig. 3d/f",
+              "note": "同一折射镜，移除超表面校正片。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "wavelength_nm": {
+              "value": 530,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 3 列，530 nm",
+              "note": "按该列带通滤片中心波长记录。滤片带宽未给。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "非相干照明，带通滤片",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 3 列，530 nm 与 S8 图注",
+              "note": "USAF 靶标。滤片中心和照明带宽分列，不能套用效率激光的 10 nm 带宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "imaging_capture_protocol": {
+              "value": "458 nm 固定相机面，裸镜后焦面虹膜 1.5 mm",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 3 列，530 nm 与图注，主文 p.7806 左栏首段",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。 原文给裸镜直径约 5.5 mm，虹膜用来限制通光。未单列上排的绝对像距、曝光和偏振设置。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 15,
+              "camera_plane_reference_nm": 458,
+              "refocus_between_colors": false,
+              "iris_diameter_um": 1500,
+              "iris_position": "back_focal_plane",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "diameter_um": {
+              "value": 5500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8 图注，裸球面镜直径说明",
+              "note": "物理直径约 5.5 mm，乘 1000 换算为 μm。后焦面虹膜另为 1.5 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "approximate": true,
+              "display": "约 5500 μm",
+              "original_value": 5.5,
+              "original_unit": "mm"
+            },
+            "chromatic": {
+              "value": "裸镜固定面标靶",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 3 列，530 nm 及 S8 图注",
+              "note": "作者的明显模糊描述限定在大于 530 nm，未对本列单独给定可辨阈值。 无逐色像移或定量对比度。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "paired_hybrid_id": "chen2018metacorrector_hybrid_imaging_530",
+              "lateral_shift_um": null
+            }
+          }
+        },
+        {
+          "id": "chen2018metacorrector_bare_imaging_580",
+          "comparison_exclusion": "裸球面参考及未加校正片的 Zeiss 光学模型。",
+          "study_id": "chen2018metacorrector",
+          "specimen_id": "bare",
+          "model": "Chen 2018 · 裸球面镜对照 · 580 nm · USAF 实拍",
+          "variant": "球面折射镜实测对照",
+          "module": "",
+          "visible_light_use": true,
+          "evidence_type": "study",
+          "measurement_scope": "S8 上排对应同一裸镜。只供与下排混合镜配对，不计为独立消色差器件。",
+          "values": {
+            "material": {
+              "value": "LA4249 球面平凸熔融石英镜",
+              "source": "chen_metacorrector_pdf_2018",
+              "location": "主文 p7802 Fig. 1a；pp7804–7805 Fig. 3d/f",
+              "note": "同一折射镜，移除超表面校正片。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "wavelength_nm": {
+              "value": 580,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 4 列，580 nm",
+              "note": "按该列带通滤片中心波长记录。滤片带宽未给。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "非相干照明，带通滤片",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 4 列，580 nm 与 S8 图注",
+              "note": "USAF 靶标。滤片中心和照明带宽分列，不能套用效率激光的 10 nm 带宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "imaging_capture_protocol": {
+              "value": "458 nm 固定相机面，裸镜后焦面虹膜 1.5 mm",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 4 列，580 nm 与图注，主文 p.7806 左栏首段",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。 原文给裸镜直径约 5.5 mm，虹膜用来限制通光。未单列上排的绝对像距、曝光和偏振设置。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 15,
+              "camera_plane_reference_nm": 458,
+              "refocus_between_colors": false,
+              "iris_diameter_um": 1500,
+              "iris_position": "back_focal_plane",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "diameter_um": {
+              "value": 5500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8 图注，裸球面镜直径说明",
+              "note": "物理直径约 5.5 mm，乘 1000 换算为 μm。后焦面虹膜另为 1.5 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "approximate": true,
+              "display": "约 5500 μm",
+              "original_value": 5.5,
+              "original_unit": "mm"
+            },
+            "chromatic": {
+              "value": "裸镜固定面标靶，作者报告明显模糊",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 4 列，580 nm 及 S8 图注",
+              "note": "作者明确指出，裸镜在大于 530 nm 时可见明显模糊。 无逐色像移或定量对比度。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "paired_hybrid_id": "chen2018metacorrector_hybrid_imaging_580",
+              "lateral_shift_um": null
+            }
+          }
+        },
+        {
+          "id": "chen2018metacorrector_bare_imaging_620",
+          "comparison_exclusion": "裸球面参考及未加校正片的 Zeiss 光学模型。",
+          "study_id": "chen2018metacorrector",
+          "specimen_id": "bare",
+          "model": "Chen 2018 · 裸球面镜对照 · 620 nm · USAF 实拍",
+          "variant": "球面折射镜实测对照",
+          "module": "",
+          "visible_light_use": true,
+          "evidence_type": "study",
+          "measurement_scope": "S8 上排对应同一裸镜。只供与下排混合镜配对，不计为独立消色差器件。",
+          "values": {
+            "material": {
+              "value": "LA4249 球面平凸熔融石英镜",
+              "source": "chen_metacorrector_pdf_2018",
+              "location": "主文 p7802 Fig. 1a；pp7804–7805 Fig. 3d/f",
+              "note": "同一折射镜，移除超表面校正片。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "wavelength_nm": {
+              "value": 620,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 5 列，620 nm",
+              "note": "按该列带通滤片中心波长记录。滤片带宽未给。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "非相干照明，带通滤片",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 5 列，620 nm 与 S8 图注",
+              "note": "USAF 靶标。滤片中心和照明带宽分列，不能套用效率激光的 10 nm 带宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "imaging_capture_protocol": {
+              "value": "458 nm 固定相机面，裸镜后焦面虹膜 1.5 mm",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 5 列，620 nm 与图注，主文 p.7806 左栏首段",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。 原文给裸镜直径约 5.5 mm，虹膜用来限制通光。未单列上排的绝对像距、曝光和偏振设置。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 15,
+              "camera_plane_reference_nm": 458,
+              "refocus_between_colors": false,
+              "iris_diameter_um": 1500,
+              "iris_position": "back_focal_plane",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "diameter_um": {
+              "value": 5500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8 图注，裸球面镜直径说明",
+              "note": "物理直径约 5.5 mm，乘 1000 换算为 μm。后焦面虹膜另为 1.5 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "approximate": true,
+              "display": "约 5500 μm",
+              "original_value": 5.5,
+              "original_unit": "mm"
+            },
+            "chromatic": {
+              "value": "裸镜固定面标靶，作者报告明显模糊",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 5 列，620 nm 及 S8 图注",
+              "note": "作者明确指出，裸镜在大于 530 nm 时可见明显模糊。 无逐色像移或定量对比度。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "paired_hybrid_id": "chen2018metacorrector_hybrid_imaging_620",
+              "lateral_shift_um": null
+            }
+          }
+        },
+        {
+          "id": "chen2018metacorrector_bare_imaging_660",
+          "comparison_exclusion": "裸球面参考及未加校正片的 Zeiss 光学模型。",
+          "study_id": "chen2018metacorrector",
+          "specimen_id": "bare",
+          "model": "Chen 2018 · 裸球面镜对照 · 660 nm · USAF 实拍",
+          "variant": "球面折射镜实测对照",
+          "module": "",
+          "visible_light_use": true,
+          "evidence_type": "study",
+          "measurement_scope": "S8 上排对应同一裸镜。只供与下排混合镜配对，不计为独立消色差器件。",
+          "values": {
+            "material": {
+              "value": "LA4249 球面平凸熔融石英镜",
+              "source": "chen_metacorrector_pdf_2018",
+              "location": "主文 p7802 Fig. 1a；pp7804–7805 Fig. 3d/f",
+              "note": "同一折射镜，移除超表面校正片。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-11-19"
+            },
+            "wavelength_nm": {
+              "value": 660,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 6 列，660 nm",
+              "note": "按该列带通滤片中心波长记录。滤片带宽未给。",
+              "basis": "measured",
+              "checked_on": "2026-12-13"
+            },
+            "illumination": {
+              "value": "非相干照明，带通滤片",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 6 列，660 nm 与 S8 图注",
+              "note": "USAF 靶标。滤片中心和照明带宽分列，不能套用效率激光的 10 nm 带宽。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13"
+            },
+            "imaging_capture_protocol": {
+              "value": "458 nm 固定相机面，裸镜后焦面虹膜 1.5 mm",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 6 列，660 nm 与图注，主文 p.7806 左栏首段",
+              "note": "S8 行标题和主文 Fig. 4a 对照确认上排裸镜、下排混合镜。S8 图注首句的次序写反。 原文给裸镜直径约 5.5 mm，虹膜用来限制通光。未单列上排的绝对像距、曝光和偏振设置。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "target": "USAF 1951",
+              "scale_bar_um": 15,
+              "camera_plane_reference_nm": 458,
+              "refocus_between_colors": false,
+              "iris_diameter_um": 1500,
+              "iris_position": "back_focal_plane",
+              "sourceIds": [
+                "chen_metacorrector_si_2018",
+                "chen_metacorrector_pdf_2018"
+              ]
+            },
+            "diameter_um": {
+              "value": 5500,
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8 图注，裸球面镜直径说明",
+              "note": "物理直径约 5.5 mm，乘 1000 换算为 μm。后焦面虹膜另为 1.5 mm。",
+              "basis": "reported_configuration",
+              "checked_on": "2026-12-13",
+              "approximate": true,
+              "display": "约 5500 μm",
+              "original_value": 5.5,
+              "original_unit": "mm"
+            },
+            "chromatic": {
+              "value": "裸镜固定面标靶，作者报告明显模糊",
+              "source": "chen_metacorrector_si_2018",
+              "location": "补件 p.12 Fig. S8a 上排第 6 列，660 nm 及 S8 图注",
+              "note": "作者明确指出，裸镜在大于 530 nm 时可见明显模糊。 无逐色像移或定量对比度。",
+              "basis": "measured",
+              "checked_on": "2026-12-13",
+              "paired_hybrid_id": "chen2018metacorrector_hybrid_imaging_660",
+              "lateral_shift_um": null
             }
           }
         },
