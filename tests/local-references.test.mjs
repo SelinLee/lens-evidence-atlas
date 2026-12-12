@@ -10,9 +10,9 @@ const added=lens.rows.filter(r=>studies.includes(r.study_id));
 const get=id=>lens.rows.find(r=>r.id===id).values;
 
 test('four supplied studies are deduplicated across versions, supplements and spectral rows',()=>{
- assert.equal(added.length,129);assert.equal(new Set(added.map(r=>r.study_id)).size,4);
+ assert.equal(added.length,134);assert.equal(new Set(added.map(r=>r.study_id)).size,4);
  assert.equal(new Set(added.map(r=>r.study_id+'/'+r.specimen_id)).size,27);
- assert.equal(lens.rows.length,2382);assert.equal(new Set(lens.rows.map(r=>r.study_id)).size,110);
+ assert.equal(lens.rows.length,2387);assert.equal(new Set(lens.rows.map(r=>r.study_id)).size,110);
  assert.ok(!added.some(r=>/arxiv|proxy/i.test(r.study_id)));
  assert.equal(data.sources.length,659);assert.ok(data.sources.filter(s=>/balli_|lin_spdc|chang_dispersion|choi_rgb/.test(s.id)&&!s.id.includes('_cloud')).every(s=>s.checked_on>=(s.id.startsWith('balli_haml_')?'2026-11-19':'2026-11-14')&&s.scope));
 });
@@ -162,7 +162,7 @@ test('Choi plots the author-reported red error relative to design and the separa
 });
 
 test('Choi USAF line widths track three actual wavelengths and the separate finite-conjugate bench',()=>{
- const rows=lens.rows.filter(row=>row.study_id==='choi2025'&&row.specimen_id==='rgb_usaf_relay');
+ const rows=lens.rows.filter(row=>row.study_id==='choi2025'&&row.specimen_id==='rgb_usaf_relay'&&row.values.resolved_test_line_width_um.target_group===6);
  assert.deepEqual(rows.map(row=>row.values.wavelength_nm.value),[450,532,635]);
  for(const [i,row] of rows.entries()){
   const v=row.values,w=v.resolved_test_line_width_um;
@@ -171,6 +171,12 @@ test('Choi USAF line widths track three actual wavelengths and the separate fini
   assert.equal(v.diameter_um.value,10000);
   assert.equal(v.na.value,.7);
   assert.equal(v.illumination.input_objective_na,.30);
+  const abbe=v.input_objective_abbe_um;
+  assert.equal(abbe.basis,'model');
+  assert.equal(abbe.calculation_origin,'authors');
+  assert.equal(abbe.value,[.75,.8867,1.0583][i]);
+  assert.equal(abbe.value,Number((v.wavelength_nm.value/2000/v.illumination.input_objective_na).toFixed(4)));
+  assert.equal(abbe.source,'choi_rgb_ned_si_2025');
   assert.equal(v.illumination.target_scale_divisor,6.4);
   assert.equal(w.value,[.8625,.96875,1.0875][i]);
   assert.equal(w.basis,'derived_from_measurement');
@@ -186,7 +192,7 @@ test('Choi USAF line widths track three actual wavelengths and the separate fini
   assert.equal(v.fwhm_um,undefined);
  }
  const workspace=createWorkspace(load(),data);
- const seen=workspace.domains.find(domain=>domain.id==='metalens').rows.filter(row=>row.specimen_id==='rgb_usaf_relay');
+ const seen=workspace.domains.find(domain=>domain.id==='metalens').rows.filter(row=>row.specimen_id==='rgb_usaf_relay'&&row.values.resolved_test_line_width_um.target_group===6);
  assert.deepEqual(axisPoints(seen,'wavelength_nm','resolved_test_line_width_um').map(({x,y})=>[x,y]),[[450,.8625],[532,.96875],[635,1.0875]]);
  const relay=get('choi2025_rgb_450').psf_protocol;
  assert.equal(relay.relay_objective_na,.8);
@@ -218,4 +224,53 @@ test('new measurements and their original references use the existing shared sca
  assert.equal(axisPoints(domain.rows,'na','efficiency_band_mean_pct').length,17);
  for(const r of domain.rows)for(const v of Object.values(r.values))for(const s of valueSources(v))assert.ok(workspace.sources.has(s));
  assert.equal(data.domains.phone.rows.length,37);assert.equal(data.domains.xr.rows.filter(r=>r.evidence_type!=='study').length,8);
+});
+
+test('Choi Fig. 3e separates five target captures from Fig. S10 and the display wavelengths',()=>{
+ const rows=lens.rows.filter(r=>r.id.startsWith('choi2025_usaf_g4_'));
+ assert.equal(rows.length,5);
+ for(const [i,r] of rows.entries()){
+  const v=r.values, width=v.resolved_test_line_width_um;
+  assert.equal(r.specimen_id,'rgb_usaf_relay');
+  assert.equal(r.study_id,'choi2025');
+  assert.equal(r.achromatic_type,'discrete');
+  assert.equal(r.visible_light_use,true);
+  assert.deepEqual(v.illumination.sample_wavelengths_nm,[[450],[532],[635],[450,635],[450,532,635]][i]);
+  assert.deepEqual(v.illumination.target_elements,[5,6]);
+  assert.equal(v.illumination.target_group,4);
+  assert.equal(v.illumination.refocus_between_colors,null);
+  assert.equal(v.chromatic.reference_plane_um,null);
+  assert.equal(v.mtf_curve.value,null);
+  assert.equal(v.measured_focal_um,undefined);
+  assert.equal(v.fwhm_um,undefined);
+  if(i<3){
+   assert.equal(v.wavelength_nm.value,[450,532,635][i]);
+   assert.equal(width.value,Number((500/28.50/v.illumination.target_scale_divisor).toFixed(2)));
+   assert.equal(width.report_scope,'shared_rgb_statement');
+   assert.equal(width.resolution_limit,false);
+   assert.equal(width.target_element_origin,'atlas');
+   assert.ok(width.sourceIds.includes('choi_rgb_ned_fig3_2025'));
+  }else{
+   assert.equal(width.value,null);
+   assert.equal(width.basis,'unresolved');
+   assert.equal(v.wavelength_nm,undefined);
+  }
+ }
+ assert.match(rows[3].values.chromatic.value,/红蓝/);
+ assert.match(rows[4].values.chromatic.value,/彗差/);
+ assert.deepEqual(axisPoints(rows,'wavelength_nm','resolved_test_line_width_um').map(({x,y})=>[x,y]),
+   [[450,2.74],[532,2.74],[635,2.74]]);
+});
+
+test('Abbe references use the projection objective and cannot become experimental lens resolutions',()=>{
+ for (const mutate of [
+   v=>{v.input_objective_abbe_um.input_objective_na=v.na.value;},
+   v=>{v.input_objective_abbe_um.basis='measured';},
+   v=>{v.input_objective_abbe_um.wavelength_nm=635;},
+   v=>{delete v.illumination.input_objective;}
+ ]){
+  const copy=structuredClone(data);
+  mutate(copy.domains.metalens.rows.find(r=>r.id==='choi2025_rgb_usaf_450').values);
+  assert.throws(()=>validateDevices(copy),/input objective Abbe context/);
+ }
 });

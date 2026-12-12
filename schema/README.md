@@ -213,3 +213,7 @@ XR 域可使用 `wavelength_nm`、`diameter_um`、`design_focal_um`、`na`、`fw
 模拟焦面横向位置使用 `simulated_focal_x_um`，以 μm 为单位保留有符号的 x 坐标、原点、观察面、模拟入射角和模型系列。`simulated_lateral_color_offset_um` 是同一器件、场点、模型系列和焦面中两个颜色的坐标差。保存参考谱点记录、参考波长及减法方向；原始横向位置和由其计算的色差分别可追溯。只有不同颜色分别调焦的结果时，固定面横向色差留空。
 
 同一论文在不同应用中使用不同配置时，可在该 `needs[]` 条目指定同篇的 `record` 和 `metrics`。选择该用途后展示该配置及其实际读数；论文总览继续以文献级代表配置为主，并提供指向用途配置的链接。
+
+`input_objective_abbe_um` 记录前置标靶投影物镜的理论分辨距离 λ/(2 NA)。须保留照明波长、输入物镜型号、物镜 NA 和计算者。波长用 nm 时除以 1000 得到 μm。该值用 `basis: model`，与接收端超透镜的设计 NA、焦斑宽度及实拍标靶的可辨线宽分列。
+
+同一台架不同靶组的实拍按光源和靶组展开。作者合述的 RGB 可辨线宽用 `report_scope: shared_rgb_statement` 标明，`resolution_limit: false` 表示只验证了所给尺寸。组元按标尺和线宽推定时用 `target_element_origin: atlas` 并注明换算依据。混色实拍保留 `illumination.sample_wavelengths_nm`，没有独立判读时可辨线宽保持空值。
