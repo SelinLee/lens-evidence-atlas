@@ -86,3 +86,36 @@ QUALITY-001e已接着核查[Lin正式主文](https://www.nature.com/articles/s41
 | [主文 PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/PMC11544246.1.pdf)、[补件 PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM1_ESM.pdf)、[审稿 PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM2_ESM.pdf) | 当日重取的 SHA-256 依次为 `d0e68a3ab84bb6c78cf843981f2980b0be952916c16478e845d71a8e0de238b1`、`ffd9cd70b5cce3039855dd285bcc51036ff133273a593c5de54bf3cefec328c0`、`3e0e223c5ce5fb30ea765e507fc836ab4fd2019130b90830e1c5284ed1aeb12d`。前两份与用户指定目录中的 PDF 字节一致。 |
 
 此次核查仍缺作者的 S/T 数表或原始二维 PSF、物方像素尺度、场点与焦面选择、校正和归一化条件。本库复算栏为空。
+
+## 2026-12-13 四个口径的实测焦区与效率分组
+
+复核指定参考目录的 Chang 2024 主文、补件与期刊公开回复。原作于 [2024-11-07 正式上线](https://api.crossref.org/works/10.1038/s41467-024-53701-8)，在滚动三年内。[2025 年中科院升级版](https://cce.ncepu.edu.cn/docs/2026-09/0e77800bf2744596a26e43c83acceed0.xlsx)「大类分区」B1357:E1357 为 Nature Communications、2041-1723、综合性期刊、1。继续使用同一编号 `chang2024`。
+
+### 逐项核对
+
+[制样与聚焦表征，主文 p.5](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/PMC11544246.1.pdf#page=5) 给出口径和 NA 的配对。四只镜均按 400、450、500、550、600、650、700 nm 采集。前三组从上到下读图内波长标签，第四组从左到右。补件 p.8 Note S7 和 [审稿答复 PDF p.11](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM2_ESM.pdf#page=11) 说明追加了前三只镜的 xOz 纵向强度图和对应焦斑。
+
+| 被测口径 | 标称 NA | 采集物镜 | 横截面图示宽度 | 纵向图端点 | 原件 |
+| --- | --- | --- | --- | --- | --- |
+| 16 μm | 0.27 | 50×，NA 0.60 | 20 μm | 15–55 μm | [补件 p.19 S8](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM1_ESM.pdf#page=19) |
+| 66 μm | 0.11 | 10×，NA 0.25 | 33 μm | 210–480 μm | [补件 p.20 S9](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM1_ESM.pdf#page=20) |
+| 200 μm | 0.04 | 10×，NA 0.25 | 100 μm | 1.6–3.4 mm | [补件 p.21 S10](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM1_ESM.pdf#page=21) |
+| 400 μm | 0.02 | 10×，NA 0.25 | 100 μm | 8–17 mm | [主文 p.6 Fig. 3D](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/PMC11544246.1.pdf#page=6) |
+
+[主文 p.8 Methods](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/PMC11544246.1.pdf#page=8) 首段明确写出 16 μm 镜更换采集物镜。单模光纤输出激光经准直后从背面照明，电动台移动物镜，以 200 mm 管镜与单色 GigE CCD 接收。纵向坐标表示展示窗口，横截面图宽不能替代光斑半高全宽。图内只在 400 μm 镜标了 12.5 mm 设计面，未确认各波长横截面的选面规则。
+
+Fig. 3E、F、G 横轴均为波长 (nm)，纵轴依次为相对焦距变化 Δf/f (%)、实测与理想焦宽之比 (%) 和 Strehl Ratio。作者指出各测点 Strehl 均大于 0.8。主文 p.2 的 1.61% 为篇级最佳焦距偏差，分母为设计焦距，缺具体器件与统计口径。未从曲线反算焦距、轴向残差、绝对 FWHM 或逐点 Strehl。
+
+### 效率与错位
+
+1. [作者回复 PDF p.30 第 3 问](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM2_ESM.pdf#page=30) 按 NA 明确了分组。0.27 与 0.04 组平均 15–20%，0.11 与 0.02 组约 50%。同一级数内还区分大小口径，因此用 NA 配对。每只镜的独立带均值仍空。回复解释了测量精度，正式采用 88%。此点归于 66 μm、NA 0.11、550 nm，从汇总移到该测点，只保留一次。
+2. [补件 pp.5–6 Note S4](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM1_ESM.pdf#page=5) 给出 CCD 积分和遮光背景扣除。分子取焦点周围 3 FWHM 内功率，半径或直径不详。分母为进入透镜口径的功率。文字指向 S4，实际谱图为 [p.16 S5](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM1_ESM.pdf#page=16)，横轴 400–700 nm，纵轴 Focusing Efficiency 0–1。
+3. [Note S8 与 Fig. S11](https://pmc-oa-opendata.s3.amazonaws.com/PMC11544246.1/41467_2024_53701_MOESM1_ESM.pdf#page=22) 用半径 12.18 μm、NA 0.27 的模型改变两层的横向对准。直径由本库按 2R 得 24.36 μm。a、b、c 为 0、500、1000 nm 错位，d 是效率谱。作者报告 500 nm 错位时已出现次焦点，增大错位使聚焦变差。没有证据可将这三种模拟直接配给实制样品，或将效率差唯一归因于残余色差。
+
+### 原始数据复查
+
+主文与补件的本地副本和 PMC 文件 SHA-256 完全一致，分别为 `d0e68a3ab84bb6c78cf843981f2980b0be952916c16478e845d71a8e0de238b1`、`ffd9cd70b5cce3039855dd285bcc51036ff133273a593c5de54bf3cefec328c0`。公开审稿回复为 `3e0e223c5ce5fb30ea765e507fc836ab4fd2019130b90830e1c5284ed1aeb12d`。三个 PDF 的内嵌文件数均为 0。
+
+- 复核 [PMC 清单](https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC11544246.1%2F) 的 10 个对象、[作者组论文页](https://nanolight.psu.edu/publications/)和主文 p.8 数据声明，未找到补件及审稿回复之外的独立 Source Data。S6 仍只有 400 μm 镜的切向与弧矢曲线。数据可向通讯作者合理请求。
+- [DataCite 关联 DOI](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1038%2Fs41467-024-53701-8%22) 和 [OSTI 按 DOI](https://www.osti.gov/api/v1/records?doi=10.1038/s41467-024-53701-8) 均未命中。DataCite 作者名查询仅返回三篇其他预印本。[课题组公告](https://nanolight.psu.edu/senior-group-members-of-nanolight-awarded-with-recognition-of-outstanding-doctoral-research-and-dissertation-excellence/) 给出 Chang 博士论文题名。Penn State 学位库首页可访问，作者与题名查询、Zenodo 请求本次均为 403，不能据此排除尚未核到的数据。期刊主页原生请求未成功，原件核读使用 PMC 正式版。
+- 保留原缺口。未取得 S/T 数值表或含采样、选面与处理条件的二维 PSF，没有独立复算 MTF。

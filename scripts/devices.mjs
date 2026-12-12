@@ -54,6 +54,15 @@ export function validateDevices(d,catalog){
     !control||control.study_id!==r.study_id||control.specimen_id===r.specimen_id||
     !isSpectrum(v.sample_wavelengths_nm)||!isSpectrum(v.control_wavelengths_nm))errors.push('focus shift control and sampled spectra');
   }
+  if(k==='psf_relay_objective_na' && v.value!==null){
+   const psf=r.values.psf_protocol;
+   if(v.basis!=='reported_configuration'||!(v.value>0&&v.objective_magnification>0)||
+    v.value!==psf?.relay_objective_na||v.objective_magnification!==psf?.relay_magnification||
+    !(r.values.wavelength_nm?.value>0))errors.push('PSF relay objective context');
+  }
+  if(k==='simulated_layer_offset_nm' && v.value!==null &&
+    (v.value<0||v.basis!=='model'||r.values.psf_protocol?.basis!=='model'||
+     !(r.values.diameter_um?.value>0&&r.values.na?.value>0)))errors.push('simulated layer alignment context');
   if(k==='atlas_airy_reference_fwhm_um' && v.value!==null){
    const wave=r.values.wavelength_nm?.value,na=r.values.na?.value;
    if(!(wave>0&&na>0)||v.basis!=='model'||v.calculation_origin!=='atlas'||
