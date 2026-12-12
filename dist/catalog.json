@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0.0",
-    "version": "0.3.181",
+    "version": "0.3.182",
     "updated_on": "2026-12-13",
     "legacy_checked_on": "2026-10-25",
     "legacy_sha256": "d595a996927b005d8687764c1a7efe470d530a4410c034e68cd04608abdfbff6",
@@ -1866,8 +1866,16 @@
           {
             "application": "camera",
             "stage": "component",
-            "location": "正式论文 p.4，Fig. 3A–C、I–L 及标靶成像段",
-            "need": "在独立 USAF 成像台验证两只超透镜。NA 0.7 镜在 488、532、658 nm 下辨认约 2.2 μm 的最细靶纹；NA 0.3 镜另摄第七组。"
+            "location": "主文 p.4 Fig. 3A–L。另见同族专利 pp.18–20 Figs. 13–15、p.35 [0061]–[0063]",
+            "need": "NA 0.7 镜在 488、532、658 nm 下可辨约 2.2 μm 单线，另有三幅双色图。NA 0.3 镜拍摄第 7 组，专利列出绿红、蓝绿、蓝红组合与 5、15、30 nm 三档照明带宽。作者观察到线宽增大时成像模糊。",
+            "source": "li_rgb_vr_pdf_2021"
+          },
+          {
+            "application": "beam",
+            "stage": "component",
+            "source": "li_rgb_vr_pdf_2021",
+            "location": "主文 pp.3–4 Fig. 2B–H，另见专利 p.22 Fig. 17、p.36 [0068]",
+            "need": "2 mm、NA 0.7 镜在 488、532、658 nm 的实测轴向峰位最大互差约 1 μm。焦斑宽度和 Strehl 按颜色列出。专利另给 NA 0.3 镜在 532 nm 的方向 MTF 曲线，样片对应关系待核。"
           }
         ]
       },
@@ -4377,7 +4385,8 @@
       "device-pestourie_inverse_author_2018": "Pestourie 等 · 作者稿",
       "device-lin_overlap_author_2019": "Lin 与 Johnson · 作者稿",
       "device-lin_freeform_published_2019": "Lin 等 · MIT 馆藏期刊定稿",
-      "device-backer_author_2019": "Backer · 双面镜作者稿"
+      "device-backer_author_2019": "Backer · 双面镜作者稿",
+      "device-li_rgb_vr_patent_a1_2021": "Li 等，美国专利申请 US20210263190A1，2021"
     },
     "applications": [
       {
@@ -6302,7 +6311,7 @@
                   }
                 ],
                 "requirement": "若要判断极限分辨率，需给出逐色可辨组元、物方标定、场点、焦面及对比度判据。",
-                "gap": "Fig. S9A 用 50×、NA 0.4 物镜记录原靶。S9B 的 MAM 使用 NA 0.5。作者未给这四幅图的定量对比阈值或最小可辨线宽，逐色调焦方式待核。 Jeon 灰度模板的六幅图均给同一组元，未给判读阈值、极限组元或各通道调焦位置。 Choi 品红和合成白光图缺定量色差、独立分辨率和换色时的调焦记录。 Li 2022 的两只 NA 0.3 镜有第 7 组实拍。NA 0.7 三色镜的 2.2 μm 可辨判读只适用于其自身。",
+                "gap": "Fig. S9A 用 50×、NA 0.4 物镜记录原靶。S9B 的 MAM 使用 NA 0.5。作者未给这四幅图的定量对比阈值或最小可辨线宽，逐色调焦方式待核。 Jeon 灰度模板的六幅图均给同一组元，未给判读阈值、极限组元或各通道调焦位置。 Choi 品红和合成白光图缺定量色差、独立分辨率和换色时的调焦记录。 Li 2022 的两只 NA 0.3 镜有第 7 组实拍。NA 0.7 三色镜的 2.2 μm 可辨判读只适用于其自身。 Li 2021 的双色图没有单独的可辨线宽判据。专利的混光顺序只适用于 NA 0.3 镜。",
                 "results": [
                   {
                     "kind": "系统实拍 · 测试靶与照明",
@@ -7374,6 +7383,159 @@
                         "anchor": "#page=7"
                       }
                     ]
+                  },
+                  {
+                    "kind": "双色标靶实拍",
+                    "value": "双色合成（Fig. 3D）",
+                    "conditions": "NA 0.7，第 7 组第 5、6 元素。图注只说明混合两路 RGB 激光，未给逐幅配色。不能用 NA 0.3 镜的图序回填。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na07_mix_d",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "主文 p.4 Fig. 3D、图注 D–F 与右栏标靶段",
+                    "anchor": "#page=4",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "Fig. 3A–C，同靶区域的单色对照",
+                        "anchor": "#page=4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "双色标靶实拍",
+                    "value": "双色合成（Fig. 3E）",
+                    "conditions": "NA 0.7，第 7 组第 5、6 元素。图注只说明混合两路 RGB 激光，未给逐幅配色。不能用 NA 0.3 镜的图序回填。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na07_mix_e",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "主文 p.4 Fig. 3E、图注 D–F 与右栏标靶段",
+                    "anchor": "#page=4",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "Fig. 3A–C，同靶区域的单色对照",
+                        "anchor": "#page=4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "双色标靶实拍",
+                    "value": "双色合成（Fig. 3F）",
+                    "conditions": "NA 0.7，第 7 组第 5、6 元素。图注只说明混合两路 RGB 激光，未给逐幅配色。不能用 NA 0.3 镜的图序回填。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na07_mix_f",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "主文 p.4 Fig. 3F、图注 D–F 与右栏标靶段",
+                    "anchor": "#page=4",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "Fig. 3A–C，同靶区域的单色对照",
+                        "anchor": "#page=4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "双色标靶实拍",
+                    "value": "绿光与红光（Fig. 14A）",
+                    "conditions": "NA 0.3，第 7 组。按 [0062] 明示的颜色组合。未列这两路的实测中心波长和功率比。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_mix_a",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "专利 p.19 Fig. 14A 与 p.35 [0062]",
+                    "anchor": "#page=19",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0062] 三组混光顺序",
+                        "anchor": "#page=35"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "双色标靶实拍",
+                    "value": "蓝光与绿光（Fig. 14B）",
+                    "conditions": "NA 0.3，第 7 组。按 [0062] 明示的颜色组合。未列这两路的实测中心波长和功率比。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_mix_b",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "专利 p.19 Fig. 14B 与 p.35 [0062]",
+                    "anchor": "#page=19",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0062] 三组混光顺序",
+                        "anchor": "#page=35"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "双色标靶实拍",
+                    "value": "蓝光与红光（Fig. 14C）",
+                    "conditions": "NA 0.3，第 7 组。按 [0062] 明示的颜色组合。未列这两路的实测中心波长和功率比。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_mix_c",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "专利 p.19 Fig. 14C 与 p.35 [0062]",
+                    "anchor": "#page=19",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0062] 三组混光顺序",
+                        "anchor": "#page=35"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "主文单色标靶实拍",
+                    "value": "第 7 组（470 nm）",
+                    "conditions": "NA 0.3，Fig. 3I。超连续谱光源线宽 >5 nm。标尺 30 μm，未逐元素给出最细可辨线宽。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_target_470",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "主文 p.4 Fig. 3I、图注与右栏标靶成像段",
+                    "anchor": "#page=4",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "Fig. 15，分列的带宽对照实验",
+                        "anchor": "#page=20"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "主文单色标靶实拍",
+                    "value": "第 7 组（548 nm）",
+                    "conditions": "NA 0.3，Fig. 3J。超连续谱光源线宽 >5 nm。标尺 30 μm，未逐元素给出最细可辨线宽。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_target_548",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "主文 p.4 Fig. 3J、图注与右栏标靶成像段",
+                    "anchor": "#page=4",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "Fig. 15，分列的带宽对照实验",
+                        "anchor": "#page=20"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "主文单色标靶实拍",
+                    "value": "第 7 组（647 nm）",
+                    "conditions": "NA 0.3，Fig. 3K。超连续谱光源线宽 >5 nm。标尺 30 μm，未逐元素给出最细可辨线宽。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_target_647",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "主文 p.4 Fig. 3K、图注与右栏标靶成像段",
+                    "anchor": "#page=4",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "Fig. 15，分列的带宽对照实验",
+                        "anchor": "#page=20"
+                      }
+                    ]
                   }
                 ]
               },
@@ -7391,7 +7553,7 @@
                   }
                 ],
                 "requirement": "注明接收器、物像共轭、逐色调焦或固定面、观察方向和几何标定。",
-                "gap": "本研究未给各色调焦记录、屏距、观察角、定量放大率或配准误差。",
+                "gap": "本研究未给各色调焦记录、屏距、观察角、定量放大率或配准误差。 Li 2021 只列举了可用的偏振选择方式，没有逐幅列出分析器设置和调焦量。",
                 "results": [
                   {
                     "kind": "直接成像光路 · 绿光",
@@ -7496,6 +7658,28 @@
                         "anchor": "#page=16"
                       }
                     ]
+                  },
+                  {
+                    "kind": "原作者列举的标靶装置",
+                    "value": "靶距 1 个焦距，筒镜 180 mm",
+                    "conditions": "NA 0.3 镜的双色靶图参见 Fig. 14A。照明物镜为 10×、NA 0.28。示例用 PCO panda 4.2 相机，输出端可加交叉偏振选择。逐幅偏振与换色调焦待核。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_mix_a",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "Fig. 13，照明和接收光路",
+                    "anchor": "#page=18",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0061]–[0062]，靶距、筒镜与双色结果",
+                        "anchor": "#page=35"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "Fig. 14A，绿红混光",
+                        "anchor": "#page=19"
+                      }
+                    ]
                   }
                 ]
               },
@@ -7563,6 +7747,227 @@
                         "source_id": "device-choi_rgb_ned_si_2025",
                         "location": "Fig. S10b 第 3 幅实拍与剖线",
                         "anchor": "#page=21"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "source-linewidth",
+                "name": "拍靶光源的光谱带宽",
+                "importance": "条件项",
+                "why": "三个设计波长共焦时，各谱线附近仍可能离焦。比较标靶细节时要同时知道中心波长和照明带宽。",
+                "basis": "作者报告光源线宽增大时出现模糊，同族专利给出同一靶区的三档带宽。",
+                "basisRefs": [
+                  {
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "右栏末段，拍靶与照明线宽",
+                    "anchor": "#page=4"
+                  },
+                  {
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "[0063]，Fig. 15A–I 的照明条件",
+                    "anchor": "#page=35"
+                  }
+                ],
+                "requirement": "按应用规定光源谱宽和同一像面下可接受的对比度下降。原作未给允许的最大带宽。",
+                "gap": "缺逐幅光谱、焦面、功率配比与可复算的对比度。光源带宽不代表连续消色差带宽。",
+                "results": [
+                  {
+                    "kind": "实拍时的照明带宽",
+                    "value": "5 nm（Fig. 15A，470 nm）",
+                    "conditions": "NA 0.3，USAF 第 7 组。[0063] 依次列出三个设计波长。红光按此实验的 648 nm 保留，主文 Fig. 3K 另为 647 nm。 未说明谱宽判据或逐色调焦。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_band_a",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "专利 p.20 Fig. 15A 与 p.35 [0063]（A–C）",
+                    "anchor": "#page=20",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0063]，三档带宽和靶区",
+                        "anchor": "#page=35"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏末段，线宽增大时的模糊",
+                        "anchor": "#page=4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "实拍时的照明带宽",
+                    "value": "5 nm（Fig. 15B，548 nm）",
+                    "conditions": "NA 0.3，USAF 第 7 组。[0063] 依次列出三个设计波长。红光按此实验的 648 nm 保留，主文 Fig. 3K 另为 647 nm。 未说明谱宽判据或逐色调焦。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_band_b",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "专利 p.20 Fig. 15B 与 p.35 [0063]（A–C）",
+                    "anchor": "#page=20",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0063]，三档带宽和靶区",
+                        "anchor": "#page=35"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏末段，线宽增大时的模糊",
+                        "anchor": "#page=4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "实拍时的照明带宽",
+                    "value": "5 nm（Fig. 15C，648 nm）",
+                    "conditions": "NA 0.3，USAF 第 7 组。[0063] 依次列出三个设计波长。红光按此实验的 648 nm 保留，主文 Fig. 3K 另为 647 nm。 未说明谱宽判据或逐色调焦。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_band_c",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "专利 p.20 Fig. 15C 与 p.35 [0063]（A–C）",
+                    "anchor": "#page=20",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0063]，三档带宽和靶区",
+                        "anchor": "#page=35"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏末段，线宽增大时的模糊",
+                        "anchor": "#page=4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "实拍时的照明带宽",
+                    "value": "15 nm（Fig. 15D，第 1 列）",
+                    "conditions": "NA 0.3，USAF 第 7 组。[0063] 只明确同一靶区和光源线宽，未重列中心波长。保留图列，不从第一排推填。 未说明谱宽判据或逐色调焦。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_band_d",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "专利 p.20 Fig. 15D 与 p.35 [0063]（D–F）",
+                    "anchor": "#page=20",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0063]，三档带宽和靶区",
+                        "anchor": "#page=35"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏末段，线宽增大时的模糊",
+                        "anchor": "#page=4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "实拍时的照明带宽",
+                    "value": "15 nm（Fig. 15E，第 2 列）",
+                    "conditions": "NA 0.3，USAF 第 7 组。[0063] 只明确同一靶区和光源线宽，未重列中心波长。保留图列，不从第一排推填。 未说明谱宽判据或逐色调焦。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_band_e",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "专利 p.20 Fig. 15E 与 p.35 [0063]（D–F）",
+                    "anchor": "#page=20",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0063]，三档带宽和靶区",
+                        "anchor": "#page=35"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏末段，线宽增大时的模糊",
+                        "anchor": "#page=4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "实拍时的照明带宽",
+                    "value": "15 nm（Fig. 15F，第 3 列）",
+                    "conditions": "NA 0.3，USAF 第 7 组。[0063] 只明确同一靶区和光源线宽，未重列中心波长。保留图列，不从第一排推填。 未说明谱宽判据或逐色调焦。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_band_f",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "专利 p.20 Fig. 15F 与 p.35 [0063]（D–F）",
+                    "anchor": "#page=20",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0063]，三档带宽和靶区",
+                        "anchor": "#page=35"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏末段，线宽增大时的模糊",
+                        "anchor": "#page=4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "实拍时的照明带宽",
+                    "value": "30 nm（Fig. 15G，第 1 列）",
+                    "conditions": "NA 0.3，USAF 第 7 组。[0063] 只明确同一靶区和光源线宽，未重列中心波长。保留图列，不从第一排推填。 未说明谱宽判据或逐色调焦。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_band_g",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "专利 p.20 Fig. 15G 与 p.35 [0063]（G–I）",
+                    "anchor": "#page=20",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0063]，三档带宽和靶区",
+                        "anchor": "#page=35"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏末段，线宽增大时的模糊",
+                        "anchor": "#page=4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "实拍时的照明带宽",
+                    "value": "30 nm（Fig. 15H，第 2 列）",
+                    "conditions": "NA 0.3，USAF 第 7 组。[0063] 只明确同一靶区和光源线宽，未重列中心波长。保留图列，不从第一排推填。 未说明谱宽判据或逐色调焦。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_band_h",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "专利 p.20 Fig. 15H 与 p.35 [0063]（G–I）",
+                    "anchor": "#page=20",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0063]，三档带宽和靶区",
+                        "anchor": "#page=35"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏末段，线宽增大时的模糊",
+                        "anchor": "#page=4"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "实拍时的照明带宽",
+                    "value": "30 nm（Fig. 15I，第 3 列）",
+                    "conditions": "NA 0.3，USAF 第 7 组。[0063] 只明确同一靶区和光源线宽，未重列中心波长。保留图列，不从第一排推填。 未说明谱宽判据或逐色调焦。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_target_na03_band_i",
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "专利 p.20 Fig. 15I 与 p.35 [0063]（G–I）",
+                    "anchor": "#page=20",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "[0063]，三档带宽和靶区",
+                        "anchor": "#page=35"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏末段，线宽增大时的模糊",
+                        "anchor": "#page=4"
                       }
                     ]
                   }
@@ -15072,7 +15477,7 @@
                   }
                 ],
                 "requirement": "需约定参考面、各色实际波长和允许的轴向偏差。作者将三层透镜与普通 FZP 对照，未给验收阈值。",
-                "gap": "Fig. 3i 和补图 S3 的横轴为波长（nm）、纵轴为焦距（mm）。逐色焦位及误差只见图。缺少原表，无法给出三色的精确峰间差。 Yuan 的轴扫公开图缺逐色最大强度位置的数表，三个色斑共面成像时的精确轴向残差待核。 Li 的最大互差未指定基准颜色，不能将三个设计点间的差值当成附近任意波长的焦移。",
+                "gap": "Fig. 3i 和补图 S3 的横轴为波长（nm）、纵轴为焦距（mm）。逐色焦位及误差只见图。缺少原表，无法给出三色的精确峰间差。 Yuan 的轴扫公开图缺逐色最大强度位置的数表，三个色斑共面成像时的精确轴向残差待核。 Li 的最大互差未指定基准颜色，不能将三个设计点间的差值当成附近任意波长的焦移。 Li 2021 未逐色给出绝对焦距或相对绿光的有符号焦移。",
                 "results": [
                   {
                     "kind": "实测条件 · 三色激光",
@@ -15547,6 +15952,23 @@
                         "anchor": "#page=5"
                       }
                     ]
+                  },
+                  {
+                    "kind": "三色实测轴向峰位互比",
+                    "value": "最大约 1 μm",
+                    "conditions": "2 mm、NA 0.7，488、532、658 nm。三峰之间的最大焦差约为设计焦距的 0.1%。未指定基准颜色。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_na07_summary",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "左栏末段接右栏首行，最大焦移",
+                    "anchor": "#page=4",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "Fig. 2B，实测轴向焦区",
+                        "anchor": "#page=3"
+                      }
+                    ]
                   }
                 ]
               },
@@ -15589,7 +16011,7 @@
                   }
                 ],
                 "requirement": "按实际波长、横向方向及评价面报告半高全宽。作者未给应用允许的最大焦宽。 同时注明各色独立取焦，或各色剖面取自同一截面。 Yuan 的 40 μm 二元掩模将 z=10 μm 处的横向 FWHM 设计为 0.4λ，给出 0.56λ 衍射限参照。两者均为该设计特定值。",
-                "gap": "蓝绿未单列 x、y 方向。红光的两份材料给出不同宽度，未获统一计算定义、原始阵列、物方像素或定位误差，合并值留空。 Yuan 实物未说明误差类型、样本量和横向截线方向。 Li 的超连续谱光斑宽度和二极管 Strehl 分属不同光源，未量化单独由色差导致的宽度变化。",
+                "gap": "蓝绿未单列 x、y 方向。红光的两份材料给出不同宽度，未获统一计算定义、原始阵列、物方像素或定位误差，合并值留空。 Yuan 实物未说明误差类型、样本量和横向截线方向。 Li 的超连续谱光斑宽度和二极管 Strehl 分属不同光源，未量化单独由色差导致的宽度变化。 Li 2021 的横向剖线没有把色差贡献与其他像差分开。",
                 "results": [
                   {
                     "kind": "轴扫条件 · 焦面定位",
@@ -16127,6 +16549,72 @@
                         "anchor": "#page=10"
                       }
                     ]
+                  },
+                  {
+                    "kind": "实测 X 向 FWHM",
+                    "value": "351 nm（488 nm）",
+                    "conditions": "2 mm、NA 0.7，488 nm。Fig. 2F 对应 Fig. 2C 的焦斑。未按各色绝对峰位给出测量平面坐标。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_na07_488",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "Fig. 2F，X 向剖线与图内印字",
+                    "anchor": "#page=3",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏首段，实测焦斑和 Strehl",
+                        "anchor": "#page=4"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "Fig. 7A，同一印字对照",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "实测 X 向 FWHM",
+                    "value": "391 nm（532 nm）",
+                    "conditions": "2 mm、NA 0.7，532 nm。Fig. 2G 对应 Fig. 2D 的焦斑。未按各色绝对峰位给出测量平面坐标。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_na07_532",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "Fig. 2G，X 向剖线与图内印字",
+                    "anchor": "#page=3",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏首段，实测焦斑和 Strehl",
+                        "anchor": "#page=4"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "Fig. 7B，同一印字对照",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "实测 X 向 FWHM",
+                    "value": "485 nm（658 nm）",
+                    "conditions": "2 mm、NA 0.7，658 nm。Fig. 2H 对应 Fig. 2E 的焦斑。未按各色绝对峰位给出测量平面坐标。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_na07_658",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "Fig. 2H，X 向剖线与图内印字",
+                    "anchor": "#page=3",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏首段，实测焦斑和 Strehl",
+                        "anchor": "#page=4"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "Fig. 7C，同一印字对照",
+                        "anchor": "#page=10"
+                      }
+                    ]
                   }
                 ]
               },
@@ -16149,7 +16637,7 @@
                   }
                 ],
                 "requirement": "比较时统一积分焦面、接收区域与透镜入射功率。文中未给应用最低效率。",
-                "gap": "正文只给三色实测范围，未给各色配对或均值。束腰积分的形状、半径或直径及误差待补。 Yuan 的 RGB 中央热点能量数据缺积分边界、入射采样口径和逐色功率校准。",
+                "gap": "正文只给三色实测范围，未给各色配对或均值。束腰积分的形状、半径或直径及误差待补。 Yuan 的 RGB 中央热点能量数据缺积分边界、入射采样口径和逐色功率校准。 Li 2021 的模拟偏振通道不能确定实测功率分母。两镜在各色的积分范围及实测功率仍待核。",
                 "results": [
                   {
                     "kind": "三色实测 · 聚焦效率范围",
@@ -16956,7 +17444,7 @@
                   }
                 ],
                 "requirement": "说明参考模型、功率归一方法、采样面、波长及偏振。按具体任务另定验收值。 Jeon 灰度模板论文以三色在共同焦面的 Strehl 均超过 0.8 判定元件达到其衍射极限判据。",
-                "gap": "原始剖面、积分窗及背景扣除设置未提供。",
+                "gap": "原始剖面、积分窗及背景扣除设置未提供。 Li 2021 图中给出约值，未取得用于复算的归一化强度数组。",
                 "results": [
                   {
                     "kind": "Baek · 450 nm · 作者由实测剖面计算",
@@ -17110,6 +17598,72 @@
                     "record_id": "choi2025_rgb_635",
                     "source_id": "device-choi_rgb_ned_fig3_2025",
                     "location": "正式 Fig. 3d 右图（635 nm），图内印字"
+                  },
+                  {
+                    "kind": "作者据实测报告的 Strehl",
+                    "value": "约 1.0（488 nm）",
+                    "conditions": "2 mm、NA 0.7，488 nm。Fig. 2F 对应 Fig. 2C 的焦斑。逐幅归一化细节待核。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_na07_488",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "Fig. 2F，X 向剖线与图内印字",
+                    "anchor": "#page=3",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏首段，实测焦斑和 Strehl",
+                        "anchor": "#page=4"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "Fig. 7A，同一印字对照",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "作者据实测报告的 Strehl",
+                    "value": "约 0.98（532 nm）",
+                    "conditions": "2 mm、NA 0.7，532 nm。Fig. 2G 对应 Fig. 2D 的焦斑。逐幅归一化细节待核。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_na07_532",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "Fig. 2G，X 向剖线与图内印字",
+                    "anchor": "#page=3",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏首段，实测焦斑和 Strehl",
+                        "anchor": "#page=4"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "Fig. 7B，同一印字对照",
+                        "anchor": "#page=10"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "作者据实测报告的 Strehl",
+                    "value": "约 0.97（658 nm）",
+                    "conditions": "2 mm、NA 0.7，658 nm。Fig. 2H 对应 Fig. 2E 的焦斑。逐幅归一化细节待核。",
+                    "study_id": "li2021",
+                    "record_id": "li2021_na07_658",
+                    "source_id": "device-li_rgb_vr_pdf_2021",
+                    "location": "Fig. 2H，X 向剖线与图内印字",
+                    "anchor": "#page=3",
+                    "supportingRefs": [
+                      {
+                        "source_id": "device-li_rgb_vr_pdf_2021",
+                        "location": "右栏首段，实测焦斑和 Strehl",
+                        "anchor": "#page=4"
+                      },
+                      {
+                        "source_id": "device-li_rgb_vr_patent_a1_2021",
+                        "location": "Fig. 7C，同一印字对照",
+                        "anchor": "#page=10"
+                      }
+                    ]
                   }
                 ]
               },
@@ -17133,10 +17687,20 @@
                   {
                     "source_id": "device-zhang_rgb_imaging_fig2_2025",
                     "location": "Fig. 2a–c，第 2 列实验 PSF，第 3、4 列 x、y 向 MTF"
+                  },
+                  {
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "Fig. 17C，NA 0.3 单色曲线，三色样片归属未定",
+                    "anchor": "#page=22"
+                  },
+                  {
+                    "source_id": "device-li_rgb_vr_patent_a1_2021",
+                    "location": "[0068]，光源、焦斑与曲线图例",
+                    "anchor": "#page=36"
                   }
                 ],
                 "requirement": "给出指定频率、方向、场点、焦面及指定频率处的对比度判据。",
-                "gap": "仅有曲线。原始 PSF、有效横向采样和方向提取方式待补。 Jeon 灰度模板的补图 S16 未给方向截线、实物截止频率、裁剪与原始 PSF。",
+                "gap": "仅有曲线。原始 PSF、有效横向采样和方向提取方式待补。 Jeon 灰度模板的补图 S16 未给方向截线、实物截止频率、裁剪与原始 PSF。 Li 2021 关联专利 Fig. 17C 仅给 532 nm 的切向与弧矢曲线。该样片与三色镜的关系未定，未给逐频表或原始 PSF。",
                 "results": [
                   {
                     "kind": "Baek · 450 nm · 作者从实测焦斑计算",
